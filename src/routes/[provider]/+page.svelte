@@ -88,7 +88,7 @@
       </p>
     </div>
     <p class="checked" class:stale={provider.stale}>
-      Checked <time datetime={provider.checked}>{formatDate(provider.checked)}</time>
+      Checked <time datetime={provider.checked}>{formatDate(provider.checked)}</time>{#if provider.stale}<span>, so some of this may be out of date</span>{/if}
       {#if provider.stale}<span>, so some of this may be out of date</span>{/if}
     </p>
   </header>
