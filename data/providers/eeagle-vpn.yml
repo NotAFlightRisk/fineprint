@@ -1,0 +1,235 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: eEagle VPN
+icon: eeagle-vpn.png
+checked: 2026-11-30
+
+criteria:
+  identity:
+    website: https://eeaglevpn.com
+    legal_entity:
+      value: E Eagle VPN Limited
+      note: Its terms say it's registered in Alberta, and Google Play gives an address in Calgary.
+      sources: [terms, play]
+    owner:
+      value: null
+    founded:
+      value: 2024
+      note: The iPhone app came out in July 2024, and the Android one that August.
+      sources: [app-store, play]
+    team:
+      value: anonymous
+      note: Nobody's named on its site, in its policy or on its app store listings.
+      sources: [home, policy, play, app-store]
+    sister_brands:
+      value: []
+      note: Its Play account only publishes eEagle VPN and a Lite version of it.
+      sources: [play-developer]
+    acquisitions:
+      value: []
+
+  jurisdiction:
+    hq:
+      value: CA
+      sources: [terms, play]
+    entities:
+      value: [CA]
+      sources: [terms]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [policy]
+    dns:
+      value: null
+      note: The policy rules out keeping what you do online, but doesn't mention DNS lookups.
+      sources: [policy]
+    timestamps:
+      value: null
+      note: >-
+        The policy keeps anonymised usage data, like speed and connection success rates, for as long as it needs
+        it, and doesn't say whether that includes when you connect.
+      sources: [policy]
+    bandwidth:
+      value: null
+    source_ip:
+      value: temporary
+      evidence: claimed
+      note: The policy says your IP is only used for the length of each VPN session and isn't stored.
+      sources: [policy]
+    proven:
+      value: []
+    policy: https://eeaglevpn.com/privacy/
+
+  transparency:
+    audits:
+      value: []
+    report:
+      value: none
+    canary:
+      value: none
+    bug_bounty: false
+    incidents:
+      value: []
+
+  account:
+    email:
+      value: optional
+      evidence: claimed
+      note: >-
+        It works without an account, and signing in with Google, Apple or Facebook lets you use a plan on more
+        devices.
+      sources: [policy, apkpure]
+    personal_data:
+      value: []
+      sources: [policy]
+    payment:
+      value: [app_store]
+      note: Premium is an in-app subscription through Google Play or the App Store.
+      sources: [play, app-store]
+
+  security:
+    protocols:
+      value: [wireguard, openvpn]
+      evidence: claimed
+      note: The Android app also lists IPsec, but only has WireGuard, OpenVPN and AmneziaWG engines in it.
+      sources: [play, apkpure]
+    post_quantum:
+      value: null
+    kill_switch:
+      value: null
+      note: The Android app's settings have a kill switch entry, and nothing says what it does.
+      sources: [apkpure]
+    dns:
+      value: null
+
+  infra:
+    ram_only:
+      value: null
+    hosting:
+      value: null
+      note: >-
+        All 31 of its locations go by Amazon Web Services region names, like Ohio and Ningxia, and it doesn't say
+        whose servers they are.
+      sources: [locations, aws-regions]
+    virtual_locations:
+      value: null
+    servers:
+      value: null
+    countries:
+      value: 23
+      note: Counted from its list of 31 locations, with Hong Kong as its own.
+      sources: [locations]
+
+  features:
+    connections:
+      value: null
+      note: The Android app's text mentions one, five and ten devices, without saying which plan gets which.
+      sources: [apkpure]
+    multihop:
+      value: null
+    obfuscation:
+      value: null
+    port_forwarding:
+      value: null
+    split_tunnel:
+      value: true
+      evidence: claimed
+      note: The Android app lets you pick which apps go through the VPN.
+      sources: [play, apkpure]
+    blocking:
+      value: null
+
+  clients:
+    platforms:
+      value: [android, ios]
+      sources: [play, app-store]
+    open_source:
+      value: none
+    telemetry:
+      value: null
+      note: >-
+        The app carries Firebase Analytics, Crashlytics and Microsoft Clarity, and the policy says it collects
+        usage data and error reports, without saying whether you can turn them off.
+      sources: [apkpure, policy]
+    trackers:
+      value: 7
+      evidence: tested
+      note: >-
+        AdMob and Facebook Ads, plus Crashlytics, Firebase Analytics and Facebook's analytics, login and share
+        kits, found by checking version 2.12.9, signed by Google Play, against Exodus Privacy's tracker list.
+        Google Play's listing still shows 2.12.8. It also carries Microsoft Clarity, a session recording SDK
+        the list doesn't cover.
+      sources: [apkpure, exodus-signatures]
+    fdroid: false
+
+  pricing:
+    monthly:
+      value: null
+      note: Plans are sold in the apps, and the US App Store lists monthly ones from $3.99 to $12.99.
+      sources: [app-store]
+    best:
+      value: null
+    free_tier:
+      value: true
+      note: The free version is paid for with personalised ads.
+      sources: [policy]
+    refund_days:
+      value: null
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its site promises "Bullet Proof Security", and its Play data safety form says the app collects nothing,
+        while its own policy says its ad networks collect your advertising ID and device details.
+      sources: [home, datasafety, policy]
+    affiliates:
+      value: false
+    review_sites: false
+    activism: false
+
+  other:
+    concerns:
+      value:
+        - title: Free version drops the VPN to load ads
+          summary: >-
+            The policy says the free version may suspend the tunnel while an ad loads, sending your traffic
+            outside it, where the ad network may see your real IP.
+          severity: serious
+          source: policy
+
+refs:
+  home:
+    url: https://eeaglevpn.com/
+    title: eEagle VPN homepage
+  policy:
+    url: https://eeaglevpn.com/privacy/
+    title: eEagle VPN privacy policy (August 2024)
+  terms:
+    url: https://eeaglevpn.com/terms/
+    title: eEagle VPN terms of use (June 2024)
+  locations:
+    url: https://eeaglevpn.com/vpn-locations-available/
+    title: eEagle VPN locations
+  aws-regions:
+    url: https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+    title: Amazon Web Services regions
+  play:
+    url: https://play.google.com/store/apps/details?id=com.eeaglevpn.vpn
+    title: eEagle VPN Secure Proxy Master on Google Play, by E Eagle VPN Limited (Calgary)
+  play-developer:
+    url: https://play.google.com/store/apps/dev?id=8101824976014403459
+    title: E Eagle VPN Limited's apps on Google Play
+  datasafety:
+    url: https://play.google.com/store/apps/datasafety?id=com.eeaglevpn.vpn
+    title: eEagle VPN data safety on Google Play
+  app-store:
+    url: https://apps.apple.com/us/app/eeagle-vpn-fast-secure/id6523431400
+    title: eEagle VPN - Fast & Secure on the App Store
+  apkpure:
+    url: https://apkpure.com/eeagle-vpn-secure-proxy-master/com.eeaglevpn.vpn
+    title: eEagle VPN Secure Proxy Master 2.12.9 for Android on APKPure
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
