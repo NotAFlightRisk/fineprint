@@ -93,7 +93,7 @@ export function openapi({ categories, providers }: Dataset) {
         'which `/api/criteria.json` carries too, so you can grade things yourself.'
       ].join('\n'),
       contact: { name: 'Issues on GitHub', url: `${site.repo}/issues` },
-      license: { name: 'MIT', identifier: 'MIT' }
+      license: { name: 'CC BY 4.0', identifier: 'CC-BY-4.0' }
     },
     externalDocs: { description: 'How grading works', url: absolute('/methodology') },
     servers: [{ url: site.url, description: 'Production' }],

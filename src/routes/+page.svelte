@@ -11,7 +11,7 @@
   import SortBy from '#lib/components/SortBy.svelte';
   import { applyFilters, sorts, type Filters } from '#lib/filters.ts';
   import { gradeNames } from '#lib/marks.ts';
-  import { absolute, schemaIds } from '#lib/site.ts';
+  import { absolute, schemaIds, site } from '#lib/site.ts';
 
   let { data } = $props();
   const { summaries, stats } = $derived(data);
@@ -87,7 +87,9 @@
       name: 'fineprint VPN comparison data',
       description: `${stats.providers} VPN providers graded on ${stats.criteria} privacy criteria, covering logging, jurisdiction, audits, payment, apps and pricing. Every value comes with its grade, evidence, notes and sources.`,
       url: absolute('/'),
-      license: 'https://opensource.org/license/mit',
+      license: site.licence,
+      identifier: site.doi,
+      sameAs: [site.doi, site.huggingface],
       isAccessibleForFree: true,
       creator: { '@id': schemaIds.publisher },
       dateModified: stats.updated,

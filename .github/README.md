@@ -12,6 +12,7 @@
 <img src="https://img.shields.io/badge/affiliate%20links-zero-cf222e?style=flat-square" alt="affiliate links: zero" />
 <img src="https://img.shields.io/badge/updated-2026--11--26-57606a?style=flat-square" alt="updated: 2026-11-26" />
 <!-- badges-end -->
+<a href="https://doi.org/10.5281/zenodo.24696084"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24696084-1682d4?style=flat-square" alt="DOI: 10.5281/zenodo.24696084" /></a>
 </p>
 
 <details>
@@ -273,6 +274,8 @@ You can consume the data programmatically from our API too, with no key needed. 
 | [`/schema/provider.json`](https://fineprint.peng.ly/schema/provider.json) | JSON Schema for the provider YAML files                   |
 | [`/llms.txt`](https://fineprint.peng.ly/llms.txt)                         | A plain-text summary for AI assistants                    |
 
+Get the data as CSV from [Hugging Face](https://huggingface.co/datasets/NotAFlightRisk/fineprint-vpn-comparison) or [Zenodo](https://doi.org/10.5281/zenodo.24696084), or as JSON from the API above. It's [CC BY 4.0](../data/LICENSE), so credit fineprint and link back, and cite it with the DOI, [10.5281/zenodo.24696084](https://doi.org/10.5281/zenodo.24696084).
+
 ---
 
 ## Contributing data
@@ -329,7 +332,7 @@ Inspired by That One Privacy Guy's VPN comparison chart, which did this first an
 <p  align="center">
   <a href="https://github.com/NotAFlightRisk"><img width="64" src="https://pixelflare.cc/iain/gif/penguin-dance.gif" /></a><br>
   <sup>
-    <i>Licensed under <a href="../LICENSE">MIT</a>, © <a href="https://peng.ly">NotAFlightRisk</a> 2026</i>
+    <i>Code licensed under <a href="../LICENSE">MIT</a>, data under <a href="../data/LICENSE">CC BY 4.0</a>, © <a href="https://peng.ly">NotAFlightRisk</a> 2026</i>
   </sup>
 </p>
 

@@ -2,6 +2,9 @@ export const site = {
   name: 'fineprint',
   url: 'https://fineprint.peng.ly',
   repo: 'https://github.com/NotAFlightRisk/fineprint',
+  doi: 'https://doi.org/10.5281/zenodo.24696084',
+  huggingface: 'https://huggingface.co/datasets/NotAFlightRisk/fineprint-vpn-comparison',
+  licence: 'https://creativecommons.org/licenses/by/4.0/',
   description:
     'The unsponsored VPN comparison. Logging, jurisdiction, audits, payment and apps, side by side, with a source for every claim.'
 };

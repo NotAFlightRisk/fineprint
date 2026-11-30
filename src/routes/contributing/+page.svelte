@@ -280,7 +280,8 @@ npm run dev`;
       <a href={file('.github/CODE_OF_CONDUCT.md')} target="_blank" rel="noopener external">
         Code of Conduct
       </a>, and to your work being
-      <a href={file('LICENSE')} target="_blank" rel="noopener external">MIT licensed</a>.
+      <a href={file('LICENSE')} target="_blank" rel="noopener external">MIT licensed</a>, or
+      <a href={file('data/LICENSE')} target="_blank" rel="noopener external">CC BY 4.0</a> if it's data.
     </p>
   </div>
 </section>
