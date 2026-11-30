@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: URnetwork
 icon: urnetwork.png
-checked: 2026-10-27
+checked: 2026-11-30
 
 criteria:
   identity:
@@ -45,15 +45,16 @@ criteria:
       evidence: claimed
       note: >-
         BringYour says it records no destinations, and the member devices your traffic exits from see the
-        sites you visit but not who you are. With Post Quantum Encryption off, as it ships, BringYour's relay
-        can read your traffic, and the privacy policy says nothing about logging.
+        sites you visit but not who you are. Post Quantum Encryption, on by default in the apps since November
+        2026, keeps BringYour's relay from reading your traffic. With it off, or through the browser extension,
+        web app or proxies, the relay can, and the privacy policy says nothing about logging.
       sources: [threat-model, overview, privacy]
     dns:
       value: none
       evidence: claimed
       note: >-
-        Lookups go over DNS over HTTPS through the tunnel to Cloudflare, Google, Quad9 or OpenDNS. The Pro
-        WireGuard profiles use plain DNS, which the exit device can read.
+        Lookups go over DNS over HTTPS through the tunnel to Cloudflare, Quad9 or DNS.SB. The Pro WireGuard
+        profiles use plain DNS, which the exit device can read.
       sources: [tm-dns, tour-android]
     timestamps:
       value: 'yes'
@@ -115,8 +116,8 @@ criteria:
       value: []
       sources: [privacy, getting-started-android]
     payment:
-      value: [card, app_store, monero, other_crypto]
-      note: Other crypto is USDC on Solana and shielded Zcash. Crypto buys a fixed term and doesn't renew.
+      value: [card, app_store, bitcoin, monero, other_crypto]
+      note: Other crypto is USDC on Solana, shielded Zcash, ETH, SOL and TAO. Crypto buys a fixed term and doesn't renew.
       sources: [terms, faq-pay]
 
   security:
@@ -127,9 +128,11 @@ criteria:
         WireGuard apps, with no end-to-end seal to the exit.
       sources: [overview, faq-wireguard]
     post_quantum:
-      value: optional
-      note: The Post Quantum Encryption switch seals traffic end to end to the exit, but ships off. The browser extension and proxies can't use it.
-      sources: [overview, tour-android]
+      value: default
+      note: >-
+        Post Quantum Encryption seals traffic end to end to the exit, and has shipped on in the five native apps
+        since version 2026.11.27. The browser extension and proxies can't use it.
+      sources: [threat-model]
     kill_switch:
       value: app
       note: >-
@@ -139,8 +142,8 @@ criteria:
     dns:
       value: third_party
       note: >-
-        Cloudflare, Google, Quad9 or OpenDNS over DNS over HTTPS, reached through the exit. A brief window
-        at startup also sends lookups over your own connection.
+        Cloudflare, Quad9 or DNS.SB over DNS over HTTPS, reached through the exit. A brief window at startup
+        also sends lookups over your own connection.
       sources: [tm-dns, tour-android]
 
   infra:
@@ -154,15 +157,15 @@ criteria:
       sources: [providers-coverage]
     virtual_locations:
       value: none
-      note: Locations come from the address BringYour sees, so a member can't claim a city it isn't in.
+      note: Locations come from the address BringYour sees, so a member can't just declare a city, though it's an estimate.
       sources: [faq-location]
     servers:
-      value: 92202
-      note: Member devices providing on 2026-10-27, not servers BringYour runs.
+      value: 94298
+      note: Member devices providing on 2026-11-30, not servers BringYour runs.
       sources: [stats-api]
     countries:
-      value: 100
-      note: Countries with a providing device on 2026-10-27.
+      value: 102
+      note: Countries with a providing device on 2026-11-30.
       sources: [stats-api]
 
   features:
@@ -173,8 +176,8 @@ criteria:
     multihop:
       value: true
       note: >-
-        Traffic always passes BringYour's relay before a member's device, but the relay only stops seeing
-        your destinations once Post Quantum Encryption is on.
+        Traffic always passes BringYour's relay before a member's device. Post Quantum Encryption, on by
+        default in the apps, hides your destinations from the relay unless BringYour hands out a false key.
       sources: [overview]
     obfuscation:
       value: [proprietary]
@@ -208,7 +211,7 @@ criteria:
     trackers:
       value: 0
       evidence: tested
-      note: Version 2026.10.15-play, checked against Exodus Privacy's tracker list.
+      note: Version 2026.11.28-play, checked against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid:
       value: true
@@ -243,10 +246,10 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        The homepage says no single node sees the full path, "privacy by architecture, not promise". Its own
-        docs say that as it ships, BringYour's relay can read your traffic and only discipline keeps
-        destinations out of its records.
-      sources: [home, overview]
+        The homepage says no single node sees the full path. The apps' seal, on by default, mostly bears that
+        out, but its own docs say BringYour's relay can read traffic from the browser extension, web app and
+        proxies, which have no seal.
+      sources: [home, threat-model]
     affiliates: false
     review_sites: false
     activism: false
