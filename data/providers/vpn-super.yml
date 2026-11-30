@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Super
 icon: vpn-super.png
-checked: 2026-10-27
+checked: 2026-11-30
 
 criteria:
   identity:
@@ -118,14 +118,18 @@ criteria:
       note: It doesn't say whether it owns or rents its servers.
     virtual_locations:
       value: null
-      note: Its server list has a column for virtual servers, but doesn't make clear which locations use them.
-      sources: [servers]
+      note: >-
+        Its server list had a column for virtual servers in October 2026 without making clear which locations
+        used them, and the current list has none.
+      sources: [servers-2026-10, servers]
     servers:
-      value: 4160
-      note: Its server list adds up to 4,160 servers, several of them only on iOS or only for Premium.
-      sources: [servers]
+      value: 2503
+      note: >-
+        Its server list adds up to 2,503 servers, with some locations only for Premium. The total moves a lot,
+        and was 3,308 in early November.
+      sources: [servers, servers-2026-11]
     countries:
-      value: 52
+      value: 62
       note: Its pages also claim 90+ countries and 100+ locations.
       sources: [servers, features]
 
@@ -232,6 +236,12 @@ refs:
   servers:
     url: https://vpnsuper.com/vpn-server
     title: Fast VPN servers in 100+ locations worldwide
+  servers-2026-10:
+    url: https://web.archive.org/web/20261004182748/https://vpnsuper.com/vpn-server
+    title: VPN Super server list, October 2026 (archived)
+  servers-2026-11:
+    url: https://web.archive.org/web/20261107121942/https://vpnsuper.com/vpn-server
+    title: VPN Super server list, November 2026 (archived)
   download:
     url: https://vpnsuper.com/download-vpn
     title: Download VPN Super on all your devices
