@@ -1,0 +1,223 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Ping VPN
+icon: ping-vpn.png
+checked: 2026-11-30
+
+criteria:
+  identity:
+    website: https://ping-vpn.vercel.app
+    legal_entity:
+      value: Safe Journey Lab ApS
+      note: >-
+        Its terms and site name it, which Denmark's register has as a consulting and coaching company owned by one
+        person, while Google Play's trader is Exyte ECM FZCO in Dubai.
+      sources: [terms, register, play]
+    owner:
+      value: null
+    founded:
+      value: 2026
+      note: The Android app came out on Google Play in February 2026.
+      sources: [play]
+    team:
+      value: anonymous
+      note: Nobody's named on its site, in its policy or on its Play listing.
+      sources: [home, policy, play]
+    sister_brands:
+      value: null
+      note: Its Play publisher, the app studio Exyte, also publishes Elyx VPN, which on its own doesn't make them siblings.
+      sources: [play-developer, exyte]
+    acquisitions:
+      value: []
+
+  jurisdiction:
+    hq:
+      value: DK
+      note: Going by the company its terms name, though the terms fall under the law of its developer's country of residence.
+      sources: [terms]
+    entities:
+      value: [DK, AE]
+      note: Safe Journey Lab ApS in Denmark, and Exyte ECM FZCO in Dubai, which publishes the Android app.
+      sources: [register, play]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      note: Its site says it doesn't log your activity, and the privacy policy doesn't mention VPN traffic either way.
+      sources: [home, policy]
+    dns:
+      value: null
+    timestamps:
+      value: null
+    bandwidth:
+      value: null
+    source_ip:
+      value: null
+    proven:
+      value: []
+    policy: https://ping-vpn.vercel.app/privacy-policy/en
+
+  transparency:
+    audits:
+      value: []
+    report:
+      value: none
+    canary:
+      value: none
+    bug_bounty: false
+    incidents:
+      value: []
+
+  account:
+    email:
+      value: none
+      evidence: claimed
+      note: The policy says the app needs no account and doesn't ask for your name, email or phone number.
+      sources: [policy]
+    personal_data:
+      value: []
+      sources: [policy]
+    payment:
+      value: [card, bank, app_store]
+      note: >-
+        Its site lists cards and SBP, Russia's instant bank transfer system, and Google Play sells it in the app
+        too.
+      sources: [home, play]
+
+  security:
+    protocols:
+      value: [other]
+      note: Other is VLESS through Xray, AmneziaWG and TrustTunnel, which the Android app has built in.
+      sources: [apkpure]
+    post_quantum:
+      value: null
+    kill_switch:
+      value: null
+    dns:
+      value: null
+
+  infra:
+    ram_only:
+      value: null
+    hosting:
+      value: null
+    virtual_locations:
+      value: null
+    servers:
+      value: null
+    countries:
+      value: 110
+      evidence: claimed
+      note: Its site says 110+.
+      sources: [home]
+
+  features:
+    connections:
+      value: 1
+      evidence: claimed
+      note: Premium covers one device.
+      sources: [home]
+    multihop:
+      value: null
+    obfuscation:
+      value: null
+    port_forwarding:
+      value: null
+    split_tunnel:
+      value: true
+      evidence: claimed
+      note: Its "Smart mode" lets you choose which apps use the VPN.
+      sources: [play, apkpure]
+    blocking:
+      value: [ads, trackers, malware]
+      evidence: claimed
+      note: Its site says built-in DNS filtering blocks ads, tracking scripts and malicious content.
+      sources: [home]
+
+  clients:
+    platforms:
+      value: [android]
+      note: Its site also shows macOS, iPhone, Chrome and Windows, without a link to any of them.
+      sources: [play, home]
+    open_source:
+      value: none
+    telemetry:
+      value: null
+      note: >-
+        The policy says third-party tools collect analytics and crash data, and the app also sends ad telemetry of
+        its own, with nothing on turning either off.
+      sources: [policy, apkpure]
+    trackers:
+      value: 12
+      evidence: tested
+      note: >-
+        Ad SDKs from AdMob, AppMonet, Fyber, InMobi, ironSource, Mintegral, Pangle, Unity Ads and Yandex, plus IAB
+        Open Measurement, Crashlytics and Firebase Analytics, found by checking the 64-bit 2.2.7 build from November
+        2026, signed by Google Play, against Exodus Privacy's tracker list. It also carries AppMetrica 6, whose new
+        package name the list doesn't catch yet. The 32-bit 2.2.6 build has only Crashlytics and Firebase
+        Analytics.
+      sources: [apkpure, exodus-signatures]
+    fdroid: false
+
+  pricing:
+    monthly:
+      value: { amount: 300, currency: RUB }
+      note: Google Play lists in-app purchases from $3.99 to $23.99.
+      sources: [home, play]
+    best:
+      value: { amount: 207.5, currency: RUB }
+      note: 2,490 roubles for a year.
+      sources: [home]
+    best_term: 12
+    free_tier:
+      value: true
+      note: The free version runs for a set time, which you extend by watching ads.
+      sources: [home, apkpure]
+    refund_days:
+      value: null
+      note: The returns policy lets you ask for a refund through the in-app chat, without giving a time limit.
+      sources: [returns]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its Play listing says it's completely free with no ads or subscriptions, and its site says it has no
+        advertisers, while its own policy and pricing cover ads and subscriptions, and the app carries nine ad SDKs.
+      sources: [play, home, policy, apkpure]
+    affiliates:
+      value: false
+    review_sites: false
+    activism: false
+
+refs:
+  home:
+    url: https://ping-vpn.vercel.app/
+    title: Ping VPN homepage
+  policy:
+    url: https://ping-vpn.vercel.app/privacy-policy/en
+    title: Ping VPN privacy policy
+  terms:
+    url: https://ping-vpn.vercel.app/terms-of-service/en
+    title: Ping VPN terms of use
+  returns:
+    url: https://ping-vpn.vercel.app/returns-policy/en
+    title: Ping VPN returns policy
+  register:
+    url: https://cvrapi.dk/virksomhed/dk/safe-journey-lab-aps/40090894
+    title: Safe Journey Lab ApS (CVR 40090894), from Denmark's company register
+  play:
+    url: https://play.google.com/store/apps/details?id=com.pingsecure.client.app
+    title: Ping VPN on Google Play, by Exyte ECM FZCO (Dubai)
+  play-developer:
+    url: https://play.google.com/store/apps/developer?id=Exyte+ECM+FZCO
+    title: Exyte ECM FZCO's apps on Google Play
+  exyte:
+    url: https://exyte.com/
+    title: Exyte, mobile app development
+  apkpure:
+    url: https://apkpure.com/ping-vpn/com.pingsecure.client.app
+    title: Ping VPN 2.2.7 for Android on APKPure, a Flutter app with Xray, AmneziaWG and TrustTunnel cores
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
