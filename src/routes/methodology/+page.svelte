@@ -142,7 +142,7 @@
 <style>
   .legend {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
     gap: var(--space-6) var(--space-5);
     padding-block: var(--space-4) var(--space-7);
     border-top: var(--rule-heavy) solid var(--rule);

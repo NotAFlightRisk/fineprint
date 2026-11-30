@@ -92,7 +92,8 @@ npm run dev`;
     </p>
   </div>
   <div class="body">
-    <pre><code>{example}</code></pre>
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+    <pre tabindex="0"><code>{example}</code></pre>
     <dl>
       <div>
         <dt><code>value</code></dt>
@@ -156,7 +157,8 @@ npm run dev`;
       Problems show up as a comment on the exact line under Files changed, and in a summary on the
       CI run:
     </p>
-    <pre><code>{report}</code></pre>
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+    <pre tabindex="0"><code>{report}</code></pre>
     <p>
       Crosses need fixing, warnings are only a nudge. To run them yourself, use
       <code>npm run validate</code>, adding <code>-- --file data/providers/example-vpn.yml</code> for
@@ -229,7 +231,8 @@ npm run dev`;
     <p>You'll need Node 22.18 or newer, and Git.</p>
   </div>
   <div class="body">
-    <pre><code>{setup}</code></pre>
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+    <pre tabindex="0"><code>{setup}</code></pre>
     <dl>
       {#each commands as [command, what] (command)}
         <div>
@@ -368,6 +371,10 @@ npm run dev`;
 
   time {
     white-space: nowrap;
+
+    @media (max-width: 40rem) {
+      white-space: normal;
+    }
   }
 
   th,
@@ -378,7 +385,7 @@ npm run dev`;
     vertical-align: top;
 
     @media (max-width: 40rem) {
-      padding-inline: var(--space-2);
+      padding-inline: var(--space-1);
     }
 
     &:first-child {
