@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Webroot Secure VPN
 icon: webroot-secure-vpn.png
-checked: 2026-10-27
+checked: 2026-11-30
 
 criteria:
   identity:
@@ -208,8 +208,8 @@ criteria:
       value: 3
       evidence: tested
       note: >-
-        Crashlytics, Firebase Analytics and Mixpanel, found by checking version 1.3.0 against Exodus Privacy's
-        tracker list.
+        Crashlytics, Firebase Analytics and Mixpanel, found by checking version 1.3.0 from September 2026
+        against Exodus Privacy's tracker list. Google Play has 1.3.2.
       sources: [play, exodus-signatures]
     fdroid: false
 
@@ -221,13 +221,13 @@ criteria:
       sources: [product]
     best:
       value: { amount: 3.0, currency: USD }
-      note: USD from the US page. $35.99 for the first year on 3 devices, in a 40% off sale in October 2026.
-      sources: [product]
+      note: USD from the US page. $35.99 for the first year on 3 devices, its price before the seasonal deals.
+      sources: [product-2026-09]
     best_term: 12
     renewal_increase:
       value: 67
       note: The $35.99 covers the first year only, against a list price of $59.99 a year.
-      sources: [product]
+      sources: [product-2026-09, product]
     free_tier:
       value: false
       note: Only a 7-day free trial in the iOS app.
@@ -254,6 +254,9 @@ refs:
   product:
     url: https://www.webroot.com/products/secure-vpn/
     title: Webroot Secure VPN
+  product-2026-09:
+    url: https://web.archive.org/web/20260917093610/https://www.webroot.com/products/secure-vpn/
+    title: Webroot Secure VPN, September 2026 (archived)
   kb-card:
     url: https://answers.webroot.com/Webroot/ukp.aspx?pid=17&app=vw&vw=1&solutionid=4033
     title: Changing your credit card (Webroot)
