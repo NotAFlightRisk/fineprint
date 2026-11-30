@@ -274,7 +274,7 @@ You can consume the data programmatically from our API too, with no key needed. 
 | [`/schema/provider.json`](https://fineprint.peng.ly/schema/provider.json) | JSON Schema for the provider YAML files                   |
 | [`/llms.txt`](https://fineprint.peng.ly/llms.txt)                         | A plain-text summary for AI assistants                    |
 
-Get the data as CSV from [Hugging Face](https://huggingface.co/datasets/NotAFlightRisk/fineprint-vpn-comparison) or [Zenodo](https://doi.org/10.5281/zenodo.24696084), or as JSON from the API above. It's [CC BY 4.0](../data/LICENSE), so credit fineprint and link back, and cite it with the DOI, [10.5281/zenodo.24696084](https://doi.org/10.5281/zenodo.24696084).
+Get the data as CSV from [Hugging Face](https://huggingface.co/datasets/NotAFlightRisk/fineprint-vpn-comparison) or [Zenodo](https://doi.org/10.5281/zenodo.24696084), or as JSON from the API above. It's [CC BY 4.0](../data/LICENSE), so credit fineprint with a link back, link to the licence and say if you changed anything. To cite it, use the DOI, [10.5281/zenodo.24696084](https://doi.org/10.5281/zenodo.24696084).
 
 ---
 

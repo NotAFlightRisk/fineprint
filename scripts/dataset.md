@@ -20,6 +20,6 @@ Hugging Face gets a fresh copy with every release of the site, and Zenodo gets a
 
 ## Licence and citing
 
-The data's [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so you can use it for anything, commercial included, as long as you credit fineprint and link back to [fineprint.peng.ly](https://fineprint.peng.ly). The code that builds it is MIT.
+The data's [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so you can use it for anything, commercial included, as long as you credit fineprint with a link to [fineprint.peng.ly](https://fineprint.peng.ly), link to the licence, and say if you changed anything. The code that builds it is MIT.
 
 To cite it, use the DOI [10.5281/zenodo.24696084](https://doi.org/10.5281/zenodo.24696084), which always points at the latest version.
