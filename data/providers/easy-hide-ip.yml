@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Easy Hide IP
 icon: easy-hide-ip.png
-checked: 2026-10-28
+checked: 2026-11-30
 
 criteria:
   identity:
@@ -155,12 +155,12 @@ criteria:
       sources: [network]
     servers:
       value: 150
-      note: It says "more than 150 VPN servers". Its server list shows 45 servers at 35 locations.
+      note: It says "more than 150 VPN servers". Its server list shows 47 servers at 38 locations.
       sources: [home, server-status]
     countries:
-      value: 27
+      value: 29
       note: >-
-        Its server list covers 27 countries. The home page says more than 26, the order page over 32, and the
+        Its server list covers 29 countries. The home page says more than 26, the order page over 32, and the
         Windows page lists 24, some of them missing from the server list.
       sources: [server-status, home, order, windows-vpn]
 
