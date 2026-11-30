@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Trend Micro VPN
 icon: trend-micro-vpn.svg
-checked: 2026-10-27
+checked: 2026-11-30
 
 criteria:
   identity:
@@ -76,7 +76,7 @@ criteria:
       value: []
       note: No audit has been published.
       sources: [support]
-    policy: https://helpcenter.trendmicro.com/en-us/article/TMKA-20103
+    policy: https://helpcenter.trendlife.com/en-us/article/TMKA-20103/
 
   transparency:
     audits:
@@ -192,9 +192,11 @@ criteria:
       value: false
       sources: [how-to]
     blocking:
-      value: [malware]
-      note: Web Threat Prevention checks the URLs you visit and blocks malicious and scam sites.
-      sources: [product]
+      value: [ads, malware]
+      note: >-
+        Web Threat Prevention checks the URLs you visit and blocks malicious and scam sites. The iOS app's
+        release notes say ad blocking works on every server since September 2026.
+      sources: [product, app-store]
 
   clients:
     platforms:
@@ -263,7 +265,7 @@ refs:
     url: https://www.trendmicro.com/ja_jp/about/press-release/2017/pr-20170306-01.html
     title: Trend Micro launches Free Wi-Fi Protection (March 2017, in Japanese)
   jp-product:
-    url: https://www.trendmicro.com/ja_jp/forHome/products/fwp.html
+    url: https://www.trendmicro.com/ja_jp/forHome/products/tmvpn.html
     title: Trend Micro VPN, formerly Free Wi-Fi Protection (Japan, in Japanese)
   app-store:
     url: https://apps.apple.com/us/app/trend-micro-vpn-secure-proxy/id1311355327
@@ -281,28 +283,28 @@ refs:
     url: https://www.trendmicro.com/en_us/forHome/products/trend-micro-vpn.html
     title: Trend Micro VPN
   support:
-    url: https://helpcenter.trendmicro.com/en-us/product-support/vpn-proxy-one-pro/
+    url: https://helpcenter.trendlife.com/en-us/product-support/vpn-proxy-one-pro/
     title: Trend Micro VPN Proxy One Pro support
   protocols:
-    url: https://helpcenter.trendmicro.com/en-us/article/tmka-11440
+    url: https://helpcenter.trendlife.com/en-us/article/tmka-11440/
     title: No internet connection when Trend Micro VPN is enabled (protocols)
   how-to:
-    url: https://helpcenter.trendmicro.com/en-us/article/tmka-20109
+    url: https://helpcenter.trendlife.com/en-us/article/tmka-20109/
     title: How to use Trend Micro VPN effectively
   purchase:
-    url: https://helpcenter.trendmicro.com/en-us/article/tmka-20085
+    url: https://helpcenter.trendlife.com/en-us/article/tmka-20085/
     title: How to purchase Trend Micro VPN
   rename:
-    url: https://helpcenter.trendmicro.com/en-us/article/tmka-12285
+    url: https://helpcenter.trendlife.com/en-us/article/tmka-12285/
     title: 'Trend Micro VPN: the new name for VPN Proxy One Pro and WiFi Protection (September 2026)'
   notice:
-    url: https://helpcenter.trendmicro.com/en-us/article/TMKA-20103
+    url: https://helpcenter.trendlife.com/en-us/article/TMKA-20103/
     title: Trend Micro VPN v6.x data collection notice (July 2025)
   notice-ios:
-    url: https://helpcenter.trendmicro.com/en-us/article/TMKA-09090
+    url: https://helpcenter.trendlife.com/en-us/article/TMKA-09090/
     title: Trend Micro VPN Proxy One for iOS data collection notice (July 2025)
   notice-mac:
-    url: https://helpcenter.trendmicro.com/en-us/article/TMKA-21696
+    url: https://helpcenter.trendlife.com/en-us/article/TMKA-21696/
     title: Trend Micro VPN Proxy One data collection notice (July 2025)
   subprocessors:
     url: https://www.trendmicro.com/en_us/about/trust-center/privacy/subprocessors.html
@@ -329,13 +331,13 @@ refs:
     url: https://www.zerodayinitiative.com/about/
     title: About the Zero Day Initiative
   bulletin-2024-07:
-    url: https://helpcenter.trendmicro.com/en-us/article/tmka-14460
+    url: https://helpcenter.trendlife.com/en-us/article/tmka-14460/
     title: 'Security bulletin: arbitrary file overwrite in Trend Micro VPN (CVE-2024-41183)'
   bulletin-2024-05:
-    url: https://helpcenter.trendmicro.com/en-us/article/tmka-07247
+    url: https://helpcenter.trendlife.com/en-us/article/tmka-07247/
     title: 'Security bulletin: arbitrary file overwrite/create in Trend Micro VPN (CVE-2024-36473)'
   bulletin-2022:
-    url: https://helpcenter.trendmicro.com/en-us/article/tmka-11042
+    url: https://helpcenter.trendlife.com/en-us/article/tmka-11042/
     title: 'Security bulletin: Trend Micro VPN local privilege escalation (CVE-2022-33158)'
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
