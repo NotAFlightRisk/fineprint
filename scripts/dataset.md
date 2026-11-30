@@ -2,7 +2,7 @@
 
 Every VPN provider on [fineprint](https://fineprint.peng.ly), graded on the same privacy criteria, with a source for every claim. Nobody pays to be in it.
 
-Site: [fineprint.peng.ly](https://fineprint.peng.ly) - source: [GitHub](https://github.com/NotAFlightRisk/fineprint) - DOI: [10.5281/zenodo.24696084](https://doi.org/10.5281/zenodo.24696084)
+Site: [fineprint.peng.ly](https://fineprint.peng.ly) - source: [GitHub](https://github.com/NotAFlightRisk/fineprint)
 
 ## Files
 
@@ -16,10 +16,10 @@ Grades are `good`, `ok` or `bad`, `info` for things that are only there for refe
 
 ## Updates
 
-Hugging Face gets a fresh copy with every release of the site, and Zenodo gets a new version at the start of each month if anything's changed.
+There's a fresh copy with every release of the site.
 
 ## Licence and citing
 
 The data's [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so you can use it for anything, commercial included, as long as you credit fineprint with a link to [fineprint.peng.ly](https://fineprint.peng.ly), link to the licence, and say if you changed anything. The code that builds it is MIT.
 
-To cite it, use the DOI [10.5281/zenodo.24696084](https://doi.org/10.5281/zenodo.24696084), which always points at the latest version.
+To cite it, use the details in [CITATION.cff](https://github.com/NotAFlightRisk/fineprint/blob/main/CITATION.cff).

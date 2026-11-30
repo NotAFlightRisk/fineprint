@@ -12,7 +12,6 @@
 <img src="https://img.shields.io/badge/affiliate%20links-zero-cf222e?style=flat-square" alt="affiliate links: zero" />
 <img src="https://img.shields.io/badge/updated-2026--11--26-57606a?style=flat-square" alt="updated: 2026-11-26" />
 <!-- badges-end -->
-<a href="https://doi.org/10.5281/zenodo.24696084"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24696084-1682d4?style=flat-square" alt="DOI: 10.5281/zenodo.24696084" /></a>
 </p>
 
 <details>
@@ -274,7 +273,7 @@ You can consume the data programmatically from our API too, with no key needed. 
 | [`/schema/provider.json`](https://fineprint.peng.ly/schema/provider.json) | JSON Schema for the provider YAML files                   |
 | [`/llms.txt`](https://fineprint.peng.ly/llms.txt)                         | A plain-text summary for AI assistants                    |
 
-Get the data as CSV from [Hugging Face](https://huggingface.co/datasets/NotAFlightRisk/fineprint-vpn-comparison) or [Zenodo](https://doi.org/10.5281/zenodo.24696084), or as JSON from the API above. It's [CC BY 4.0](../data/LICENSE), so credit fineprint with a link back, link to the licence and say if you changed anything. To cite it, use the DOI, [10.5281/zenodo.24696084](https://doi.org/10.5281/zenodo.24696084).
+Get the data as CSV from [Hugging Face](https://huggingface.co/datasets/NotAFlightRisk/fineprint-vpn-comparison), or as JSON from the API above. It's [CC BY 4.0](../data/LICENSE), so credit fineprint with a link back, link to the licence and say if you changed anything.
 
 ---
 

@@ -60,10 +60,8 @@
         plain YAML files on GitHub
       </a>, so you can check our working or fix it. There's a free <a href="/api">API</a> too, if
       you'd like to build something with it. The data's on
-      <a href={site.huggingface} target="_blank" rel="noopener external">Hugging Face</a> and
-      <a href={site.doi} target="_blank" rel="noopener external">Zenodo</a> as CSV as well, under
-      <a href={site.licence} target="_blank" rel="noopener external">CC BY 4.0</a>, and Zenodo gives
-      it a DOI if you need to cite it.
+      <a href={site.huggingface} target="_blank" rel="noopener external">Hugging Face</a> as CSV as
+      well, under <a href={site.licence} target="_blank" rel="noopener external">CC BY 4.0</a>.
     </p>
   </div>
 </section>

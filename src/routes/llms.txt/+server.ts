@@ -42,7 +42,7 @@ export const GET = () => {
     '## Optional',
     '',
     `- [Source and data on GitHub](${site.repo}): the data's CC BY 4.0 and the code's MIT, and anyone can suggest a correction`,
-    `- [The data as CSV](${site.huggingface}): on Hugging Face, and on Zenodo with a DOI to cite (${site.doi})`,
+    `- [The data as CSV](${site.huggingface}): on Hugging Face`,
     link('How to contribute', '/contributing', 'fixing a value, adding a source or a new provider'),
     ''
   ];
