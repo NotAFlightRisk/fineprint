@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Hiro VPN
 icon: hirovpn.png
-checked: 2026-10-28
+checked: 2026-12-01
 
 criteria:
   identity:
@@ -151,16 +151,18 @@ criteria:
     open_source: none
     telemetry:
       value: null
-      note: The policy says the app collects anonymous crash reports and diagnostics without saying whether you can turn them off, and the Android app carries Firebase Analytics, Crashlytics, Sentry and AppsFlyer.
+      note: >-
+        The policy says the app collects anonymous crash reports and diagnostics without saying whether you can
+        turn them off, and the Android app carries Firebase Analytics, Crashlytics, Sentry, AppsFlyer, myTracker
+        and AppMetrica.
       sources: [policy, apk]
     trackers:
-      value: 7
+      value: 22
       evidence: tested
       note: >-
-        Ad SDKs from AdMob, AppMonet and Yandex Ads, plus AppsFlyer, Crashlytics, Firebase Analytics and
-        Sentry, found by checking the 1.23.3 APK from its site (the version Google Play lists) against Exodus
-        Privacy's tracker list. It also carries AppMetrica 6, whose new package name the list doesn't catch
-        yet.
+        Version 1.23.4 from November 2026, the one Google Play lists, checked against Exodus Privacy's tracker
+        list. Most are ad networks, plus AppsFlyer, Crashlytics, Firebase Analytics, myTracker and Sentry. It
+        also has AppMetrica 6, which that list misses.
       sources: [play, exodus-signatures]
     fdroid: false
 
@@ -192,7 +194,7 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: The homepage says your data is "never collected or stored" while the policy keeps your email, ISP, country and data totals, and its Play listing says nothing is shared though the app shows Google and Yandex ads. Its country count runs from 44 to 100+ depending on the page.
+      note: The homepage says your data is "never collected or stored" while the policy keeps your email, ISP, country and data totals, and its Play listing says nothing is shared though the app carries ad SDKs from over a dozen networks. Its country count runs from 44 to 100+ depending on the page.
       sources: [home, policy, play, play-data-safety, apk, terms, partners]
     affiliates:
       value: true
@@ -240,7 +242,7 @@ refs:
     title: HiroVPN data safety on Google Play
   apk:
     url: https://hiro.s3.regru.cloud/HiroApp_latest.apk
-    title: HiroVPN Android app 1.22.0 (APK from hirovpn.com)
+    title: HiroVPN Android app 1.23.4 (APK from hirovpn.com)
   tg-hardware:
     url: https://t.me/hirovpnblog/171
     title: New server hardware for Premium and Legend (Telegram, March 2026)
