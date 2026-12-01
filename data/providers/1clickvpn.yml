@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: 1ClickVPN
 icon: 1clickvpn.png
-checked: 2026-10-28
+checked: 2026-12-01
 
 criteria:
   identity:
@@ -51,8 +51,9 @@ criteria:
       evidence: claimed
       note: >-
         The privacy policy collects the URLs you visit with their times, a pseudonymous ID and your IP
-        address, and passes an anonymised version to analytics partners. The 2021 terms promise no traffic logs.
-      sources: [policy, cws, terms]
+        address, and passes an anonymised version to analytics partners. The terms, unchanged since 2023, promise
+        no traffic logs.
+      sources: [policy, cws, terms, terms-2023]
     dns:
       value: 'yes'
       evidence: claimed
@@ -232,7 +233,10 @@ refs:
     title: 1clickVPN Privacy Policy
   terms:
     url: https://1clickvpn.net/terms-of-service
-    title: 1clickVPN Terms and Conditions of Service (October 28, 2021)
+    title: 1clickVPN Terms and Conditions of Service
+  terms-2023:
+    url: https://web.archive.org/web/20231126165256/https://1clickvpn.net/terms-of-service
+    title: 1clickVPN Terms and Conditions of Service (archived November 2023)
   kodice:
     url: https://kodice.net/
     title: Kodice LLC
