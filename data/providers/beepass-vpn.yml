@@ -51,7 +51,7 @@ criteria:
       value: none
       evidence: claimed
       note: >-
-        The FAQ now says even BeePass can't see your activity, but until November 2026 it said the team could
+        The FAQ now says even BeePass can't see your activity, but until late 2026 it said the team could
         in theory see what passes through its servers.
       sources: [policy, faq, faq-2026]
     dns:
@@ -59,17 +59,15 @@ criteria:
       evidence: claimed
       sources: [policy]
     timestamps:
-      value: 'yes'
-      evidence: claimed
+      value: null
       note: >-
-        The policy keeps the bytes you transfer every hour, which shows the hours you were online, with no
-        retention period. The FAQ now says this is anonymised, but until November 2026 it said each server key
-        was tied to your email or Telegram ID.
+        The policy keeps the bytes you transfer every hour, which would show when you were online, while the FAQ
+        now says that data can't be linked to you. Until late 2026, the FAQ said each server key was tied to
+        your email or Telegram ID.
       sources: [policy, faq, faq-2026]
     bandwidth:
-      value: 'yes'
-      evidence: claimed
-      note: Hourly byte counts, which the FAQ says are aggregated and anonymised, and the policy says are where possible.
+      value: null
+      note: The policy keeps hourly byte counts and anonymises them "wherever possible", while the FAQ says they can't be linked to you.
       sources: [policy, faq]
     source_ip:
       value: null
@@ -101,8 +99,8 @@ criteria:
     email:
       value: optional
       note: >-
-        The app connects to a shared default server with no sign-up, and a server of your own comes from an
-        email or Telegram bot. Contacting it on Telegram keeps your Telegram ID and anything on your public
+        The app connects to a shared default server with no sign-up, or you can ask its email or Telegram bot
+        for a different one. Contacting it on Telegram keeps your Telegram ID and anything on your public
         profile.
       sources: [faq, policy, faq-2026]
     personal_data:
@@ -162,7 +160,7 @@ criteria:
     split_tunnel:
       value: true
       evidence: claimed
-      note: The Android app has an Exclude Apps screen that keeps the apps you pick out of the tunnel.
+      note: The FAQ says you can keep apps out of the tunnel, and the Android app has an Exclude Apps screen for it.
       sources: [faq, play]
     blocking: []
 
@@ -183,9 +181,9 @@ criteria:
       value: forced
       evidence: claimed
       note: >-
-        Crash reports go to Sentry with your country, device and the last 100 in-app events, and the app
-        can't be set up without agreeing to data collection. The policy also lists Firebase.
-      sources: [policy, reporter, onboarding]
+        The app's data notice says a crash sends a random device ID, your country and up to 100 earlier in-app
+        events, and the app can't be set up without agreeing to it. The policy also lists Firebase.
+      sources: [policy, onboarding, play]
     trackers:
       value: 0
       evidence: tested
@@ -302,9 +300,6 @@ refs:
   vpn-tunnel:
     url: https://github.com/ASL-19/beepassvpn-client/blob/main/src/cordova/plugin/android/java/org/outline/vpn/VpnTunnel.java
     title: beepassvpn-client, Android VpnTunnel.java
-  reporter:
-    url: https://github.com/ASL-19/beepassvpn-client/blob/main/src/beepass-ui/src/utils/reporter.ts
-    title: beepassvpn-client, Sentry reporter
   onboarding:
     url: https://github.com/ASL-19/beepassvpn-client/blob/main/src/beepass-ui/src/components/OnboardingPage/OnboardingSlidesStep.tsx
     title: beepassvpn-client, onboarding data collection dialog
