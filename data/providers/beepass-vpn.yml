@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: BeePass VPN
 icon: beepass-vpn.png
-checked: 2026-10-28
+checked: 2026-12-01
 
 criteria:
   identity:
@@ -50,8 +50,10 @@ criteria:
     traffic:
       value: none
       evidence: claimed
-      note: The FAQ adds that the team can in theory see what passes through its servers.
-      sources: [policy, faq]
+      note: >-
+        The FAQ now says even BeePass can't see your activity, but until November 2026 it said the team could
+        in theory see what passes through its servers.
+      sources: [policy, faq, faq-2026]
     dns:
       value: none
       evidence: claimed
@@ -60,14 +62,14 @@ criteria:
       value: 'yes'
       evidence: claimed
       note: >-
-        It keeps the bytes each access key transfers every hour, which shows the hours you were online. The
-        bots tie each key to your email or Telegram ID. No retention period is given beyond deleting your
-        details seven days after you unsubscribe.
-      sources: [policy, faq, terms]
+        The policy keeps the bytes you transfer every hour, which shows the hours you were online, with no
+        retention period. The FAQ now says this is anonymised, but until November 2026 it said each server key
+        was tied to your email or Telegram ID.
+      sources: [policy, faq, faq-2026]
     bandwidth:
       value: 'yes'
       evidence: claimed
-      note: Hourly byte counts per access key, tied to your email or Telegram ID.
+      note: Hourly byte counts, which the FAQ says are aggregated and anonymised, and the policy says are where possible.
       sources: [policy, faq]
     source_ip:
       value: null
@@ -87,9 +89,9 @@ criteria:
           source: masa-2024
       evidence: verified
       note: >-
-        A MASA check of the Android app (version 79). BeePass also points to Cure53's and Radically Open
-        Security's audits of Jigsaw's Outline, which don't cover BeePass's own code or servers.
-      sources: [masa-2024, faq]
+        A MASA check of the Android app (version 79). BeePass also points to the audits of Jigsaw's Outline,
+        which don't cover BeePass's own code or servers.
+      sources: [masa-2024, policy]
     report: none
     canary: none
     bug_bounty: false
@@ -99,9 +101,10 @@ criteria:
     email:
       value: optional
       note: >-
-        Server keys come from an email bot or a Telegram bot. The Telegram route keeps your Telegram ID,
-        username and public profile, including your phone number if it's shown.
-      sources: [policy, terms]
+        The app connects to a shared default server with no sign-up, and a server of your own comes from an
+        email or Telegram bot. Contacting it on Telegram keeps your Telegram ID and anything on your public
+        profile.
+      sources: [faq, policy, faq-2026]
     personal_data:
       value: []
       sources: [terms]
@@ -133,39 +136,43 @@ criteria:
     hosting:
       value: null
       note: >-
-        The policy says data sits on third-party servers in Australia, Brazil, France, Germany, Korea, the
-        Netherlands, Norway and the US, without saying whether that includes the VPN servers.
+        The policy names Amazon Web Services as its storage and hosting provider, without saying whether that
+        includes the VPN servers.
       sources: [policy]
     virtual_locations: null
     servers:
       value: null
-      note: Not published. Each user gets keys for servers the bots hand out.
-      sources: [faq]
+      note: Not published. The app connects to a default server, and the bots hand out others.
+      sources: [policy, faq-2026]
     countries: null
 
   features:
     connections:
       value: null
       note: An access key can be added on more than one device, and no limit is stated.
-      sources: [faq]
+      sources: [faq-2026]
     multihop: false
     obfuscation:
       value: [shadowsocks]
       note: Servers aren't listed publicly, which makes them harder for censors to find and block.
-      sources: [faq, asl19-project]
+      sources: [faq-2026, asl19-project]
     port_forwarding:
       value: null
       note: BeePass doesn't document it.
     split_tunnel:
-      value: null
-      note: BeePass doesn't document it.
+      value: true
+      evidence: claimed
+      note: The Android app has an Exclude Apps screen that keeps the apps you pick out of the tunnel.
+      sources: [faq, play]
     blocking: []
 
   clients:
     platforms:
       value: [android, ios]
-      note: The published code also builds for Windows and macOS, but only the phone apps are offered.
-      sources: [home, beepass-ui]
+      note: >-
+        The FAQ also lists macOS, and Windows as coming soon, but only the phone apps are offered. The
+        published code builds for both.
+      sources: [faq, app-store, beepass-ui]
     open_source:
       value: some
       note: >-
@@ -220,8 +227,8 @@ criteria:
       value: true
       note: >-
         Its Play listing calls it fully open source, while the published client code stops at version 1.7.0
-        from March 2024.
-      sources: [play, source-tags]
+        from March 2024. The FAQ also says Shadowsocks means even BeePass can't see your activity.
+      sources: [play, source-tags, faq, faq-2026]
     affiliates: false
     review_sites: false
     activism:
@@ -247,9 +254,12 @@ refs:
   faq:
     url: https://beepassvpn.com/en/#faq
     title: BeePass VPN FAQs
+  faq-2026:
+    url: https://web.archive.org/web/20260811024514/https://beepassvpn.com/en/
+    title: BeePass VPN home page and FAQs (archived August 2026)
   policy:
     url: https://beepassvpn.com/en/privacy-policy/
-    title: BeePass VPN Privacy Policy (updated 29 June 2023)
+    title: BeePass VPN Privacy Policy (updated 23 February 2026)
   terms:
     url: https://beepassvpn.com/en/terms-of-service/
     title: BeePass VPN Terms of Service (updated 6 January 2021)
@@ -263,7 +273,7 @@ refs:
     url: https://apps.apple.com/us/app/beepass-vpn/id1556325746
     title: BeePass VPN on the US App Store
   register:
-    url: https://ised-isde.canada.ca/cbr/srch/api/v1/search?fq=keyword:%7BASL19%7D&lang=en&queryaction=fieldquery&sortfield=score&sortorder=desc
+    url: https://ised-isde.canada.ca/cbr/srch/api/v1/search?q=ASL19&lang=en
     title: Canada's Business Registries, ASL19 INC. (Ontario corporation 2323919)
   asl19-about:
     url: https://asl19.org/en/about
