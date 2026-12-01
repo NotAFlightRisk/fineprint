@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Free VPN .org
 icon: freevpn-org.png
-checked: 2026-10-28
+checked: 2026-12-01
 
 criteria:
   identity:
@@ -118,8 +118,8 @@ criteria:
     kill_switch:
       value: app
       evidence: claimed
-      note: New in the latest Android release, alongside support for Android's always-on VPN. Nothing says the other apps have one.
-      sources: [play]
+      note: Added to the Android app in September 2026, alongside support for Android's always-on VPN. Nothing says the other apps have one.
+      sources: [play-2026-09]
     dns:
       value: third_party
       note: The CLI and desktop app use Cloudflare's 1.1.1.1 by default. It doesn't say what the mobile apps use.
@@ -263,6 +263,9 @@ refs:
   play:
     url: https://play.google.com/store/apps/details?id=org.freevpn&hl=en
     title: Free VPN by Free VPN .org on Google Play
+  play-2026-09:
+    url: https://web.archive.org/web/20260919101927/https://play.google.com/store/apps/details?id=org.freevpn
+    title: Free VPN by Free VPN .org on Google Play, with the September 2026 release notes (archived)
   app-store:
     url: https://apps.apple.com/us/app/free-vpn-by-free-vpn-org/id1050171910
     title: Free VPN by Free VPN .org on the App Store (US)
@@ -270,8 +273,8 @@ refs:
     url: https://apps.apple.com/us/app/vpn-pro-for-private-browsing/id1120097144
     title: VPN Pro - for Private Browsing on the App Store (US)
   dash-app-store:
-    url: https://apps.apple.com/us/app/dash-free-vpn-fast-secure/id570036360
-    title: Dash Free VPN on the App Store (US), sold by ActMobile
+    url: https://apps.apple.com/us/app/x-vpn-dash-free-vpn-best-x/id570036360
+    title: X VPN Dash, Free VPN on the App Store (US), sold by ActMobile
   actmobile:
     url: https://actmobile.com/
     title: ActMobile Networks
