@@ -1,14 +1,14 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
-name: VPN Master Pro
+name: VMP VPN
 icon: vmp-vpn.png
-checked: 2026-11-01
+checked: 2026-12-02
 
 criteria:
   identity:
     website:
-      value: https://vpnmasterpro.com
-      note: Its apps are called VMP VPN.
-      sources: [home, play]
+      value: https://vmpvpn.com
+      note: It was called VPN Master Pro, at vpnmasterpro.com, until late 2026.
+      sources: [home, home-2025]
     legal_entity:
       value: VPN VPN VPN Proxy Master Unlimited Inc.
       note: >-
@@ -34,7 +34,7 @@ criteria:
       value: [VMP Arc, SecureVPN]
       note: >-
         VMP Arc is a second iPhone VPN app from the same seller. SecureVPN's iPhone app is sold by Minoti Inc.,
-        the company that takes VPN Master Pro's website payments.
+        the company that takes VMP VPN's website payments.
       sources: [app-store-dev, arc, securevpn-app, checkout]
     acquisitions:
       value: []
@@ -76,7 +76,7 @@ criteria:
         diagnostics" without saying what they include.
       sources: [no-logs, privacy]
     proven: []
-    policy: https://vpnmasterpro.com/en/privacy-policy
+    policy: https://vmpvpn.com/en/privacy-policy
 
   transparency:
     audits:
@@ -236,68 +236,71 @@ criteria:
 
 refs:
   home:
-    url: https://vpnmasterpro.com/
-    title: VPN Master Pro homepage
+    url: https://vmpvpn.com/
+    title: VMP VPN homepage
+  home-2025:
+    url: https://web.archive.org/web/20250715165517/https://vpnmasterpro.com/
+    title: VPN Master Pro homepage (archived July 2025)
   privacy:
-    url: https://vpnmasterpro.com/en/privacy-policy
+    url: https://vmpvpn.com/en/privacy-policy
     title: Privacy Policy (last updated 29 February 2024)
   terms:
-    url: https://vpnmasterpro.com/en/terms-of-service
+    url: https://vmpvpn.com/en/terms-of-service
     title: Terms of Service (last updated 28 June 2025)
   terms-2022:
     url: https://web.archive.org/web/20220705115220/https://vpnmasterpro.com/tos/
     title: Terms of Service and privacy policy naming VPN VPN VPN Unlimited Proxy Master Inc (archived July 2022)
   about:
-    url: https://vpnmasterpro.com/en/about-us
+    url: https://vmpvpn.com/en/about-us
     title: About Us
   no-logs:
-    url: https://vpnmasterpro.com/en/no-user-tracking
+    url: https://vmpvpn.com/en/no-user-tracking
     title: No User Tracking (no-log VPN service)
   faq:
-    url: https://vpnmasterpro.com/en/faq
+    url: https://vmpvpn.com/en/faq
     title: FAQ
   features:
-    url: https://vpnmasterpro.com/en/features
+    url: https://vmpvpn.com/en/features
     title: Features
   feature-vpn:
-    url: https://vpnmasterpro.com/en/feature-vpn
+    url: https://vmpvpn.com/en/feature-vpn
     title: Feature - VPN
   high-speed:
-    url: https://vpnmasterpro.com/en/high-speed-vpn
+    url: https://vmpvpn.com/en/high-speed-vpn
     title: High Speed VPN
   servers:
-    url: https://vpnmasterpro.com/en/vpn-servers
+    url: https://vmpvpn.com/en/vpn-servers
     title: VPN Servers
   pricing:
-    url: https://vpnmasterpro.com/en/pricing
+    url: https://vmpvpn.com/en/pricing
     title: Pricing
   checkout:
     url: https://vmpaccount.com/checkout?plan=monthly
     title: VMP checkout, billed by Minoti Inc through Stripe
   money-back:
-    url: https://vpnmasterpro.com/en/money-back-guarantee
+    url: https://vmpvpn.com/en/money-back-guarantee
     title: Money Back Guarantee
   affiliate:
-    url: https://vpnmasterpro.com/en/affiliate
-    title: VPN Master Pro Affiliate Program
+    url: https://vmpvpn.com/en/affiliate
+    title: VMP VPN affiliate program
   download:
-    url: https://vpnmasterpro.com/en/download
-    title: Download VPN Master Pro
+    url: https://vmpvpn.com/en/download
+    title: Download VMP VPN
   download-linux:
-    url: https://vpnmasterpro.com/en/download-linux
+    url: https://vmpvpn.com/en/download-linux
     title: Download Linux
   download-macos:
-    url: https://vpnmasterpro.com/en/download-macos
+    url: https://vmpvpn.com/en/download-macos
     title: Download macOS
   chrome:
-    url: https://chromewebstore.google.com/detail/vpn-master-pro/egnhnfhdifmddfdjlohlolipcgkpchcb
+    url: https://chromewebstore.google.com/detail/vpn-master-pro-secure-pro/egnhnfhdifmddfdjlohlolipcgkpchcb
     title: VPN Master Pro - Secure proxy based VPN connection on the Chrome Web Store
   firefox:
     url: https://addons.mozilla.org/en-US/firefox/addon/vpn-master-pro/
     title: VPN Master Pro - Secure proxy based VPN connection for Firefox
   app-store:
-    url: https://apps.apple.com/us/app/vmp-vpn-trusted-since-2019/id1465229429
-    title: 'VMP VPN: Trusted Since 2019 on the App Store (US)'
+    url: https://apps.apple.com/us/app/vpn-better-faster-vpn-vmp/id1465229429
+    title: 'VPN : better faster VPN VMP on the App Store (US)'
   app-store-lookup:
     url: https://itunes.apple.com/lookup?id=1465229429&country=us
     title: iTunes lookup for VMP VPN, released 13 June 2019
@@ -308,8 +311,8 @@ refs:
     url: https://apps.apple.com/us/developer/vpn-vpn-vpn-proxy-master-unlimited-inc/id1465229428
     title: VPN VPN VPN Proxy Master Unlimited Inc apps on the App Store
   arc:
-    url: https://apps.apple.com/us/app/vpn-proxy-master-vmp-arc/id1460589548
-    title: 'VPN & Proxy Master: VMP Arc on the App Store (US)'
+    url: https://apps.apple.com/us/app/vmp-arc-fast-vpn/id1460589548
+    title: 'VMP Arc : Fast VPN on the App Store (US)'
   play:
     url: https://play.google.com/store/apps/details?id=com.vpnmasterpro.android&hl=en_US
     title: 'VMP VPN: Fast Secure Proxy on Google Play'
