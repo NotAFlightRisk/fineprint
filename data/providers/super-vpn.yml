@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Super VPN
 icon: super-vpn.png
-checked: 2026-10-28
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -27,11 +27,11 @@ criteria:
       value: anonymous
       sources: [home, register]
     sister_brands:
-      value: [Free VPN ™, VPN - Proxy & Privacy Guard]
+      value: [Free VPN ™, VPN - Proxy & Privacy Guard, Proxy Master]
       note: >-
-        Two more Android VPN apps from TOPAPPS TECH, with over 50 million and 10 million installs, linking the
-        same websites.
-      sources: [play-dev, play-free-vpn, play-privacy-guard]
+        Three more Android VPN apps from TOPAPPS TECH, with over 100 million, 10 million and 10 million installs,
+        linking the same websites. Proxy Master isn't sold in the US.
+      sources: [play-dev, play-free-vpn, play-privacy-guard, play-proxy-master]
     acquisitions:
       value: null
       note: >-
@@ -249,6 +249,9 @@ refs:
   play-free-vpn:
     url: https://play.google.com/store/apps/details?id=con.hotspot.vpn.free.master&hl=en
     title: Free VPN ™ - Fast & Secure VPN on Google Play
+  play-proxy-master:
+    url: https://play.google.com/store/apps/details?id=com.free.vpn.proxy.master.app&hl=en&gl=RU
+    title: Proxy Master - Fast Secure VPN on Google Play (Russia)
   app-store:
     url: https://apps.apple.com/us/app/vpn-fast-secure-vpn/id1528940523
     title: VPN - Fast & Secure VPN ™ on the App Store (US)
