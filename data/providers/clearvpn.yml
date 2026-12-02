@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: ClearVPN
 icon: clearvpn.png
-checked: 2026-11-01
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -102,7 +102,9 @@ criteria:
   security:
     protocols:
       value: [wireguard, openvpn, ikev2, proprietary, other]
-      note: The app picks one for you. Android lists IKEv2, WireGuard and Hysteria2 (Other), and iOS lists IKEv2, OpenVPN and its own custom protocol, with WireGuard added in April 2026.
+      note: >-
+        The app picks one for you. Android lists IKEv2, WireGuard and Hysteria2 (Other). The iOS listing names IKEv2,
+        OpenVPN and its own custom protocol, and its release notes add WireGuard in April 2026 and Hysteria2 by November.
       sources: [protocols, play, app-store]
     post_quantum:
       value: none
@@ -156,8 +158,8 @@ criteria:
       sources: [port-forwarding]
     split_tunnel:
       value: true
-      note: Android only, per its own blog. Its help articles don't mention it.
-      sources: [split-tunnel-blog, help-centre]
+      note: On Android, per its own blog, and by website on iOS with Hysteria2 since November 2026. Its help articles don't mention it.
+      sources: [split-tunnel-blog, app-store, help-centre]
     blocking:
       value: [ads, trackers, malware]
       note: DNS Adblock covers ads and trackers, and its malware protection blocks harmful domains.
@@ -180,7 +182,7 @@ criteria:
       value: 5
       evidence: tested
       note: >-
-        AppsFlyer, Crashlytics, Firebase Analytics, OneSignal and Sentry, found by checking version 3.5.5
+        AppsFlyer, Crashlytics, Firebase Analytics, OneSignal and Sentry, found by checking version 3.5.6
         against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
@@ -310,7 +312,7 @@ refs:
     url: https://clearvpn.com/.well-known/security.txt
     title: ClearVPN security.txt
   vdp:
-    url: https://macpaw.com/vulnerability-disclosure-policy
+    url: https://macpaw.com/legal/vulnerability-disclosure-policy
     title: MacPaw vulnerability disclosure policy
   trust-center:
     url: https://security.macpaw.com/
