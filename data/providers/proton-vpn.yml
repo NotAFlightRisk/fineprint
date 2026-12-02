@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Proton VPN
 icon: proton-vpn.svg
-checked: 2026-10-31
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -202,7 +202,7 @@ criteria:
       note: Proton calls them Smart Routing and lists where each one really is.
       sources: [smart-routing]
     servers:
-      value: 21722
+      value: 22300
       sources: [servers]
     countries:
       value: 149
@@ -250,8 +250,9 @@ criteria:
       sources: [usage-stats, fdroid]
     trackers:
       value: 1
-      note: Sentry crash reporting, in version 5.20.74.0.
-      sources: [exodus]
+      evidence: tested
+      note: Sentry crash reporting, found by checking version 5.21.57.0 from its GitHub releases against Exodus Privacy's tracker list.
+      sources: [android-release, exodus-signatures]
     fdroid:
       value: true
       sources: [fdroid]
@@ -435,9 +436,12 @@ refs:
   usage-stats:
     url: https://protonvpn.com/support/share-usage-statistics
     title: Help us fight censorship (usage statistics)
-  exodus:
-    url: https://reports.exodus-privacy.eu.org/en/reports/ch.protonvpn.android/latest/
-    title: Exodus Privacy report for ch.protonvpn.android
+  android-release:
+    url: https://github.com/ProtonVPN/android-app/releases/tag/5.21.57.0
+    title: Proton VPN for Android 5.21.57.0 (GitHub release)
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
   fdroid:
     url: https://f-droid.org/packages/ch.protonvpn.android/
     title: Proton VPN on F-Droid
