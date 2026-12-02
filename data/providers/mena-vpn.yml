@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: MenaVPN
 icon: mena-vpn.png
-checked: 2026-10-28
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -129,7 +129,7 @@ criteria:
   features:
     connections:
       value: 2
-      note: Up to 4 devices, one of each type, with 2 connected at once. Some pages say 5 devices.
+      note: Up to 4 devices, one of each type, with 2 connected at once.
       sources: [home]
     multihop: false
     obfuscation:
@@ -160,7 +160,7 @@ criteria:
       value: 4
       evidence: tested
       note: >-
-        AdMob, Crashlytics, Firebase Analytics and Singular, found by checking version 3.7.2 against Exodus
+        AdMob, Crashlytics, Firebase Analytics and Singular, found by checking version 3.7.3 against Exodus
         Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
@@ -234,8 +234,8 @@ refs:
     url: https://chromewebstore.google.com/detail/jkhnoejdljommfljaogjkknjdjllpjoj
     title: MenaVPN on the Chrome Web Store
   app-store:
-    url: https://apps.apple.com/us/app/mena-vpn-uae-ksa-oman/id1523850662
-    title: 'Mena VPN: UAE, KSA, Oman on the App Store'
+    url: https://apps.apple.com/us/app/mena-vpn-uae-saudi-oman/id1523850662
+    title: Mena VPN - UAE, Saudi, Oman on the App Store
   play:
     url: https://play.google.com/store/apps/details?id=com.app.vpn.vpninuae&hl=en
     title: 'Mena VPN: UAE, KSA, Oman on Google Play'
