@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Octohide VPN
 icon: octohide-vpn.png
-checked: 2026-10-28
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -189,8 +189,10 @@ criteria:
       sources: [privacy-policy]
     trackers:
       value: 34
-      note: In version 2.225 from December 2025. Most are ad networks for the free plan's ads, including Yandex and myTarget.
-      sources: [exodus]
+      note: >-
+        Google Play's version 2.225 from December 2025, mostly ad networks for the free plan's ads, including
+        Yandex and myTarget. The 2.259 APK on its own site has 14 when checked against the same list.
+      sources: [exodus, apk, exodus-signatures]
     fdroid: false
 
   pricing:
@@ -301,3 +303,6 @@ refs:
   exodus:
     url: https://web.archive.org/web/20260211135007/https://reports.exodus-privacy.eu.org/en/reports/octohide.vpn/latest/
     title: Exodus Privacy report for octohide.vpn (archived February 2026)
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
