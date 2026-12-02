@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: PrivadoVPN
 icon: privadovpn.svg
-checked: 2026-11-03
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -133,8 +133,8 @@ criteria:
       note: It doesn't say whether any of its locations are virtual.
       sources: [servers]
     servers:
-      value: 233
-      note: On the list its website reads, on 2026-10-21. Free users get 41 of them, in 10 countries.
+      value: 234
+      note: On the list its website reads, on 2026-12-02. Free users get 41 of them, in 10 countries.
       sources: [server-list, servers]
     countries:
       value: 49
@@ -186,7 +186,7 @@ criteria:
       sources: [privacy-policy, windows-log, exodus]
     trackers:
       value: 2
-      note: Sentry and Snowplow, in version 3.37 from December 2025, the newest report that would load.
+      note: Sentry and Snowplow, in version 3.37 from December 2025, the newest report that would load. Google Play has 4.5.0.
       sources: [exodus]
     fdroid: false
 
