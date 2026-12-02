@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Now VPN
 icon: now-vpn.png
-checked: 2026-10-28
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -164,7 +164,8 @@ criteria:
       sources: [privacy, exodus, play-data-safety]
     trackers:
       value: 9
-      sources: [exodus]
+      note: Version 4.2.295 from February 2026. The app's on 4.2.332 now.
+      sources: [exodus, play]
     fdroid: false
 
   pricing:
