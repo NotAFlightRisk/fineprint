@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Surfshark
 icon: surfshark.svg
-checked: 2026-11-01
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -165,7 +165,7 @@ criteria:
   security:
     protocols:
       value: [wireguard, openvpn, ikev2, proprietary]
-      note: Its own protocol, Dausos, is in beta in the macOS App Store app only.
+      note: Its own protocol, Dausos, is only in the macOS app so far, plus a Windows beta for testers.
       sources: [protocols, dausos, protocols-page]
     post_quantum:
       value: optional
@@ -311,7 +311,7 @@ criteria:
 refs:
   privacy:
     url: https://surfshark.com/privacy
-    title: Surfshark privacy policy
+    title: Surfshark privacy policy (last updated 1 December 2026)
   terms:
     url: https://surfshark.com/terms-of-service
     title: Surfshark terms of service
@@ -415,8 +415,8 @@ refs:
     url: https://support.surfshark.com/hc/en-us/articles/360010324739-What-protocols-can-I-use-with-Surfshark
     title: What protocols can I use with Surfshark?
   dausos:
-    url: https://support.surfshark.com/hc/en-us/articles/34333469217682-What-is-Dausos-the-new-VPN-protocol-and-how-do-I-enable-it
-    title: What is Dausos, the new VPN protocol, and how do I enable it?
+    url: https://support.surfshark.com/hc/en-us/articles/34333469217682-What-is-Dausos-the-new-VPN-protocol-and-how-do-I-enable-it-on-macOS
+    title: What is Dausos, the new VPN protocol, and how do I enable it on macOS?
   protocols-page:
     url: https://surfshark.com/features/surfshark-vpn-protocols
     title: 'Surfshark VPN protocols: Dausos, WireGuard, OpenVPN, IKEv2'
@@ -472,8 +472,8 @@ refs:
     url: https://surfshark.com/blog/vpn-port-forwarding
     title: VPN port forwarding
   features-help:
-    url: https://support.surfshark.com/hc/en-us/articles/10448039999122-Surfshark-Features
-    title: Surfshark features
+    url: https://support.surfshark.com/hc/en-us/articles/10448039999122-Surfshark-solutions
+    title: Surfshark solutions
   clean-web:
     url: https://surfshark.com/features/clean-web
     title: Surfshark CleanWeb
