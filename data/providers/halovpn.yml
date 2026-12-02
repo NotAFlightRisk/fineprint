@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: HaloVPN
 icon: halovpn.png
-checked: 2026-11-01
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -127,7 +127,7 @@ criteria:
       note: It doesn't publish a server count.
       sources: [servers, features]
     countries:
-      value: 32
+      value: 30
       note: In 65 cities, most of them for paid users only.
       sources: [servers]
 
@@ -173,7 +173,7 @@ criteria:
       evidence: tested
       note: >-
         Ad SDKs from AdMob, Chartboost, Facebook Ads, IAB Open Measurement, InMobi, ironSource and Unity Ads,
-        plus Crashlytics and Firebase Analytics, found by checking version 17.8.4 against Exodus Privacy's
+        plus Crashlytics and Firebase Analytics, found by checking version 17.8.6 against Exodus Privacy's
         tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
@@ -282,7 +282,7 @@ refs:
     title: 'App Store record for HaloVPN: Fast Secure VPN Proxy, released 22 January 2020'
   apk:
     url: https://apkpure.net/halovpn-pro-fast-vpn-proxy/com.thehot.halovpnpro
-    title: HaloVPN Pro for Android 17.7.5, whose APK bundles Xray, Hysteria2, strongSwan, Firebase and several ad SDKs
+    title: HaloVPN Pro for Android 17.8.6, whose APK bundles Xray, Hysteria2, strongSwan, Firebase and several ad SDKs
   hula-play:
     url: https://play.google.com/store/apps/details?id=com.thehot.hulopro
     title: 'HulaVPN Pro: Fast VPN Proxy on Google Play'
