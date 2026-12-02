@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: PureVPN
 icon: purevpn.png
-checked: 2026-11-01
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -219,8 +219,8 @@ criteria:
       note: Listed as 6,000+.
       sources: [servers]
     countries:
-      value: 65
-      note: Listed as 65+, though the manual setup table on the same page still names 94 countries.
+      value: 93
+      note: Listed as 93+, across 120+ locations.
       sources: [servers]
 
   features:
@@ -272,7 +272,7 @@ criteria:
       note: >-
         Adjust, Crashlytics, Facebook Login, Facebook Share, Firebase Analytics, Huawei Mobile Services,
         Insider and Mixpanel, found by checking version 9.2.60 from October 2026, the APK on its site, against
-        Exodus Privacy's tracker list. Google Play has 9.3.71.
+        Exodus Privacy's tracker list. Google Play has 9.4.78.
       sources: [android-download, exodus-signatures]
     fdroid: false
 
