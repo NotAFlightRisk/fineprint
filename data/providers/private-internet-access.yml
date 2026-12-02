@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Private Internet Access
 icon: private-internet-access.png
-checked: 2026-11-01
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -106,8 +106,8 @@ criteria:
       sources: [audit-2025-post, audit-2024-post, audit-2022-post, masa-2023]
     report:
       value: regular
-      note: Quarterly, with figures up to mid-2026 when checked.
-      sources: [transparency, transparency-q2-2026]
+      note: Quarterly, with figures up to September 2026 when checked.
+      sources: [transparency, transparency-q3-2026]
     canary:
       value: none
       note: It explained in 2016 why it doesn't run one.
@@ -413,9 +413,9 @@ refs:
   transparency:
     url: https://www.privateinternetaccess.com/transparency-report
     title: Private Internet Access transparency report
-  transparency-q2-2026:
-    url: https://www.privateinternetaccess.com/blog/transparency-report-q2-2026/
-    title: Private Internet Access transparency report Q2 2026
+  transparency-q3-2026:
+    url: https://www.privateinternetaccess.com/blog/transparency-report-q3-2026/
+    title: Private Internet Access transparency report Q3 2026
   canary-post:
     url: https://www.privateinternetaccess.com/blog/why-pia-doesnt-fly-a-warrant-canary-its-solving-the-wrong-problem/
     title: "Why PIA doesn't fly a warrant canary: it's solving the wrong problem"
@@ -465,7 +465,7 @@ refs:
     url: https://github.com/VerSprite/research/blob/master/advisories/VS-2018-019.md
     title: VerSprite, PIA for Windows privilege escalation (CVE-2018-10190)
   russia-2016:
-    url: https://www.theregister.com/2016/07/13/the_exodus_begins_vpn_provider_leaves_russia_after_servers_seized/
+    url: https://www.theregister.com/security/2016/07/13/vpn-provider-claims-russia-seized-its-servers/404046
     title: VPN provider claims Russia seized its servers (The Register)
   kape-proposed:
     url: https://www.investegate.co.uk/announcement/rns/kape-technologies--kape/proposed-acquisition-of-private-internet-access/5976643
@@ -483,7 +483,7 @@ refs:
     url: https://find-and-update.company-information.service.gov.uk/company/FC038564
     title: Kape Technologies (Companies House)
   eventvpn-launch:
-    url: https://www.expressvpn.com/blog/free-vpn-eventvpn/
+    url: https://www.expressvpn.com/news-pr/free-vpn-eventvpn
     title: 'EventVPN: A free VPN from the team behind ExpressVPN'
   zenmate:
     url: https://zenmate.com/blog/zenmate-changes
