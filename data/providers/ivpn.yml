@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: IVPN
 icon: ivpn.png
-checked: 2026-10-31
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -102,16 +102,16 @@ criteria:
           source: audit-2019
       evidence: verified
       note: >-
-        The 2024 audit covered the customer website and its servers, not the VPN gateways. Cure53's
-        2025 audit of the Mailx and modDNS add-ons is left out, and the July 2026 audit has no
-        published report yet.
-      sources: [audits-blog, audit-plans-2026]
+        The 2024 audit covered the customer website and its servers, not the VPN gateways. Cure53's 2025 audit
+        of the Mailx and modDNS add-ons is left out, as is its July 2026 audit of Unlinked Access, which lets
+        paid accounts use those add-ons.
+      sources: [audits-blog, audit-2026]
     report:
       value: regular
       sources: [transparency-report]
     canary:
       value: maintained
-      note: Signed monthly. The latest is dated 2026-10-06.
+      note: Signed monthly. The latest is dated 2026-12-01.
       sources: [canary]
     bug_bounty:
       value: false
@@ -327,6 +327,9 @@ refs:
   audits-blog:
     url: https://www.ivpn.net/en/blog/tags/audit/
     title: IVPN blog posts tagged audit
+  audit-2026:
+    url: https://www.ivpn.net/resources/IVP-09-report.pdf
+    title: Cure53 - Pentest-Report IVPN Unlinked Service Access Feature 07.2026
   audit-plans-2026:
     url: https://www.ivpn.net/blog/annual-security-audit-scheduled-2026/
     title: Annual security audit scheduled for 2026
