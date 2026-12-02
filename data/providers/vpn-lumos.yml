@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Lumos
 icon: vpn-lumos.png
-checked: 2026-10-30
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -11,9 +11,10 @@ criteria:
     legal_entity:
       value: Lumos LLC
       note: >-
-        The Minsk company that sells the iOS app and signs its terms. The Android app is published by Midpoint
-        Security FZCO in Dubai, and its privacy policy names both companies.
-      sources: [eula, app-store, play, policy-android]
+        The Minsk company that signs its terms and iOS privacy policy, though the App Store now names LemonRocks,
+        an Istanbul company, as the iOS seller. The Android app is published by Midpoint Security FZCO in Dubai,
+        and its privacy policy names both Lumos and Midpoint.
+      sources: [eula, policy-ios, app-store-ie, play, policy-android]
     owner:
       value: null
       note: Nobody behind Lumos or Midpoint Security is named, and their shared policy calls them affiliates.
@@ -31,16 +32,18 @@ criteria:
       sources: [hh]
     acquisitions:
       value: null
-      note: Lumos has sold the app since at least 2022, and no older copy of the listing shows who sold it before.
-      sources: [app-store-2022]
+      note: >-
+        Lumos sold the iOS app from at least 2022 to September 2026. By December it was LemonRocks, with nothing
+        announced and the listing still linking Lumos's terms, so it isn't clear whether the app was sold.
+      sources: [app-store-2022, app-store-2026-09, app-store]
 
   jurisdiction:
     hq:
       value: BY
-      sources: [eula, app-store]
+      sources: [eula]
     entities:
-      value: [BY, AE]
-      sources: [eula, play]
+      value: [BY, AE, TR]
+      sources: [eula, play, app-store-ie]
 
   logging:
     traffic:
@@ -152,7 +155,8 @@ criteria:
       sources: [exodus, play-data-safety]
     trackers:
       value: 5
-      sources: [exodus]
+      note: Version 1.69.5 from October 2025. The app's on 1.71.7 now.
+      sources: [exodus, play]
     fdroid: false
 
   pricing:
@@ -215,6 +219,12 @@ refs:
   app-store:
     url: https://apps.apple.com/us/app/vpn-lumos-open-connect-usa/id1373844471
     title: 'VPN Lumos: Open & Connect USA on the App Store (US)'
+  app-store-ie:
+    url: https://apps.apple.com/ie/app/vpn-lumos-open-proxy-connect/id1373844471
+    title: 'VPN Lumos: Open Proxy, Connect on the App Store (Ireland), with the trader details'
+  app-store-2026-09:
+    url: https://web.archive.org/web/20260919094454/https://apps.apple.com/us/app/vpn-lumos-open-connect-usa/id1373844471
+    title: 'VPN Lumos: Open & Connect USA on the App Store (September 2026, archived)'
   app-store-lookup:
     url: https://itunes.apple.com/lookup?id=1373844471&country=us
     title: 'VPN Lumos: Open & Connect USA, App Store lookup record'
