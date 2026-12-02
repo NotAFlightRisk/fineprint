@@ -38,7 +38,7 @@ criteria:
   logging:
     traffic:
       value: null
-      note: Beyond domain filtering and IP sharing, the privacy policy says nothing about what the VPN keeps.
+      note: Beyond domain filtering and diagnostic logs it doesn't describe, the privacy policy says nothing about what the VPN keeps.
       sources: [privacy-policy]
     dns:
       value: aggregate
@@ -179,9 +179,9 @@ criteria:
         - title: Free version makes your device an exit node
           summary: >-
             On the free version your device is an exit node by default, connected or not, and Tuxler resells that
-            access to business customers, so their traffic leaves through your IP address. Its November 2026 terms
-            add a setting to stop sharing, which can cut off residential locations, while the FAQ still says only
-            Premium does.
+            access to business customers, so their traffic leaves through your IP address. Since November 2026 its
+            terms offer a setting to stop sharing, which can restrict residential locations, while the FAQ still
+            says only Premium does.
           severity: serious
           source: eula
 
