@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Vault
 icon: vpn-vault.svg
-checked: 2026-11-02
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -9,26 +9,33 @@ criteria:
       value: https://vpn.appsverse.com
       sources: [home]
     legal_entity:
-      value: Appsverse Inc.
-      note: A California corporation registered in 2011, with a mailing address in Las Vegas. It also makes call recorder, scanner and fax apps.
-      sources: [terms, register, play, app-store-dev]
+      value: Meteor Mobile LLC
+      note: >-
+        Both app stores switched it from Appsverse Inc. to Meteor Mobile in 2026, though the 2021 terms and
+        privacy notice still name Appsverse.
+      sources: [play, app-store-lookup, app-store-2026-10, terms, privacy]
     owner:
-      value: null
-      note: Nobody is named as owning Appsverse.
-      sources: [register, about]
+      value: Tempest
+      note: Meteor Mobile's own site says Tempest launched the company in 2023, and Tempest's CEO is Appsverse's registered agent.
+      sources: [meteor-about, tempest-about, register]
     founded:
       value: 2018
       note: The iOS app came out in June 2018.
       sources: [app-store-lookup]
     team:
-      value: anonymous
-      note: Its about page lists the universities and employers its staff came from, but names nobody.
-      sources: [about, register]
+      value: partial
+      note: Neither Meteor Mobile nor Appsverse names anyone, but Tempest names its management team, including the head of its app studio.
+      sources: [tempest-about, meteor-about, about]
     sister_brands:
       value: []
-      note: Appsverse sells no other VPN.
-      sources: [products, app-store-dev, play-dev]
-    acquisitions: []
+      note: Neither Meteor Mobile nor Tempest sells another VPN.
+      sources: [play-dev, app-store-dev, tempest-about]
+    acquisitions:
+      value: null
+      note: >-
+        VPN Vault's privacy notice has been on a Tempest address since at least April 2025, but whether Tempest
+        ever bought Appsverse, or when, isn't public.
+      sources: [play-2025, register, meteor-about]
 
   jurisdiction:
     hq:
@@ -36,7 +43,8 @@ criteria:
       sources: [register, play]
     entities:
       value: [US]
-      sources: [register]
+      note: Appsverse is a California corporation and Meteor Mobile gives only US addresses, while Tempest is registered in Ireland.
+      sources: [meteor-terms, register, tempest-impressum]
 
   logging:
     traffic:
@@ -220,9 +228,6 @@ refs:
   windows:
     url: https://www.appsverse.com/vpn-free/download/VPNVaultSetup_win_01.zip
     title: VPN Vault Windows installer (July 2020 build)
-  products:
-    url: https://www.appsverse.com/
-    title: Appsverse homepage, product list
   about:
     url: https://www.appsverse.com/about/
     title: About Appsverse
@@ -238,18 +243,36 @@ refs:
   play-data-safety:
     url: https://play.google.com/store/apps/datasafety?id=com.appsverse.avvpn
     title: VPN Vault data safety on Google Play
+  play-2025:
+    url: https://web.archive.org/web/20250426215653/https://play.google.com/store/apps/details?id=com.appsverse.avvpn
+    title: VPN Vault on Google Play, linking its privacy notice on vpn.tempest.com (archived April 2025)
   play-dev:
-    url: https://play.google.com/store/apps/developer?id=Appsverse,+Inc.
-    title: Appsverse, Inc. apps on Google Play
+    url: https://play.google.com/store/apps/developer?id=Meteor+Mobile
+    title: Meteor Mobile apps on Google Play
   app-store:
     url: https://apps.apple.com/us/app/vpn-vault-super-proxy-app/id1359212059
     title: VPN Vault - Super Proxy App on the App Store (US)
   app-store-lookup:
     url: https://itunes.apple.com/lookup?id=1359212059&country=us
     title: App Store lookup data for VPN Vault, with its release date
+  app-store-2026-10:
+    url: https://web.archive.org/web/20261030072247/https://apps.apple.com/us/app/vpn-vault-super-proxy-app/id1359212059
+    title: VPN Vault on the App Store, sold by Appsverse Inc. (archived October 2026)
   app-store-dev:
-    url: https://itunes.apple.com/lookup?id=430200227&entity=software&country=us
-    title: App Store lookup data for every Appsverse Inc. app
+    url: https://itunes.apple.com/lookup?id=1711740772&entity=software&country=us
+    title: App Store lookup data for every Meteor Mobile app
+  meteor-about:
+    url: https://www.meteormobile.com/about
+    title: About Meteor Mobile
+  meteor-terms:
+    url: https://www.meteormobile.com/terms
+    title: Meteor Mobile terms and conditions
+  tempest-about:
+    url: https://tempest.com/about
+    title: About Tempest, with its management team
+  tempest-impressum:
+    url: https://tempest.com/impressum
+    title: Tempest impressum (Tempest Tech Limited, Ireland)
   mac-app:
     url: https://apps.apple.com/us/app/vpn-proxy-vault-unlimited/id1447391761
     title: VPN Proxy Vault Unlimited on the Mac App Store
