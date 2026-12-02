@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: CyberGhost VPN
 icon: cyberghost.png
-checked: 2026-11-01
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -105,8 +105,8 @@ criteria:
       sources: [audit-2025-post, audit-2024-post, audit-2022-post]
     report:
       value: regular
-      note: Quarterly, with figures up to mid-2026 when checked.
-      sources: [transparency, transparency-q2-2026]
+      note: Quarterly, with figures up to September 2026 when checked.
+      sources: [transparency, transparency-q3-2026]
     canary:
       value: none
       sources: [transparency]
@@ -192,7 +192,7 @@ criteria:
       note: Marked on the server list, which flags 56 of the 100 countries as virtual locations.
       sources: [server-list]
     servers:
-      value: 9645
+      value: 9277
       note: The sum of the per-city counts on its server list.
       sources: [server-list]
     countries:
@@ -356,9 +356,9 @@ refs:
   transparency:
     url: https://www.cyberghostvpn.com/transparency-report
     title: CyberGhost VPN's transparency reports
-  transparency-q2-2026:
-    url: https://www.cyberghostvpn.com/privacyhub/transparency-report-q2-2026/
-    title: 'CyberGhost quarterly transparency report: April to June 2026'
+  transparency-q3-2026:
+    url: https://www.cyberghostvpn.com/privacyhub/transparency-report-q3-2026/
+    title: 'CyberGhost quarterly transparency report: July to September 2026'
   bug-bounty:
     url: https://www.cyberghostvpn.com/privacyhub/cyberghost-bug-bounty/
     title: CyberGhost's bug bounty for VPN vulnerabilities
@@ -408,7 +408,7 @@ refs:
     url: https://find-and-update.company-information.service.gov.uk/company/FC038564
     title: Kape Technologies (Companies House)
   eventvpn-launch:
-    url: https://www.expressvpn.com/blog/free-vpn-eventvpn/
+    url: https://www.expressvpn.com/news-pr/free-vpn-eventvpn
     title: 'EventVPN: A free VPN from the team behind ExpressVPN'
   zenmate:
     url: https://zenmate.com/blog/zenmate-changes
