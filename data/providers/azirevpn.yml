@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: AzireVPN
 icon: azirevpn.svg
-checked: 2026-10-31
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -92,7 +92,7 @@ criteria:
       sources: [transparency-report]
     canary:
       value: maintained
-      note: PGP signed, last declared on 2026-10-29.
+      note: PGP signed, last declared on 2026-11-30.
       sources: [canary, home]
     bug_bounty:
       value: false
@@ -147,11 +147,10 @@ criteria:
       sources: [servers, faq]
     servers:
       value: 179
-      note: The support page still says 153.
       sources: [servers, about]
     countries:
-      value: 36
-      note: Counted from the 62 locations on its server list.
+      value: 35
+      note: Counted from the 61 locations on its server list.
       sources: [servers]
 
   features:
