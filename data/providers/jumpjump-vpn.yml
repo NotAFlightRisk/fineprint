@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: JumpJump VPN
 icon: jumpjump-vpn.png
-checked: 2026-10-28
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -141,8 +141,10 @@ criteria:
       sources: [exodus, app-store, play-data-safety]
     trackers:
       value: 14
-      note: Version 2.3.0, half of them advertising SDKs that pay for the free version. Its Play data safety form says it shares no data with third parties.
-      sources: [exodus, play-data-safety]
+      note: >-
+        Version 2.3.0 from October 2025 (the app's now on 3.5.2), half of them advertising SDKs that pay for the
+        free version. Its Play data safety form says it shares no data with third parties.
+      sources: [exodus, play-data-safety, play]
     fdroid: false
 
   pricing:
@@ -207,7 +209,7 @@ refs:
     url: https://web.archive.org/web/20231024150401/https://play.google.com/store/apps/details?id=app.jumpjumpvpn.jumpjumpvpn
     title: JumpJumpVPN on Google Play (archived October 2023)
   app-store:
-    url: https://apps.apple.com/us/app/jumpjumpvpn-fast-secure-vpn/id6451097052
+    url: https://apps.apple.com/us/app/jumpjumpvpn-fast-secure/id6451097052
     title: 'JumpJumpVPN: Fast & Secure on the App Store (US)'
   apkmirror-2023:
     url: https://web.archive.org/web/20230805105530/https://www.apkmirror.com/apk/soon-bodywerkz/
