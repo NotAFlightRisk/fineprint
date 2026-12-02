@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Mullvad VPN
 icon: mullvad.svg
-checked: 2026-10-31
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -195,7 +195,9 @@ criteria:
       sources: [faq, using-app]
     dns:
       value: first_party
-      note: The separate public encrypted DNS service shuts on 2 November 2026, which doesn't affect DNS inside the VPN.
+      note: >-
+        Mullvad told users of its separate public encrypted DNS service to move to Quad9 by 2 November 2026.
+        That doesn't affect DNS inside the VPN.
       sources: [dns-help, quad9]
 
   infra:
@@ -211,8 +213,8 @@ criteria:
       value: none
       sources: [server-list]
     servers:
-      value: 553
-      note: WireGuard servers on the list on 2026-10-31, 526 of them online. Leaves out 13 bridge servers.
+      value: 559
+      note: WireGuard servers on the list on 2026-12-02, 489 of them online. Leaves out 13 bridge servers.
       sources: [servers, relays-api]
     countries:
       value: 50
