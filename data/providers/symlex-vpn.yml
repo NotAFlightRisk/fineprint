@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Symlex VPN
 icon: symlex-vpn.svg
-checked: 2026-10-28
+checked: 2026-12-02
 
 criteria:
   identity:
@@ -129,13 +129,13 @@ criteria:
       sources: [servers]
     servers:
       value: null
-      note: It claims 1,000+ servers, while its server list shows 168.
+      note: It claims 1,000+ servers, while its server list shows 175.
       sources: [features, servers]
     countries:
       value: 83
       note: >-
-        It advertises 100+ locations. Its list names 80 countries, filing Toronto, Vancouver and
-        Montreal under the US, Dublin under the UK and Tirana under Spain.
+        It advertises 100+ locations. Its list names 80 countries, filing Toronto, Vancouver, Montreal and
+        Quebec under the US, Dublin under the UK and Tirana under Spain.
       sources: [servers]
 
   features:
