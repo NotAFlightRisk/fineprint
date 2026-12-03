@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Brave VPN
 icon: brave-vpn.svg
-checked: 2026-11-04
+checked: 2026-12-03
 
 criteria:
   identity:
@@ -154,7 +154,7 @@ criteria:
       sources: [vpn]
     servers:
       value: 300
-      note: Brave's page says 300+. Guardian's region list, which Brave's apps load, counted 646 on 2026-11-04.
+      note: Brave's page says 300+. Guardian's region list, which Brave's apps load, counted 642 on 2026-12-03.
       sources: [vpn, regions-api, vpn-constants]
     countries:
       value: 43
