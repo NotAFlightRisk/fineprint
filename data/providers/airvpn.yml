@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: AirVPN
 icon: airvpn.png
-checked: 2026-11-04
+checked: 2026-12-03
 
 criteria:
   identity:
@@ -176,11 +176,11 @@ criteria:
       evidence: claimed
       sources: [home, faq-locations]
     servers:
-      value: 250
+      value: 246
       note: Leaves out the separate geo-unblocking routing servers.
       sources: [status, status-api]
     countries:
-      value: 23
+      value: 22
       sources: [status, status-api]
 
   features:
