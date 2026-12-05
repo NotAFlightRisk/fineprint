@@ -6,7 +6,7 @@ import { formatDate } from '#lib/format.ts';
 import { gradeNames, markPaths, type MarkKey } from '#lib/marks.ts';
 import { ogSize } from '#lib/site.ts';
 import { byId, redFlags, summarise, type Summary } from '#lib/summary.ts';
-import type { LogEntry } from '#lib/data/types.ts';
+import type { LogEntry, Provider } from '#lib/data/types.ts';
 import { changelog, data, flagFile, stats } from '#lib/server/data.ts';
 
 // Social images drawn at build time: satori lays the divs out as SVG, resvg makes the PNG
@@ -338,15 +338,15 @@ async function rasterise(svg: string, width?: number) {
 export async function drawPage(page: string) {
   const { categories, providers } = data();
   const criteria = byId(categories);
-  const summaries = providers.map((provider) => summarise(provider, criteria));
-  const index = providers.findIndex(({ id }) => id === page);
-  if (page === 'index') return render(homeImage(summaries, stats()));
+  const summary = (provider: Provider) => summarise(provider, criteria);
+  if (page === 'index') return render(homeImage(providers.map(summary), stats()));
   if (page === 'methodology') return render(methodologyImage(categories.length, stats()));
   if (page === 'contributing') return render(contributingImage(stats()));
   if (page === 'search') return render(searchImage(stats()));
   if (page === 'changelog') return render(changelogImage(changelog()));
   if (page === 'api') return render(apiImage(stats()));
-  if (index >= 0) return render(providerImage(summaries[index], providers[index].checked));
+  const provider = providers.find(({ id }) => id === page);
+  if (provider) return render(providerImage(summary(provider), provider.checked));
 }
 
 /** The favicon at a size search engines will take as a logo */

@@ -66,14 +66,14 @@
       goto(search || location.pathname, { shallow: true, replace: true });
   });
 
+  function announcement() {
+    if (idle) return '';
+    if (searchIndex.failed) return "The search didn't load.";
+    return index ? heading : 'Loading';
+  }
+
   $effect(() => {
-    const text = idle
-      ? ''
-      : searchIndex.failed
-        ? "The search didn't load."
-        : index
-          ? heading
-          : 'Loading';
+    const text = announcement();
     const timer = setTimeout(() => (announced = text), 600);
     return () => clearTimeout(timer);
   });

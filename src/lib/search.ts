@@ -79,12 +79,18 @@ function distance(a: string, b: string, limit: number) {
   return previous[b.length];
 }
 
+function typosAllowed(term: string) {
+  if (/\d/.test(term)) return 0;
+  if (term.length > 6) return 2;
+  return term.length > 3 ? 1 : 0;
+}
+
 function closeness({ text: term, typing }: Term, word: string) {
   if (word === term) return 1;
   if (stem(word) === stem(term)) return 0.9;
   if (typing && word.startsWith(term)) return 0.8;
   if (typing && term.length > 2 && word.includes(term)) return 0.5;
-  const limit = /\d/.test(term) ? 0 : term.length > 6 ? 2 : term.length > 3 ? 1 : 0;
+  const limit = typosAllowed(term);
   const away = limit ? distance(term, word, limit) : 1;
   return away <= limit ? 0.7 - away * 0.2 : 0;
 }
