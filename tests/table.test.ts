@@ -14,6 +14,7 @@ describe('table sorting', () => {
   const best = criteria.get('pricing.best')!;
   const cheap = entry({ amount: 3, currency: 'USD' }, 'info');
   const dear = entry({ amount: 5, currency: 'EUR' }, 'info');
+  const roubles = entry({ amount: 83.25, currency: 'RUB' }, 'info');
 
   it('keeps unknowns at the bottom whichever way it sorts', () => {
     for (const direction of [1, -1] as const) {
@@ -30,6 +31,7 @@ describe('table sorting', () => {
   it('compares prices across currencies', () => {
     expect(compare(best, cheap, dear, 1)).toBeLessThan(0);
     expect(compare(best, cheap, dear, -1)).toBeGreaterThan(0);
+    expect(compare(best, roubles, cheap, 1)).toBeLessThan(0);
   });
 
   it('puts better grades first', () => {

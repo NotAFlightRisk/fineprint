@@ -12,7 +12,18 @@ TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW
   .trim()
   .split(/\s+/);
 
-export const currencies = Intl.supportedValuesOf('currency');
+// Rough dollars per unit, just for sorting prices
+export const rates: Record<string, number> = {
+  USD: 1,
+  EUR: 1.08,
+  GBP: 1.27,
+  CHF: 1.12,
+  RUB: 0.0125,
+  JPY: 0.0067,
+  CNY: 0.14
+};
+
+export const currencies = Object.keys(rates);
 
 const alliances = {
   five: ['US', 'GB', 'CA', 'AU', 'NZ'],

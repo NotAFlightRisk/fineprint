@@ -62,7 +62,7 @@ const scalar: Partial<Record<Spec['type'], (value: unknown, spec: Spec) => strin
     if (typeof amount !== 'number' || !/^\d+(\.\d{1,2})?$/.test(String(amount)))
       return 'amount should be a number with up to two decimal places';
     if (!currencies.includes(currency as string))
-      return `${show(currency)} isn't a currency code - use three letters, like EUR or USD`;
+      return `${show(currency)} has no exchange rate yet - add one to src/lib/data/countries.ts`;
   }
 };
 
