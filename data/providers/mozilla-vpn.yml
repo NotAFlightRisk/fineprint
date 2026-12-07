@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Mozilla VPN
 icon: mozilla-vpn.png
-checked: 2026-11-04
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -182,8 +182,10 @@ criteria:
       sources: [multihop]
     obfuscation:
       value: [udp2tcp, proprietary]
-      note: Mullvad's LWO and UDP over TCP, added in version 2.40 in October 2026, but not on every platform.
-      sources: [obfuscation-src, release-2-40]
+      note: >-
+        Mullvad's LWO and UDP over TCP, since version 2.40 in October 2026, on Windows, Linux and Android. In 2.41
+        macOS only gets them behind a feature flag that's off by default, and iOS doesn't get them at all.
+      sources: [obfuscation-src, release-2-40, release-2-41]
     port_forwarding:
       value: false
       note: None of its pages mention it, and Mullvad dropped it from its servers in 2023.
@@ -215,7 +217,7 @@ criteria:
     trackers:
       value: 0
       evidence: tested
-      note: Version 2.40.0, checked against Exodus Privacy's tracker list.
+      note: Version 2.41.0, checked against Exodus Privacy's tracker list.
       sources: [play-android, exodus-signatures]
     fdroid:
       value: false
@@ -394,14 +396,17 @@ refs:
     url: https://github.com/mozilla-mobile/mozilla-vpn-client/blob/v2.40.0/src/dnshelper.cpp
     title: Mozilla VPN DNS helper source, version 2.40.0
   obfuscation-src:
-    url: https://github.com/mozilla-mobile/mozilla-vpn-client/blob/v2.40.0/src/feature/features.h
-    title: Mozilla VPN feature list source, version 2.40.0
+    url: https://github.com/mozilla-mobile/mozilla-vpn-client/blob/v2.41.0/src/feature/features.h
+    title: Mozilla VPN feature list source, version 2.41.0
   onboarding-src:
     url: https://github.com/mozilla-mobile/mozilla-vpn-client/blob/v2.40.0/src/mozillavpn.cpp#L922-L925
     title: Mozilla VPN onboarding data collection setting, version 2.40.0
   release-2-40:
     url: https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.40.0
     title: Mozilla VPN 2.40.0 release
+  release-2-41:
+    url: https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.41.0
+    title: Mozilla VPN 2.41.0 release
   release-2-36:
     url: https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.36.0
     title: Mozilla VPN 2.36.0 release notes
