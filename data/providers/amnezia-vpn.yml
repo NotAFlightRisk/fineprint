@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Amnezia VPN
 icon: amnezia-vpn.svg
-checked: 2026-11-05
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -155,8 +155,7 @@ criteria:
       sources: [downloads]
     countries:
       value: 50
-      note: The downloads page and one Premium FAQ answer still say 20.
-      sources: [premium, release-5-1]
+      sources: [downloads, release-5-1]
 
   features:
     connections:
@@ -211,8 +210,8 @@ criteria:
       note: The website only sells 6, 12 and 24 month plans.
       sources: [pay]
     best:
-      value: { amount: 3.33, currency: USD }
-      note: $80 for two years.
+      value: { amount: 3.5, currency: USD }
+      note: $84 for two years.
       sources: [pay]
     best_term:
       value: 24
@@ -227,7 +226,7 @@ criteria:
       sources: [free]
     refund_days:
       value: 14
-      note: The Premium FAQ also mentions a 7-day guarantee in one answer. App store purchases follow the store's rules.
+      note: App store purchases follow the store's rules.
       sources: [terms, premium]
 
   ethics:
