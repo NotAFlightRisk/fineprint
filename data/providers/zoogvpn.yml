@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: ZoogVPN
 icon: zoogvpn.png
-checked: 2026-11-05
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -79,7 +79,7 @@ criteria:
       sources: [warrant-canary]
     canary:
       value: maintained
-      note: Dated November 2026, but it has lapsed before, and still read October 2024 in August 2025.
+      note: Dated December 2026, but it has lapsed before, and still read October 2024 in August 2025.
       sources: [warrant-canary, warrant-canary-2025]
     bug_bounty:
       value: null
@@ -102,8 +102,10 @@ criteria:
   security:
     protocols:
       value: [wireguard, openvpn, ikev2, other]
-      note: The others are PPTP and L2TP/IPsec, plus its own Shadow and ZoogTLS for censored networks.
-      sources: [faq, network]
+      note: >-
+        The others are PPTP and L2TP/IPsec for routers, plus its own Shadow for censored networks and Rift, which it
+        names without explaining.
+      sources: [faq, network, router]
     post_quantum: none
     kill_switch:
       value: app
@@ -129,10 +131,10 @@ criteria:
       sources: [network]
     servers:
       value: null
-      note: It lists 147 locations rather than servers, and its sign-up pop-up claims 200+ servers.
+      note: It lists 148 locations rather than servers, and its sign-up pop-up claims 200+ servers.
       sources: [network]
     countries:
-      value: 82
+      value: 84
       note: Other pages say 35+, 55+ or 80+ countries.
       sources: [network, faq, pricing]
 
