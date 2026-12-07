@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: ForestVPN
 icon: forestvpn.svg
-checked: 2026-11-07
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -107,8 +107,9 @@ criteria:
       note: Quantum, its own engine around WireGuard's unmodified handshake, pads packets to varying sizes and falls back to a standard handshake.
       sources: [protocol, compare-wireguard, catalog]
     post_quantum:
-      value: none
-      note: ML-KEM key exchange is built but only on a test server so far, rolling out as servers are upgraded.
+      value: default
+      evidence: claimed
+      note: ML-KEM-1024 in current apps, mixed into WireGuard's pre-shared key slot. Older app versions connect without it.
       sources: [protocol]
     kill_switch:
       value: app
@@ -138,7 +139,7 @@ criteria:
       sources: [catalog]
     countries:
       value: 43
-      note: 45 live locations on 2026-11-07, all but 5 Premium only.
+      note: 45 live locations on 2026-12-07, all but 5 Premium only.
       sources: [catalog]
 
   features:
@@ -183,7 +184,7 @@ criteria:
     trackers:
       value: 0
       evidence: tested
-      note: Version 4.8.0, the one Google Play lists, checked against Exodus Privacy's tracker list.
+      note: Version 4.11.0, the one Google Play lists, checked against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
 
