@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: FrootVPN
 icon: frootvpn.svg
-checked: 2026-11-11
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -140,11 +140,11 @@ criteria:
       sources: [servers]
     servers:
       value: 150
-      note: It says "150+ VPN servers". Its server status feed lists 36 locations.
+      note: It says "150+ VPN servers". Its server status feed lists 38 locations.
       sources: [order, server-status]
     countries:
       value: 32
-      note: It says "over 32 countries", but its server status feed lists 28.
+      note: It says "over 32 countries", but its server status feed lists 29.
       sources: [order, server-status]
 
   features:
