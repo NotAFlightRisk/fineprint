@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Stolitomson VPN
 icon: stolitomson-vpn.png
-checked: 2026-11-04
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -158,7 +158,9 @@ criteria:
       sources: [policy, play-data-safety]
     trackers:
       value: 18
-      note: Version 2.8.4 from August 2025, mostly advertising SDKs, including Yandex's and myTarget's.
+      note: >-
+        Version 2.8.4 from August 2025, mostly advertising SDKs, including Yandex's and myTarget's. Google Play is on
+        3.0.15 now, but no copy of it can be downloaded to count.
       sources: [exodus]
     fdroid: false
 
