@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: NymVPN
 icon: nymvpn.svg
-checked: 2026-11-04
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -147,12 +147,12 @@ criteria:
       note: Nym places exit servers by IP geolocation rather than trusting where operators say they are.
       sources: [server-location]
     servers:
-      value: 627
-      note: VPN gateways in Nym's directory on 2026-11-04, 480 of them usable as exits.
+      value: 647
+      note: VPN gateways in Nym's directory on 2026-12-07, 610 of them passing Nym's latest test as an exit.
       sources: [gateways-api, server-list]
     countries:
-      value: 71
-      note: Countries with a gateway on 2026-11-04. Exit servers were in 60 of them.
+      value: 69
+      note: Countries with a gateway on 2026-12-07. Servers that passed as exits were in 66 of them.
       sources: [gateways-api]
 
   features:
@@ -165,7 +165,10 @@ criteria:
       sources: [wireguard-help]
     obfuscation:
       value: [amneziawg, quic]
-      sources: [wireguard-help, china]
+      note: >-
+        AmneziaWG, and QUIC bridges to the entry server. Versions 2026.15 to 2026.17 added TLS and SSH bridges, which
+        the Android app and CLI let you pick.
+      sources: [wireguard-help, china, release-2026-15, release-2026-17]
     port_forwarding:
       value: false
       sources: [torrenting]
@@ -194,7 +197,7 @@ criteria:
     trackers:
       value: 1
       evidence: tested
-      note: Sentry crash reporting, found by checking version 2026.15.3 against Exodus Privacy's tracker list. Every Android build includes it.
+      note: Sentry crash reporting, found by checking version 2026.16.0 against Exodus Privacy's tracker list. Every Android build includes it.
       sources: [fdroid, android-sentry, exodus-signatures]
     fdroid:
       value: true
@@ -206,7 +209,9 @@ criteria:
       sources: [pricing, v2026-12]
     best:
       value: { amount: 4, currency: USD }
-      note: Paying in NYM tokens takes another 50% off.
+      note: >-
+        Paying in NYM tokens takes another 50% off. A 2-year plan at $3.04 a month came back in December 2026, two
+        months after Nym said it was retiring it, so it may be a holiday deal.
       sources: [pricing, v2026-12]
     best_term:
       value: 12
@@ -217,8 +222,8 @@ criteria:
       sources: [pricing, pricing-help]
     free_tier:
       value: false
-      note: A 7-day free trial comes with card or app store payment on the 6-month and 1-year plans.
-      sources: [free-trial]
+      note: A 7-day free trial comes with card or app store payment on the longer plans.
+      sources: [free-trial, pricing]
     refund_days:
       value: 30
       note: Pro-rata, for the unused days. No refunds on cash payments.
@@ -353,6 +358,12 @@ refs:
   lewes:
     url: https://nym.com/blog/lewes-protocol-post-quantum
     title: Introducing post-quantum keys for NymVPN
+  release-2026-15:
+    url: https://github.com/nymtech/nym-vpn-client/releases/tag/nym-vpn-v2026.15.0
+    title: NymVPN v2026.15.0 release notes
+  release-2026-17:
+    url: https://github.com/nymtech/nym-vpn-client/releases/tag/nym-vpn-v2026.17.0
+    title: NymVPN v2026.17.0 release notes
   android-changelog:
     url: https://github.com/nymtech/nym-vpn-client/blob/develop/nym-vpn-android/CHANGELOG.md
     title: NymVPN Android changelog
