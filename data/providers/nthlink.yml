@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: nthLink
 icon: nthlink.png
-checked: 2026-11-04
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -60,7 +60,7 @@ criteria:
         they're kept.
       sources: [faq]
     proven: []
-    policy: https://nthlink.com/policies
+    policy: https://nthlink.com/policies/
 
   transparency:
     audits:
@@ -141,7 +141,7 @@ criteria:
       value: some
       note: >-
         The apps are on GitHub under the BSD licence, but only up to version 6.8 from December 2025. The Android
-        app on Google Play is 7.3.1 and has code that isn't in the repo, including Firebase Analytics.
+        app on Google Play is 7.3.3 and has code that isn't in the repo, including Firebase Analytics.
       sources: [github-android, play]
     telemetry:
       value: null
@@ -152,7 +152,7 @@ criteria:
     trackers:
       value: 1
       evidence: tested
-      note: Firebase Analytics, found by checking version 7.3.1 against Exodus Privacy's tracker list.
+      note: Firebase Analytics, found by checking version 7.3.3 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
 
@@ -205,10 +205,10 @@ refs:
     url: https://nthlink.com/#faq
     title: nthLink FAQ
   policies:
-    url: https://nthlink.com/policies
+    url: https://nthlink.com/policies/
     title: nthLink policies and privacy policy
   releases:
-    url: https://nthlink.com/releases
+    url: https://nthlink.com/releases/
     title: nthLink releases
   play:
     url: https://play.google.com/store/apps/details?id=com.nthlink.android.client
