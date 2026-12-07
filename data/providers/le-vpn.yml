@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Le VPN
 icon: le-vpn.svg
-checked: 2026-11-08
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -98,8 +98,12 @@ criteria:
       note: L2TP/IPSec and PPTP are still offered for manual setup.
       sources: [protocols]
     post_quantum:
-      value: none
-      sources: [protocols]
+      value: optional
+      evidence: claimed
+      note: >-
+        A Quantum-safe switch, off until you turn it on, adds an ML-KEM-768 exchange to WireGuard and Stealth
+        connections. It came out in November 2026.
+      sources: [post-quantum]
     kill_switch:
       value: system
       evidence: claimed
@@ -166,7 +170,7 @@ criteria:
     trackers:
       value: 2
       evidence: tested
-      note: Amplitude and Crashlytics, found by checking version 3.9.0 against Exodus Privacy's tracker list.
+      note: Amplitude and Crashlytics, found by checking version 3.11.1 (Google Play is on 3.12.0) against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid:
       value: false
@@ -212,6 +216,9 @@ criteria:
       sources: [about]
 
 refs:
+  post-quantum:
+    url: https://www.le-vpn.com/post-quantum-encryption/
+    title: Post-Quantum VPN Encryption, Now in Our Apps (November 2026)
   x402:
     url: https://www.le-vpn.com/le-vpn-launches-x402-vpn-passes/
     title: Le VPN launches x402 VPN passes
