@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Obscura VPN
 icon: obscura-vpn.svg
-checked: 2026-11-05
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -146,13 +146,12 @@ criteria:
       note: Every exit is a Mullvad server, linked to its entry on Mullvad's own server list.
       sources: [exits-api, mullvad-server-list]
     servers:
-      value: 361
-      note: Mullvad exit servers, reached through 44 of Obscura's own relays in 18 countries.
+      value: 486
+      note: Mullvad exit servers, reached through 47 of Obscura's own relays in 19 countries.
       sources: [exits-api, relays-api]
     countries:
-      value: 28
-      note: The pricing page says 33+, but its exit list names 28 countries.
-      sources: [exits-api, relay-and-exit-nodes, pricing]
+      value: 48
+      sources: [exits-api, pricing]
 
   features:
     connections:
@@ -197,7 +196,7 @@ criteria:
     trackers:
       value: 0
       evidence: tested
-      note: Version 1.185, checked against Exodus Privacy's tracker list.
+      note: Version 1.187, checked against Exodus Privacy's tracker list.
       sources: [play-listing, exodus-signatures]
     fdroid:
       value: false
