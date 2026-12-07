@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Satoshi
 icon: vpn-satoshi.png
-checked: 2026-11-05
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -18,7 +18,7 @@ criteria:
     owner:
       value: Rafayel Manvelyan
       note: >-
-        Holds 53.4%, with Mikhail Mikhaylov on 20%, since July 2024. Elina Manvelyan held all of it before. The
+        Holds 53.4%, with Mikhail Mikhaylov on 20%, since October 2024. Elina Manvelyan held all of it before. The
         policy's "ultimate holding company, Kape Technologies PLC" is copied from ExpressVPN, and Kape doesn't list
         it as a brand.
       sources: [register-owners-2026, register-owners-2023, policy, kape-brands]
@@ -37,7 +37,7 @@ criteria:
     acquisitions:
       value: null
       note: >-
-        Majority ownership passed from Elina to Rafayel Manvelyan in July 2024, with Mikhail Mikhaylov taking 20%.
+        Majority ownership passed from Elina to Rafayel Manvelyan in October 2024, with Mikhail Mikhaylov taking 20%.
         Nothing says whether that was a sale.
       sources: [register-owners-2023, register-owners-2026]
 
@@ -177,7 +177,7 @@ criteria:
       note: >-
         Ad SDKs from AdMob, AppMonet, IAB Open Measurement, ironSource, Mintegral, myTarget, Unity Ads and
         Yandex Ads, plus Crashlytics, Firebase Analytics, Huawei Mobile Services and myTracker, found by
-        checking version 3.5.000 against Exodus Privacy's tracker list. It also carries AppMetrica 6, whose
+        checking version 3.5.023 against Exodus Privacy's tracker list. It also carries AppMetrica 6, whose
         new package name the list doesn't catch yet.
       sources: [play, exodus-signatures]
     fdroid: false
