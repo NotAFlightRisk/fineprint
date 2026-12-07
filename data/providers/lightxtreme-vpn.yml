@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: LightXtreme VPN
 icon: lightxtreme-vpn.png
-checked: 2026-11-05
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -27,12 +27,7 @@ criteria:
       value: anonymous
       note: Nobody running it is named on its site or in its terms.
       sources: [home]
-    sister_brands:
-      value: []
-      note: >-
-        HZTLX Network Ltd. sells an App Store app also called 闪连加速器, but with different contacts, prices and
-        policies, and it says it doesn't proxy traffic abroad. Nothing ties it to this service.
-      sources: [hztlx-app]
+    sister_brands: []
     acquisitions:
       value: []
       note: The 2026 rename from LightningX VPN kept the same company.
@@ -261,9 +256,6 @@ refs:
   ios-pulled:
     url: https://t.me/lightningxvpnnotification/219
     title: iOS 版本临时下架 (September 2026 notice that the iOS app was taken down)
-  hztlx-app:
-    url: https://apps.apple.com/us/app/id6760284641
-    title: 闪连加速器 by HZTLX Network Ltd. on the App Store (US)
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
