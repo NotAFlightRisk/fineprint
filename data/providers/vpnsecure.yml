@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPNSecure
 icon: vpnsecure.svg
-checked: 2026-11-05
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -25,8 +25,10 @@ criteria:
       sources: [wayback-2010]
     team:
       value: partial
-      note: The site names nobody. The Register named InfiniteQuant's CEO when it tracked him down in 2025.
-      sources: [home, register-2025]
+      note: >-
+        The site names only a data protection contact and an EU representative. The Register named InfiniteQuant's
+        CEO when it tracked him down in 2025.
+      sources: [privacy-policy, register-2025]
     sister_brands:
       value: []
       note: InfiniteQuant's App Store account lists VPN Secure and one game. Its white label partners resell the network under their own names.
@@ -61,9 +63,12 @@ criteria:
       evidence: claimed
       sources: [privacy-policy, no-logging]
     timestamps:
-      value: none
+      value: 'yes'
       evidence: claimed
-      sources: [no-logging, terms]
+      note: >-
+        Only on the free tier, where the start and end of each session are kept for as long as the account exists.
+        Paid plans' connection times aren't logged.
+      sources: [privacy-policy, terms]
     bandwidth:
       value: none
       evidence: claimed
@@ -71,7 +76,9 @@ criteria:
     source_ip:
       value: none
       evidence: claimed
-      note: The VPN servers keep no IPs, but the account keeps the IP of your latest sign-in to the apps, for fraud prevention.
+      note: >-
+        The VPN servers keep no IPs, but the account keeps the IP of your latest sign-in to the apps, for fraud
+        prevention. A free account keeps the IP its device last contacted the service from.
       sources: [privacy-policy, no-logging, terms]
     proven: []
     policy: https://www.vpnsecure.me/privacy-policy
@@ -98,16 +105,18 @@ criteria:
 
   account:
     email:
-      value: required
-      note: The terms say a temporary address will do.
-      sources: [checkout, privacy-policy, terms]
+      value: optional
+      note: >-
+        Only the free tier in the iPhone, iPad and Android apps works without one. Paid plans sign up with an email
+        address or Apple or Google sign-in.
+      sources: [privacy-policy, terms]
     personal_data:
       value: []
       sources: [checkout]
     payment:
       value: [card, paypal, app_store, bitcoin, other_crypto]
-      note: Other crypto includes Ethereum, Litecoin, Dogecoin and stablecoins, through Cryptomus.
-      sources: [pricing, features, affiliates]
+      note: Other crypto includes Ethereum, USDT and USDC, plus TON in its Telegram bot, which also takes Telegram Stars.
+      sources: [pricing, terms]
 
   security:
     protocols:
@@ -140,10 +149,10 @@ criteria:
       value: null
       note: It doesn't say whether any of its locations are virtual.
     servers:
-      value: 57
+      value: 58
       sources: [locations]
     countries:
-      value: 25
+      value: 24
       sources: [locations]
 
   features:
@@ -152,9 +161,11 @@ criteria:
       sources: [pricing]
     multihop: false
     obfuscation:
-      value: [proprietary]
-      note: Stealth VPN, on Windows, macOS, Linux and Android, which it doesn't describe further.
-      sources: [features, google-play]
+      value: [proprietary, amneziawg]
+      note: >-
+        Stealth VPN in the desktop apps, which it says makes traffic look like ordinary web traffic, and AmneziaWG on
+        ten of its servers.
+      sources: [features, locations]
     port_forwarding:
       value: false
       sources: [features]
@@ -170,18 +181,19 @@ criteria:
     platforms:
       value: [windows, macos, linux_gui, ios, android, browser]
       note: >-
-        Browser means proxy extensions for Chrome and Firefox. Routers are set up by hand with OpenVPN
-        configs, not an app.
+        Browser means proxy extensions for Chrome and Firefox. Subscribers also get Apple TV, Android TV and Fire TV
+        apps, and routers are set up by hand with OpenVPN, WireGuard or AmneziaWG configs.
       sources: [download, linux, features]
     open_source:
       value: none
       sources: [download]
     telemetry:
-      value: null
+      value: opt_out
       note: >-
-        The policy doesn't mention app analytics, but the Play listing says the app may collect app
-        info and performance data.
-      sources: [privacy-policy, google-play]
+        The iPhone, iPad and Android apps send PostHog analytics and masked screen recordings, plus Meta ad
+        measurement, until you turn off a switch in settings. The policy doesn't say whether that switch also stops
+        Firebase Analytics in the Play build.
+      sources: [privacy-policy]
     fdroid: false
 
   pricing:
@@ -197,24 +209,27 @@ criteria:
       value: 36
       sources: [pricing]
     renewal_increase:
-      value: null
+      value: 0
+      note: The terms say plans renew at the same price, so only the $1 PayPal first month goes up.
+      sources: [terms]
+    free_tier:
+      value: true
       note: >-
-        The 1-year and 3-year prices are billed "for the first" term, with no renewal price given.
-        Crypto payments don't auto-renew.
-      sources: [pricing, checkout]
-    free_tier: false
+        Ad-supported in the iPhone, iPad and Android apps. It starts with 5 minutes, and each ad adds 5 more, up to 12
+        a day.
+      sources: [pricing, terms]
     refund_days:
       value: 30
-      note: The terms say 90 days, after you've been through troubleshooting with support.
-      sources: [pricing, checkout, terms]
+      note: Website payments by card or PayPal only.
+      sources: [pricing, terms]
 
   ethics:
     misleading_claims:
       value: true
       note: >-
-        It sells encryption "used by banks and military", says your activity "cannot be linked to your
-        account", and promises you can "operate anonymously, without detection".
-      sources: [how-vpn-works, privacy-policy, features]
+        It says your activity "cannot be linked to your account" and promises you can "operate anonymously, without
+        detection".
+      sources: [no-logging, features]
     affiliates:
       value: true
       note: 20% to 35% of every payment, renewals included, pitched at VPN review sites.
@@ -230,10 +245,10 @@ refs:
     title: VPN Secure
   terms:
     url: https://www.vpnsecure.me/terms-of-service
-    title: Terms of service
+    title: Terms of service (17 November 2026)
   privacy-policy:
     url: https://www.vpnsecure.me/privacy-policy
-    title: Privacy policy
+    title: Privacy policy (10 November 2026)
   no-logging:
     url: https://www.vpnsecure.me/no-logging
     title: No logging policy
