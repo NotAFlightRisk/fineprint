@@ -1,13 +1,16 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Final VPN
 icon: final-vpn.png
-checked: 2026-11-11
+checked: 2026-12-07
 
 criteria:
   identity:
     website:
       value: https://finalvpn.app
-      sources: [home]
+      note: >-
+        Cloudflare has blocked the site for breaking its terms since at least 20 November 2026, so the privacy policy
+        its Google Play listing links to doesn't load.
+      sources: [home, privacy-blocked, play]
     legal_entity:
       value: METAPHASE LTD
       note: >-
@@ -160,18 +163,16 @@ criteria:
       value: 2
       evidence: tested
       note: >-
-        Crashlytics and Firebase Analytics, found by checking version 1.1.125 against Exodus Privacy's tracker
-        list.
+        Crashlytics and Firebase Analytics, found by checking version 1.1.133 (Google Play is on 1.1.135) against
+        Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
 
   pricing:
     monthly:
       value: { amount: 5.99, currency: USD }
-      note: >-
-        In-app price. The website still shows older plans from $1 for 5 GB a month, but its buttons lead to a dead
-        page.
-      sources: [app-store, home]
+      note: In-app price.
+      sources: [app-store]
     best:
       value: { amount: 5, currency: USD }
       note: $59.99 a year in the app.
@@ -198,6 +199,9 @@ criteria:
     activism: false
 
 refs:
+  privacy-blocked:
+    url: https://web.archive.org/web/20261120194614/https://finalvpn.app/privacy.html
+    title: Final VPN privacy policy, blocked by Cloudflare (Wayback Machine, 20 November 2026)
   home:
     url: https://finalvpn.app/
     title: FinalVPN - Fast & Secure VPN
