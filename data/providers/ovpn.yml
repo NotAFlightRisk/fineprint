@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: OVPN
 icon: ovpn.svg
-checked: 2026-11-04
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -141,10 +141,10 @@ criteria:
       value: []
       sources: [privacy]
     payment:
-      value: [card, paypal, app_store, bitcoin, other_crypto]
+      value: [card, paypal, app_store]
       note: >-
-        Other crypto is Ethereum. Cash and Monero were dropped in February 2024, though the security page still
-        offers cash.
+        Checkout only offers card or PayPal, as a help article updated in November 2026 says. An older article
+        still lists Bitcoin and Ethereum, and the security page still offers cash, which went in February 2024.
       sources: [payment-methods, crypto-payment, payment-change, app-store, security]
 
   security:
@@ -427,10 +427,10 @@ refs:
     title: How can I get a refund?
   payment-methods:
     url: https://support.ovpn.com/hc/en-us/articles/46236309981843-What-payment-methods-does-OVPN-accept
-    title: What payment methods does OVPN accept?
+    title: What payment methods does OVPN accept? (June 2026)
   crypto-payment:
     url: https://support.ovpn.com/hc/en-us/articles/46236278845075-Can-I-make-a-payment-for-my-subscription-anonymously
-    title: Can I make a payment for my subscription anonymously?
+    title: Can I make a payment for my subscription anonymously? (November 2026)
   register:
     url: https://www.allabolag.se/foretag/ovpn-integritet-ab/stockholm/konsulter/2K48B8LI5YF3I
     title: OVPN Integritet AB on Allabolag
