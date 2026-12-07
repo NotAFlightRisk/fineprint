@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: 1VPN
 icon: 1vpn.png
-checked: 2026-11-10
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -106,7 +106,7 @@ criteria:
     dns:
       value: third_party
       note: >-
-        The Android app sends lookups through the tunnel to Quad9, with Cloudflare as a fallback. The extensions
+        The Android app sends lookups through the tunnel to Cloudflare, with Google as a fallback. The extensions
         leave lookups to the proxy server, without saying whose resolver it uses.
       sources: [app-dns, app-changelog, ext-proxy]
 
@@ -121,8 +121,8 @@ criteria:
     virtual_locations: null
     servers: null
     countries:
-      value: 19
-      note: 32 cities in all. The extensions' free plan gets three of them.
+      value: 35
+      note: 48 cities in all. The extensions' free plan gets three of them.
       sources: [home]
 
   features:
@@ -160,7 +160,7 @@ criteria:
       value: 1
       evidence: tested
       note: >-
-        AdMob, found by checking the 3.0.2 APK from its GitHub releases (the version Google Play lists)
+        AdMob, found by checking the 3.0.3 APK from its GitHub releases (the version Google Play lists)
         against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
