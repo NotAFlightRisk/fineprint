@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Lockdown Privacy
 icon: lockdown-privacy.png
-checked: 2026-11-04
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -15,11 +15,11 @@ criteria:
         updated in 2023, still name Confirmed Technologies, LLC.
       sources: [app-store, borme-2023, terms]
     owner:
-      value: null
+      value: Newry Global Media
       note: >-
-        The Madrid register names Newry Global Media SL as Celestian's sole administrator, which doesn't show who owns
-        it. Lockdown's About page still says Appex Group owns it, but Appex no longer lists the app.
-      sources: [borme-2023, about, appex]
+        Lockdown's About page now names Newry Global Media SL, a Madrid holding company that's also Celestian's sole
+        administrator, as its owner. Who owns Newry isn't public.
+      sources: [about, borme-2023, newry]
     founded:
       value: 2019
       note: Lockdown and its Secure Tunnel launched in 2019, on the Confirmed VPN servers that went public in 2018.
@@ -27,9 +27,9 @@ criteria:
     team:
       value: partial
       note: >-
-        Neither Lockdown nor Celestian names anyone. The Madrid register names the administrator company's
-        representative, Félix Sánchez Echevarría.
-      sources: [borme-2023, datoscif]
+        Neither Lockdown, Celestian nor Newry names anyone. The Madrid register names Félix Sánchez Echevarría as
+        Newry's sole administrator and its representative at Celestian.
+      sources: [borme-2023, datoscif, newry]
     sister_brands:
       value: []
       note: Celestian's other apps are wallpaper, font, cleaner, meditation and menu apps, none of them VPNs.
@@ -43,8 +43,8 @@ criteria:
           acquirer: Appex Group
           source: appex-blog
       note: >-
-        Confirmed's sale to Appex was announced in February 2023. No later sale was announced, but the App Store seller
-        changed from Confirmed, Inc. to Celestian between 4 May and 15 June 2025, so that date is approximate.
+        Confirmed's sale to Appex was announced in February 2023. The App Store seller changed from Confirmed, Inc. to
+        Celestian between 4 May and 15 June 2025, so that date is approximate.
       sources: [appex-blog, app-store-2025-05, app-store-2025-06]
 
   jurisdiction:
@@ -354,9 +354,9 @@ refs:
   appex-blog:
     url: https://blog.lockdownprivacy.com/2023/02/23/Lockdown-2-How-Were-Getting-There.html
     title: "Lockdown 2.0: How We're Getting There (2023-02-23)"
-  appex:
-    url: https://www.joinappex.com/
-    title: Appex, our apps
+  newry:
+    url: https://www.datoscif.es/empresa/newry-global-media-sl
+    title: Newry Global Media SL, Madrid company register entries
   blog:
     url: https://blog.lockdownprivacy.com/
     title: Transparency Matters, the Lockdown Privacy blog
