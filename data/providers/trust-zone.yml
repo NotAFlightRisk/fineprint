@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Trust.Zone
 icon: trust-zone.png
-checked: 2026-11-05
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -113,9 +113,11 @@ criteria:
         proxies for manual setup. Some are only available by hand or on certain platforms.
       sources: [protocols, setup, v2-launch]
     post_quantum:
-      value: null
-      note: It announced post-quantum encryption in February 2025, but doesn't say which protocols or apps have it.
-      sources: [pq-post, protocols]
+      value: none
+      note: >-
+        It now plans to add it in 2027. The same post said in February 2025 that it was adopting it that year, until
+        it was rewritten in December 2026.
+      sources: [pq-post, pq-post-2025]
     kill_switch:
       value: app
       sources: [v2-launch, faq]
@@ -136,11 +138,11 @@ criteria:
       value: null
       note: It doesn't say whether any of its locations are virtual.
     servers:
-      value: 172
+      value: 169
       sources: [servers]
     countries:
       value: 36
-      note: The pricing page advertises 172 locations.
+      note: The pricing page advertises 169 locations.
       sources: [servers, pricing]
 
   features:
@@ -232,7 +234,10 @@ criteria:
 refs:
   pq-post:
     url: https://trust.zone/post/trust.zone-vpn-adopts-post-quantum-encryption
-    title: Trust.Zone VPN adopts post-quantum encryption (February 2025)
+    title: Trust.Zone VPN prepares to move to post-quantum encryption (4 December 2026)
+  pq-post-2025:
+    url: https://web.archive.org/web/20250327103556/https://trust.zone/post/trust.zone-vpn-adopts-post-quantum-encryption
+    title: Trust.Zone VPN adopts post-quantum encryption (February 2025, archived)
   home:
     url: https://trust.zone/
     title: Trust.Zone
