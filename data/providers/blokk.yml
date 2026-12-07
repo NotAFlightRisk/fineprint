@@ -208,12 +208,14 @@ criteria:
   pricing:
     monthly:
       value: { amount: 4.99, currency: GBP }
-      note: For MAX, the paid plan that adds the IP VPN and stronger blocking to the free blocker.
-      sources: [home]
+      note: >-
+        For MAX, the paid plan that adds the IP VPN and stronger blocking to the free blocker. It's $4.99 on the US
+        App Store.
+      sources: [home, app-store]
     best:
       value: { amount: 2.5, currency: GBP }
-      note: £29.99 a year for MAX.
-      sources: [home]
+      note: £29.99 a year for MAX, or $29.99 on the US App Store.
+      sources: [home, app-store]
     best_term: 12
     renewal_increase:
       value: 0
@@ -293,7 +295,7 @@ refs:
     url: https://web.archive.org/web/20221014160829/https://play.google.com/store/apps/details?id=com.revokevpnapp
     title: "Blokk: Stop Tracking Me on Google Play, 2022-10-14, Wayback Machine"
   app-store:
-    url: https://apps.apple.com/us/app/blokk-vpn-privacy-shield/id1644072748
+    url: https://apps.apple.com/us/app/blokk-privacy-shield-vpn/id1644072748
     title: "BLOKK: Privacy Shield & VPN on the App Store (in-app purchases and privacy label)"
   jfsc-revoke:
     url: https://www.jerseyfsc.org/registry/registry-entities/entity/308622
