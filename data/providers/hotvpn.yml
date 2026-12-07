@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: HotVPN
 icon: hotvpn.png
-checked: 2026-11-05
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -46,15 +46,20 @@ criteria:
   logging:
     traffic:
       value: null
-      note: The privacy policy says nothing about the VPN connection.
+      note: >-
+        The policy says it doesn't build a browsing history from your traffic or collect what you send, without
+        saying whether its servers log the sites you reach.
       sources: [privacy]
     dns:
       value: null
-      note: The privacy policy says nothing about the VPN connection.
+      note: Its servers handle your DNS requests, and the policy doesn't say whether they're kept.
       sources: [privacy]
     timestamps:
-      value: null
-      note: It doesn't say whether connection times are kept. The privacy policy's error logs include the time and date you used the app.
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        The app reports each connection, how long it lasted and the server, tied to device IDs, and these records
+        are kept for up to 30 days.
       sources: [privacy]
     bandwidth:
       value: null
@@ -62,7 +67,9 @@ criteria:
       sources: [privacy]
     source_ip:
       value: null
-      note: It doesn't say whether the VPN servers keep your IP address. The privacy policy's error logs include your device's IP address.
+      note: >-
+        It doesn't say whether its connection records include your IP address. AdMob and Firebase use it to work out
+        your country or region.
       sources: [privacy]
     proven: []
     policy: https://hotvpn.pro/privacypolicy/
@@ -147,11 +154,12 @@ criteria:
       note: The Android app is built on the open source v2rayNG and Xray, but its own code isn't published.
       sources: [apk]
     telemetry:
-      value: null
+      value: forced
+      evidence: claimed
       note: >-
-        The app carries Google Analytics for Firebase alongside AdMob, and its Play data safety form says it collects
-        device IDs for analytics and advertising. Neither says whether you can opt out.
-      sources: [apk, play-data-safety]
+        The policy lists connection events, ad clicks and crash logs sent to Firebase, with no way to stop them short
+        of uninstalling. It names Crashlytics, though version 10.5.2 doesn't include it.
+      sources: [privacy, apk, play-data-safety]
     trackers:
       value: 2
       evidence: tested
@@ -196,7 +204,7 @@ refs:
     title: HotVPN homepage
   privacy:
     url: https://hotvpn.pro/privacypolicy/
-    title: HotVPN Privacy Policy (effective 8 July 2023)
+    title: HotVPN Privacy Policy (effective 5 December 2026)
   terms:
     url: https://hotvpn.pro/termsconditions/
     title: HotVPN Terms and Conditions
