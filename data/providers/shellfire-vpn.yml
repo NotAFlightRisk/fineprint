@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Shellfire VPN
 icon: shellfire-vpn.png
-checked: 2026-11-09
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -121,11 +121,11 @@ criteria:
       note: Shellfire doesn't say whether any of its locations are virtual.
       sources: [locations]
     servers:
-      value: 55
+      value: 53
       note: Two of them, in Germany and the US, are for the free plan.
       sources: [server-list]
     countries:
-      value: 40
+      value: 38
       sources: [locations, server-list]
 
   features:
@@ -176,11 +176,11 @@ criteria:
       value: { amount: 10.95, currency: EUR }
       sources: [pricing]
     best:
-      value: { amount: 3.33, currency: EUR }
-      note: The 2-year plan, at €79.95 up front.
-      sources: [pricing]
+      value: { amount: 5, currency: EUR }
+      note: €59.95 a year, the longest plan it sells.
+      sources: [pricing, order]
     best_term:
-      value: 24
+      value: 12
       sources: [pricing]
     renewal_increase:
       value: 0
