@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Opera VPN Pro
 icon: opera-vpn-pro.png
-checked: 2026-11-04
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -191,12 +191,12 @@ criteria:
       note: Opera's browsers send usage statistics and crash reports unless you turn them off in settings.
       sources: [privacy-policy]
     trackers:
-      value: 6
+      value: 8
       evidence: tested
       note: >-
-        VPN Pro lives in Opera for Android (com.opera.browser). AdMob, AppsFlyer, Firebase Analytics,
-        Leanplum, Mintegral and Sentry, found by checking version 104.1.5262.91393 against Exodus Privacy's
-        tracker list.
+        VPN Pro lives in Opera for Android (com.opera.browser). AdMob, AppsFlyer, Firebase Analytics, IAB Open
+        Measurement, Leanplum, Mintegral, Pangle and Sentry, found by checking version 104.3.5262.91672 and its
+        Pangle ads module against Exodus Privacy's tracker list.
       sources: [play-android, exodus-signatures]
     fdroid: false
 
@@ -251,7 +251,7 @@ refs:
     title: Opera VPN Pro pricing
   privacy-policy:
     url: https://www.opera.com/legal/privacy
-    title: Opera Privacy Statement, VPN Pro section (October 2026)
+    title: Opera Privacy Statement, VPN Pro section (November 2026)
   terms:
     url: https://www.opera.com/legal/terms#vpn-pro
     title: Opera Terms of Service, VPN Pro terms (January 2024)
