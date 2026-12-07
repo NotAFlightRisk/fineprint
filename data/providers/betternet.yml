@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Betternet
 icon: betternet.svg
-checked: 2026-11-05
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -178,8 +178,8 @@ criteria:
   features:
     connections:
       value: 10
-      note: Free accounts get one.
-      sources: [devices, free-version]
+      note: The help centre says free accounts get one, though the features page says five.
+      sources: [devices, free-version, features]
     multihop:
       value: true
       note: Android only.
@@ -239,8 +239,8 @@ criteria:
     free_tier:
       value: true
       note: >-
-        Ad-supported, with one device, a few locations and 500 MB of data a day, although the features
-        page promises unlimited data on the free plan.
+        Ad-supported, with one device, a few locations and 500 MB of data a day, says the help centre,
+        though the features page promises five devices and unlimited data.
       sources: [free-version, bandwidth-limit, free-vs-premium, features]
     refund_days:
       value: 45
