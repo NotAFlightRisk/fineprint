@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: RunVPN
 icon: runvpn.png
-checked: 2026-11-04
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -64,7 +64,9 @@ criteria:
     source_ip:
       value: 'yes'
       evidence: claimed
-      note: The IP address you connect from is kept for up to 30 days.
+      note: >-
+        The IP address you connect from is kept for up to 30 days. The one the app first registers from is kept for
+        180 days, and passed to Tenjin and AppsFlyer if you buy a subscription.
       sources: [privacy, home]
     proven: []
     policy: https://runvpn.app/privacy/
@@ -145,8 +147,10 @@ criteria:
 
   clients:
     platforms:
-      value: [windows, android]
-      note: The Android app also runs on Android TV. An iOS app is announced as coming soon, and an FAQ mentions routers without any app or guide for them.
+      value: [windows, android, browser]
+      note: >-
+        The Chrome extension needs Premium, and the Android app also runs on Android TV. An iOS app is still
+        coming soon, and an FAQ mentions routers without any app or guide for them.
       sources: [download, home]
     open_source:
       value: none
@@ -163,14 +167,14 @@ criteria:
       value: 3
       evidence: tested
       note: >-
-        Crashlytics, Firebase Analytics and Tenjin, found by checking version 3.0.0 against Exodus Privacy's
+        Crashlytics, Firebase Analytics and Tenjin, found by checking version 3.0.1 against Exodus Privacy's
         tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
 
   pricing:
     monthly:
-      value: { amount: 249, currency: RUB }
+      value: { amount: 290, currency: RUB }
       note: Paid direct on its Russian payment page. Google Play lists in-app prices from $6.99 to $69.99.
       sources: [pay, play]
     best:
@@ -214,7 +218,7 @@ refs:
     title: RunVPN, fast, private VPN for every device
   privacy:
     url: https://runvpn.app/privacy/
-    title: RunVPN Privacy Policy (last updated 20 October 2026)
+    title: RunVPN Privacy Policy (last updated 30 November 2026)
   terms:
     url: https://runvpn.app/terms/
     title: RunVPN Terms of Service (last updated 29 July 2026)
@@ -256,7 +260,7 @@ refs:
     title: Run VPN at runvpn.app, an unrelated app (archived July 2023)
   apk:
     url: https://apkpure.net/runvpn-%E2%80%93-secure-private-vpn/com.runvpn.app
-    title: RunVPN for Android 3.0.0, a Flutter app on Xray-core with Firebase Analytics and Tenjin
+    title: RunVPN for Android 3.0.1, a Flutter app on Xray-core with Firebase Analytics and Tenjin
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
