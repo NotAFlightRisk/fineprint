@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: BLOKK
 icon: blokk.svg
-checked: 2026-11-05
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -151,8 +151,7 @@ criteria:
       note: '"Over 6000 servers", by its own count.'
       sources: [home]
     countries:
-      value: null
-      note: It claims over 100 locations, not broken down by country.
+      value: 67
       sources: [home]
 
   features:
@@ -201,26 +200,24 @@ criteria:
       value: 2
       evidence: tested
       note: >-
-        Firebase Analytics and OneSignal, found by checking version 1.3.47 against Exodus Privacy's tracker
+        Firebase Analytics and OneSignal, found by checking version 1.3.49 against Exodus Privacy's tracker
         list.
       sources: [play, exodus-signatures]
     fdroid: false
 
   pricing:
     monthly:
-      value: { amount: 4.99, currency: USD }
-      note: >-
-        The US App Store price for MAX, the tier that adds the IP VPN to Ultra's blocking. There's no pricing page and
-        Play prices aren't public.
-      sources: [app-store]
+      value: { amount: 4.99, currency: GBP }
+      note: For MAX, the paid plan that adds the IP VPN and stronger blocking to the free blocker.
+      sources: [home]
     best:
-      value: { amount: 2.5, currency: USD }
-      note: $29.99 a year for MAX.
-      sources: [app-store]
+      value: { amount: 2.5, currency: GBP }
+      note: £29.99 a year for MAX.
+      sources: [home]
     best_term: 12
     renewal_increase:
       value: 0
-      sources: [app-store]
+      sources: [home]
     free_tier:
       value: false
       note: The on-device blocker is free, but the IP VPN needs a paid plan after a seven-day trial.
@@ -252,7 +249,7 @@ criteria:
 refs:
   home:
     url: https://blokkapp.com/
-    title: BLOKK, Tracking Blocker, Privacy VPN, Data Protection
+    title: BLOKK home page, with its Free and MAX prices
   help:
     url: https://blokkapp.com/help/
     title: BLOKK help and FAQs
@@ -285,7 +282,7 @@ refs:
     title: "Are Free VPNs Safe? The Truth Behind Free VPNs (2025-10-08)"
   play:
     url: https://play.google.com/store/apps/details?id=com.revokevpnapp
-    title: "BLOKK: Privacy VPN & Blocker on Google Play (developer MyPA Limited)"
+    title: "BLOKK: Scam Protection & VPN on Google Play (developer MyPA Limited)"
   play-datasafety:
     url: https://play.google.com/store/apps/datasafety?id=com.revokevpnapp
     title: BLOKK data safety on Google Play
