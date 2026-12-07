@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Unblock Master VPN
 icon: unblock-master.png
-checked: 2026-11-09
+checked: 2026-12-07
 
 criteria:
   identity:
@@ -50,16 +50,19 @@ criteria:
       note: The listing says it doesn't record the sites you visit.
       sources: [policy, app-store]
     timestamps:
-      value: null
-      note: The policy only promises your online activity isn't logged, and says nothing about connection times.
+      value: 'yes'
+      evidence: claimed
+      note: The hours each set of VPN keys connected are kept with the IP addresses for 3 days, to stop shared subscriptions.
       sources: [policy]
     bandwidth:
-      value: null
-      note: The policy says nothing about data use.
+      value: aggregate
+      evidence: claimed
+      note: A monthly total of data used per device, for traffic limits.
       sources: [policy]
     source_ip:
-      value: null
-      note: The policy says it collects no personal information, then says your IP address doesn't count as personal information.
+      value: 'yes'
+      evidence: claimed
+      note: The IP addresses each set of VPN keys connected from are kept for 3 days, rounded to the hour.
       sources: [policy]
     proven:
       value: []
@@ -157,11 +160,12 @@ criteria:
       value: none
       note: The app's source code isn't published.
     telemetry:
-      value: opt_in
+      value: forced
+      evidence: claimed
       note: >-
-        The policy collects your advertising ID on iOS to measure ad campaigns, only if you allow tracking when asked. The
-        App Store label declares a device ID for app functionality, and Play's says nothing's collected.
-      sources: [policy, app-store, play]
+        The iOS app sends Apple's Search Ads attribution token once, to find which ad campaign brought the install, with
+        no way to turn it off. It doesn't use the advertising ID.
+      sources: [policy]
     fdroid: false
 
   pricing:
@@ -191,8 +195,10 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: The home page promises "100% anonymous" browsing and "Military-grade encryption".
-      sources: [home]
+      note: >-
+        The home page promises "100% anonymous" browsing and "Military-grade encryption", and the policy guarantees no
+        logs while keeping the IP addresses you connect from for 3 days.
+      sources: [home, policy]
     affiliates:
       value: null
       note: Nothing says whether it pays anyone for sign-ups.
