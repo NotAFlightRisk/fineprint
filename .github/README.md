@@ -296,7 +296,7 @@ There's several options for deploying:
 
 - **Cloudflare**: Fork the repo, add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` then trigger the [Deploy](https://github.com/NotAFlightRisk/fineprint/actions/workflows/deploy.yml) workflow
 - **Docker**: Just run `docker run -p 8080:8080 notaflightrisk/fineprint`
-- **From release**: Download and unzip site.zip from the [releases tab](https://github.com/NotAFlightRisk/fineprint/releases), then run `npx serve site`
+- **From release**: Download `site.zip` from the [releases tab](https://github.com/NotAFlightRisk/fineprint/releases), then run `unzip site.zip -d site && npx serve site`
 - **From source**: Follow the [Development](#development) steps below, then run `npm run build`, and serve `build/`
 - **Static host**: Fork the repo, and import it to Vercel, Netlify or any other static hosting provider
 
