@@ -75,7 +75,15 @@ criteria:
     policy: https://freevpnapp.org/privacy-policy/
 
   transparency:
-    audits: []
+    audits:
+      value:
+        - date: 2026-10-09
+          auditor: TAC Infosec
+          scope: apps
+          source: masa-2026
+      evidence: verified
+      note: A Google Play MASA check of the Android app, version 4.056, not of the servers or logging.
+      sources: [masa-2026]
     report: none
     canary: none
     bug_bounty:
@@ -293,3 +301,6 @@ refs:
   hibp:
     url: https://haveibeenpwned.com/Breach/ActMobile
     title: Have I Been Pwned, ActMobile breach (unverified)
+  masa-2026:
+    url: https://cert.appdefensealliance.org/certifications/10292/report/download
+    title: TAC Infosec, MASA compliance report for Free VPN for Android 4.056 (October 2026)
