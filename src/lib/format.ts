@@ -1,8 +1,17 @@
 import { countryName, rates } from '#lib/data/countries.ts';
 import type { Criterion, Entry, Item, Price, Value } from '#lib/data/types.ts';
 
-const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-const month = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' });
+const day = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC'
+});
+const month = new Intl.DateTimeFormat('en-GB', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC'
+});
 
 export const formatDate = (iso: string, short = false) =>
   (short ? month : day).format(new Date(iso));
