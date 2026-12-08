@@ -90,6 +90,10 @@ criteria:
   transparency:
     audits:
       value:
+        - date: 2026-06-19
+          auditor: DEKRA
+          scope: apps
+          source: masa-2026
         - date: 2025-02-21
           auditor: Schellman
           scope: no_logs
@@ -101,8 +105,8 @@ criteria:
       evidence: verified
       note: >-
         Leviathan's 2022 report is only given to customers, so its date is the month IPVanish
-        published it.
-      sources: [trust, audit-2025-post, audit-2022-post]
+        published it. DEKRA's is a Google Play MASA check of the Android app.
+      sources: [trust, audit-2025-post, audit-2022-post, masa-2026]
     report:
       value: regular
       note: Quarterly since late 2024.
@@ -413,3 +417,6 @@ refs:
   play-android:
     url: https://play.google.com/store/apps/details?id=com.ixolit.ipvanish
     title: 'IPVanish VPN: Fast & Secure on Google Play'
+  masa-2026:
+    url: https://cert.appdefensealliance.org/certifications/10256/report/download
+    title: DEKRA, MASA compliance report for IPVanish for Android 4.1.20 (June 2026)
