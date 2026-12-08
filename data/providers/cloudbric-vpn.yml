@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Cloudbric VPN
 icon: cloudbric-vpn.png
-checked: 2026-11-21
+checked: 2026-12-08
 
 criteria:
   identity:
@@ -54,7 +54,7 @@ criteria:
       evidence: claimed
       note: >-
         Connection and disconnection times are kept for three months with the server and an ID the app makes up, under
-        a policy that takes effect on 23 November 2026 and says this isn't new.
+        the policy in force since 23 November 2026, which says this isn't new.
       sources: [vpn-privacy, amendment]
     bandwidth:
       value: 'yes'
@@ -151,13 +151,13 @@ criteria:
     telemetry:
       value: null
       note: >-
-        The Android app carries no analytics or crash-reporting libraries, but the App Store label says a device ID is
-        used for its own marketing.
+        Since 3.0.0 the Android app carries Sentry's crash reporter and parts of Facebook's SDK, and the App Store
+        label says a device ID is used for its own marketing. Nothing says whether any of it can be turned off.
       sources: [apk, app-store]
     trackers:
-      value: 0
+      value: 3
       evidence: tested
-      note: Version 2.1.2, checked against Exodus Privacy's tracker list.
+      note: Facebook Login, Facebook Share and Sentry, found by checking version 3.0.0 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
 
