@@ -72,13 +72,19 @@ criteria:
   transparency:
     audits:
       value:
+        - date: 2026-06-03
+          auditor: DEKRA
+          scope: apps
+          source: masa-2026
         - date: 2021-04-02
           auditor: Cure53
           scope: apps
           source: audit-cure53-2021
       evidence: verified
-      note: The Chrome and Firefox extensions only. Testing ran in calendar week 13 of 2021, so the date is the end of that week.
-      sources: [about]
+      note: >-
+        DEKRA's is a Google Play MASA check of the Android app. Cure53's covered the Chrome and Firefox
+        extensions only, and testing ran in calendar week 13 of 2021, so the date is the end of that week.
+      sources: [about, masa-2026]
     report:
       value: none
       note: The privacy policy says it hasn't had any government requests, but there's no report.
@@ -323,3 +329,6 @@ refs:
   affiliate:
     url: https://veepn.com/affiliate/
     title: VeePN affiliate program
+  masa-2026:
+    url: https://cert.appdefensealliance.org/certifications/10244/report/download
+    title: DEKRA, MASA compliance report for VeePN for Android 3.9.3.1 (June 2026)
