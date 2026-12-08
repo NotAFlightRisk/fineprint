@@ -74,7 +74,15 @@ criteria:
     policy: https://vpnsuper.com/privacy-notice
 
   transparency:
-    audits: []
+    audits:
+      value:
+        - date: 2026-05-18
+          auditor: TAC Infosec
+          scope: apps
+          source: masa-2026
+      evidence: verified
+      note: A Google Play MASA check of the Android app, version 2.23.0, not of the servers or logging.
+      sources: [masa-2026]
     report: none
     canary: none
     bug_bounty: false
@@ -296,3 +304,6 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  masa-2026:
+    url: https://cert.appdefensealliance.org/certifications/10255/report/download
+    title: TAC Infosec, MASA compliance report for VPN - Super Unlimited Proxy for Android 2.23.0 (May 2026)
