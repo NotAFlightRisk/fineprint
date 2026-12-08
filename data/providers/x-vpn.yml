@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: X-VPN
 icon: x-vpn.png
-checked: 2026-11-10
+checked: 2026-12-08
 
 criteria:
   identity:
@@ -88,12 +88,16 @@ criteria:
           auditor: Deloitte & Touche LLP
           scope: no_logs
           source: audit-2026
+        - date: 2026-01-07
+          auditor: DEKRA
+          scope: apps
+          source: masa-2026
       evidence: verified
       note: >-
         Vantage Point reviewed the source of Talaria, its open source protocol library, and found four
         informational issues, since fixed. Deloitte's is a limited assurance report on the no-logs setup as of
-        one day, with two control findings.
-      sources: [audit-center, talaria-post]
+        one day, with two control findings. DEKRA's is a Google Play MASA check of the Android app.
+      sources: [audit-center, talaria-post, masa-2026]
     report:
       value: regular
       note: First published in late 2025 with yearly figures back to 2017, and quarterly since. It lists 71 law enforcement requests and none answered with data.
@@ -169,7 +173,7 @@ criteria:
       note: Given as 10,000+. Its transparency report's server counts (62,400 for Q2 2026) are estimates multiplied up from monthly data.
       sources: [servers, transparency]
     countries:
-      value: 95
+      value: 94
       note: Countries and territories on its server list. Its own pages say 80+.
       sources: [servers]
 
@@ -211,7 +215,7 @@ criteria:
       sources: [privacy]
     trackers:
       value: 3
-      note: Google AdMob, Crashlytics and Firebase Analytics, in version 207.0.5.
+      note: Google AdMob, Crashlytics and Firebase Analytics, in version 207.0.5. Google Play reviews show 208.6 in use now.
       sources: [exodus]
     fdroid: false
 
@@ -220,15 +224,15 @@ criteria:
       value: { amount: 11.99, currency: USD }
       sources: [pricing]
     best:
-      value: { amount: 2.59, currency: USD }
-      note: $69.99 for the first two years plus three bonus months, then $71.99 a year. A year is $47.99, renewing at $71.99.
-      sources: [pricing, renewal-terms]
+      value: { amount: 2.92, currency: USD }
+      note: $69.99 for the first two years, then $71.99 a year. A year is $47.99, renewing at $71.99.
+      sources: [pricing, terms]
     best_term:
-      value: 27
+      value: 24
       sources: [pricing]
     renewal_increase:
-      value: 131
-      sources: [pricing, renewal-terms]
+      value: 106
+      sources: [pricing, terms]
     free_tier:
       value: true
       note: 26 locations in 15 countries, with ads in the mobile apps.
@@ -256,9 +260,6 @@ criteria:
       sources: [about, trust-center]
 
 refs:
-  renewal-terms:
-    url: https://xvpn.io/terms-service/pricing
-    title: X-VPN pricing and renewal terms
   vpn-server:
     url: https://xvpn.io/vpn-server
     title: X-VPN servers
@@ -273,7 +274,7 @@ refs:
     title: X-VPN Privacy Policy naming Free Connected Limited (archived September 2025)
   terms:
     url: https://xvpn.io/terms-service
-    title: X-VPN Terms of Service (August 14, 2026)
+    title: X-VPN Terms of Service (November 20, 2026)
   about:
     url: https://xvpn.io/about-us
     title: About X-VPN
@@ -301,6 +302,9 @@ refs:
   audit-2026:
     url: https://xvpn.io/assets/LightningLink-ISAE-3000-Report.pdf
     title: Deloitte & Touche LLP, Limited Assurance Report on X-VPN Services as of 28 February 2026
+  masa-2026:
+    url: https://cert.appdefensealliance.org/certifications/10189/report/download
+    title: DEKRA, MASA security evaluation report for X-VPN for Android 205.1.5 (January 2026)
   audit-talaria:
     url: https://xvpn.io/assets/Talaria-VPN-Protocol-Security-Test-Final-Report.pdf
     title: Vantage Point Security, Talaria VPN Protocol Security Test VPQ-2026000549 (2026)
