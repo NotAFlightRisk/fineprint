@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Psiphon
 icon: psiphon.png
-checked: 2026-11-10
+checked: 2026-12-08
 
 criteria:
   identity:
@@ -81,6 +81,10 @@ criteria:
   transparency:
     audits:
       value:
+        - date: 2025-12-23
+          auditor: NowSecure
+          scope: apps
+          source: masa-2025
         - date: 2024-05-24
           auditor: Cure53
           scope: apps
@@ -123,16 +127,16 @@ criteria:
         2017 and 2024 code audits included the server software, and iSEC's 2014 one the server setup.
         2019 pentests of its servers and websites by Digital Boundary Group, MDSec and PacketLabs are
         only available on request, so they're left out.
-      sources: [trust-center]
+      sources: [trust-center, masa-2025]
     report:
       value: none
       note: It says it gets about 20 requests for user data a year and has complied with none, but publishes no figures beyond that.
       sources: [legal-requests]
     canary: none
     bug_bounty:
-      value: false
-      note: There's no formal bounty, though significant reports are considered for a reward.
-      sources: [security-txt]
+      value: true
+      note: Rewards are at its discretion, and most so far have been $20 to $50.
+      sources: [security-policy]
     incidents:
       value:
         - date: 2023-05-08
@@ -385,9 +389,9 @@ refs:
   refunds:
     url: https://psiphon.ca/en/faq.html#refunds
     title: How do I get a refund for a subscription purchase?
-  security-txt:
-    url: https://psiphon.ca/.well-known/security.txt
-    title: Psiphon security.txt
+  security-policy:
+    url: https://psiphon.ca/en/security.html
+    title: Psiphon Vulnerability Disclosure & Bug Bounty Program (November 2026)
   register:
     url: https://ised-isde.canada.ca/cbr/srch/api/v1/search?q=psiphon&lang=en
     title: Canada's Business Registries, PSIPHON INC. (Ontario corporation 1727343)
@@ -397,6 +401,9 @@ refs:
   c22:
     url: https://gizmodo.com/this-toronto-privacy-tool-has-20-million-users-bill-c-22-could-push-it-out-of-canada-2000822189
     title: 'Gizmodo, This Toronto Privacy Tool Has 20 Million Users: Bill C-22 Could Push It Out of Canada (2026)'
+  masa-2025:
+    url: https://cert.appdefensealliance.org/certifications/10178/report/download
+    title: NowSecure, MASA assessment of Psiphon Pro for Android (December 2025)
   audit-2024-core:
     url: https://cure53.de/pentest-report_psiphon_4.pdf
     title: Cure53, Pentest-Report Psiphon Tunnel Core Codebase (2024)
