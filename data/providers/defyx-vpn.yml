@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Defyx VPN
 icon: defyx-vpn.png
-checked: 2026-11-21
+checked: 2026-12-08
 
 criteria:
   identity:
@@ -154,28 +154,29 @@ criteria:
       note: The app is MIT-licensed, but DXcore, the part that makes the connections, is closed.
       sources: [github, dxcore]
     telemetry:
-      value: null
+      value: forced
+      evidence: claimed
       note: >-
-        The app's code pulls in Firebase Analytics, Crashlytics and Google's ads SDK, the App Store label says
-        identifiers and usage data are used to track you, and the privacy policy mentions none of it.
-      sources: [pubspec, app-store, policy]
+        A daily anonymous usage count goes to its own servers with no off switch. Firebase Analytics and Crashlytics
+        are on by default outside the EU, EEA, UK and Switzerland, where it asks first, and a setting turns them off.
+      sources: [policy, pubspec]
     trackers:
       value: 3
       evidence: tested
       note: >-
-        AdMob, Crashlytics and Firebase Analytics, found by checking the 5.13.2 APK from its GitHub releases
-        (the version Google Play lists) against Exodus Privacy's tracker list.
-      sources: [play, exodus-signatures]
+        AdMob, Crashlytics and Firebase Analytics, found by checking the 5.16.5 APK from its GitHub releases
+        (November 2026) against Exodus Privacy's tracker list.
+      sources: [github, exodus-signatures]
     fdroid: false
 
   pricing:
     monthly:
-      value: { amount: 2.86, currency: EUR }
+      value: { amount: 4.76, currency: EUR }
       note: A one-off 30 days with 300 GB.
       sources: [market]
     best:
-      value: { amount: 2.08, currency: EUR }
-      note: €24.95 for 365 days with 3,600 GB.
+      value: { amount: 3.47, currency: EUR }
+      note: €41.59 for 365 days with 3,600 GB.
       sources: [market]
     best_term: 12
     renewal_increase:
