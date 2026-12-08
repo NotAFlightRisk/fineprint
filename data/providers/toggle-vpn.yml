@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Toggle VPN
 icon: toggle-vpn.svg
-checked: 2026-11-10
+checked: 2026-12-08
 
 criteria:
   identity:
@@ -11,15 +11,17 @@ criteria:
     legal_entity:
       value: Toggle Inc.
       note: >-
-        A Delaware corporation, per the terms and the Google Play listing. The App Store seller is Toggle Corp.,
-        at an address in Stevenson Ranch, California.
+        A Delaware corporation, per the terms and the Google Play listing. Since December 2026 a Polish
+        company, Toggle sp. z o.o., also sells subscriptions in its own name. The App Store seller is Toggle
+        Corp., at an address in Stevenson Ranch, California.
       sources: [terms, play, app-store-eu]
     owner:
       value: null
       note: >-
         Nobody owning Toggle Inc. is named. A Minsk company, Toggle Soft (ООО Тогл Софт), recruits for Toggle VPN
-        and names VPN Lumos as its other VPN.
-      sources: [terms, hh]
+        and names VPN Lumos as its other VPN. The Polish register lists one person as sole owner and director
+        of Toggle sp. z o.o.
+      sources: [terms, hh, krs]
     founded:
       value: 2025
       note: The Android app was released in July 2025.
@@ -39,9 +41,11 @@ criteria:
       value: US
       sources: [terms, policy]
     entities:
-      value: [US, BY]
-      note: The Belarus company is the Minsk developer that hires for Toggle VPN.
-      sources: [terms, app-store-eu, hh]
+      value: [US, BY, PL]
+      note: >-
+        The Belarus company is the Minsk developer that hires for Toggle VPN. The Polish one, registered in
+        November 2026, sells subscriptions and is joint data controller.
+      sources: [terms, app-store-eu, hh, krs]
 
   logging:
     traffic:
@@ -177,7 +181,7 @@ criteria:
       value: 4
       evidence: tested
       note: >-
-        Amplitude, Crashlytics, Firebase Analytics and Singular, found by checking version 1.23.14 against
+        Amplitude, Crashlytics, Firebase Analytics and Singular, found by checking version 1.23.16 against
         Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
@@ -229,10 +233,10 @@ refs:
     title: Toggle VPN homepage
   terms:
     url: https://toggle.org/terms-of-use
-    title: Toggle VPN terms of use (18 September 2026)
+    title: Toggle VPN terms of use (1 December 2026)
   policy:
     url: https://toggle.org/privacy-policy
-    title: Toggle VPN application privacy policy (18 September 2026)
+    title: Toggle VPN application privacy policy (1 December 2026)
   pricing:
     url: https://toggle.org/pricing
     title: Toggle VPN pricing
@@ -272,6 +276,9 @@ refs:
   hh:
     url: https://hh.ru/employer/12099673
     title: Тогл Софт / Toggle, employer page on hh.ru
+  krs:
+    url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0001276773?rejestr=P&format=json
+    title: TOGGLE sp. z o.o., KRS 0001276773, Polish National Court Register extract
   github:
     url: https://github.com/toggle-org
     title: Toggle Inc. on GitHub
