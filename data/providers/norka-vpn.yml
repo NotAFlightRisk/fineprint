@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Norka VPN
 icon: norka-vpn.png
-checked: 2026-11-14
+checked: 2026-12-08
 
 criteria:
   identity:
@@ -162,6 +162,13 @@ criteria:
         The Android app carries Firebase Analytics, Crashlytics, AppsFlyer and Statsig, and the App Store label says
         identifiers are used to track you. Nothing says you can opt out.
       sources: [apk, app-store, play-data-safety]
+    trackers:
+      value: 4
+      evidence: tested
+      note: >-
+        Amplitude, AppsFlyer, Crashlytics and Firebase Analytics, found by checking version 2.1.1 against Exodus
+        Privacy's tracker list. Amplitude is only three small classes.
+      sources: [play, exodus-signatures]
     fdroid: false
 
   pricing:
@@ -246,3 +253,6 @@ refs:
   apk:
     url: https://apkpure.net/%D0%BD%D0%BE%D1%80%D0%BA%D0%B0-%D0%B2%D0%BF%D0%BD-%D1%80%D0%BE%D1%81%D1%81%D0%B8%D1%8F-%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-vpn/app.norka.io
     title: Norka for Android 2.1.1, whose APK holds strongSwan and Xray with Firebase, Crashlytics, AppsFlyer and Statsig
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
