@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Lantern
 icon: lantern.svg
-checked: 2026-11-10
+checked: 2026-12-08
 
 criteria:
   identity:
@@ -203,7 +203,7 @@ criteria:
     trackers:
       value: 0
       evidence: tested
-      note: Version 10.0.5, checked against Exodus Privacy's tracker list.
+      note: Version 11.0.0, checked against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid:
       value: false
@@ -305,8 +305,8 @@ refs:
     url: https://github.com/getlantern/lantern
     title: getlantern/lantern on GitHub
   radiance-dns:
-    url: https://github.com/getlantern/radiance/blob/main/vpn/dnsoptions.go
-    title: Lantern's client DNS settings (radiance, dnsoptions.go)
+    url: https://github.com/getlantern/radiance/blob/4338384f03d378ac0c5ac0161e0419943005e7b5/vpn/dnsoptions.go
+    title: Lantern's client DNS settings as shipped in 11.0.0 (radiance, dnsoptions.go)
   fdroid:
     url: https://search.f-droid.org/?q=lantern&lang=en
     title: F-Droid search for lantern
