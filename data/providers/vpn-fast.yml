@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Fast
 icon: vpn-fast.png
-checked: 2026-11-15
+checked: 2026-12-08
 
 criteria:
   identity:
@@ -118,14 +118,14 @@ criteria:
       note: It claims "1500+ servers" without listing them.
       sources: [home]
     countries:
-      value: 108
+      value: 105
       note: That's the places on its own server list, against the "190+ countries" it advertises.
       sources: [servers]
 
   features:
     connections:
-      value: unlimited
-      note: Paid plans only, the free plan is one device.
+      value: 5
+      note: On Premium. The free plan is one device, and the Basic plan doesn't say.
       sources: [home, pricing]
     multihop: false
     obfuscation:
@@ -158,13 +158,14 @@ criteria:
 
   pricing:
     monthly:
-      value: { amount: 4.99, currency: USD }
+      value: { amount: 8.99, currency: USD }
+      note: Premium. A Basic plan without unlimited data, the 1500+ servers or the kill switch is $5.99.
       sources: [pricing]
     best:
-      value: { amount: 4.17, currency: USD }
-      note: $49.99 a year, which the checkout charges even though the plan table says $29.99.
-      sources: [pricing, checkout, app-store]
-    best_term: 12
+      value: { amount: 3.33, currency: USD }
+      note: $79.99 for two years of Premium. Two years of Basic is $44.99, or $1.87 a month.
+      sources: [pricing, checkout]
+    best_term: 24
     renewal_increase:
       value: 0
       sources: [checkout, app-store]
@@ -173,15 +174,16 @@ criteria:
       note: Ad-supported, one device, a few locations and a daily data cap.
       sources: [pricing]
     refund_days:
-      value: 30
-      sources: [pricing]
+      value: 0
+      note: The terms make subscriptions non-refundable, apart from a 14-day window for EU and UK residents.
+      sources: [terms, pricing]
 
   ethics:
     misleading_claims:
       value: true
       note: >-
         It sells a strict no-logs policy the privacy policy contradicts, audits nobody has seen and 190+
-        countries from a list of 108. In the UK and India the App Store app is called "VPN super unlimited
+        countries from a list of 105. In the UK and India the App Store app is called "VPN super unlimited
         proxy", the name of a much bigger rival.
       sources: [home, privacy, servers, app-store-gb]
     affiliates: false
@@ -202,8 +204,8 @@ refs:
     url: https://vpnproxymaster.app/pricing/
     title: VPNFast pricing
   checkout:
-    url: https://vpnproxymaster.app/web/payment/year-premium?platform=web
-    title: VPNFast yearly plan checkout
+    url: https://vpnproxymaster.app/web/payment/2year-pro-max?platform=web
+    title: VPNFast 2-year Premium checkout
   servers:
     url: https://vpnproxymaster.app/vpnfast-server-locations/
     title: VPNFast server locations
