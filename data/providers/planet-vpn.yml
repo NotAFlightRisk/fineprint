@@ -1,14 +1,13 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Planet VPN
 icon: planet-vpn.svg
-checked: 2026-11-10
+checked: 2026-12-08
 
 criteria:
   identity:
     website: https://freevpnplanet.com
     legal_entity:
       value: FREE VPN PLANET S.R.L.
-      note: The privacy policy's opening line calls it FREE PLANET VPN S.R.L., but its own footer, the terms, the register and both app stores say FREE VPN PLANET S.R.L.
       sources: [terms, policy, register, play, app-store]
     owner:
       value: null
@@ -149,7 +148,7 @@ criteria:
       sources: [policy]
     trackers:
       value: 30
-      note: Version 8.2.6, from January 2026.
+      note: Version 8.2.6, from January 2026. Google Play is on 8.6.3 now.
       sources: [exodus]
     fdroid: false
 
@@ -166,7 +165,7 @@ criteria:
       sources: [plans]
     renewal_increase:
       value: null
-      note: The plans page shows discounted prices without saying what they renew at.
+      note: The plans page says the yearly plan renews at the same $47.88, but not what the four-year plan renews at.
       sources: [plans, terms]
     free_tier:
       value: true
@@ -180,7 +179,7 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: It says every session guarantees anonymity, and that you can confirm its no-logs policy through an independent audit, though no no-logs audit has been published.
+      note: Its no-logs page says every session guarantees anonymity.
       sources: [no-logs]
     affiliates:
       value: true
