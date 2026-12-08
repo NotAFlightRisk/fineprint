@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Bolt VPN
 icon: bolt-vpn.svg
-checked: 2026-11-13
+checked: 2026-12-08
 
 criteria:
   identity:
@@ -175,15 +175,16 @@ criteria:
       value: null
       note: >-
         Both store labels list crash and usage analytics, and the Android app carries ad SDKs from Google, Meta, Unity,
-        ironSource, Mintegral, Vungle, InMobi and Pangle. Nothing says the analytics can be turned off.
+        Mintegral, Vungle, InMobi and Yandex. Nothing says the analytics can be turned off.
       sources: [play-data-safety, app-store, ios-policy, play]
     trackers:
-      value: 12
+      value: 13
       evidence: tested
       note: >-
-        Ad SDKs from AdMob, Facebook Ads, IAB Open Measurement, InMobi, ironSource, Mintegral and Unity Ads,
-        plus Crashlytics, Facebook Analytics, Facebook Login, Facebook Share and Firebase Analytics, found by
-        checking version 2.7.9 against Exodus Privacy's tracker list.
+        Ad SDKs from AdMob, AppMonet, Facebook Ads, IAB Open Measurement, InMobi, Mintegral, Unity Ads and Yandex
+        Ads, plus Crashlytics, Facebook Analytics, Facebook Login, Facebook Share and Firebase Analytics, found by
+        checking version 2.8.1 against Exodus Privacy's tracker list. It also carries AppMetrica 6, whose new
+        package name the list doesn't catch yet.
       sources: [play, exodus-signatures]
     fdroid: false
 
