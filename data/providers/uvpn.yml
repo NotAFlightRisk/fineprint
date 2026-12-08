@@ -1,23 +1,24 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: uVPN
 icon: uvpn.png
-checked: 2026-11-11
+checked: 2026-12-08
 
 criteria:
   identity:
     website: https://uvpn.me
     legal_entity:
-      value: Brocode Limited
+      value: Media Edge LLC
       note: >-
-        The terms and policy give a Hong Kong address. The Android app has been published since mid-2026 by APPOLO
-        ONE LTD, a London company, with a contact address at kodice.net.
-      sources: [terms, policy, play, play-2026]
+        A company in Sharjah's free zone in the UAE, which also sells the iOS app. The terms and policy named
+        Brocode Limited of Hong Kong until late November 2026. The Android app is published by APPOLO ONE LTD, a
+        London company, with a contact address at kodice.net.
+      sources: [terms, policy, ios, terms-2026-11, play, play-2026]
     owner:
       value: null
       note: >-
-        Who owns Brocode Limited isn't public. APPOLO ONE LTD, the Android app's publisher, is owned by Anton
+        Who owns Media Edge LLC isn't public. APPOLO ONE LTD, the Android app's publisher, is owned by Anton
         Pasichnyk, a Ukrainian resident.
-      sources: [ch-psc]
+      sources: [policy, ch-psc]
     founded:
       value: 2019
       note: No launch date is given. The site had a pricing page by July 2019 and the iOS app came out that December.
@@ -27,25 +28,27 @@ criteria:
       note: The site names nobody. Only the Companies House record for the Android publisher names a director.
       sources: [ch-officers]
     sister_brands:
-      value: [1ClickVPN]
+      value: [1ClickVPN, VK VPN]
       note: >-
         Both browser extensions send each page you open to their maker in the same set of fields, the terms share
         their logging wording word for word, and the Android listing's contact email is at Kodice LLC, which runs
-        1ClickVPN. The iOS publisher also sells VK VPN.
-      sources: [crx, oc-crx, oc-terms, play, ios]
+        1ClickVPN. Media Edge LLC also sells VK VPN on the App Store.
+      sources: [crx, oc-crx, oc-terms, play, ios-developer]
     acquisitions:
-      value: []
-      note: The Android listing moved from Brocode Limited to APPOLO ONE LTD in 2026, with no announcement.
-      sources: [play-2026, play]
+      value: null
+      note: >-
+        The Android listing moved from Brocode Limited to APPOLO ONE LTD in mid-2026, and the terms swapped Brocode
+        for Media Edge LLC in late November, with no word on whether it changed hands.
+      sources: [play-2026, terms-2026-11, policy]
 
   jurisdiction:
     hq:
-      value: HK
+      value: AE
       evidence: claimed
-      note: The terms are governed by Hong Kong law, with disputes going to the Hong Kong International Arbitration Centre.
-      sources: [terms]
+      note: The terms are still governed by Hong Kong law, with disputes going to the Hong Kong International Arbitration Centre.
+      sources: [policy, terms]
     entities:
-      value: [HK, GB]
+      value: [AE, GB]
       sources: [policy, ch]
 
   logging:
@@ -207,6 +210,12 @@ refs:
   policy:
     url: https://uvpn.me/privacy-policy/
     title: uVPN Privacy Policy
+  ios-developer:
+    url: https://apps.apple.com/us/developer/media-edge-llc/id1475229876
+    title: Media Edge LLC's apps on the App Store
+  terms-2026-11:
+    url: https://web.archive.org/web/20261126040455/https://uvpn.me/terms-conditions/
+    title: uVPN Terms and Conditions naming Brocode Limited (archived November 2026)
   servers:
     url: https://uvpn.me/servers/
     title: uVPN servers
