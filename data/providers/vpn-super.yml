@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Super
 icon: vpn-super.png
-checked: 2026-11-30
+checked: 2026-12-11
 
 criteria:
   identity:
@@ -133,7 +133,7 @@ criteria:
     servers:
       value: 2503
       note: >-
-        Its server list adds up to 2,503 servers, with some locations only for Premium. The total moves a lot,
+        Its server list adds up to 2,367 servers, with some locations only for Premium. The total moves a lot,
         and was 3,308 in early November.
       sources: [servers, servers-2026-11]
     countries:
@@ -181,7 +181,7 @@ criteria:
       note: >-
         Ad SDKs from Appodeal, BidMachine, Chartboost, Facebook Ads, Fyber, AdMob, IAB Open Measurement,
         InMobi, ironSource and Unity Ads, plus CleverTap, Crashlytics, Firebase Analytics and OneSignal, found
-        by checking version 2.37.0 against Exodus Privacy's tracker list.
+        by checking version 2.37.0 against Exodus Privacy's tracker list. Google Play has 2.38.0.
       sources: [play, exodus-signatures]
     fdroid: false
 
