@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Free VPN .org
 icon: freevpn-org.png
-checked: 2026-12-01
+checked: 2026-12-11
 
 criteria:
   identity:
@@ -197,11 +197,11 @@ criteria:
   pricing:
     monthly:
       value: { amount: 21.99, currency: USD }
-      note: Desktop price. In-app it's $29.89 a month on the US App Store.
+      note: Desktop price. In-app, the US App Store lists monthly plans at $12.49 and $19.99.
       sources: [cli, app-store]
     best:
       value: { amount: 8.25, currency: USD }
-      note: $99 a year on desktop, or $104.89 a year in the iOS app.
+      note: $99 a year on desktop. The US App Store lists yearly plans at $84.99 and $104.99.
       sources: [cli, app-store]
     best_term: 12
     renewal_increase:
@@ -293,8 +293,8 @@ refs:
     url: https://actmobile.com/about.html
     title: ActMobile Networks, About Us (head office address)
   cli-deb:
-    url: https://freevpnapp.org/downloads/freevpn-0.3.6-linux-amd64.deb
-    title: Free VPN CLI 0.3.6 for Linux, direct download
+    url: https://freevpnapp.org/downloads/freevpn-0.3.8-linux-amd64.deb
+    title: Free VPN CLI 0.3.8 for Linux, direct download
   databreaches:
     url: https://web.archive.org/web/20230131105735/https://www.databreaches.net/shoot-the-messenger-monday-edition-actmobile-threatens-researcher-whose-only-sin-was-trying-to-let-them-know-they-are-leaking-data/
     title: 'DataBreaches.net, Shoot-the-Messenger, Monday edition: ActMobile threatens researcher (November 2021, archived)'
