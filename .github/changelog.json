@@ -1,6 +1,9 @@
 {
-  "commit": "59dbe7c0531715b5db3ea860fbc15d0698b47e3b",
+  "commit": "17eb419285966959be4c06208f2baf9aa5c5c81c",
   "entries": [
+    {"date":"2026-12-11","commit":"17eb419","pr":857,"id":"eventvpn","name":"EventVPN","checked":true},
+    {"date":"2026-12-11","commit":"bc1e197","pr":856,"id":"edge-vpn","name":"Edge VPN","checked":true,"changes":[{"key":"logging.traffic","grade":"good"},{"key":"logging.dns","grade":"good"},{"key":"logging.timestamps"},{"key":"logging.bandwidth","grade":"good"},{"key":"logging.source_ip","grade":"good"},{"key":"logging.policy","from":"edgevpn.app/privacypolicy","to":"edgevpn.app/privacy"},{"key":"account.email","grade":"good"},{"key":"clients.telemetry"},{"key":"ethics.misleading_claims","grade":"bad"}]},
+    {"date":"2026-12-11","commit":"12a7a80","pr":855,"id":"clearvpn","name":"ClearVPN","checked":true},
     {"date":"2026-12-11","commit":"041da09","pr":854,"id":"bvpn","name":"bVPN","checked":true},
     {"date":"2026-12-11","commit":"1fe4055","pr":853,"id":"best-vpn","name":"Best VPN","checked":true},
     {"date":"2026-12-11","commit":"0f3b3e6","pr":852,"id":"azirevpn","name":"AzireVPN","checked":true,"changes":[{"key":"infra.servers","from":"179","to":"180"},{"key":"infra.countries","from":"35","to":"36"}]},
