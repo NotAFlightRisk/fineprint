@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: TotalAV VPN
 icon: totalav-vpn.png
-checked: 2026-11-23
+checked: 2026-12-11
 
 criteria:
   identity:
@@ -193,11 +193,11 @@ criteria:
         services, and only offers an opt-out for Google Analytics on its websites.
       sources: [privacy-policy]
     trackers:
-      value: 4
+      value: 6
       evidence: tested
       note: >-
-        Adjust, AppsFlyer and Microsoft App Center's analytics and crash reporting, found by checking the
-        1.0.3 APK, the version Google Play lists, against Exodus Privacy's tracker list.
+        Adjust, AppsFlyer, Crashlytics, Firebase Analytics and Microsoft App Center's analytics and crash reporting,
+        found by checking the 1.0.4 APK, the version Google Play lists, against Exodus Privacy's tracker list.
       sources: [android-apk, exodus-signatures]
     fdroid: false
 
@@ -316,7 +316,7 @@ refs:
     title: Total VPN on Google Play, by Total Security Limited
   android-apk:
     url: https://apkpure.com/total-vpn/com.totalvpn.android
-    title: Total VPN for Android 1.0.3, whose APK bundles Pango's unified VPN SDK
+    title: Total VPN for Android 1.0.4, whose APK bundles Pango's unified VPN SDK
   system1-buy-2022:
     url: https://www.sec.gov/Archives/edgar/data/1805833/000119312522025942/d222372dex991.htm
     title: System1 completes its combination with Protected.net Group on 28 January 2022 (SEC filing)
