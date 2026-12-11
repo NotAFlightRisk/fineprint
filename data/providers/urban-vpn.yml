@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Urban VPN
 icon: urban-vpn.svg
-checked: 2026-11-30
+checked: 2026-12-11
 
 criteria:
   identity:
@@ -181,15 +181,15 @@ criteria:
       value: { amount: 12.99, currency: USD }
       sources: [pricing]
     best:
-      value: { amount: 4.95, currency: USD }
-      note: Billed $59.40 a year.
+      value: { amount: 2.56, currency: USD }
+      note: $71.79 for the first 28 months. A year is $59.40.
       sources: [pricing]
     best_term:
-      value: 12
+      value: 28
       sources: [pricing]
     renewal_increase:
       value: null
-      note: The yearly plan is shown as 68% off without saying what it renews at.
+      note: Neither plan says what it renews at.
       sources: [pricing]
     free_tier:
       value: true
@@ -198,7 +198,7 @@ criteria:
     refund_days:
       value: null
       note: >-
-        The pricing page offers a 30-day money-back guarantee on the yearly plan only, but the FAQ and Premium
+        The pricing page offers a 30-day money-back guarantee on the yearly and two-year plans, but the FAQ and Premium
         page say there isn't one and the terms call fees non-refundable.
       sources: [pricing, faq, premium, terms]
 
