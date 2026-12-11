@@ -1,17 +1,17 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Premium VPN
 icon: premium-vpn.png
-checked: 2026-11-30
+checked: 2026-12-11
 
 criteria:
   identity:
-    website: https://premium-vpn.store
+    website: https://p-vpn.com
     legal_entity:
       value: Premium Web DOO Beograd
       note: >-
-        Its terms and site footer name it, while Google Play's trader is Fedor Roshchupkin's sole proprietorship in
-        Moscow.
-      sources: [oferta, register, play]
+        Its old terms named it. The new ones at p-vpn.com name no company but keep Serbian law and Belgrade's courts,
+        and Google Play's trader is Fedor Roshchupkin's sole proprietorship in Moscow.
+      sources: [oferta-2026, oferta, register, play]
     owner:
       value: Fedor Roshchupkin and Mikhail Frolov
       note: Serbia's business register has them owning half each, with Roshchupkin as director.
@@ -62,7 +62,7 @@ criteria:
       value: null
     proven:
       value: []
-    policy: https://premium-vpn.store/policy/
+    policy: https://p-vpn.com/policy/
 
   transparency:
     audits:
@@ -86,7 +86,7 @@ criteria:
       sources: [home]
     payment:
       value: [card, app_store]
-      note: The site takes cards through CloudPayments, and the Android app sells plans through Google Play.
+      note: The site takes Visa and Mastercard, and the Android app sells plans through Google Play.
       sources: [tariffs, play]
 
   security:
@@ -112,9 +112,9 @@ criteria:
     servers:
       value: null
     countries:
-      value: 40
+      value: 48
       evidence: claimed
-      note: On Pro and Ultra. Mini gets 9, and Standard 18 (10 on its prepaid plans).
+      note: On Pro and Ultra. Mini gets 9 and Standard 18.
       sources: [tariffs]
 
   features:
@@ -140,7 +140,7 @@ criteria:
     platforms:
       value: [android, ios, windows, macos]
       note: Android TV works through a third-party app, v2RayTun.
-      sources: [play, app-store, windows, macos, android-tv]
+      sources: [play, app-store, download, android-tv]
     open_source:
       value: none
     telemetry:
@@ -153,9 +153,9 @@ criteria:
       value: 4
       evidence: tested
       note: >-
-        Crashlytics, Facebook Analytics, Firebase Analytics and Sentry, found by checking version 1.13.0 from
-        October 2026, from its own download store and signed by Google Play, against Exodus Privacy's tracker list.
-        Google Play has 1.15.0.
+        Crashlytics, Facebook Analytics, Firebase Analytics and Sentry, found by checking version 1.15.0 from
+        November 2026, from its own download store and signed by Google Play, against Exodus Privacy's tracker list.
+        Google Play has 1.16.0.
       sources: [apk, exodus-signatures]
     fdroid: false
 
@@ -205,25 +205,25 @@ criteria:
 
 refs:
   home:
-    url: https://premium-vpn.store/
+    url: https://p-vpn.com/
     title: Premium VPN homepage
   tariffs:
-    url: https://premium-vpn.store/tariffs/
+    url: https://p-vpn.com/tariffs/
     title: Premium VPN plans and prices
   oferta:
-    url: https://premium-vpn.store/oferta/
+    url: https://p-vpn.com/oferta/
     title: Premium VPN public offer (terms of use)
   policy:
-    url: https://premium-vpn.store/policy/
+    url: https://p-vpn.com/policy/
     title: Premium VPN privacy policy
-  windows:
-    url: https://premium-vpn.store/vpn-for-windows/
-    title: Premium VPN for Windows
-  macos:
-    url: https://premium-vpn.store/vpn-for-macos/
-    title: Premium VPN for macOS
+  download:
+    url: https://p-vpn.com/#download
+    title: Premium VPN downloads (Windows 1.15.0, macOS 1.8.0, Android and iOS)
+  oferta-2026:
+    url: https://web.archive.org/web/20261113083708/https://premium-vpn.store/oferta
+    title: Premium VPN public offer, naming Premium Web DOO Beograd (archived November 2026)
   android-tv:
-    url: https://premium-vpn.store/for-android-tv/
+    url: https://p-vpn.com/for-android-tv/
     title: Connect Premium VPN on Android TV
   register:
     url: https://www.companywall.rs/firma/premium-web/MMxIBpov0
@@ -241,8 +241,8 @@ refs:
     url: https://apps.apple.com/us/app/premium-vpn-fast-secure/id6541755279
     title: Premium VPN - Fast & Secure on the App Store, by Fedor Roshchupkin
   apk:
-    url: https://storage.googleapis.com/premiumvpn/release/android/PremiumVPNInstaller-1.13.0.apk
-    title: Premium VPN 1.13.0 for Android, from its own download store (a Flutter app on Xray-core 26.10.10)
+    url: https://storage.googleapis.com/premiumvpn/release/android/1.15.0/PremiumVPNInstaller.apk
+    title: Premium VPN 1.15.0 for Android, from its own download store (a Flutter app on Xray-core 26.10.10)
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
