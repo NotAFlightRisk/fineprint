@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Sota VPN
 icon: sota-vpn.png
-checked: 2026-12-02
+checked: 2026-12-11
 
 criteria:
   identity:
@@ -190,7 +190,7 @@ criteria:
     trackers:
       value: 1
       evidence: tested
-      note: Sentry, found by checking version 1.9.2 from its GitHub releases against Exodus Privacy's tracker list. Google Play still has 1.8.11.
+      note: Sentry, found by checking version 1.9.8 from its GitHub releases against Exodus Privacy's tracker list. Google Play has the same version.
       sources: [apk, play, exodus-signatures]
     fdroid:
       value: false
@@ -320,8 +320,8 @@ refs:
     url: https://apps.apple.com/us/app/sota-connect-secure-network/id6757979058
     title: 'Sota Connect: Secure Network on the App Store'
   apk:
-    url: https://github.com/sotavpn/sotavpn-app/releases/tag/v1.9.2
-    title: Sota Connect 1.9.2 Android build (sotavpn GitHub releases)
+    url: https://github.com/sotavpn/sotavpn-app/releases/tag/v1.9.8
+    title: Sota Connect 1.9.8 Android build (sotavpn GitHub releases)
   github:
     url: https://github.com/sotavpn/sotavpn-app
     title: sotavpn/sotavpn-app on GitHub
