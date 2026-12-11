@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Lagom VPN
 icon: lagom-vpn.png
-checked: 2026-11-21
+checked: 2026-12-11
 
 criteria:
   identity:
@@ -9,15 +9,17 @@ criteria:
       value: https://lagomvpn.com
       sources: [home]
     legal_entity:
-      value: Lagom Products LLC
+      value: Earth Wide Service Limited
       note: >-
-        Its site also shows the UK register entry for Lagom Limited, a 2009 Gloucestershire company with the same
-        name and different owners.
-      sources: [oferta, register, companies-house]
+        A Hong Kong company set up in March 2026 that runs and sells it, while Lagom Products LLC in Armenia still
+        publishes the apps.
+      sources: [terms, hk-register, play]
     owner:
       value: Denis Babayan
-      note: A Russian citizen who owns all of Lagom Products and runs it, per Armenia's register.
-      sources: [register-owners]
+      note: >-
+        A Russian citizen who owns all of Lagom Products and runs it, per Armenia's register. Who owns Earth Wide
+        Service isn't public.
+      sources: [register-owners, hk-register]
     founded:
       value: 2023
       evidence: claimed
@@ -25,7 +27,7 @@ criteria:
       sources: [channel-launch, register]
     team:
       value: partial
-      note: Its site names nobody, but Armenia's register names the company's owner and manager.
+      note: Its site names nobody, but Armenia's register names the owner and manager of the company behind the apps.
       sources: [home, register-owners]
     sister_brands:
       value: []
@@ -35,37 +37,35 @@ criteria:
 
   jurisdiction:
     hq:
-      value: AM
-      sources: [register]
+      value: HK
+      sources: [terms, hk-register]
     entities:
-      value: [AM]
-      sources: [register]
+      value: [HK, AM]
+      sources: [hk-register, register]
 
   logging:
     traffic:
       value: none
       evidence: claimed
-      note: Its terms also say it spots BitTorrent and other P2P traffic and locks you out for a while when it does.
-      sources: [policy, oferta]
+      note: Its terms ban torrenting and other P2P file sharing.
+      sources: [policy, terms]
     dns:
       value: none
       evidence: claimed
-      note: DNS isn't named, but the policy says it doesn't keep a history of the sites you visit.
-      sources: [policy]
+      sources: [policy, pricing]
     timestamps:
-      value: null
-      note: >-
-        The policy collects the date and length of "sessions" without saying whether that means VPN connections,
-        and keeps data for as long as it needs it.
-      sources: [policy]
+      value: none
+      evidence: claimed
+      sources: [policy, pricing]
     bandwidth:
       value: aggregate
       evidence: claimed
-      note: The policy doesn't say, but the free plan's monthly data limit means it keeps a running total per account.
-      sources: [policy, play, app-store]
+      note: A running total per account, deleted within 90 days of the plan period ending.
+      sources: [policy]
     source_ip:
-      value: null
-      note: The policy keeps your IP address "temporarily, to provide the connection", without saying for how long.
+      value: none
+      evidence: claimed
+      note: The policy says its VPN servers use your address to route the connection without writing it to logs.
       sources: [policy]
     proven:
       value: []
@@ -99,17 +99,15 @@ criteria:
   account:
     email:
       value: optional
-      note: >-
-        The free plan works through the apps or its Telegram bot without one, but the terms take an email for every
-        order through the site or bot.
-      sources: [oferta, channel-happ]
+      note: The free plan works in the apps without one, but direct purchases are tied to an email.
+      sources: [terms, channel-happ]
     personal_data:
       value: []
-      sources: [oferta]
+      sources: [policy]
     payment:
       value: [card, app_store]
-      note: Cards go through YooKassa, Russia's Mir included, and it takes Telegram Stars too.
-      sources: [home-2026, play, channel-stars]
+      note: Its pricing page lists cards, Apple Pay and Google Pay.
+      sources: [pricing, play]
 
   security:
     protocols:
@@ -121,7 +119,6 @@ criteria:
     kill_switch:
       value: app
       evidence: claimed
-      note: Only its Play listing mentions one.
       sources: [play]
     dns:
       value: null
@@ -158,10 +155,11 @@ criteria:
     port_forwarding:
       value: null
     split_tunnel:
-      value: true
-      evidence: claimed
-      note: It can also send Russian apps and sites around the VPN automatically.
-      sources: [play, channel-routing]
+      value: null
+      note: >-
+        Its Play listing says you can pick which apps use the VPN, while its own site calls that coming soon. It can
+        send Russian apps and sites around the VPN automatically.
+      sources: [play, pricing, channel-routing]
     blocking:
       value: null
 
@@ -179,12 +177,12 @@ criteria:
         only holds the APKs.
       sources: [apk, github]
     telemetry:
-      value: null
+      value: opt_in
+      evidence: claimed
       note: >-
-        The Android app carries Firebase Analytics, Crashlytics, Sentry, Yandex's AppMetrica, Adjust and Meta's SDK,
-        and the policy uses advertising IDs for analytics and retargeting, while the App Store label says no data is
-        collected and Play's says only that some may be shared.
-      sources: [apk, policy, play-data-safety, app-store]
+        Its October 2026 policy says the Android app's analytics wait for your consent and the iPhone app has none.
+        The Android app carries Firebase Analytics, Crashlytics, Sentry, Yandex's AppMetrica, Adjust and Meta's SDK.
+      sources: [policy, apk, play-data-safety, app-store]
     trackers:
       value: 6
       evidence: tested
@@ -197,32 +195,33 @@ criteria:
 
   pricing:
     monthly:
-      value: { amount: 299, currency: RUB }
-      sources: [oferta]
+      value: { amount: 4.99, currency: USD }
+      note: Prices change with your country.
+      sources: [pricing]
     best:
-      value: { amount: 239, currency: RUB }
-      note: 2,868 roubles a year.
-      sources: [oferta]
+      value: { amount: 2.33, currency: USD }
+      note: $27.99 a year.
+      sources: [pricing]
     best_term: 12
     renewal_increase:
       value: 0
-      sources: [oferta]
+      sources: [pricing]
     free_tier:
       value: true
       note: With a monthly data limit, 5 GB per its App Store listing, on one device.
       sources: [play, app-store, apk]
     refund_days:
-      value: 7
-      note: For monthly plans. Longer ones refund the months you haven't started.
-      sources: [oferta]
+      value: 30
+      note: Pro rata for the unused days, and only until half the paid period has gone, which is about 15 days into a monthly plan.
+      sources: [terms]
 
   ethics:
     misleading_claims:
       value: true
       note: >-
-        Its Play listing says it uses no trackers, while the app carries Meta's, Yandex's and Adjust's SDKs and the
-        policy describes ad tracking and retargeting.
-      sources: [play, apk, policy]
+        Its Play listing and site say it uses no trackers, while the Android app carries Meta's, Yandex's and Adjust's
+        SDKs and the site loads Google Analytics and Yandex Metrica without asking.
+      sources: [play, pricing, apk]
     affiliates:
       value: null
     review_sites:
@@ -233,22 +232,25 @@ criteria:
 refs:
   home:
     url: https://lagomvpn.com/
-    title: Lagom VPN website, which opens on its privacy policy (Russian)
+    title: Lagom VPN website
   policy:
     url: https://lagomvpn.com/policy
-    title: Lagom VPN privacy policy, effective 1 April 2026 (Russian)
-  oferta:
-    url: https://lagomvpn.com/oferta
-    title: Lagom public offer, with prices and refunds (Russian)
+    title: LagomVPN privacy policy, effective 29 October 2026
+  terms:
+    url: https://lagomvpn.com/terms
+    title: LagomVPN terms of service, effective 19 November 2026
+  pricing:
+    url: https://lagomvpn.com/pricing
+    title: LagomVPN PRO pricing, in the visitor's currency
+  hk-register:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Brn&query[0][key2]=equal&query[0][key3]=79877575
+    title: Hong Kong Companies Registry, Earth Wide Service Limited (BRN 79877575, incorporated 4 March 2026)
   register:
     url: https://e-register.moj.am/en/companies/54751771
     title: Armenian State Register, LAGOM PRODUCTS LLC (273.110.1387755, registered 14 May 2024)
   register-owners:
     url: https://e-register.moj.am/en/companies/54751771/declarations/5358aac8-9136-4186-876a-202a27fde169
     title: Armenian State Register, LAGOM PRODUCTS LLC beneficial owner declaration (February 2026)
-  companies-house:
-    url: https://find-and-update.company-information.service.gov.uk/company/06918261
-    title: LAGOM LIMITED (06918261) at Companies House
   play:
     url: https://play.google.com/store/apps/details?id=com.lagomproductsllc.lagomvpn
     title: 'Lagom: Fast VPN Proxy on Google Play'
@@ -266,9 +268,6 @@ refs:
   github:
     url: https://github.com/Lagom-VPN/lagomvpn-app
     title: Lagom-VPN/lagomvpn-app on GitHub, a README and APK releases
-  home-2026:
-    url: https://web.archive.org/web/20260314221843/https://lagomvpn.com/
-    title: Lagom VPN home page with Mir, Visa and Mastercard logos and a YooKassa checkout (Wayback, March 2026)
   habr-flaw:
     url: https://habr.com/ru/articles/1020080/
     title: Critical vulnerability in VLESS clients, runetfreedom on Habr, 7 April 2026 (Russian)
@@ -281,9 +280,6 @@ refs:
   channel-routing:
     url: https://t.me/LagomVPN/171
     title: Lagom on Telegram, on routing Russian apps around the VPN, April 2026 (Russian)
-  channel-stars:
-    url: https://t.me/LagomVPN/172
-    title: Lagom on Telegram, on paying with Telegram Stars, April 2026 (Russian)
   channel-happ:
     url: https://t.me/LagomVPN/194
     title: Lagom on Telegram, on connecting only through its Android app or Happ, September 2026 (Russian)
