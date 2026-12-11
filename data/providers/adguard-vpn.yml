@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: AdGuard VPN
 icon: adguard-vpn.svg
-checked: 2026-11-22
+checked: 2026-12-11
 
 criteria:
   identity:
@@ -157,7 +157,8 @@ criteria:
       sources: [reddit-answer]
     countries:
       value: 62
-      note: Across more than 80 locations.
+      evidence: claimed
+      note: The page's headline figure. Its location list names 59 countries, 5 of them still coming soon.
       sources: [server-locations, reddit-answer]
 
   features:
@@ -200,7 +201,7 @@ criteria:
     trackers:
       value: 1
       evidence: tested
-      note: Sentry crash reporting, found by checking version 2.17.2 against Exodus Privacy's tracker list.
+      note: Sentry crash reporting, found by checking version 2.18.1 against Exodus Privacy's tracker list.
       sources: [home, exodus-signatures]
     fdroid: false
 
