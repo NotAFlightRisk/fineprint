@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: PlatoVPN
 icon: plato-vpn.png
-checked: 2026-11-02
+checked: 2026-12-11
 
 criteria:
   identity:
@@ -82,11 +82,11 @@ criteria:
 
   security:
     protocols:
-      value: [openvpn, proprietary]
+      value: null
       note: >-
-        The Android app carries OpenVPN and a tunnel of its own. The store listings also name WireGuard,
-        IKEv2 and V2Ray, none of which are in the Android app.
-      sources: [apk, play, app-store]
+        The store listings name WireGuard, OpenVPN, IKEv2 and V2Ray, but the 1.4.7 Android app only carried OpenVPN
+        and a tunnel of its own, and no copy of the 2.x app can be downloaded to check again.
+      sources: [play, app-store]
     post_quantum: null
     kill_switch: null
     dns:
@@ -114,8 +114,8 @@ criteria:
     multihop: null
     obfuscation:
       value: null
-      note: The Play listing names V2Ray, but the Android app doesn't carry it.
-      sources: [play, apk]
+      note: The Play listing names V2Ray, but the 1.4.7 Android app didn't carry it.
+      sources: [play]
     port_forwarding: null
     split_tunnel: null
     blocking: null
@@ -207,6 +207,3 @@ refs:
   download-guide:
     url: https://www.platovpn.com/en/blog/how-to-download-platovpn
     title: How to Download or Update PlatoVPN on Your Devices
-  apk:
-    url: https://ws75.aptoide.com/api/7/app/getMeta?package_name=com.platovpn.vpn
-    title: PlatoVPN 1.4.7 for Android on Aptoide
