@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Mullvad VPN
 icon: mullvad.svg
-checked: 2026-12-02
+checked: 2026-12-11
 
 criteria:
   identity:
@@ -213,8 +213,8 @@ criteria:
       value: none
       sources: [server-list]
     servers:
-      value: 559
-      note: WireGuard servers on the list on 2026-12-02, 489 of them online. Leaves out 13 bridge servers.
+      value: 564
+      note: WireGuard servers on the list on 2026-12-11, 513 of them online. Leaves out 13 bridge servers.
       sources: [servers, relays-api]
     countries:
       value: 50
