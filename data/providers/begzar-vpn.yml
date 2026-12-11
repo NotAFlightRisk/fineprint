@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Begzar VPN
 icon: begzar-vpn.png
-checked: 2026-11-23
+checked: 2026-12-11
 
 criteria:
   identity:
@@ -107,8 +107,8 @@ criteria:
       value: null
     kill_switch:
       value: none
-      note: Neither the app's settings nor its site mention one.
-      sources: [release-8]
+      note: Neither the 8.0.0 app's settings nor its site mention one, though the source for 8.2.1, not released yet, adds one.
+      sources: [release-8, commit-821]
     dns:
       value: third_party
       note: The app's DNS setting offers Cloudflare, Google, Quad9 and OpenDNS, or one you type in.
@@ -153,9 +153,11 @@ criteria:
       note: iOS and macOS only through Apple's TestFlight beta. Android TV too.
       sources: [home, testflight, testflight-post]
     open_source:
-      value: none
-      note: Versions before 5.5.0 were MIT-licensed. Newer ones are closed.
-      sources: [github]
+      value: some
+      note: >-
+        The app's code has been back on GitHub since November 2026 under a noncommercial licence, but the engine that
+        connects to its servers is still closed.
+      sources: [github, open-post]
     telemetry:
       value: forced
       evidence: claimed
@@ -225,7 +227,13 @@ refs:
     title: UnboundTechCo apps on Google Play
   github:
     url: https://github.com/Begzar/BegzarApp
-    title: Begzar/BegzarApp on GitHub, closed source from 5.5.0
+    title: Begzar/BegzarApp on GitHub, source under the PolyForm Noncommercial licence without its engine
+  open-post:
+    url: https://t.me/BegzarVPN/1274
+    title: Begzar's app goes open source again, with its engine kept closed (November 2026, Persian)
+  commit-821:
+    url: https://github.com/Begzar/BegzarApp/commit/13b2dd57416e93a063626bb255ae7ae3b4e6ba08
+    title: Begzar 8.2.1 source, adding a kill switch (December 2026)
   release-8:
     url: https://github.com/Begzar/BegzarApp/releases/tag/v8.0.0
     title: Begzar 8.0.0 for Android and Windows, GitHub release
