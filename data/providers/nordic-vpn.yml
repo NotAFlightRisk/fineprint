@@ -1,0 +1,298 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Nordic VPN
+icon: nordic-vpn.svg
+checked: 2026-12-12
+
+criteria:
+  identity:
+    website:
+      value: https://nordic-devs.com
+      note: Russian by default, with English under /en/. It isn't connected to NordVPN, as its About page says.
+      sources: [home, about]
+    legal_entity:
+      value: NOVAPAY LLC
+      note: >-
+        A Bishkek company. The tax ID it gives, 9909710276, is the kind Russia's tax service issues to foreign
+        companies registered with it.
+      sources: [contacts, offer, ru-tin]
+    owner:
+      value: null
+      note: It doesn't say who owns NOVAPAY LLC, and told us it has no public source for that.
+      sources: [contacts, issue-reply]
+    founded:
+      value: 2026
+      note: It says it has run its own VPN servers since 2019, but its domain was registered in March 2026.
+      sources: [about, rdap]
+    team:
+      value: anonymous
+      note: Nobody is named on its site, in its terms or on its GitHub.
+      sources: [about, contacts, offer]
+    sister_brands:
+      value: null
+      note: It talks about "our services" and servers since 2019 without naming any other brand.
+      sources: [about]
+    acquisitions: []
+
+  jurisdiction:
+    hq:
+      value: KG
+      sources: [contacts, offer]
+    entities:
+      value: [KG]
+      note: NOVAPAY LLC is also on Russia's tax register as a foreign company, and its privacy policy follows Russian law.
+      sources: [contacts, ru-tin, privacy]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      note: The promise is on its security page, as the privacy policy and terms don't mention the VPN.
+      sources: [security, privacy, offer]
+    dns:
+      value: none
+      evidence: claimed
+      note: The Xray settings it publishes leave the DNS log off.
+      sources: [security, xray-log]
+    timestamps:
+      value: null
+      note: >-
+        It says the servers don't record them, but it keeps the times of your latest subscription refreshes, and
+        RemnaWave, the panel it uses, stores when each account was last online and on which server.
+      sources: [security, remnawave-schema]
+    bandwidth:
+      value: aggregate
+      evidence: claimed
+      note: A running total per account for the monthly data cap. RemnaWave also keeps a total per server per day.
+      sources: [security, subscription, remnawave-schema]
+    source_ip:
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        The servers don't log it, but the account keeps your IP address with your latest subscription refreshes,
+        the last 24 in RemnaWave, to spot shared subscriptions.
+      sources: [security, remnawave-schema, remnawave-history]
+    proven: []
+    policy: https://vpn.nordic-devs.com/privacy?lang=en
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty:
+      value: false
+      note: It takes reports by email or Telegram and promises not to pursue good-faith ones, but doesn't pay.
+      sources: [security, security-txt]
+    incidents: []
+
+  account:
+    email:
+      value: optional
+      note: You sign in with an emailed code or through Telegram.
+      sources: [help-account]
+    personal_data:
+      value: []
+      sources: [help-account]
+    payment:
+      value: [bank, other_crypto]
+      note: >-
+        You top up a balance in roubles. Bank is Russia's SBP, and crypto only works in its Telegram bot, without
+        saying which coins.
+      sources: [subscription, recurring]
+
+  security:
+    protocols:
+      value: [other]
+      note: VLESS with REALITY or XHTTP, on Xray.
+      sources: [security, about]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      grade: na
+      note: It has no apps of its own.
+      sources: [apps]
+    dns:
+      value: null
+      note: It doesn't say which resolvers its servers use.
+      sources: [security]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: null
+      note: It says it has built its own server network since 2019, but not who hosts it.
+      sources: [about, issue-reply]
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+      sources: [servers]
+    servers:
+      value: null
+      note: It lists countries, not servers.
+      sources: [servers]
+    countries:
+      value: 13
+      note: >-
+        Including Russia, Kazakhstan, Azerbaijan and Türkiye. Its changelog still says Italy and Switzerland were
+        added in September, and neither is on the list now.
+      sources: [servers, changelog]
+
+  features:
+    connections:
+      value: 1
+      note: On Start, the cheapest plan. The others allow 2 to 10, and every plan caps data at 100 GB to 2 TB a month.
+      sources: [subscription]
+    multihop:
+      value: null
+      note: Nothing on its site offers it, and it doesn't say how its allowlist profiles for restricted mobile networks are routed.
+      sources: [help-whitelists]
+    obfuscation:
+      value: [v2ray]
+      note: REALITY and XHTTP are from the Xray family, plus separate profiles for allowlist-only mobile networks.
+      sources: [about, help-whitelists]
+    port_forwarding: false
+    split_tunnel:
+      value: null
+      grade: na
+      note: It has no apps of its own.
+      sources: [apps]
+    blocking: []
+
+  clients:
+    platforms:
+      value: []
+      note: >-
+        There are no apps of its own. The subscription link goes into third-party apps such as Happ, INCY, UXWAY,
+        v2RayTun and Clash Mi, on phones, computers and TVs.
+      sources: [apps]
+    open_source:
+      value: null
+      grade: na
+      note: It has no apps of its own.
+      sources: [apps]
+    telemetry:
+      value: null
+      grade: na
+      note: It has no apps of its own.
+      sources: [apps]
+    trackers:
+      value: null
+      grade: na
+      note: It has no Android app of its own.
+      sources: [apps]
+    fdroid: false
+
+  pricing:
+    monthly:
+      value: { amount: 75, currency: RUB }
+      note: 30 days of Start, with one device and 100 GB. The English site shows it as $1.
+      sources: [subscription-ru, subscription]
+    best:
+      value: { amount: 67.67, currency: RUB }
+      note: 203 roubles for 90 days of Start.
+      sources: [subscription-ru]
+    best_term: 3
+    renewal_increase:
+      value: 0
+      sources: [subscription, recurring]
+    free_tier:
+      value: false
+      note: The trial is one day, with 10 GB on one device.
+      sources: [subscription]
+    refund_days:
+      value: 0
+      note: The terms only refund if the service didn't work through its own fault, and you ask within 24 hours of paying.
+      sources: [offer]
+
+  ethics:
+    misleading_claims: false
+    affiliates:
+      value: false
+      note: Its referral scheme pays in free days or balance credit, not money.
+      sources: [subscription]
+    review_sites:
+      value: true
+      note: It runs a ranking of 124 VPNs on its own site, leaving itself out of the scores but pitching its trial above the table.
+      sources: [rating]
+    activism: false
+
+  other:
+    concerns:
+      value:
+        - title: Its terms don't describe a VPN
+          summary: >-
+            The user agreement sells "information materials, training programmes, consultations" and never mentions a
+            VPN, so its no-logs promise isn't part of the contract.
+          severity: minor
+          source: offer
+
+refs:
+  home:
+    url: https://nordic-devs.com/en/
+    title: Nordic VPN homepage (English)
+  about:
+    url: https://nordic-devs.com/en/about/
+    title: About Nordic
+  contacts:
+    url: https://nordic-devs.com/en/contacts/
+    title: Contacts and company details
+  security:
+    url: https://nordic-devs.com/en/security/
+    title: Security
+  security-txt:
+    url: https://nordic-devs.com/.well-known/security.txt
+    title: Nordic VPN security.txt
+  privacy:
+    url: https://vpn.nordic-devs.com/privacy?lang=en
+    title: Privacy Policy (27 November 2026, the Russian text prevails)
+  offer:
+    url: https://vpn.nordic-devs.com/offer?lang=en
+    title: Public Offer (27 November 2026, the Russian text prevails)
+  recurring:
+    url: https://vpn.nordic-devs.com/recurrent-payments?lang=en
+    title: Recurring Payments (27 November 2026)
+  subscription:
+    url: https://nordic-devs.com/en/subscription/
+    title: Plans and trial period
+  subscription-ru:
+    url: https://nordic-devs.com/subscription/
+    title: Тарифы и пробный период (Russian prices)
+  servers:
+    url: https://nordic-devs.com/en/servers/
+    title: Servers
+  changelog:
+    url: https://nordic-devs.com/en/changelog/
+    title: What's new
+  apps:
+    url: https://nordic-devs.com/en/apps/
+    title: Apps
+  help-account:
+    url: https://nordic-devs.com/en/help/account/
+    title: How to sign in to the cabinet without Telegram
+  help-whitelists:
+    url: https://nordic-devs.com/en/help/white-lists/
+    title: How to connect when allowlists are on
+  rating:
+    url: https://nordic-devs.com/en/rating/
+    title: Nordic VPN's VPN ranking 2026
+  xray-log:
+    url: https://xtls.github.io/en/config/log.html
+    title: Xray documentation, log settings
+  remnawave-schema:
+    url: https://github.com/remnawave/backend/blob/6853666801d6d1925b6aec55824106100485777a/prisma/schema.prisma
+    title: RemnaWave panel database schema
+  remnawave-history:
+    url: https://github.com/remnawave/backend/blob/6853666801d6d1925b6aec55824106100485777a/src/modules/user-subscription-request-history/commands/count-and-delete-subscription-request-history/count-and-delete-subscription-request-history.handler.ts
+    title: RemnaWave keeps the last 24 subscription requests per user
+  ru-tin:
+    url: https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/russia-tin.pdf
+    title: OECD, Russian tax ID structure (foreign companies start 9909)
+  rdap:
+    url: https://rdap.verisign.com/com/v1/domain/nordic-devs.com
+    title: nordic-devs.com registration record (RDAP)
+  issue-reply:
+    url: https://github.com/NotAFlightRisk/fineprint/issues/890#issuecomment-7657425368
+    title: Nordic VPN's reply on fineprint issue 890 (12 December 2026)
