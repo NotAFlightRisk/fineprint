@@ -17,7 +17,7 @@ criteria:
       sources: [contacts, offer, ru-tin]
     owner:
       value: null
-      note: It doesn't say who owns NOVAPAY LLC, and told us it has no public source for that.
+      note: It doesn't say who owns NOVAPAY LLC, and told us it keeps that private.
       sources: [contacts, issue-reply]
     founded:
       value: 2026
@@ -54,11 +54,12 @@ criteria:
       note: The Xray settings it publishes leave the DNS log off.
       sources: [security, xray-log]
     timestamps:
-      value: null
+      value: 'yes'
+      evidence: claimed
       note: >-
-        It says the servers don't record them, but it keeps the times of your latest subscription refreshes, and
-        RemnaWave, the panel it uses, stores when each account was last online and on which server.
-      sources: [security, remnawave-schema]
+        The servers don't record them, but its RemnaWave panel keeps when you were last online and on which
+        server, plus the times of your last 24 subscription refreshes.
+      sources: [security, remnawave-schema, issue-reply]
     bandwidth:
       value: aggregate
       evidence: claimed
@@ -114,25 +115,30 @@ criteria:
       sources: [apps]
     dns:
       value: null
-      note: It doesn't say which resolvers its servers use.
-      sources: [security]
+      note: It won't say which resolvers its servers use.
+      sources: [security, issue-reply]
 
   infra:
     ram_only:
-      value: null
-      note: It doesn't say how its servers are run.
+      value: none
+      evidence: claimed
+      note: It relies on the connection log being off instead.
+      sources: [issue-reply]
     hosting:
-      value: null
-      note: It says it has built its own server network since 2019, but not who hosts it.
-      sources: [about, issue-reply]
+      value: rented
+      evidence: claimed
+      note: >-
+        Ordinary VPS from hosts outside Russia that it won't name, swapped often as they get blocked, plus a few
+        servers inside Russia.
+      sources: [issue-reply]
     virtual_locations:
       value: null
       note: It doesn't say whether any locations are virtual.
       sources: [servers]
     servers:
       value: null
-      note: It lists countries, not servers.
-      sources: [servers]
+      note: It lists countries, not servers, and says the number changes all the time as servers get blocked.
+      sources: [servers, issue-reply]
     countries:
       value: 13
       note: >-
@@ -147,8 +153,8 @@ criteria:
       sources: [subscription]
     multihop:
       value: null
-      note: Nothing on its site offers it, and it doesn't say how its allowlist profiles for restricted mobile networks are routed.
-      sources: [help-whitelists]
+      note: Nothing on its site offers it, and it won't say how its allowlist profiles for restricted mobile networks are routed.
+      sources: [help-whitelists, issue-reply]
     obfuscation:
       value: [v2ray]
       note: REALITY and XHTTP are from the Xray family, plus separate profiles for allowlist-only mobile networks.
@@ -294,5 +300,5 @@ refs:
     url: https://rdap.verisign.com/com/v1/domain/nordic-devs.com
     title: nordic-devs.com registration record (RDAP)
   issue-reply:
-    url: https://github.com/NotAFlightRisk/fineprint/issues/890#issuecomment-7657425368
-    title: Nordic VPN's reply on fineprint issue 890 (12 December 2026)
+    url: https://github.com/NotAFlightRisk/fineprint/issues/890#issuecomment-7658294301
+    title: Nordic VPN's answers on fineprint issue 890 (12 December 2026)
