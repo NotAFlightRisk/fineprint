@@ -1,0 +1,259 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Amnis
+icon: amnis.png
+checked: 2026-12-13
+
+criteria:
+  identity:
+    website:
+      value: https://amnis.speedtestrun.surf
+      note: A subdomain of SpeedtestRun, a Russian-language speed test site. It's in Russian, with an English switch.
+      sources: [home, speedtestrun]
+    legal_entity:
+      value: null
+      note: >-
+        Amnis names no seller anywhere. The GitHub account that says it owns Amnis also publishes Sverka's official
+        tools, and Sverka's operator is Kuzmin Valeriy Viktorovich, a Russian sole trader (ИП), but nothing names
+        him as Amnis's seller.
+      sources: [terms, owner-pr, sverka-mcp, sverka-about]
+    owner:
+      value: null
+      note: No company or parent is named behind it.
+      sources: [home]
+    founded:
+      value: 2026
+      note: SpeedtestRun's domain, which it lives on, was registered in August 2026, the month its Telegram channel opened.
+      sources: [rdap, channel-start]
+    team:
+      value: anonymous
+      note: Amnis names nobody who runs it.
+      sources: [home]
+    sister_brands: []
+    acquisitions: []
+
+  jurisdiction:
+    hq:
+      value: RU
+      note: Amnis doesn't say where it's based, but its rouble prices, Russian payment methods and fiscal receipts point to Russia.
+      sources: [terms, privacy]
+    entities:
+      value: null
+      note: It names no registered company.
+      sources: [terms]
+
+  logging:
+    traffic:
+      value: null
+      note: It makes no no-logs promise, and the policy doesn't say whether the VPN servers record what you do.
+      sources: [privacy, home]
+    dns:
+      value: null
+      note: The policy doesn't mention DNS requests.
+      sources: [privacy]
+    timestamps:
+      value: null
+      note: The policy keeps each profile's connection state and access period, without saying whether that includes when you connect.
+      sources: [privacy]
+    bandwidth:
+      value: aggregate
+      evidence: claimed
+      note: Traffic counters for each VPN profile.
+      sources: [privacy]
+    source_ip:
+      value: null
+      note: >-
+        The policy mentions IP addresses only in its web server logs, kept for about 52 days, and for ads in its
+        Android app. It says nothing about the VPN servers.
+      sources: [privacy]
+    proven: []
+    policy: https://amnis.speedtestrun.surf/privacy/
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+
+  account:
+    email:
+      value: optional
+      note: You can sign up through its Telegram bot, or on the website with an emailed code.
+      sources: [terms, home]
+    personal_data: []
+    payment:
+      value: [bank, other_crypto]
+      note: >-
+        Bank is Russia's SBP by QR code and crypto goes through Platega, without naming coins. Telegram Stars work
+        in the bot too.
+      sources: [terms, pricing]
+
+  security:
+    protocols:
+      value: [other]
+      note: VLESS with REALITY on Xray, plus Hysteria2 or TUIC, going by its owner's own listing. Its site names none.
+      sources: [owner-issue, clients]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      grade: na
+      note: Its site links no app of its own.
+      sources: [clients]
+    dns:
+      value: null
+      note: It doesn't say which resolvers its servers use.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: rented
+      evidence: claimed
+      note: The policy says a virtual server rented from Fornex runs its site, accounts and server components, without saying where the VPN servers are.
+      sources: [privacy]
+    virtual_locations:
+      value: null
+      note: It doesn't say where its servers are.
+      sources: [how]
+    servers:
+      value: null
+      note: It publishes no server list or count.
+      sources: [how]
+    countries:
+      value: null
+      note: Its site only says the servers are outside Russia.
+      sources: [how]
+
+  features:
+    connections:
+      value: 10
+      note: On Premium. The free plan is one config on one server.
+      sources: [pricing, free]
+    multihop: false
+    obfuscation:
+      value: [v2ray, quic]
+      note: REALITY is from the Xray family, and Hysteria2 runs over QUIC.
+      sources: [owner-issue]
+    port_forwarding: false
+    split_tunnel:
+      value: null
+      grade: na
+      note: Its site links no app of its own.
+      sources: [clients]
+    blocking: []
+
+  clients:
+    platforms:
+      value: []
+      note: >-
+        Its site only sends you to third-party apps, Happ, Incy, Nekoray and v2rayA. Its changelog and policy also
+        mention an Android app on Google Play that shows Yandex ads on the free plan, which the site doesn't link.
+      sources: [clients, changelog, privacy]
+    open_source:
+      value: null
+      grade: na
+      note: Its site links no app of its own.
+      sources: [clients]
+    telemetry:
+      value: null
+      grade: na
+      note: Its site links no app of its own.
+      sources: [clients]
+    trackers:
+      value: null
+      grade: na
+      note: Its site links no Android app of its own.
+      sources: [clients]
+    fdroid: false
+
+  pricing:
+    monthly:
+      value: { amount: 199, currency: RUB }
+      note: New users pay 99 roubles for their first month.
+      sources: [pricing]
+    best:
+      value: { amount: 124.17, currency: RUB }
+      note: 1,490 roubles for 12 months.
+      sources: [pricing]
+    best_term: 12
+    renewal_increase:
+      value: 0
+      note: Plans bought on the website don't renew by themselves, and only a new user's first month is discounted.
+      sources: [terms]
+    free_tier:
+      value: true
+      note: >-
+        FREE gives 7 days and 25 GB on one server, renewed with a button, but only while you're subscribed to its
+        Telegram channel.
+      sources: [terms, changelog, free]
+    refund_days:
+      value: null
+      note: You can ask until the paid period ends, and it decides taking into account the access you've already had.
+      sources: [terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its privacy policy lists the services that get your data, but not Yandex Metrica, which runs on every page
+        of its site with session replay on.
+      sources: [privacy, home, metrica-replay]
+    affiliates:
+      value: false
+      note: Its referral scheme pays in free days, not money.
+      sources: [terms]
+    review_sites: false
+    activism: false
+
+refs:
+  home:
+    url: https://amnis.speedtestrun.surf/
+    title: Amnis homepage, plans and clients (Russian, with an English switch)
+  how:
+    url: https://amnis.speedtestrun.surf/#how
+    title: How Amnis works (servers abroad)
+  clients:
+    url: https://amnis.speedtestrun.surf/#clients
+    title: Clients and platforms
+  pricing:
+    url: https://amnis.speedtestrun.surf/#pricing
+    title: Plans and prices
+  free:
+    url: https://amnis.speedtestrun.surf/#free
+    title: Free plan
+  privacy:
+    url: https://amnis.speedtestrun.surf/privacy/
+    title: Политика конфиденциальности / Privacy policy (10 December 2026)
+  terms:
+    url: https://amnis.speedtestrun.surf/terms/
+    title: Условия использования / Terms of service (10 December 2026)
+  changelog:
+    url: https://amnis.speedtestrun.surf/changelog/
+    title: Обновления / What's new in Amnis
+  speedtestrun:
+    url: https://speedtestrun.surf/
+    title: SpeedtestRun speed test
+  rdap:
+    url: https://rdap.nic.surf/domain/speedtestrun.surf
+    title: speedtestrun.surf registration record (RDAP)
+  channel-start:
+    url: https://t.me/s/amnis_privacy/1
+    title: Amnis's Telegram channel, created 13 August 2026
+  owner-pr:
+    url: https://github.com/lissy93/awesome-privacy/pull/940
+    title: Amnis's owner adding it to Awesome Privacy, from GitHub account cool3401 (9 December 2026)
+  owner-issue:
+    url: https://github.com/kozlovartem20201/awesome-vpn-list-russia/issues/33
+    title: Amnis's owner asking for a listing on awesome-vpn-list-russia (9 December 2026, Russian)
+  sverka-mcp:
+    url: https://github.com/cool3401/sverka-mcp
+    title: sverka-mcp, Sverka's official MCP server, on the same GitHub account
+  sverka-about:
+    url: https://sverka.store/about
+    title: О сервисе, Сверка (names its operator, sole trader Kuzmin Valeriy Viktorovich)
+  metrica-replay:
+    url: https://yandex.com/support/metrica/en/code/counter-initialize
+    title: Yandex Metrica tag settings, where webvisor turns on Session Replay
