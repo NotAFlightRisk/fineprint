@@ -27,6 +27,10 @@ criteria:
         whole paragraphs with Urban's, sends GDPR requests to the same BIScience portal, and Koi found the same collection code in it.
       sources: [oneclick-policy, prighter, koi-2025, oneclick-play]
     acquisitions: []
+    funding:
+      value: [subscriptions, data]
+      note: Premium users pay for it, and its data-broker parent sells insights drawn from users' browsing.
+      sources: [why-free, policy]
 
   jurisdiction:
     hq:
@@ -67,6 +71,10 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://www.urban-vpn.com/about-us/privacy/
+    shared:
+      value: sold
+      note: Browsing, shopping and AI chat data goes to its parent company, which sells de-identified insights from it.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -105,6 +113,10 @@ criteria:
       value: [card, app_store]
       note: Website orders go through Paddle; the mobile and Mac apps bill through Apple and Google.
       sources: [policy, terms]
+    deletion:
+      value: on_request
+      note: By contacting its data protection officer or its privacy portal.
+      sources: [policy, prighter]
 
   security:
     protocols:
@@ -139,6 +151,9 @@ criteria:
       value: 82
       note: The FAQ says 80 and the Premium pages 87 or 89.
       sources: [locations, cws, faq, pricing, premium]
+    server_countries:
+      value: [DZ, AR, AU, AT, BY, BE, BO, BR, BG, CA, CL, CN, CO, CR, HR, CY, CZ, DK, EC, EG, EE, FI, FR, DE, GR, GT, HN, HK, HU, IS, IN, ID, IE, IL, IT, JP, JO, KZ, KG, LV, LT, LU, MY, MT, MX, MN, MA, NL, NZ, NI, NO, PK, PA, PY, PE, PH, PL, PT, PR, QA, RO, RU, SA, RS, SG, SK, SI, ZA, KR, ES, SE, CH, TW, TH, TR, AE, UA, GB, US, UY, VE, VN]
+      sources: [locations]
 
   features:
     connections:
@@ -160,6 +175,16 @@ criteria:
       value: [ads, malware]
       note: The extension's optional protection features, which work by sending the URLs you visit to Urban's servers.
       sources: [cws]
+    data_cap:
+      value: unlimited
+      sources: [faq]
+    streaming:
+      value: [netflix, disney_plus, hulu]
+      sources: [netflix, disney-plus, hulu]
+    censorship:
+      value: [CN]
+      note: Its China page says it gets past the Great Firewall.
+      sources: [china]
 
   clients:
     platforms:
@@ -175,6 +200,15 @@ criteria:
         usage events to Urban and Google Analytics, tagged with your panelist ID, and crash reports to Bugsnag, with no setting to stop them.
       sources: [policy, chrome-extension, koi-2025]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-07
+          source: app-store
+    store_label:
+      value: not_linked
+      note: For the Premium-only iOS app, not the free extensions that collect your browsing.
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -201,6 +235,20 @@ criteria:
         The pricing page offers a 30-day money-back guarantee on the yearly and two-year plans, but the FAQ and Premium
         page say there isn't one and the terms call fees non-refundable.
       sources: [pricing, faq, premium, terms]
+    trial_days:
+      value: 3
+      note: Only with the yearly plan on Android and iOS.
+      sources: [premium, faq]
+    cancel:
+      value: self
+      sources: [terms]
+    free_data:
+      value: unlimited
+      note: On the extensions and Windows app. Free Android use is capped at 100MB a day.
+      sources: [why-free]
+    bundle:
+      value: []
+      sources: [premium]
 
   ethics:
     misleading_claims:
@@ -210,6 +258,12 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [tickets]
+      note: Only for Premium members, from the account menu.
+      sources: [faq]
 
 refs:
   policy:
@@ -284,3 +338,15 @@ refs:
   oneclick-play:
     url: https://play.google.com/store/apps/details?id=com.oneclickvpn.android&hl=en
     title: 1ClickVPN on Google Play
+  netflix:
+    url: https://www.urban-vpn.com/free-products/free-netflix-vpn/
+    title: Best US Free VPN for Netflix
+  disney-plus:
+    url: https://www.urban-vpn.com/free-products/free-disney-plus-vpn/
+    title: Best VPN for Disney Plus
+  hulu:
+    url: https://www.urban-vpn.com/free-products/free-hulu-vpn/
+    title: Free Hulu VPN
+  china:
+    url: https://www.urban-vpn.com/locations/china-vpn/
+    title: China VPN
