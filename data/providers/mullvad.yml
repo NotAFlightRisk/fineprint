@@ -68,6 +68,10 @@ criteria:
       note: Police searched the Gothenburg office in April 2023 at Germany's request and left with nothing. Server audits in 2022 and 2023 found no logging of user activity.
       sources: [raid-2023, raid-2023-update, audit-assured-relay-2022, audit-ros-2023]
     policy: https://mullvad.net/en/help/no-logging-data-policy
+    shared:
+      value: service_providers
+      note: Only its email and payment providers.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -165,6 +169,9 @@ criteria:
           handled: well
           source: raid-2023
       sources: [exit-ip-rollout, android-changelog, raid-2023-update]
+    disclosure:
+      value: true
+      sources: [security-txt, bug-report]
 
   account:
     email:
@@ -179,6 +186,14 @@ criteria:
         [card, paypal, bank, app_store, bitcoin, lightning, monero, other_crypto, cash, gift_card]
       note: Other crypto is Bitcoin Cash. Gift cards are activation codes sold through Amazon and other resellers.
       sources: [pricing, terms, lightning, restrictive, resellers]
+    retention:
+      value: set_period
+      note: Some payment records are kept for seven years under Swedish accounting law. Support emails are deleted after 70 days.
+      sources: [privacy-policy]
+    two_factor:
+      value: false
+      note: There's no password either. You log in with just the account number.
+      sources: [terms]
 
   security:
     protocols:
@@ -199,6 +214,10 @@ criteria:
         Mullvad told users of its separate public encrypted DNS service to move to Quad9 by 2 November 2026.
         That doesn't affect DNS inside the VPN.
       sources: [dns-help, quad9]
+    ipv6:
+      value: blocked
+      note: In-tunnel IPv6 in the settings sends it through the VPN instead.
+      sources: [using-app, security-doc]
 
   infra:
     ram_only:
@@ -219,6 +238,9 @@ criteria:
     countries:
       value: 50
       sources: [servers, relays-api]
+    server_countries:
+      value: [AL, AR, AU, AT, BE, BR, BG, CA, CL, CO, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HK, HU, ID, IE, IL, IT, JP, MY, MX, NL, NZ, NG, NO, PE, PH, PL, PT, RO, RS, SG, SK, SI, ZA, ES, SE, CH, TH, TR, GB, UA, US]
+      sources: [servers]
 
   features:
     connections:
@@ -243,6 +265,23 @@ criteria:
       value: [ads, trackers, malware]
       note: Also has adult content, gambling and social media lists.
       sources: [dns-blocklists]
+    dedicated_ip:
+      value: false
+      sources: [faq]
+    data_cap:
+      value: unlimited
+      sources: [faq]
+    censorship:
+      value: [CN, EG, IR, PK, RU, SA, TR, TM, AE, UZ]
+      note: Named in its guide to connecting where VPNs are blocked, which doesn't promise it'll work there.
+      sources: [restrictive]
+    auto_connect:
+      value: false
+      note: Auto-connect just connects when the app starts, and there's no setting for untrusted Wi-Fi.
+      sources: [using-app]
+    custom_dns:
+      value: true
+      sources: [using-app]
 
   clients:
     platforms:
@@ -266,6 +305,40 @@ criteria:
     fdroid:
       value: true
       sources: [fdroid]
+    manual_config:
+      value: [wireguard]
+      note: OpenVPN configs went with its OpenVPN servers in January 2026.
+      sources: [faq, openvpn-removal]
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-03
+          source: android-release
+        - platform: windows
+          date: 2026-11-25
+          source: desktop-release
+        - platform: macos
+          date: 2026-11-25
+          source: desktop-release
+        - platform: linux_gui
+          date: 2026-11-25
+          source: desktop-release
+        - platform: linux_cli
+          date: 2026-11-25
+          source: desktop-release
+        - platform: ios
+          date: 2026-10-29
+          source: ios-changelog
+    store_label:
+      value: not_collected
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      sources: [android-changelog]
+    verifiable:
+      value: [signed]
+      note: Desktop downloads come with GPG signatures.
+      sources: [verify]
 
   pricing:
     monthly:
@@ -289,6 +362,10 @@ criteria:
       value: 14
       note: No refunds on cash or crypto payments. Cut from 30 days in January 2025.
       sources: [terms, refund-change]
+    refund_terms:
+      value: [app_store_excluded]
+      note: App Store and reseller purchases are refunded by them, and cash or crypto not at all.
+      sources: [terms]
 
   ethics:
     misleading_claims:
@@ -305,6 +382,15 @@ criteria:
       value: true
       note: Campaigns against the EU's Chat Control proposal, is a paying Tor Project member and sponsors Quad9.
       sources: [chat-control, tor-shallot, quad9]
+
+  other:
+    onion:
+      value: o54hon2e2vj6c7m3aqqu6uyece65by3vgoxxhlqlsvkmacw6a7m7kiad.onion
+      sources: [about]
+    support:
+      value: [email]
+      note: Problem reports from the app go to the same inbox.
+      sources: [privacy-policy]
 
 refs:
   about:
@@ -499,3 +585,21 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  security-txt:
+    url: https://mullvad.net/.well-known/security.txt
+    title: security.txt
+  security-doc:
+    url: https://github.com/mullvad/mullvadvpn-app/blob/main/docs/security.md
+    title: Mullvad VPN app security
+  app-store:
+    url: https://apps.apple.com/us/app/mullvad-vpn/id1488466513
+    title: Mullvad VPN on the App Store
+  verify:
+    url: https://mullvad.net/en/help/verifying-signatures
+    title: Verifying signatures
+  desktop-release:
+    url: https://github.com/mullvad/mullvadvpn-app/releases/tag/2026.6
+    title: Mullvad VPN desktop 2026.6 release
+  android-release:
+    url: https://github.com/mullvad/mullvadvpn-app/releases/tag/android/2026.13
+    title: Mullvad VPN Android 2026.13 release
