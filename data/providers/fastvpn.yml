@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: FastVPN
 icon: fastvpn.svg
-checked: 2026-11-11
+checked: 2026-12-14
 
 criteria:
   identity:
@@ -160,8 +160,8 @@ criteria:
       sources: [blog-2024, app-store]
     obfuscation:
       value: [proprietary]
-      note: Scramble, an OpenVPN obfuscation option in the Windows app.
-      sources: [protocols-windows, china]
+      note: Scramble, an OpenVPN obfuscation option in the Windows app, and in the iOS app since December 2026.
+      sources: [protocols-windows, china, app-store]
     port_forwarding:
       value: false
       note: IPVanish, which runs on the same network, doesn't support it either.
