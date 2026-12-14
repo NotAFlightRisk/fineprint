@@ -33,6 +33,10 @@ criteria:
     acquisitions:
       value: []
       sources: [who-owns]
+    funding:
+      value: [subscriptions]
+      note: DuckDuckGo itself makes most of its money from private ads on its search engine.
+      sources: [plans, makes-money]
 
   jurisdiction:
     hq:
@@ -75,6 +79,9 @@ criteria:
       note: Securitum checked live servers, configs and source code against the no-logs policy from October 2025 to January 2026.
       sources: [audit-2026, audit-2026-summary]
     policy: https://duckduckgo.com/pro/privacy-terms/us
+    shared:
+      value: service_providers
+      sources: [privacy-terms]
 
   transparency:
     audits:
@@ -107,6 +114,9 @@ criteria:
       value: []
       note: The leaks the 2024 audit found on macOS were fixed, and published with the report.
       sources: [audit-2024-summary]
+    disclosure:
+      value: true
+      sources: [hackerone]
 
   account:
     email:
@@ -121,8 +131,12 @@ criteria:
       sources: [privacy-terms, pro]
     payment:
       value: [card, app_store]
-      note: Card through Stripe for US residents only. Everywhere else it's bought through Apple or Google.
+      note: Card through Stripe in the US, Canada, the EU and the UK. Everywhere else it's bought through Apple or Google.
       sources: [payments, regions]
+    retention:
+      value: on_close
+      note: Cancelling deletes what it holds, though backups take 30 days to clear.
+      sources: [privacy-terms]
 
   security:
     protocols:
@@ -140,6 +154,10 @@ criteria:
       value: first_party
       note: You can set a custom resolver instead.
       sources: [dns-blocklists, audit-2026]
+    ipv6:
+      value: null
+      note: It doesn't carry IPv6 traffic yet, and doesn't say whether the apps block it.
+      sources: [protocols]
 
   infra:
     ram_only:
@@ -162,6 +180,9 @@ criteria:
       sources: [servers]
     countries:
       value: 31
+      sources: [servers]
+    server_countries:
+      value: [AU, AT, BE, BR, BG, CA, CL, HR, CZ, DK, FR, DE, GR, HU, IE, IL, IT, JP, MX, NL, PL, PT, RO, SG, SK, ZA, ES, SE, CH, GB, US]
       sources: [servers]
 
   features:
@@ -186,6 +207,9 @@ criteria:
     blocking:
       value: [malware]
       note: Scam Blocker drops phishing, malware and scam domains from a Netcraft list, and can be turned off.
+      sources: [dns-blocklists]
+    custom_dns:
+      value: true
       sources: [dns-blocklists]
 
   clients:
@@ -215,6 +239,21 @@ criteria:
         The browser is on F-Droid, built without Google Play billing, so you'd have to subscribe
         elsewhere first.
       sources: [fdroid, fdroid-build]
+    manual_config:
+      value: []
+      sources: [protocols]
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-14
+          source: android-release
+        - platform: ios
+          date: 2026-12-07
+          source: app-store
+    store_label:
+      value: not_linked
+      note: For the DuckDuckGo browser the VPN comes in.
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -240,9 +279,19 @@ criteria:
     refund_days:
       value: 0
       note: >-
-        No refunds unless the law requires one. The UK and EU terms give a 14-day right of withdrawal,
-        through Apple or Google.
-      sources: [privacy-terms, privacy-terms-intl]
+        No refunds in the US. Website subscribers in Canada, the UK and the EU can withdraw within 14 days
+        of each new or yearly charge, and get the unused months back if they cancel a yearly plan later.
+      sources: [privacy-terms, refunds-intl]
+    trial_days:
+      value: 7
+      sources: [pro, free-trials]
+    cancel:
+      value: self
+      sources: [cancel]
+    bundle:
+      value: [identity_monitoring]
+      note: Personal Information Removal, US only, keeps checking data broker sites for you, and Identity Theft Restoration is included too.
+      sources: [plans]
 
   ethics:
     misleading_claims:
@@ -260,6 +309,11 @@ criteria:
       value: true
       note: DuckDuckGo gave $1 million to privacy and digital rights groups in 2026, including the EFF and Signal.
       sources: [donations]
+
+  other:
+    support:
+      value: [tickets]
+      sources: [subscription-support]
 
 refs:
   pro:
@@ -376,3 +430,21 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  makes-money:
+    url: https://duckduckgo.com/duckduckgo-help-pages/company/how-duckduckgo-makes-money
+    title: How does DuckDuckGo make money?
+  cancel:
+    url: https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/cancel-or-change-subscription
+    title: How do I cancel my subscription or change my payment method?
+  subscription-support:
+    url: https://duckduckgo.com/subscription-support
+    title: DuckDuckGo Subscription Support
+  android-release:
+    url: https://github.com/duckduckgo/Android/releases/tag/5.308.0
+    title: DuckDuckGo Android 5.308.0 release
+  app-store:
+    url: https://apps.apple.com/us/app/duckduckgo-optional-duck-ai/id663592361
+    title: DuckDuckGo on the App Store
+  refunds-intl:
+    url: https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/refunds-and-cancellations-canada-uk-and-eu
+    title: Refunds and Cancellations (Canada, UK, and EU)
