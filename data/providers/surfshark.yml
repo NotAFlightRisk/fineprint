@@ -196,6 +196,10 @@ criteria:
     dns:
       value: first_party
       sources: [dns-help]
+    ipv6:
+      value: null
+      note: Surfshark says it doesn't support IPv6 yet and can't cover an IPv6 address on your network, but not whether the apps block it.
+      sources: [ipv6-help]
 
   infra:
     ram_only:
@@ -607,3 +611,6 @@ refs:
   contact:
     url: https://support.surfshark.com/hc/en-us/articles/360003069114-How-to-contact-Surfshark-s-customer-support
     title: How to contact Surfshark's customer support
+  ipv6-help:
+    url: https://support.surfshark.com/hc/en-us/articles/360011550159-What-is-IPv6
+    title: What is IPv6?
