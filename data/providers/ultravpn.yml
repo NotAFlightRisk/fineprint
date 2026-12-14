@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: UltraVPN
 icon: ultravpn.svg
-checked: 2026-11-10
+checked: 2026-12-14
 
 criteria:
   identity:
@@ -220,8 +220,8 @@ criteria:
 
   pricing:
     monthly:
-      value: { amount: 7.99, currency: USD }
-      note: Only in the iOS app. The website sells yearly plans only.
+      value: { amount: 8.99, currency: USD }
+      note: The iOS app's price, after a first month at $7.99.
       sources: [ios-app, pricing]
     best:
       value: { amount: 2.99, currency: USD }
