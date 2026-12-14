@@ -1,0 +1,223 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: SandVPN
+icon: sandvpn.png
+checked: 2026-12-14
+
+criteria:
+  identity:
+    website: https://sandvpn.com
+    legal_entity:
+      value: Balthazar Robin, EI
+      note: A French sole trader (entrepreneur individuel) registered in Saint-Cloud in March 2022, the same name and address the Google Play listing gives.
+      sources: [policy, register, play]
+    owner:
+      value: null
+      grade: na
+      note: A sole trader, so there's no company above it.
+      sources: [register]
+    founded:
+      value: 2022
+      sources: [play]
+    team:
+      value: partial
+      note: Only its founder, Balthazar Robin, is named.
+      sources: [policy, play]
+    sister_brands: []
+
+  jurisdiction:
+    hq:
+      value: FR
+      sources: [register, play]
+    entities:
+      value: [FR]
+      sources: [register]
+
+  logging:
+    traffic:
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        The policy says the browser add-ons, once you accept a pop-up, collect the address and referrer of the pages
+        you visit and share them "in exchange for financial support" with partners such as Urban Cyber Security, Urban
+        VPN's company. It says the apps don't log what you do online.
+      sources: [policy]
+    dns:
+      value: null
+      note: The policy says it doesn't log DNS queries, while the add-ons' data sharing covers the address of every page you visit.
+      sources: [policy]
+    timestamps:
+      value: null
+      note: The policy and terms keep connection logs for at least a year, to hand to the authorities in a criminal investigation, without saying what's in them.
+      sources: [policy, terms]
+    bandwidth: null
+    source_ip:
+      value: null
+      note: The policy says it may collect your device's IP address and keeps connection logs for a year, but doesn't say whether the logs hold it.
+      sources: [policy, terms]
+    proven: []
+    policy: https://sandvpn.com/policy
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+
+  account:
+    email:
+      value: required
+      note: The free tier in the browser extensions needs no account. Premium needs an email address.
+      sources: [faq, pricing]
+    personal_data: []
+    payment:
+      value: [card, paypal, app_store, bitcoin, monero, other_crypto]
+      note: Eight cryptocurrencies, Monero and USDT among them, as one-off payments that don't renew.
+      sources: [pricing, play]
+
+  security:
+    protocols:
+      value: [wireguard, openvpn, other]
+      note: Other is Xray and Shadowsocks. The Windows and Linux apps offer WireGuard, Xray and Shadowsocks, and the Android app carries OpenVPN as well.
+      sources: [windows, linux, apk]
+    post_quantum: none
+    kill_switch:
+      value: system
+      evidence: claimed
+      sources: [kill-switch, windows, linux]
+    dns:
+      value: third_party
+      note: The Android app's Xray settings send lookups to Google (8.8.8.8) and Cloudflare (1.1.1.1).
+      sources: [apk]
+
+  infra:
+    ram_only: null
+    virtual_locations: null
+    countries:
+      value: 35
+      sources: [locations]
+
+  features:
+    connections:
+      value: unlimited
+      sources: [pricing, faq]
+    multihop: false
+    obfuscation:
+      value: [shadowsocks, v2ray]
+      note: Its stealth mode, which runs over Xray, is Premium only.
+      sources: [pricing, windows, linux]
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: In the Windows and Linux apps, and on Windows only over Xray or Shadowsocks.
+      sources: [windows, linux]
+    blocking:
+      value: [trackers]
+      note: Only the Chrome extension claims to block trackers. Its ad blocker, SandBlock, is a separate Firefox add-on.
+      sources: [chrome, apps]
+
+  clients:
+    platforms:
+      value: [windows, linux_gui, linux_cli, android, browser]
+      note: >-
+        iPhone, iPad and Mac get a config file for WireGuard, OpenVPN Connect or V2Box rather than an app. The Chrome,
+        Firefox and Edge extensions are proxies that only cover the browser.
+      sources: [apps, linux, pricing]
+    open_source: none
+    telemetry:
+      value: opt_out
+      note: Sentry crash reports and its own usage stats, both on until you turn them off in the app's settings.
+      sources: [policy]
+    trackers:
+      value: 3
+      evidence: tested
+      note: >-
+        AdMob, Unity Ads and Sentry, found by checking the 9.0 build from December 2026, signed by Google Play,
+        against Exodus Privacy's tracker list. Google Play is on 9.1 now.
+      sources: [apk, exodus-signatures]
+    fdroid: false
+
+  pricing:
+    monthly:
+      value: { amount: 7.99, currency: USD }
+      sources: [pricing]
+    best:
+      value: { amount: 2.49, currency: USD }
+      note: $29.99 billed yearly.
+      sources: [pricing]
+    best_term: 12
+    renewal_increase:
+      value: 0
+      sources: [pricing]
+    free_tier:
+      value: true
+      note: France, Germany, the UK and the US, with ads in the Android app.
+      sources: [free, play]
+    refund_days:
+      value: 30
+      note: Only on a first purchase of a plan longer than a month, paid by card or PayPal.
+      sources: [terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: It calls itself a "fast, secure & anonymous VPN" with "no activity logs", while its policy keeps connection logs for at least a year.
+      sources: [home, apps, policy]
+    affiliates:
+      value: true
+      sources: [affiliates]
+    review_sites: false
+    activism: false
+
+refs:
+  policy:
+    url: https://sandvpn.com/policy
+    title: SandVPN Privacy Policy (17 November 2026)
+  terms:
+    url: https://sandvpn.com/terms
+    title: SandVPN Terms & Conditions (30 July 2026)
+  register:
+    url: https://annuaire-entreprises.data.gouv.fr/entreprise/balthazar-robin-911698140
+    title: Balthazar Robin (SIREN 911 698 140), entrepreneur individuel, on France's business directory
+  play:
+    url: https://play.google.com/store/apps/details?id=com.sandvpn&hl=en
+    title: SandVPN on Google Play
+  apk:
+    url: https://apkpure.com/sandvpn-fast-private-vpn/com.sandvpn
+    title: SandVPN 9.0 for Android on APKPure, a React Native app with OpenVPN, WireGuard and Xray cores
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  home:
+    url: https://sandvpn.com/
+    title: SandVPN homepage
+  pricing:
+    url: https://sandvpn.com/pricing
+    title: SandVPN pricing
+  faq:
+    url: https://sandvpn.com/help/faq
+    title: SandVPN FAQ
+  apps:
+    url: https://sandvpn.com/apps/all
+    title: SandVPN apps
+  chrome:
+    url: https://sandvpn.com/apps/chrome
+    title: SandVPN for Chrome
+  windows:
+    url: https://sandvpn.com/apps/windows
+    title: SandVPN for Windows
+  linux:
+    url: https://sandvpn.com/apps/linux
+    title: SandVPN for Linux
+  kill-switch:
+    url: https://sandvpn.com/features/kill-switch
+    title: SandVPN kill switch
+  locations:
+    url: https://sandvpn.com/vpn-locations
+    title: SandVPN locations
+  free:
+    url: https://sandvpn.com/free-vpn
+    title: SandVPN free tier
+  affiliates:
+    url: https://sandvpn.com/affiliates
+    title: SandVPN affiliate programme
