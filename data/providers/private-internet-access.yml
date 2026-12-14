@@ -79,6 +79,10 @@ criteria:
         servers as of October 2025.
       sources: [fbi-2016, colby-2018, audit-deloitte-2025]
     policy: https://www.privateinternetaccess.com/privacy-policy
+    shared:
+      value: service_providers
+      note: Its support desk and payment firms, plus legally valid requests.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -159,6 +163,9 @@ criteria:
           handled: well
           source: forum-2013
       sources: [killswitch-2020, mirch-2019, versprite-2018, nightwatch-2017, russia-2016, forum-2013]
+    disclosure:
+      value: true
+      sources: [security-txt, vdp]
 
   account:
     email:
@@ -175,6 +182,13 @@ criteria:
         Paymentwall. The privacy policy still mentions crypto through BitPay, but the payments page
         doesn't list it.
       sources: [payments, gift-cards, privacy-policy]
+    deletion:
+      value: on_request
+      note: Through a support ticket or live chat.
+      sources: [delete-account]
+    two_factor:
+      value: true
+      sources: [two-factor]
 
   security:
     protocols:
@@ -193,6 +207,9 @@ criteria:
     dns:
       value: first_party
       sources: [settings-advanced]
+    ipv6:
+      value: blocked
+      sources: [ipv6-block]
 
   infra:
     ram_only:
@@ -242,6 +259,21 @@ criteria:
       value: [ads, trackers, malware]
       note: Through MACE, its DNS blocklist, which isn't in the iOS app.
       sources: [mace]
+    dedicated_ip:
+      value: true
+      note: A paid add-on.
+      sources: [dedicated-ip]
+    streaming:
+      value: []
+      note: Its streaming servers are meant for the country you're in, and its terms ban getting round geo-blocks.
+      sources: [streaming-help]
+    auto_connect:
+      value: true
+      note: Automation rules can connect it when you join a given type of network, or a specific one.
+      sources: [automation]
+    custom_dns:
+      value: true
+      sources: [linux-dns]
 
   clients:
     platforms:
@@ -272,6 +304,37 @@ criteria:
     fdroid:
       value: true
       sources: [fdroid]
+    manual_config:
+      value: [openvpn]
+      note: Manual WireGuard setups aren't supported.
+      sources: [openvpn-files, wireguard-help]
+    releases:
+      value:
+        - platform: windows
+          date: 2026-10-16
+          source: desktop-release
+        - platform: macos
+          date: 2026-10-16
+          source: desktop-release
+        - platform: linux_gui
+          date: 2026-10-16
+          source: desktop-release
+        - platform: android
+          date: 2026-11-30
+          source: android-changelog
+        - platform: ios
+          date: 2026-12-08
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv, fire_tv]
+      sources: [wireguard-help, apple-tv, fire-tv]
+    verifiable:
+      value: [signed]
+      note: SHA-256 checksums for the Android APKs.
+      sources: [android-changelog]
 
   pricing:
     monthly:
@@ -298,6 +361,13 @@ criteria:
         The pricing page limits it to new subscribers, while the terms also allow it on renewals. App
         store and gift card purchases are refunded by whoever sold them.
       sources: [tos, pricing]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      note: New subscribers only.
+      sources: [refund-eligibility, pricing]
+    cancel:
+      value: self
+      sources: [cancel-help]
 
   ethics:
     misleading_claims:
@@ -318,6 +388,11 @@ criteria:
         It lists groups it has backed, such as the EFF, Fight for the Future and the Free Software
         Foundation, without saying when or how much.
       sources: [supported, about]
+
+  other:
+    support:
+      value: [live_chat, tickets, email]
+      sources: [delete-account, refund-request]
 
 refs:
   about:
@@ -497,3 +572,54 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  security-txt:
+    url: https://www.privateinternetaccess.com/.well-known/security.txt
+    title: security.txt
+  delete-account:
+    url: https://helpdesk.privateinternetaccess.com/hc/en-us/articles/46775136551067-Delete-Your-PIA-Account-and-All-Associated-Data
+    title: Delete Your PIA Account and All Associated Data
+  two-factor:
+    url: https://helpdesk.privateinternetaccess.com/hc/en-us/articles/46611402738843-How-Do-I-Enable-and-Use-Two-Factor-Authentication
+    title: How Do I Enable and Use Two-Factor Authentication?
+  ipv6-block:
+    url: https://helpdesk.privateinternetaccess.com/hc/en-us/articles/46777101512987-Why-Do-You-Block-IPv6
+    title: Why Do You Block IPv6?
+  dedicated-ip:
+    url: https://helpdesk.privateinternetaccess.com/hc/en-us/articles/46565997342747-Do-You-Offer-Dedicated-IP-Addresses
+    title: Do You Offer Dedicated IP Addresses?
+  streaming-help:
+    url: https://helpdesk.privateinternetaccess.com/hc/en-us/articles/46815584148635-Streaming-with-Private-Internet-Access
+    title: Streaming with Private Internet Access
+  automation:
+    url: https://helpdesk.privateinternetaccess.com/hc/en-us/articles/46613604486683-Understanding-the-Desktop-Network-Automation-Feature
+    title: Understanding the Desktop Network Automation Feature
+  linux-dns:
+    url: https://helpdesk.privateinternetaccess.com/hc/en-us/articles/46610718142747-Linux-Changing-DNS-Servers-In-App
+    title: Linux - Changing DNS Servers In-App
+  openvpn-files:
+    url: https://helpdesk.privateinternetaccess.com/hc/en-us/articles/46701665830811-Where-Can-I-Find-Your-OpenVPN-ovpn-Files
+    title: Where Can I Find Your OpenVPN (.ovpn) Files?
+  wireguard-help:
+    url: https://helpdesk.privateinternetaccess.com/hc/en-us/articles/46701399271195-Using-the-WireGuard-Protocol-with-PIA
+    title: Using the WireGuard Protocol with PIA
+  desktop-release:
+    url: https://github.com/pia-foss/desktop/releases/tag/3.8.0
+    title: PIA desktop 3.8.0 release
+  android-changelog:
+    url: https://helpdesk.privateinternetaccess.com/hc/en-us/articles/58143254194587-Changelog-for-PIA-VPN-Android-App
+    title: Changelog for PIA VPN Android App
+  app-store:
+    url: https://apps.apple.com/us/app/vpn-by-private-internet-access/id955626407
+    title: VPN by Private Internet Access on the App Store
+  fire-tv:
+    url: https://helpdesk.privateinternetaccess.com/hc/en-us/articles/46609309142683-How-to-Install-the-PIA-VPN-App-on-Amazon-Fire-Stick-and-Fire-TV
+    title: How to Install the PIA VPN App on Amazon Fire Stick and Fire TV
+  refund-eligibility:
+    url: https://helpdesk.privateinternetaccess.com/hc/en-us/articles/46777153728539-Am-I-Eligible-for-a-Refund
+    title: Am I Eligible for a Refund?
+  refund-request:
+    url: https://helpdesk.privateinternetaccess.com/hc/en-us/articles/46566041639067-How-Do-I-Request-a-Refund
+    title: How Do I Request a Refund?
+  cancel-help:
+    url: https://helpdesk.privateinternetaccess.com/hc/en-us/articles/46565550505627-How-Do-I-Cancel-My-Subscription
+    title: How Do I Cancel My Subscription?
