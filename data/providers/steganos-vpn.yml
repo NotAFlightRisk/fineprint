@@ -41,6 +41,9 @@ criteria:
         Before then it had several shareholders, including Hansmann Beteiligungsgesellschaft mbH. Nero AG took
         every share under a notarised transfer dated 1 December 2021.
       sources: [register]
+    funding:
+      value: [subscriptions]
+      sources: [product]
 
   jurisdiction:
     hq:
@@ -87,6 +90,10 @@ criteria:
         to keep connection data from its older Internet Anonym service confidential, but publishes no details.
       sources: [about]
     policy: https://www.steganos.com/sos_privacy_en.txt
+    shared:
+      value: partners
+      note: Google Analytics runs on its site, and the VPN policy has you agree to pseudonymised data being used for personalised ads and offers.
+      sources: [policy, privacy-general]
 
   transparency:
     audits:
@@ -107,6 +114,9 @@ criteria:
         CVE-2014-5928, a 2014 flaw where the Android app didn't check server certificates, has no fix or
         statement from Steganos on record, so it isn't counted.
       sources: [cve-2014-5928]
+    disclosure:
+      value: true
+      sources: [security]
 
   account:
     email:
@@ -123,6 +133,9 @@ criteria:
       value: [card, paypal, bank, app_store]
       note: Card, PayPal and direct debit in the web store. The Android app also sells subscriptions through Google Play.
       sources: [checkout, play]
+    deletion:
+      value: on_request
+      sources: [privacy-general]
 
   security:
     protocols:
@@ -159,12 +172,15 @@ criteria:
       note: The location list doesn't say whether any server sits outside the country it's named for.
       sources: [product]
     servers:
-      value: null
-      note: The product page gives 249 "server locations" in 45 countries, but no server count.
-      sources: [product]
+      value: 239
+      note: Its locations page counts active servers. The product page gives 249 "server locations".
+      sources: [vpn-locations, product]
     countries:
       value: 45
       sources: [product]
+    server_countries:
+      value: [AR, AU, AT, BE, BR, BG, CA, CL, CO, CZ, DK, FI, FR, DE, GB, GR, HU, IN, ID, IE, IL, IT, JP, MX, MA, NL, NG, NO, PE, PL, PT, RO, RU, SG, ZA, KR, ES, SE, CH, TW, TH, TR, UA, AE, US]
+      sources: [vpn-locations]
 
   features:
     connections:
@@ -189,6 +205,9 @@ criteria:
       value: [ads, trackers]
       note: Windows only, along with deleting cookies and masking the browser's user agent.
       sources: [product, features]
+    data_cap:
+      value: unlimited
+      sources: [product, vpn-locations]
 
   clients:
     platforms:
@@ -202,6 +221,23 @@ criteria:
       note: The policy says anonymised data on how the software is used is collected, without saying whether you can turn it off.
       sources: [policy]
     fdroid: false
+    releases:
+      value:
+        - platform: windows
+          date: 2026-05-12
+          source: downloads
+        - platform: macos
+          date: 2026-11-26
+          source: downloads
+        - platform: android
+          date: 2026-11-24
+          source: downloads
+        - platform: ios
+          date: 2026-11-26
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -227,6 +263,14 @@ criteria:
     refund_days:
       value: 30
       sources: [product]
+    trial_days:
+      value: 7
+      note: On macOS, iOS and Android it's an app store trial that turns into a yearly subscription unless you cancel.
+      sources: [vpn-locations]
+    cancel:
+      value: self
+      note: Through the link in the purchase email or Cleverbridge, the store that bills it.
+      sources: [ten-devices, store-help]
 
   ethics:
     misleading_claims:
@@ -244,6 +288,11 @@ criteria:
       value: false
       note: It put out press releases against data retention and the German state trojan in 2015 and 2016, but nothing since.
       sources: [press]
+
+  other:
+    support:
+      value: [tickets]
+      sources: [help-centre]
 
 refs:
   product:
@@ -311,3 +360,24 @@ refs:
   sales-2026:
     url: https://web.archive.org/web/20260608203333/https://www.steganos.com/en/sales
     title: Steganos sales page, June 2026 (archived)
+  vpn-locations:
+    url: https://www.steganos.com/en/vpn
+    title: Steganos VPN server locations, with its FAQ
+  privacy-general:
+    url: https://www.steganos.com/en/privacy-policy
+    title: Privacy Policy of Steganos Software GmbH
+  downloads:
+    url: https://www.steganos.com/en/downloads
+    title: Steganos software downloads, with versions and update dates
+  app-store:
+    url: https://apps.apple.com/us/app/vpn-online-shield-by-steganos/id1316015478
+    title: VPN Online Shield by Steganos on the App Store
+  ten-devices:
+    url: https://steganos.zendesk.com/hc/en-us/articles/7290969672860-You-need-licenses-for-more-than-5-devices
+    title: 'Steganos help: You need licenses for more than 5 devices?'
+  store-help:
+    url: https://steganos.zendesk.com/hc/en-us/articles/360023564434-Did-you-buy-via-the-Steganos-website
+    title: 'Steganos help: Did you buy via the Steganos website?'
+  help-centre:
+    url: https://steganos.zendesk.com/hc/en-us
+    title: Steganos help centre, with its Submit a request form
