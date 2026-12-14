@@ -30,6 +30,9 @@ criteria:
       value: []
       note: It ran as incloak.com until 2017, under the same company.
       sources: [trust]
+    funding:
+      value: [subscriptions]
+      sources: [paid]
 
   jurisdiction:
     hq:
@@ -66,6 +69,10 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://hide.mn/en/docs/privacy/
+    shared:
+      value: partners
+      note: The apps send install and ad campaign data to AppsFlyer, and the site runs Google Analytics and Yandex Metrica.
+      sources: [policy, app-store]
 
   transparency:
     audits: []
@@ -83,6 +90,10 @@ criteria:
           source: rkn-lawsuit
       note: In November 2023 Russia's Ministry of Justice also listed hidemy.network Ltd as a foreign agent.
       sources: [rkn-lawsuit, rkn-ruling, foreign-agent]
+    disclosure:
+      value: false
+      note: No disclosure policy or security.txt, and its contact form has no category for security bugs.
+      sources: [support]
 
   account:
     email:
@@ -96,6 +107,13 @@ criteria:
       value: [card, paypal, app_store, bitcoin, monero, other_crypto]
       note: Other crypto includes Litecoin, Ethereum, USDT, Tron, TON and Solana.
       sources: [pricing]
+    retention:
+      value: no_limit
+      note: Your details stay until you ask for them to be erased once your subscription ends.
+      sources: [policy]
+    deletion:
+      value: on_request
+      sources: [support]
 
   security:
     protocols:
@@ -126,12 +144,15 @@ criteria:
       value: null
       sources: [home]
     servers:
-      value: 246
-      sources: [what-is-vpn]
+      value: 250
+      sources: [what-is-vpn, server-map]
     countries:
       value: 42
-      note: 73 cities. Some countries are only added on request.
+      note: 72 cities. Some countries are only added on request.
       sources: [what-is-vpn]
+    server_countries:
+      value: [AE, AM, AR, AT, AU, BE, CA, CH, CL, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GE, GR, HK, HR, HU, IL, IN, IT, JP, KZ, LT, LV, MD, NL, NO, PL, RS, RU, SE, SG, SI, TR, UA, US]
+      sources: [server-map]
 
   features:
     connections:
@@ -155,6 +176,17 @@ criteria:
       note: Android only.
       sources: [split-tunnel]
     blocking: []
+    torrenting:
+      value: all
+      note: It asks you not to keep seeding once a download's finished.
+      sources: [torrents]
+    dedicated_ip:
+      value: true
+      note: Added to a plan of six months or more, or on request.
+      sources: [dedicated-ip]
+    data_cap:
+      value: unlimited
+      sources: [restrictions]
 
   clients:
     platforms:
@@ -179,6 +211,21 @@ criteria:
         tracker list.
       sources: [android, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [third-party-apps, wireguard]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-04
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      note: Through the Android app, which it says works on TVs.
+      sources: [android]
 
   pricing:
     monthly:
@@ -203,6 +250,16 @@ criteria:
       value: 30
       note: With no reason given, only if you've used under 5 GB. Payment fees of up to 15% may be deducted.
       sources: [refunds]
+    refund_terms:
+      value: [usage_limit, once_only, app_store_excluded]
+      note: Dedicated IPs aren't covered either.
+      sources: [refunds]
+    trial_days:
+      value: 1
+      sources: [will-i-like-it, refunds]
+    cancel:
+      value: support
+      sources: [terms]
 
   ethics:
     misleading_claims:
@@ -215,6 +272,11 @@ criteria:
       sources: [partners]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email, tickets]
+      sources: [support, refunds]
 
 refs:
   bz-gazette:
@@ -310,3 +372,24 @@ refs:
   foreign-agent:
     url: https://theins.ru/news/266880
     title: Минюст РФ включил в список «иноагентов» VPN-сервис HideMy.name (The Insider, 2023)
+  server-map:
+    url: https://hide.mn/en/vpn/map/
+    title: VPN server map
+  support:
+    url: https://hide.mn/en/feedback/
+    title: Help and contacts
+  torrents:
+    url: https://hide.mn/en/faq/vpn/usage-specifics/can-i-use-torrents/
+    title: Are torrents allowed?
+  dedicated-ip:
+    url: https://hide.mn/en/faq/vpn/usage-specifics/can-i-get-a-dedicated-personal-ip-address/
+    title: Can I get a dedicated personal IP address?
+  restrictions:
+    url: https://hide.mn/en/faq/vpn/general-questions/are-there-any-restrictions/
+    title: Are there any restrictions?
+  will-i-like-it:
+    url: https://hide.mn/en/faq/vpn/general-questions/will-i-like-it-for-sure/
+    title: Will I like it for sure?
+  third-party-apps:
+    url: https://hide.mn/en/faq/vpn/vpn-installation-and-configuration/third-party-applications/
+    title: Third-party applications
