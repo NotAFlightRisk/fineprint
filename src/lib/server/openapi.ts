@@ -261,6 +261,11 @@ export function openapi({ categories, providers }: Dataset) {
             },
             required: { type: 'boolean', description: 'Every provider has to give it' },
             derived: { type: 'boolean', description: 'Worked out from other values' },
+            extra: {
+              type: 'boolean',
+              description:
+                "A detail only some providers publish, so a provider without it isn't missing anything"
+            },
             serious: { type: 'boolean', description: 'A bad grade here turns the total red' },
             default: fallback
           }

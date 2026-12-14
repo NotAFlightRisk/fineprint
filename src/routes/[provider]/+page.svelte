@@ -7,7 +7,7 @@
   import Records from '#lib/components/Records.svelte';
   import Seo from '#lib/components/Seo.svelte';
   import { labelsOf } from '#lib/data/changes.ts';
-  import type { Item } from '#lib/data/types.ts';
+  import type { Category, Criterion, Item } from '#lib/data/types.ts';
   import { formatDate, formatValue, newestFirst, showEntry } from '#lib/format.ts';
   import { evidenceMeanings } from '#lib/marks.ts';
   import { absolute, editUrl, historyUrl, site } from '#lib/site.ts';
@@ -23,6 +23,11 @@
   const flags = $derived(redFlagsOf(provider, criteria));
   const { website, hq, where, checks } = $derived(summary);
 
+  // extras only show once someone's filled them in, tucked under the rest
+  const core = (category: Category) => category.criteria.filter((criterion) => !criterion.extra);
+  const extras = (category: Category) =>
+    category.criteria.filter((criterion) => criterion.extra && provider.criteria[criterion.id]);
+
   // a criterion's own sources, then its records' in the order they're shown
   const sourcesOf = (id: string) => {
     const entry = provider.criteria[id];
@@ -36,7 +41,7 @@
   const cited = $derived.by(() => {
     const order = new Map<string, number>();
     for (const category of categories)
-      for (const { id } of category.criteria)
+      for (const { id } of [...core(category), ...extras(category)])
         for (const ref of sourcesOf(id)) if (!order.has(ref)) order.set(ref, order.size + 1);
     for (const ref of Object.keys(provider.refs))
       if (!order.has(ref)) order.set(ref, order.size + 1);
@@ -61,6 +66,50 @@
     address: { '@type': 'PostalAddress', addressCountry: hq }
   });
 </script>
+
+{#snippet row(criterion: Criterion)}
+  {@const entry = provider.criteria[criterion.id]}
+  <div class="row" id={criterion.id}>
+    <dt>
+      <button type="button" class="noted" {@attach tip(criterion.description)}>
+        {criterion.label}
+      </button>
+    </dt>
+    <dd>
+      <p class="value" class:graded={entry?.grade !== 'info'}>
+        {#if entry?.grade !== 'info'}<GradeMark grade={entry?.grade} />{/if}
+        <span class="text">
+          {#if criterion.type === 'country' && typeof entry?.value === 'string'}
+            <Flag code={entry.value} />
+          {/if}
+          {#if criterion.type === 'url' && typeof entry?.value === 'string'}
+            <a class="url" href={entry.value} target="_blank" rel="noopener external">
+              {showEntry(criterion, entry)}
+            </a>
+          {:else}
+            <span class:unknown={!entry || entry.value === null}>
+              {showEntry(criterion, entry)}
+            </span>
+          {/if}
+          {#if entry?.evidence}<button
+              type="button"
+              class="tag noted"
+              {@attach tip(evidenceMeanings[entry.evidence])}
+            >
+              {entry.evidence}
+            </button>{/if}
+          {#each entry?.sources ?? [] as ref (ref)}
+            <Cite {ref} number={cited.get(ref)} title={provider.refs[ref].title} />
+          {/each}
+        </span>
+      </p>
+      {#if entry?.note}<p class="note">{entry.note}</p>{/if}
+      {#if criterion.type === 'records' && Array.isArray(entry?.value) && entry.value.length}
+        <Records {criterion} items={entry.value as Item[]} refs={provider.refs} {cited} />
+      {/if}
+    </dd>
+  </div>
+{/snippet}
 
 <Seo
   title="{product} review: logs, audits and red flags"
@@ -100,7 +149,7 @@
       <a href="#{category.id}">
         <span>{category.label}</span>
         <span class="marks" aria-hidden="true">
-          {#each category.criteria as { id } (id)}
+          {#each core(category) as { id } (id)}
             <i data-grade={provider.criteria[id]?.grade ?? 'unknown'}></i>
           {/each}
         </span>
@@ -146,56 +195,32 @@
   </section>
 
   {#each categories as category (category.id)}
+    {@const more = extras(category)}
     <section class="section" id={category.id} aria-labelledby="{category.id}-title">
       <div class="lead">
         <h2 id="{category.id}-title">{category.label}</h2>
         <p>{category.description}</p>
       </div>
-      <dl>
-        {#each category.criteria as criterion (criterion.id)}
-          {@const entry = provider.criteria[criterion.id]}
-          <div class="row" id={criterion.id}>
-            <dt>
-              <button type="button" class="noted" {@attach tip(criterion.description)}>
-                {criterion.label}
-              </button>
-            </dt>
-            <dd>
-              <p class="value" class:graded={entry?.grade !== 'info'}>
-                {#if entry?.grade !== 'info'}<GradeMark grade={entry?.grade} />{/if}
-                <span class="text">
-                  {#if criterion.type === 'country' && typeof entry?.value === 'string'}
-                    <Flag code={entry.value} />
-                  {/if}
-                  {#if criterion.type === 'url' && typeof entry?.value === 'string'}
-                    <a class="url" href={entry.value} target="_blank" rel="noopener external">
-                      {showEntry(criterion, entry)}
-                    </a>
-                  {:else}
-                    <span class:unknown={!entry || entry.value === null}>
-                      {showEntry(criterion, entry)}
-                    </span>
-                  {/if}
-                  {#if entry?.evidence}<button
-                      type="button"
-                      class="tag noted"
-                      {@attach tip(evidenceMeanings[entry.evidence])}
-                    >
-                      {entry.evidence}
-                    </button>{/if}
-                  {#each entry?.sources ?? [] as ref (ref)}
-                    <Cite {ref} number={cited.get(ref)} title={provider.refs[ref].title} />
-                  {/each}
-                </span>
-              </p>
-              {#if entry?.note}<p class="note">{entry.note}</p>{/if}
-              {#if criterion.type === 'records' && Array.isArray(entry?.value) && entry.value.length}
-                <Records {criterion} items={entry.value as Item[]} refs={provider.refs} {cited} />
-              {/if}
-            </dd>
-          </div>
-        {/each}
-      </dl>
+      <div>
+        <dl>
+          {#each core(category) as criterion (criterion.id)}
+            {@render row(criterion)}
+          {/each}
+        </dl>
+        {#if more.length}
+          <details class="more">
+            <summary>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+              More details
+            </summary>
+            <dl>
+              {#each more as criterion (criterion.id)}
+                {@render row(criterion)}
+              {/each}
+            </dl>
+          </details>
+        {/if}
+      </div>
     </section>
   {/each}
 
@@ -420,6 +445,41 @@
 
   dl {
     margin: 0;
+  }
+
+  .more {
+    & summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding-block: var(--space-3);
+      border-bottom: var(--rule-thin) solid var(--rule-faint);
+      font-weight: 600;
+      color: var(--text-muted);
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:hover {
+        color: var(--text);
+      }
+    }
+
+    & svg {
+      width: 0.875rem;
+      height: 0.875rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      transition: rotate var(--quick) var(--ease);
+    }
+
+    &[open] svg {
+      rotate: 90deg;
+    }
   }
 
   .row {

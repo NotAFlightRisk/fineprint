@@ -60,6 +60,7 @@ export interface Criterion {
   rules?: Rules;
   required?: boolean;
   derived?: boolean;
+  extra?: boolean;
   serious?: boolean;
   default?: Value;
 }

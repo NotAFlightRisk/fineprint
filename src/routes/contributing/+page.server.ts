@@ -3,7 +3,9 @@ import { data } from '#lib/server/data.ts';
 // oldest checked first, so the top of the list is where help goes furthest
 export const load = () => {
   const { categories, providers } = data();
-  const entered = categories.flatMap((category) => category.criteria).filter((c) => !c.derived);
+  const entered = categories
+    .flatMap((category) => category.criteria)
+    .filter((c) => !c.derived && !c.extra);
   return {
     providers: providers
       .map(({ id, name, checked, stale, criteria }) => ({

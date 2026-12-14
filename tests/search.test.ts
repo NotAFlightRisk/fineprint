@@ -15,6 +15,15 @@ const { providers, categories } = dataset(new Date('2026-10-18'));
 const index = buildIndex(providers, categories);
 
 describe('search', () => {
+  it("skips extras nobody's filled in, but not the rest", () => {
+    const provider = structuredClone(providers.find(({ id }) => id === 'mullvad')!);
+    delete provider.criteria['infra.hosting'];
+    delete provider.criteria['logging.dns'];
+    const facts = buildIndex([provider], categories).docs[0].facts.map(({ id }) => id);
+    expect(facts).not.toContain('infra.hosting');
+    expect(facts).toContain('logging.dns');
+  });
+
   it('finds providers through typos and nicknames', () => {
     expect(search(index, 'mulvad')[0].provider.name).toBe('Mullvad VPN');
     expect(search(index, 'expresvpn')[0].provider.name).toBe('ExpressVPN');

@@ -26,9 +26,12 @@
   let sort = $derived<{ id: string; direction: 1 | -1 }>({ id: columnFor[order], direction: 1 });
   let active = $state<string>();
   const hidden = new SvelteSet<string>();
+  let extras = $state(false);
 
   const shown = $derived(categories.filter((category) => !hidden.has(category.id)));
-  const columns = $derived(shown.flatMap((category) => category.criteria));
+  const columnsOf = (category: Category) =>
+    category.criteria.filter((criterion) => extras || !criterion.extra);
+  const columns = $derived(shown.flatMap(columnsOf));
 
   const rows = $derived.by(() => {
     const { id, direction } = sort;
@@ -96,6 +99,11 @@
     </fieldset>
   </details>
 
+  <label class="extras" {@attach tip('Details only some providers publish, like who owns them')}>
+    <input type="checkbox" bind:checked={extras} />
+    Extras
+  </label>
+
   <div class="export">
     <span>Download</span>
     <button type="button" onclick={exportCsv}>CSV</button>
@@ -129,7 +137,8 @@
           )}
         </th>
         {#each shown as category (category.id)}
-          <th colspan={category.criteria.length} scope="colgroup">{category.label}</th>
+          {@const span = columnsOf(category).length}
+          {#if span}<th colspan={span} scope="colgroup">{category.label}</th>{/if}
         {/each}
       </tr>
       <tr>
@@ -271,6 +280,13 @@
       display: flex;
       gap: var(--space-2);
     }
+  }
+
+  .extras {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding-block: var(--space-1);
   }
 
   .export {

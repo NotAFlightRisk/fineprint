@@ -152,8 +152,9 @@ export interface Index {
 
 const factsOf = (provider: Provider, categories: Category[]): Fact[] =>
   categories.flatMap((category) =>
-    category.criteria.map((criterion) => {
+    category.criteria.flatMap((criterion) => {
       const entry = provider.criteria[criterion.id];
+      if (criterion.extra && !entry) return [];
       const text = showEntry(criterion, entry);
       const items = criterion.type === 'records' ? newestFirst((entry?.value ?? []) as Item[]) : [];
       return {

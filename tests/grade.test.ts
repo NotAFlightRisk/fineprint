@@ -95,16 +95,23 @@ describe('unify', () => {
     });
   });
 
+  const flagged = structuredClone(raw) as {
+    criteria: { logging: Record<string, unknown>; transparency: Record<string, unknown> };
+  };
+  flagged.criteria.logging.proven = [];
+  flagged.criteria.transparency.canary = 'stale';
+
   it('lists serious red flags first', () => {
-    const flagged = structuredClone(raw) as {
-      criteria: { logging: Record<string, unknown>; transparency: Record<string, unknown> };
-    };
-    flagged.criteria.logging.proven = [];
-    flagged.criteria.transparency.canary = 'stale';
     expect(unify(categories, 'good', flagged as never, today).flags).toEqual([
       'transparency.canary',
       'logging.proven'
     ]);
+  });
+
+  it('never counts an extra as a red flag', () => {
+    const marked = structuredClone(categories);
+    marked.flatMap((c) => c.criteria).find(({ id }) => id === 'transparency.canary')!.extra = true;
+    expect(unify(marked, 'good', flagged as never, today).flags).toEqual(['logging.proven']);
   });
 
   it('flags a provider as stale six months after it was checked', () => {

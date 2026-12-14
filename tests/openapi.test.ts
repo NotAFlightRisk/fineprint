@@ -24,6 +24,12 @@ describe('openapi spec', () => {
     }
   });
 
+  it('names every field a criterion has', () => {
+    const fields = data.categories.flatMap((category) => category.criteria.flatMap(Object.keys));
+    const named = Object.keys(spec.components.schemas.Criterion.properties);
+    expect([...new Set(fields)].filter((field) => !named.includes(field))).toEqual([]);
+  });
+
   it('turns away a value of the wrong shape', () => {
     const provider = structuredClone(data.providers[0]);
     provider.criteria['jurisdiction.hq'].value = 42;

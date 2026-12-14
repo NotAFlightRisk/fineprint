@@ -93,7 +93,8 @@ const tables: Record<string, Row[]> = {
             .join(' or ')
         ])
       ),
-      serious: !!criterion.serious
+      serious: !!criterion.serious,
+      extra: !!criterion.extra
     }))
   )
 };

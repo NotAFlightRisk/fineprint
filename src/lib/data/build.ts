@@ -35,6 +35,7 @@ export function unify(categories: Category[], id: string, raw: Raw, today: Date)
   const criteria: Record<string, Entry> = {};
   const all = categories.flatMap((category) => category.criteria);
   const serious = new Set(all.filter((criterion) => criterion.serious).map(({ id }) => id));
+  const extras = new Set(all.filter((criterion) => criterion.extra).map(({ id }) => id));
   for (const criterion of all) {
     const given = raw.criteria[criterion.category]?.[criterion.key];
     const entry: Partial<Entry> | undefined = criterion.derived
@@ -63,7 +64,7 @@ export function unify(categories: Category[], id: string, raw: Raw, today: Date)
     refs: raw.refs ?? {},
     // serious ones first, then in the order the site shows them
     flags: Object.keys(criteria)
-      .filter((key) => criteria[key].grade === 'bad')
+      .filter((key) => criteria[key].grade === 'bad' && !extras.has(key))
       .sort((a, b) => Number(serious.has(b)) - Number(serious.has(a)))
   };
 }

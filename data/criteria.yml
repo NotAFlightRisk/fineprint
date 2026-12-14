@@ -12,6 +12,8 @@
 # serious: true   a bad grade here is a serious red flag, which turns the count red.
 #                 Without it, a bad grade is a minor flag, shown in orange.
 # default: x      what leaving it out means, instead of Not checked.
+# extra: true     a detail only some providers publish. Leaving it out hides it rather than
+#                 showing Not checked, and it never counts as a gap or a red flag.
 
 categories:
   - id: identity
@@ -29,6 +31,7 @@ categories:
         description: The company that sells the service and signs the privacy policy.
       - key: owner
         label: Owner
+        extra: true
         type: text
         description: The parent company at the top of the chain, if it isn't the company itself.
       - key: founded
@@ -54,6 +57,7 @@ categories:
         description: Other VPNs with the same owner.
       - key: acquisitions
         label: Acquisitions
+        extra: true
         type: records
         description: Times the provider changed hands.
         fields:
@@ -348,6 +352,7 @@ categories:
           bad: {}
       - key: hosting
         label: Hosting
+        extra: true
         type: enum
         description: Whether it owns its servers or rents them.
         options:
@@ -372,10 +377,12 @@ categories:
           bad: {}
       - key: servers
         label: Servers
+        extra: true
         type: int
         description: Number of VPN servers, as listed by the provider.
       - key: countries
         label: Countries
+        extra: true
         type: int
         description: Number of countries with servers.
 

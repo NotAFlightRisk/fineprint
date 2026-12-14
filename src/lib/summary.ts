@@ -119,7 +119,7 @@ export const redFlags = (count: number) => `${count || 'No'} red flag${count ===
 // how much of the hand-filled stuff isn't Unknown or Not checked, in whole percent
 export function completeness(provider: Provider, criteria: Map<string, Criterion>) {
   const asked = [...criteria.values()].filter(
-    (criterion) => !criterion.derived && criterion.default === undefined
+    (criterion) => !criterion.derived && !criterion.extra && criterion.default === undefined
   );
   const known = asked.filter(({ id }) => {
     const entry = provider.criteria[id];

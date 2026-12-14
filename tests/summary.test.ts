@@ -141,6 +141,15 @@ describe('completeness', () => {
     expect(known(every(null, null))).toBe(0);
     expect(known({})).toBe(0);
   });
+
+  it('leaves extras out, whether they are filled in or not', () => {
+    const extras = asked.filter((criterion) => criterion.extra).map(({ id }) => id);
+    const core = Object.fromEntries(
+      Object.entries(every(true, 'good')).filter(([id]) => !extras.includes(id))
+    );
+    expect(known(core)).toBe(100);
+    expect(known({ ...every(null, null), ...core })).toBe(100);
+  });
 });
 
 describe('addresses', () => {

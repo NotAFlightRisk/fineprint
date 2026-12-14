@@ -51,8 +51,13 @@
     </p>
     <p>
       Fewer red flags can just mean fewer facts, so the homepage hides providers until at least
-      {minComplete}% of their criteria are known. They're one filter away, and still in search and
-      on their own pages.
+      {minComplete}% of those {criteria} are known. They're one filter away, and still in search and on
+      their own pages.
+    </p>
+    <p>
+      There are a few extras on top, tagged below. They're details only some providers publish, like
+      who owns them or where their servers are, so they only show up once someone's found them and
+      never count against anyone.
     </p>
     <p>
       Nobody pays to be listed, there are no affiliate links, and the data lives in
@@ -111,7 +116,10 @@
     <div class="criteria">
       {#each category.criteria as criterion (criterion.id)}
         <div class="criterion" id={criterion.id}>
-          <h3>{criterion.label} <code>{criterion.id}</code></h3>
+          <h3>
+            {criterion.label} <code>{criterion.id}</code>
+            {#if criterion.extra}<span class="tag">Extra</span>{/if}
+          </h3>
           <p>
             {criterion.description}
             {#if criterion.required}Every provider needs this.{/if}

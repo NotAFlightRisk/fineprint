@@ -18,7 +18,7 @@ export function stats() {
   const { categories, providers } = data();
   return {
     providers: providers.length,
-    criteria: categories.reduce((total, category) => total + category.criteria.length, 0),
+    criteria: categories.flatMap((category) => category.criteria).filter((c) => !c.extra).length,
     sources: providers.reduce((total, provider) => total + Object.keys(provider.refs).length, 0),
     updated: providers.reduce((latest, { checked }) => (checked > latest ? checked : latest), '')
   };

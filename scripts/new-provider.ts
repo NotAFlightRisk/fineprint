@@ -35,12 +35,19 @@ const hint = ({ type, options, fields }: Criterion) =>
       ? `${type === 'set' ? 'any of ' : ''}${Object.keys(options).join(' | ')}`
       : examples[type];
 
-const lines = loadCriteria().flatMap((category) => [
-  `  ${category.id}:`,
-  ...category.criteria
-    .filter((criterion) => !criterion.derived)
-    .map((criterion) => `    # ${criterion.key}: ${hint(criterion)}`)
-]);
+const line = (criterion: Criterion) => `    # ${criterion.key}: ${hint(criterion)}`;
+
+const lines = loadCriteria().flatMap((category) => {
+  const asked = category.criteria.filter((criterion) => !criterion.derived);
+  const extras = asked.filter((criterion) => criterion.extra);
+  return [
+    `  ${category.id}:`,
+    ...asked.filter((criterion) => !criterion.extra).map(line),
+    ...(extras.length
+      ? ["    # Extras, so leave these out unless they're sourced", ...extras.map(line)]
+      : [])
+  ];
+});
 
 writeFileSync(
   file,
@@ -50,7 +57,8 @@ writeFileSync(
     `icon: ${id}.svg`,
     `checked: ${new Date().toISOString().slice(0, 10)}`,
     '',
-    '# Uncomment what you can source. Anything you leave commented shows as "Not checked"',
+    '# Uncomment what you can source. Anything you leave commented shows as "Not checked",',
+    '# apart from the extras, which just stay hidden',
     'criteria:',
     ...lines,
     '',

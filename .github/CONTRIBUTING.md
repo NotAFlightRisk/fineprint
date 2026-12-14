@@ -55,6 +55,8 @@ Criteria are grouped by category, and every key and option is defined in [`data/
 
 If there's nothing but a value, you can just write the value (`founded: 2009`). Leave a criterion out entirely if nobody's researched it yet - the site shows that as "Not checked", which is different from "Unknown".
 
+Extras work the other way round. They're details only some providers publish, like the owner or the hosting, and they're tagged on the methodology page. Leaving one out just hides it, so only add one when you've got a source for it.
+
 A couple of criteria are worked out for you, like the Eyes alliance from the headquarters, so the checks will complain if you set them.
 
 ---
@@ -126,7 +128,7 @@ The ids are lowercase with dashes, and become the page's address, so `proton-vpn
 
 ## Change the criteria
 
-New criteria and rule changes affect every provider, so [open an issue](https://github.com/NotAFlightRisk/fineprint/issues/new?template=criteria.yml) first. A criterion's only worth adding if it matters for privacy and can actually be found for most providers.
+New criteria and rule changes affect every provider, so [open an issue](https://github.com/NotAFlightRisk/fineprint/issues/new?template=criteria.yml) first. A criterion's only worth adding if it matters for privacy and can actually be found for most providers. If it can't be found for most of them yet, it can start as an extra (`extra: true`), which stays hidden wherever it's missing, and move up to a full criterion once most providers have it.
 
 Once it's agreed, it's an edit to `data/criteria.yml`. The comment at the top explains how rules work. The tests check every option of every rule gets a grade, so `npm test` will tell you if you've left a gap.
 
