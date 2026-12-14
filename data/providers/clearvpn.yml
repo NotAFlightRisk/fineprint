@@ -29,6 +29,9 @@ criteria:
       note: MacPaw's other apps include CleanMyMac and Setapp, but no other VPN.
       sources: [trust-center]
     acquisitions: []
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -66,6 +69,10 @@ criteria:
       note: No court case, raid or no-logs audit has tested the policy.
       sources: [court-order]
     policy: https://clearvpn.com/privacy-policy/
+    shared:
+      value: partners
+      note: With your consent, AppsFlyer gets app data for marketing, and partners can get data for targeted advertising.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -85,6 +92,9 @@ criteria:
       value: []
       note: No breaches, CVEs or legal cases involving ClearVPN could be found in its help centre, MacPaw's newsroom or the NVD.
       sources: [help-centre, macpaw-news]
+    disclosure:
+      value: true
+      sources: [security-txt, vdp]
 
   account:
     email:
@@ -98,6 +108,13 @@ criteria:
       value: [card, app_store]
       note: The website only takes cards since PayPal was dropped.
       sources: [payment-methods, payment-update]
+    retention:
+      value: set_period
+      note: Subscription data goes 120 days after the account's closed, but tax and accounting records stay for about 10 years.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      sources: [privacy]
 
   security:
     protocols:
@@ -140,6 +157,10 @@ criteria:
       value: 55
       note: Counted from its live server list, including India. Its other pages say 40+, 45+ or 50+.
       sources: [servers, home, affiliates]
+    server_countries:
+      value: [AL, AR, AU, AT, BE, BR, BG, CA, CL, CO, HR, CY, CZ, DK, FI, FR, DE, GR, HK, HU, IS, IN, ID, IE, IL, IT, JP, LV, LT, MY, MX, MD, MK, NO, PA, PE, PL, PT, RO, RS, SG, SK, SI, ZA, ES, SE, CH, TW, TH, NL, TR, UA, AE, GB, US]
+      note: Peru's server was listed as not ready.
+      sources: [servers]
 
   features:
     connections:
@@ -164,6 +185,16 @@ criteria:
       value: [ads, trackers, malware]
       note: DNS Adblock covers ads and trackers, and its malware protection blocks harmful domains.
       sources: [app-store, router]
+    torrenting:
+      value: some
+      note: Blocked on servers in countries where file sharing is illegal, without naming them.
+      sources: [p2p]
+    data_cap:
+      value: unlimited
+      sources: [free-to-try]
+    streaming:
+      value: [netflix]
+      sources: [netflix]
 
   clients:
     platforms:
@@ -186,6 +217,21 @@ criteria:
         against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      note: An .ovpn file for routers, made in your account.
+      sources: [router]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-02
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv]
+      sources: [tv]
 
   pricing:
     monthly:
@@ -210,6 +256,16 @@ criteria:
       value: 30
       note: Only for purchases on its own site or the MacPaw Store. App Store and Google Play refunds are up to them.
       sources: [refund, terms]
+    refund_terms:
+      value: [app_store_excluded]
+      sources: [refund, money-back]
+    trial_days:
+      value: 3
+      note: A payment method's needed to start it.
+      sources: [trial]
+    cancel:
+      value: self
+      sources: [cancel]
 
   ethics:
     misleading_claims:
@@ -228,6 +284,11 @@ criteria:
       value: false
       note: It gives Ukrainian citizens Premium for free, but doesn't fund or campaign for privacy causes.
       sources: [diia]
+
+  other:
+    support:
+      value: [email, tickets]
+      sources: [refund]
 
 refs:
   home:
@@ -350,3 +411,21 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  p2p:
+    url: https://support.clearvpn.com/hc/en-us/articles/8016641876124-Are-BitTorrent-and-other-file-sharing-traffic-allowed-on-all-ClearVPN-servers
+    title: Are BitTorrent and other file-sharing traffic allowed on all ClearVPN servers?
+  free-to-try:
+    url: https://support.clearvpn.com/hc/en-us/articles/360016515200-Is-ClearVPN-free-to-try
+    title: Is ClearVPN free to try?
+  netflix:
+    url: https://support.clearvpn.com/hc/en-us/articles/360010638240-How-to-watch-other-countries-Netflix-libraries-with-ClearVPN
+    title: How to watch other countries' Netflix libraries with ClearVPN?
+  tv:
+    url: https://support.clearvpn.com/hc/en-us/articles/4903467623954-Is-there-a-ClearVPN-Apple-TV-and-Android-TV-version
+    title: Is there a ClearVPN Apple TV and Android TV version?
+  money-back:
+    url: https://support.clearvpn.com/hc/en-us/articles/360010638100-What-is-your-money-back-policy
+    title: What is your money-back policy?
+  cancel:
+    url: https://support.clearvpn.com/hc/en-us/articles/360017584659-How-do-I-cancel-my-subscription
+    title: How do I cancel my subscription?
