@@ -30,6 +30,9 @@ criteria:
       note: CalyxVPN runs on the same LEAP software but belongs to the Calyx Institute.
       sources: [otf-audit]
     acquisitions: []
+    funding:
+      value: [donations]
+      sources: [donate]
 
   jurisdiction:
     hq:
@@ -67,6 +70,10 @@ criteria:
       note: The FBI warrants Riseup complied with in 2016 were for two email accounts, not the VPN.
       sources: [press-2017]
     policy: https://riseup.net/en/privacy-policy
+    shared:
+      value: service_providers
+      note: The policy says it doesn't share any user data at all.
+      sources: [policy]
 
   transparency:
     audits:
@@ -163,6 +170,9 @@ criteria:
       value: 4
       note: The US, Canada, France and the Netherlands.
       sources: [gateways]
+    server_countries:
+      value: [CA, FR, NL, US]
+      sources: [gateways]
 
   features:
     connections:
@@ -183,6 +193,9 @@ criteria:
       note: The Android app can leave chosen apps outside the VPN.
       sources: [exclude-apps-source]
     blocking: []
+    torrenting:
+      value: all
+      sources: [why-vpn]
 
   clients:
     platforms:
@@ -205,6 +218,19 @@ criteria:
     fdroid:
       value: true
       sources: [fdroid]
+    releases:
+      value:
+        - platform: android
+          date: 2026-11-06
+          source: play-android
+        - platform: windows
+          date: 2024-09-16
+          source: downloads-windows
+        - platform: macos
+          date: 2024-09-16
+          source: downloads-macos
+      note: The desktop apps' newer builds are only release candidates so far.
+      sources: [play-android, downloads-windows, downloads-macos, desktop-rc]
 
   pricing:
     monthly:
@@ -242,6 +268,14 @@ criteria:
       value: true
       note: A collective that exists to give activists and social movements communication tools outside corporate control.
       sources: [about]
+
+  other:
+    onion:
+      value: vww6ybal4bd7szmgncyruucpgfkqahzddi37ktceo3ah7ngmcopnpyyd.onion
+      sources: [onion]
+    support:
+      value: [tickets]
+      sources: [support]
 
 refs:
   vpn:
@@ -319,3 +353,21 @@ refs:
   exclude-apps-source:
     url: https://github.com/leapcode/bitmask_android/blob/master/app/src/main/java/se/leap/bitmaskclient/base/fragments/ExcludeAppsFragment.java
     title: Exclude apps screen in the Android app's source (Bitmask)
+  why-vpn:
+    url: https://riseup.net/en/vpn/why-is-needed
+    title: Why VPN is needed
+  downloads-windows:
+    url: https://downloads.leap.se/RiseupVPN/windows/
+    title: RiseupVPN Windows downloads
+  downloads-macos:
+    url: https://downloads.leap.se/RiseupVPN/osx/
+    title: RiseupVPN macOS downloads
+  desktop-rc:
+    url: https://github.com/leapcode/bitmask-vpn/releases/tag/0.26.12-rc.2
+    title: bitmask-vpn 0.26.12-rc.2 release candidate
+  onion:
+    url: https://riseup.net/en/security/network-security/tor
+    title: Riseup's Tor onion services
+  support:
+    url: https://support.riseup.net/
+    title: Riseup support tickets
