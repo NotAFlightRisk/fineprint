@@ -88,6 +88,10 @@ criteria:
         2023, and found nothing that could identify a user or their activity.
       sources: [audit-report]
     policy: https://fastestvpn.com/privacy-policy
+    shared:
+      value: partners
+      note: Its policy names Facebook's pixel and Google Analytics, and the Android app carries AppsFlyer.
+      sources: [privacy-policy, android-apk]
 
   transparency:
     audits:
@@ -108,6 +112,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: Its contact page has no security contact, and there's no security.txt.
+      sources: [contact]
 
   account:
     email:
@@ -121,6 +129,9 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto]
       note: Other crypto is Bitcoin Cash, Litecoin, Ethereum and Dash, through NOWPayments.
       sources: [pricing, app-store, google-play]
+    retention:
+      value: on_close
+      sources: [privacy-policy]
 
   security:
     protocols:
@@ -158,10 +169,13 @@ criteria:
       value: 49
       note: The server list names 49, counting Hong Kong. The FAQ says "50+".
       sources: [server-locations, faq]
+    server_countries:
+      value: [AE, AR, AT, AU, BE, BG, BR, CA, CH, CO, CY, CZ, DE, DK, EG, ES, FI, FR, GB, GR, HK, HU, ID, IE, IN, IT, JP, KR, LT, LU, LV, MX, MY, NL, NO, PH, PL, PT, RO, RS, RU, SE, SG, SK, TR, UA, US, VN, ZA]
+      sources: [server-locations]
 
   features:
     connections:
-      value: 10
+      value: 15
       note: Extra devices cost $1 each.
       sources: [pricing]
     multihop:
@@ -182,6 +196,16 @@ criteria:
     blocking:
       value: [ads, malware]
       sources: [features]
+    dedicated_ip:
+      value: true
+      note: $1.49 a month extra, in the US, Russia or Germany.
+      sources: [pricing, faq]
+    data_cap:
+      value: unlimited
+      sources: [features]
+    streaming:
+      value: [netflix, disney_plus, hulu]
+      sources: [netflix, disney-plus, hulu]
 
   clients:
     platforms:
@@ -209,6 +233,22 @@ criteria:
         Privacy's tracker list.
       sources: [google-play, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      note: WireGuard files come from support on request.
+      sources: [linux, linux-wireguard]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-07-22
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+    tv:
+      value: [android_tv, fire_tv]
+      note: The Fire TV app is sideloaded rather than installed from Amazon's store.
+      sources: [faq, firestick-app]
 
   pricing:
     monthly:
@@ -234,6 +274,17 @@ criteria:
       value: 31
       note: No refunds on crypto payments.
       sources: [terms]
+    trial_days:
+      value: 0
+      note: Its 31-day refund window stands in for one.
+      sources: [terms, faq]
+    cancel:
+      value: self
+      sources: [terms]
+    bundle:
+      value: [password_manager]
+      note: FastestPass, though the pricing page doesn't say for how long on the 2-year plan.
+      sources: [pricing]
 
   ethics:
     misleading_claims:
@@ -250,6 +301,11 @@ criteria:
       value: null
       note: No sign it owns any, but who owns it isn't published.
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email, tickets]
+      sources: [contact, privacy-policy]
 
 refs:
   home:
@@ -348,3 +404,18 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  linux-wireguard:
+    url: https://support.fastestvpn.com/tutorials/linux/wireguard/
+    title: Set up WireGuard protocol on Linux
+  firestick-app:
+    url: https://support.fastestvpn.com/tutorials/firestick/app/
+    title: FastestVPN app setup on Amazon Fire TV, Fire TV Stick
+  netflix:
+    url: https://fastestvpn.com/streaming-vpn/netflix-vpn
+    title: Netflix VPN
+  disney-plus:
+    url: https://fastestvpn.com/streaming-vpn/disney-plus-vpn
+    title: Disney Plus VPN
+  hulu:
+    url: https://fastestvpn.com/streaming-vpn/hulu-vpn
+    title: Hulu VPN
