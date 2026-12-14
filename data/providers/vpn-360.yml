@@ -51,6 +51,10 @@ criteria:
         2018, and Google Play listed TouchVPN Inc. by April 2019. Point Wild was formed when Pango Group
         merged with Total Security in December 2024.
       sources: [ios-2018, ios-2018-touchvpn, play-2019, aura-pango-2020, aura-split-2024, point-wild-merger]
+    funding:
+      value: [subscriptions, ads]
+      note: The free app is paid for by ads.
+      sources: [privacy-policy]
 
   jurisdiction:
     hq:
@@ -101,6 +105,10 @@ criteria:
       note: Aon's 2023 review checked that browsing activity isn't logged with your IP or another identifier.
       sources: [audit-aon-2023]
     policy: https://www.vpn360.com/privacy-notice/
+    shared:
+      value: partners
+      note: Ad and attribution partners such as Google, Meta, Unity Ads and AppsFlyer get free users' advertising IDs and IP addresses.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -136,6 +144,10 @@ criteria:
     payment:
       value: [card, paypal, app_store]
       sources: [cancel-renewal, purchase]
+    deletion:
+      value: self
+      note: From the Android app.
+      sources: [delete-account]
 
   security:
     protocols:
@@ -196,6 +208,12 @@ criteria:
       value: [malware]
       note: It blocks sites known for malware or phishing. It doesn't say what its DNS filtering covers.
       sources: [pricing, play]
+    data_cap:
+      value: unlimited
+      sources: [pricing]
+    streaming:
+      value: [netflix, iplayer, hulu]
+      sources: [pricing, why-vpn360]
 
   clients:
     platforms:
@@ -210,6 +228,14 @@ criteria:
         but doesn't mention a way to turn this off.
       sources: [privacy-notice, privacy-policy]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-23
+          source: ios-app
+    store_label:
+      value: tracking
+      sources: [ios-app]
 
   pricing:
     monthly:
@@ -237,6 +263,9 @@ criteria:
       value: 0
       note: The terms say direct purchases aren't refundable unless the law requires it.
       sources: [tos]
+    cancel:
+      value: self
+      sources: [cancel-renewal]
 
   ethics:
     misleading_claims:
@@ -254,6 +283,11 @@ criteria:
       note: Point Wild also owns Comparitech, a VPN review site, which discloses it.
       sources: [comparitech-disclosure]
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email, tickets]
+      sources: [contact-support, cancel-renewal]
 
 refs:
   home:
@@ -358,3 +392,9 @@ refs:
   veepee:
     url: https://apps.apple.com/us/app/veepee-vpn-proxy/id1168760298
     title: VeePee VPN Proxy on the App Store, sold by TouchVPN Inc
+  delete-account:
+    url: https://support.vpn360.com/en/android/general-information/how-do-i-delete-my-account
+    title: How do I delete my account?
+  contact-support:
+    url: https://support.vpn360.com/en/faq/general-questions/how-can-i-reach-vpn360-customer-support
+    title: How can I reach VPN360 customer support?
