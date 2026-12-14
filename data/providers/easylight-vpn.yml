@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: EasyLight VPN
 icon: easylight-vpn.png
-checked: 2026-11-23
+checked: 2026-12-14
 
 criteria:
   identity:
@@ -12,7 +12,7 @@ criteria:
         That's who the Russian site, policy, user agreement and rouble checkout name. The English site and terms,
         dated August 2026, name NKSP EasyLight Software Design FZCO in Dubai, which publishes the smaller of its
         two Play apps.
-      sources: [agreement, policy-ru, checkout, terms, play-world]
+      sources: [agreement, policy-ru, terms, play-world]
     owner:
       value: null
       note: >-
@@ -102,8 +102,8 @@ criteria:
       sources: [policy, agreement]
     payment:
       value: [app_store, card]
-      note: Google Play, or a card on its rouble checkout, through a payment service it doesn't name.
-      sources: [home, agreement, checkout]
+      note: Google Play, or a card on its rouble plans, through payment services it doesn't name.
+      sources: [home, home-ru, agreement]
 
   security:
     protocols:
@@ -167,7 +167,7 @@ criteria:
       value: 1
       evidence: tested
       note: >-
-        Firebase Analytics, found by checking the 2.8.1243 Google Play build and the 2.8.1223 APK from its site
+        Firebase Analytics, found by checking the 2.8.1243 Google Play build and the 2.8.1250 APK from its site
         against Exodus Privacy's tracker list. Both also carry AppMetrica 6, whose new package name the list
         doesn't catch yet.
       sources: [play-world, exodus-signatures]
@@ -175,12 +175,12 @@ criteria:
 
   pricing:
     monthly:
-      value: { amount: 239, currency: RUB }
+      value: { amount: 279, currency: RUB }
       note: The English site sells a month for $4.99 through Google Play.
       sources: [home-ru, home]
     best:
-      value: { amount: 166.5, currency: RUB }
-      note: 999 roubles for six months.
+      value: { amount: 196.5, currency: RUB }
+      note: 1,179 roubles for six months.
       sources: [home-ru]
     best_term: 6
     renewal_increase:
@@ -214,9 +214,6 @@ refs:
   home-ru:
     url: https://easylightvpn.com/?region=ru
     title: EasyLight, Russian site with rouble prices
-  checkout:
-    url: https://easylightcash.com/
-    title: EasyLight rouble plans, sold by KSPN-Tekhnologii LLC
   policy:
     url: https://easylightvpn.com/en/legal/privacy-policy
     title: EasyLight privacy policy (NKSP EasyLight Software Design FZCO)
