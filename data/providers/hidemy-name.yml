@@ -118,8 +118,8 @@ criteria:
   security:
     protocols:
       value: [wireguard, openvpn, ikev2, other]
-      note: WireGuard and AmneziaWG come as manual configs. Others are L2TP and PPTP.
-      sources: [wireguard, ports]
+      note: WireGuard and AmneziaWG come as manual configs. Others are L2TP, PPTP and Xray in the iOS app.
+      sources: [wireguard, ports, app-store]
     post_quantum: none
     kill_switch:
       value: app
@@ -164,9 +164,11 @@ criteria:
       note: Set up from a web panel after connecting, by rerouting through a second server.
       sources: [double-vpn]
     obfuscation:
-      value: [amneziawg, proprietary]
-      note: Chameleon disguises the OpenVPN handshake in the Windows, Android and Linux apps. AmneziaWG is a manual config.
-      sources: [ports, wireguard, linux]
+      value: [amneziawg, v2ray, proprietary]
+      note: >-
+        Chameleon disguises the OpenVPN handshake in the Windows, Android and Linux apps, and the iOS app added
+        Xray in May 2026. AmneziaWG is a manual config.
+      sources: [ports, wireguard, linux, app-store]
     port_forwarding:
       value: true
       note: Ports above 1000 on shared IPs, any port on a rented dedicated IP.
