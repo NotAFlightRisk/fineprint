@@ -47,6 +47,9 @@ criteria:
         and Aura's Intersections Inc by 1 September. Point Wild was formed when Pango Group merged with Total
         Security in December 2024.
       sources: [terms-2020-08, terms-2020-09, aura-split-2024, point-wild-merger]
+    funding:
+      value: [subscriptions]
+      sources: [tos]
 
   jurisdiction:
     hq:
@@ -97,6 +100,10 @@ criteria:
         left UltraVPN's own log data out of scope because Pango said it keeps none.
       sources: [audit-aon-2023]
     policy: https://ultravpn.com/privacy-notice/
+    shared:
+      value: partners
+      note: The apps carry AppsFlyer to attribute its ads, and its policy says the ad services behind its site and apps may count as sharing your data.
+      sources: [privacy-policy, play, ios-app]
 
   transparency:
     audits:
@@ -126,6 +133,10 @@ criteria:
     payment:
       value: [card, paypal, app_store]
       sources: [features, ios-app, cancel-google-play]
+    deletion:
+      value: self
+      note: From the iOS and Android apps.
+      sources: [settings-features]
 
   security:
     protocols:
@@ -194,6 +205,20 @@ criteria:
         It blocks sites known for malware or phishing. Its features page also promises to block ads and
         trackers, which no app setting offers.
       sources: [features, privacy-vpn, settings-features]
+    torrenting:
+      value: all
+      sources: [locations]
+    data_cap:
+      value: unlimited
+      sources: [locations]
+    streaming:
+      value: [netflix, hulu, iplayer, disney_plus, max, prime_video]
+      note: It names HBO, counted here as Max.
+      sources: [locations]
+    auto_connect:
+      value: true
+      note: Android only, on unsecured Wi-Fi or whichever networks you pick.
+      sources: [android-settings]
 
   clients:
     platforms:
@@ -217,6 +242,18 @@ criteria:
         Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-02
+          source: ios-app
+    store_label:
+      value: tracking
+      sources: [ios-app]
+    tv:
+      value: []
+      note: The help centre lists Fire TV, Android TV, Apple TV and smart TVs as unsupported.
+      sources: [platforms]
 
   pricing:
     monthly:
@@ -242,6 +279,17 @@ criteria:
       value: 30
       note: App Store purchases go through Apple's own refund process.
       sources: [home, apple-refund]
+    refund_terms:
+      value: [app_store_excluded]
+      sources: [apple-refund]
+    cancel:
+      value: support
+      note: Its help centre sends you to live chat or email, though the terms also mention cancelling from your account. App store plans cancel in the store.
+      sources: [cancel, tos, cancel-google-play]
+    bundle:
+      value: [password_manager, identity_monitoring]
+      note: The PassWatch password manager and Dark Web Scan come with every plan.
+      sources: [locations, features]
 
   ethics:
     misleading_claims:
@@ -258,6 +306,11 @@ criteria:
       note: Point Wild also owns Comparitech, a VPN review site, which discloses it.
       sources: [comparitech-disclosure]
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [contact]
 
 refs:
   home:
@@ -368,3 +421,9 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  contact:
+    url: https://support.ultravpn.com/en/general/general-information/where-to-contact-us
+    title: Where to contact us?
+  cancel:
+    url: https://support.ultravpn.com/en/general/general-information/how-do-i-cancel-my-ultravpn-subscription
+    title: How do I cancel my UltraVPN subscription?
