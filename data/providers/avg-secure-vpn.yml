@@ -35,6 +35,9 @@ criteria:
           acquirer: Avast
           source: avast-avg
       note: NortonLifeLock renamed itself Gen Digital after merging with Avast.
+    funding:
+      value: [subscriptions]
+      sources: [subscription]
 
   jurisdiction:
     hq:
@@ -75,6 +78,10 @@ criteria:
       value: []
       note: No audit, court case or raid has tested the no-logs claim.
     policy: https://www.avg.com/en-us/vpn-policy
+    shared:
+      value: partners
+      note: The apps send data to Singular and AppsFlyer to track which ad campaigns brought you in, and use Google's Firebase analytics.
+      sources: [vpn-policy]
 
   transparency:
     audits:
@@ -94,6 +101,9 @@ criteria:
     incidents:
       value: []
       note: None found that involve the VPN.
+    disclosure:
+      value: true
+      sources: [security]
 
   account:
     email:
@@ -107,6 +117,17 @@ criteria:
       value: [card, paypal, app_store]
       note: Through AVG's site, Google Play or the App Store. No crypto option is listed.
       sources: [subscription, refund]
+    retention:
+      value: set_period
+      note: Account data is kept for the life of your subscription plus two years.
+      sources: [vpn-policy]
+    deletion:
+      value: self
+      note: From your AVG Account's settings. Deleting it doesn't cancel your subscriptions.
+      sources: [account-faq]
+    two_factor:
+      value: true
+      sources: [two-factor]
 
   security:
     protocols:
@@ -163,6 +184,17 @@ criteria:
     blocking:
       value: []
       sources: [desktop-guide, mobile-guide]
+    torrenting:
+      value: some
+      note: Only through eight data centres, in Prague, Frankfurt, Amsterdam, New York, Miami, Seattle, London and Paris.
+      sources: [faq]
+    censorship:
+      value: []
+      note: Its Google Play listing advises against using it in Belarus, China, Iran, Iraq, North Korea, Oman, Turkey, Turkmenistan and the UAE.
+      sources: [play]
+    auto_connect:
+      value: true
+      sources: [faq, vpn-policy]
 
   clients:
     platforms:
@@ -179,6 +211,14 @@ criteria:
     fdroid:
       value: false
       sources: [play]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-02-17
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -204,6 +244,20 @@ criteria:
     refund_days:
       value: 30
       sources: [refund]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      note: Google Play purchases are covered, and so is each yearly renewal.
+      sources: [refund, refund-policy]
+    trial_days:
+      value: 60
+      note: From AVG's site. The Google Play app gives 7 days.
+      sources: [home, play]
+    cancel:
+      value: self
+      sources: [unsubscribe]
+    bundle:
+      value: []
+      sources: [home]
 
   ethics:
     misleading_claims:
@@ -284,3 +338,18 @@ refs:
   avira-vpn:
     url: https://www.avira.com/en/free-vpn
     title: Avira Phantom VPN
+  account-faq:
+    url: https://support.avg.com/SupportArticleView?l=en&urlname=AVG-Account-FAQ
+    title: AVG Account FAQs
+  two-factor:
+    url: https://support.avg.com/SupportArticleView?l=en&urlname=avg-account-2-step-verification
+    title: Protecting your AVG Account with 2-step verification
+  refund-policy:
+    url: https://www.avg.com/en-us/cancellation-refund-policy
+    title: AVG cancellation and refund policy
+  unsubscribe:
+    url: https://support.avg.com/SupportArticleView?l=en&urlname=avg-unsubscribe-faq
+    title: Canceling an AVG subscription - FAQs
+  app-store:
+    url: https://apps.apple.com/us/app/avg-secure-vpn-proxy-server/id1223470521
+    title: AVG Secure VPN & Proxy server on the App Store
