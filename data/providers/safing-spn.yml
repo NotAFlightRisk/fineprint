@@ -33,6 +33,9 @@ criteria:
           source: ivpn-acquisition
       note: The founders, Raphael and Daniel, sold the company and stayed on only as advisers.
       sources: [new-chapter]
+    funding:
+      value: [subscriptions]
+      sources: [business-model]
 
   jurisdiction:
     hq:
@@ -72,6 +75,9 @@ criteria:
       note: Cure53's 2020 audit covered the encryption library, not logging. No court case or seizure has tested it.
       sources: [jess-audits]
     policy: https://safing.io/privacy/
+    shared:
+      value: service_providers
+      sources: [policy]
 
   transparency:
     audits:
@@ -111,6 +117,14 @@ criteria:
     payment:
       value: [card, paypal, bitcoin, monero, cash]
       sources: [pricing, price-update]
+    retention:
+      value: set_period
+      note: Payment records are kept for seven years for tax, no longer tied to the account once it's gone.
+      sources: [policy]
+    deletion:
+      value: on_request
+      note: By emailing support, which also closes the account.
+      sources: [policy]
 
   security:
     protocols:
@@ -153,6 +167,10 @@ criteria:
       value: 22
       note: Safing's own nodes cover 17 of these.
       sources: [node-list]
+    server_countries:
+      value: [AT, AU, BR, CA, CH, DE, ES, FI, FR, GB, IL, IN, IT, JP, MX, NL, NO, PL, RO, SG, US, ZA]
+      note: As of the last list Safing published, in May 2025.
+      sources: [node-list]
 
   features:
     connections:
@@ -177,6 +195,9 @@ criteria:
       value: [ads, trackers, malware]
       note: Part of Portmaster's free filter lists rather than the SPN itself.
       sources: [features]
+    custom_dns:
+      value: true
+      sources: [dns-config]
 
   clients:
     platforms:
@@ -200,6 +221,18 @@ criteria:
       value: false
       note: An early Android alpha was once on F-Droid, but there's no Android app now.
       sources: [android]
+    releases:
+      value:
+        - platform: windows
+          date: 2026-11-11
+          source: release
+        - platform: linux_gui
+          date: 2026-11-11
+          source: release
+    verifiable:
+      value: [signed]
+      note: SHA256 checksums for the installers.
+      sources: [checksums]
 
   pricing:
     monthly:
@@ -226,6 +259,13 @@ criteria:
         The statutory cooling-off period on a first order only. Time already used and a 15%
         administration fee are taken off the refund.
       sources: [terms]
+    trial_days:
+      value: 0
+      sources: [spn]
+    cancel:
+      value: support
+      note: Auto-renewal only stops if you email at least 72 hours before it renews.
+      sources: [terms]
 
   ethics:
     misleading_claims:
@@ -245,6 +285,12 @@ criteria:
       value: true
       note: Through its owner, which funds privacy projects as IVPN.
       sources: [ivpn-supported-projects]
+
+  other:
+    support:
+      value: [email]
+      note: Plus community help on Discord, Reddit and GitHub.
+      sources: [support]
 
 refs:
   spn:
@@ -349,3 +395,15 @@ refs:
   cve-2026-fix:
     url: https://github.com/safing/portmaster/commit/f943e1eaf98f45bc48490bf288e1d63c04929ae0
     title: 'fix(api): remove unauthenticated updates/from-url endpoint'
+  dns-config:
+    url: https://docs.safing.io/portmaster/guides/dns-configuration
+    title: DNS Configuration - Safing Docs
+  release:
+    url: https://github.com/safing/portmaster/releases/tag/v2.2.9
+    title: Portmaster v2.2.9 release
+  checksums:
+    url: https://github.com/safing/checksums
+    title: safing/checksums on GitHub
+  support:
+    url: https://safing.io/support/
+    title: Safing Portmaster - Support
