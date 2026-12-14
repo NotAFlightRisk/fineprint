@@ -27,7 +27,8 @@ const number = (value: number) =>
 const units: Record<string, (value: number) => string> = {
   '%': (value) => `${value}%`,
   months: (value) => `${value} month${value === 1 ? '' : 's'}`,
-  days: (value) => `${value} day${value === 1 ? '' : 's'}`
+  days: (value) => `${value} day${value === 1 ? '' : 's'}`,
+  GB: (value) => `${value} GB`
 };
 
 export const newestFirst = (items: Item[]) =>
@@ -48,7 +49,9 @@ export function formatValue(criterion: Criterion, value: Value | undefined): str
     case 'int':
       return (units[criterion.unit ?? ''] ?? number)(value as number);
     case 'limit':
-      return value === 'unlimited' ? 'Unlimited' : String(value);
+      return value === 'unlimited'
+        ? 'Unlimited'
+        : (units[criterion.unit ?? ''] ?? number)(value as number);
     case 'url':
       return shortUrl(value as string);
     case 'date':

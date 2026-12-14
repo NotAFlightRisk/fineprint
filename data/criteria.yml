@@ -63,6 +63,18 @@ categories:
         fields:
           date: { type: date }
           acquirer: { type: text }
+      - key: funding
+        label: Funding
+        extra: true
+        type: set
+        description: How it pays its way.
+        options:
+          subscriptions: Subscriptions
+          ads: Ads
+          data: Selling data
+          parent: A parent company
+          donations: Donations
+          grants: Grants
 
   - id: jurisdiction
     label: Jurisdiction
@@ -155,6 +167,18 @@ categories:
         type: url
         required: true
         description: Link to the privacy or logging policy.
+      - key: shared
+        label: Data sharing
+        extra: true
+        type: enum
+        description: Who else gets your data, going by the privacy policy.
+        options:
+          service_providers: Only to run the service
+          partners: Ad or analytics partners
+          sold: Sold
+        rules:
+          good: { is: [service_providers] }
+          bad: {}
 
   - id: transparency
     label: Transparency
@@ -228,6 +252,14 @@ categories:
         rules:
           good: { where: { handled: [poorly] }, max: 0 }
           bad: {}
+      - key: disclosure
+        label: Security contact
+        extra: true
+        type: bool
+        description: A published way to report security bugs, like a disclosure policy or a security.txt file.
+        rules:
+          good: { is: [true] }
+          ok: {}
 
   - id: account
     label: Signup and payment
@@ -279,6 +311,40 @@ categories:
           good: { any: [monero, cash] }
           ok: [{ any: [bitcoin, lightning, other_crypto, gift_card] }, { max: 0 }]
           bad: {}
+      - key: retention
+        label: Kept after you leave
+        extra: true
+        type: enum
+        description: How long it keeps your account and payment details once you've gone.
+        options:
+          on_close: Deleted when you close the account
+          set_period: Kept for a set time
+          no_limit: No time limit
+        rules:
+          good: { is: [on_close] }
+          ok: { is: [set_period] }
+          bad: {}
+      - key: deletion
+        label: Account deletion
+        extra: true
+        type: enum
+        description: Whether you can delete your account.
+        options:
+          self: Delete it yourself
+          on_request: Ask support
+          none: Not possible
+        rules:
+          good: { is: [self] }
+          ok: { is: [on_request] }
+          bad: {}
+      - key: two_factor
+        label: Two-factor login
+        extra: true
+        type: bool
+        description: Two-factor authentication on the account.
+        rules:
+          good: { is: [true] }
+          ok: {}
 
   - id: security
     label: Security
@@ -333,6 +399,18 @@ categories:
         rules:
           good: { is: [first_party] }
           bad: {}
+      - key: ipv6
+        label: IPv6
+        extra: true
+        type: enum
+        description: What happens to IPv6 traffic, which can slip past a VPN that only handles IPv4.
+        options:
+          tunnelled: Sent through the VPN
+          blocked: Blocked
+          leaks: Can leak
+        rules:
+          good: { is: [tunnelled, blocked] }
+          bad: {}
 
   - id: infra
     label: Servers
@@ -385,6 +463,11 @@ categories:
         extra: true
         type: int
         description: Number of countries with servers.
+      - key: server_countries
+        label: Country list
+        extra: true
+        type: countries
+        description: Which countries it has servers in.
 
   - id: features
     label: Features
@@ -437,6 +520,61 @@ categories:
           ads: Ads
           trackers: Trackers
           malware: Malware
+      - key: torrenting
+        label: Torrenting
+        extra: true
+        type: enum
+        description: Whether it allows P2P file sharing.
+        options:
+          all: On every server
+          some: On some servers
+          banned: Not allowed
+      - key: dedicated_ip
+        label: Dedicated IP
+        extra: true
+        type: bool
+        description: An IP address of your own, usually for a fee.
+      - key: data_cap
+        label: Data cap
+        extra: true
+        type: limit
+        unit: GB
+        description: Monthly data allowance on paid plans, fair use limits in the terms included.
+        rules:
+          good: { is: [unlimited] }
+          ok: {}
+      - key: streaming
+        label: Streaming
+        extra: true
+        type: set
+        description: Streaming services it says it unblocks. Always its own claim, and it changes often.
+        options:
+          netflix: Netflix
+          iplayer: BBC iPlayer
+          disney_plus: Disney+
+          prime_video: Prime Video
+          max: Max
+          hulu: Hulu
+      - key: censorship
+        label: Works in
+        extra: true
+        type: countries
+        description: Countries that block VPNs where it says it still works.
+      - key: smart_dns
+        label: Smart DNS
+        extra: true
+        type: bool
+        description: A DNS service for TVs and consoles that can't run a VPN.
+      - key: auto_connect
+        label: Auto-connect
+        extra: true
+        type: bool
+        description: Connects by itself when you join an untrusted Wi-Fi network.
+      - key: custom_dns
+        label: Custom DNS
+        extra: true
+        type: bool
+        description: Lets you use your own DNS servers.
 
   - id: clients
     label: Apps
@@ -446,7 +584,7 @@ categories:
         label: Platforms
         type: set
         description: Where it has an official app.
-        options:
+        options: &platforms
           windows: Windows
           macos: macOS
           linux_gui: Linux app
@@ -491,6 +629,65 @@ categories:
         label: F-Droid
         type: bool
         description: Available from F-Droid, the open source Android store.
+      - key: manual_config
+        label: Config files
+        extra: true
+        type: set
+        description: Config files for the standard WireGuard or OpenVPN apps, so you don't need its own.
+        options:
+          wireguard: WireGuard
+          openvpn: OpenVPN
+        rules:
+          good: { min: 1 }
+          ok: {}
+      - key: releases
+        label: Latest releases
+        extra: true
+        type: records
+        description: The newest release of each app. Good means at least one in the last year.
+        fields:
+          platform: { type: enum, options: *platforms }
+          date: { type: date }
+        rules:
+          good: { within: 12, min: 1 }
+          ok: {}
+      - key: store_label
+        label: App Store label
+        extra: true
+        type: enum
+        description: The worst section of Apple's privacy label for the iOS app, as filled in by the provider.
+        options:
+          not_collected: Data Not Collected
+          not_linked: Data Not Linked to You
+          linked: Data Linked to You
+          tracking: Data Used to Track You
+        rules:
+          good: { is: [not_collected, not_linked] }
+          ok: { is: [linked] }
+          bad: {}
+      - key: tv
+        label: TV apps
+        extra: true
+        type: set
+        description: Apps for TVs and streaming sticks.
+        options:
+          android_tv: Android TV
+          apple_tv: Apple TV
+          fire_tv: Fire TV
+          smart_tv: Other smart TVs
+      - key: verifiable
+        label: Verifiable apps
+        extra: true
+        type: set
+        description: >-
+          Ways to check the app you installed is the real one. Reproducible builds prove it matches
+          the published code.
+        options:
+          reproducible: Reproducible builds
+          signed: Signed downloads
+        rules:
+          good: { any: [reproducible] }
+          ok: {}
 
   - id: pricing
     label: Pricing
@@ -536,6 +733,52 @@ categories:
           good: { min: 30 }
           ok: { min: 7 }
           bad: {}
+      - key: refund_terms
+        label: Refund catches
+        extra: true
+        type: set
+        description: Strings attached to the refund window.
+        options:
+          usage_limit: Only if you've barely used it
+          app_store_excluded: Not for app store purchases
+          first_purchase_only: First purchase only
+        rules:
+          good: { max: 0 }
+          ok: {}
+      - key: trial_days
+        label: Free trial
+        extra: true
+        type: int
+        unit: days
+        description: Days of free trial before you pay.
+      - key: cancel
+        label: Cancelling
+        extra: true
+        type: enum
+        description: How you stop a subscription.
+        options:
+          self: From your account
+          support: Only through support
+        rules:
+          good: { is: [self] }
+          ok: { is: [support] }
+      - key: free_data
+        label: Free data
+        extra: true
+        type: limit
+        unit: GB
+        description: The free plan's monthly data allowance.
+      - key: bundle
+        label: Bundled with
+        extra: true
+        type: set
+        description: What else comes in the price.
+        options:
+          password_manager: Password manager
+          antivirus: Antivirus
+          email: Email
+          storage: Cloud storage
+          identity_monitoring: Identity monitoring
 
   - id: ethics
     label: Ethics
@@ -573,7 +816,7 @@ categories:
 
   - id: other
     label: Anything else
-    description: Problems the rest of the list doesn't cover.
+    description: Smaller things, and problems the rest of the list doesn't cover.
     criteria:
       - key: concerns
         label: Other red flags
@@ -593,3 +836,18 @@ categories:
         rules:
           good: { max: 0 }
           bad: {}
+      - key: onion
+        label: Onion site
+        extra: true
+        type: text
+        description: A Tor .onion address for its website.
+      - key: support
+        label: Support
+        extra: true
+        type: set
+        description: Ways to get help.
+        options:
+          live_chat: Live chat
+          email: Email
+          tickets: Tickets
+          forum: Forum

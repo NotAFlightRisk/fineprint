@@ -28,3 +28,14 @@ describe.each(['UTC', 'America/Los_Angeles', 'Asia/Tokyo'])('formatDate in %s', 
     expect(formatDate(iso, true)).toBe(expected);
   });
 });
+
+describe('formatValue', () => {
+  it.each([
+    [50, '50 GB'],
+    ['unlimited', 'Unlimited']
+  ])('gives a limit of %s its unit', async (value, expected) => {
+    const { formatValue } = await import('#lib/format.ts');
+    const cap = { type: 'limit', unit: 'GB' } as Parameters<typeof formatValue>[0];
+    expect(formatValue(cap, value)).toBe(expected);
+  });
+});
