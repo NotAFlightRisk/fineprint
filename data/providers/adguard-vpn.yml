@@ -30,6 +30,9 @@ criteria:
     acquisitions:
       value: []
       sources: [about, register]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -68,6 +71,10 @@ criteria:
       note: Its transparency report says it handed nothing over for 27 government requests since 2024, but nobody independent has checked.
       sources: [transparency]
     policy: https://adguard-vpn.com/en/privacy.html
+    shared:
+      value: service_providers
+      note: Payments go through Paddle or PayPro Global, and it says it doesn't share or sell personal data.
+      sources: [privacy-policy, terms-of-sale]
 
   transparency:
     audits:
@@ -104,6 +111,9 @@ criteria:
           handled: well
           source: ghsa-24904
       sources: [transparency]
+    disclosure:
+      value: true
+      sources: [disclosure, contact-us]
 
   account:
     email:
@@ -116,6 +126,13 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto]
       note: Crypto runs through Cryptomus and covers ETH, LTC, USDT and about 15 more.
       sources: [pricing, pricing-us, play]
+    deletion:
+      value: self
+      sources: [privacy-policy]
+    two_factor:
+      value: true
+      note: Off by default, with an authenticator app.
+      sources: [account-2fa]
 
   security:
     protocols:
@@ -184,6 +201,16 @@ criteria:
       value: [ads, trackers, malware]
       note: By picking one of AdGuard's filtering DNS servers in the app.
       sources: [dns-leaks, adguard-dns]
+    data_cap:
+      value: unlimited
+      sources: [pricing]
+    streaming:
+      value: [netflix, iplayer, disney_plus, prime_video, max, hulu]
+      note: Paid plans only, and each service only from the countries it lists.
+      sources: [streaming]
+    custom_dns:
+      value: true
+      sources: [why-adguard]
 
   clients:
     platforms:
@@ -204,6 +231,26 @@ criteria:
       note: Sentry crash reporting, found by checking version 2.18.1 against Exodus Privacy's tracker list.
       sources: [home, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: windows
+          date: 2026-12-08
+          source: versions-windows
+        - platform: macos
+          date: 2026-12-07
+          source: versions-mac
+        - platform: android
+          date: 2026-12-04
+          source: versions-android
+        - platform: ios
+          date: 2026-12-04
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      sources: [android-tv]
 
   pricing:
     monthly:
@@ -228,6 +275,17 @@ criteria:
       value: 30
       note: Only on 1- and 2-year plans bought direct. Monthly plans aren't refundable.
       sources: [pricing, terms-of-sale]
+    refund_terms:
+      value: [app_store_excluded]
+      note: Monthly plans aren't refundable either.
+      sources: [terms-of-sale]
+    cancel:
+      value: self
+      sources: [subscription-kb]
+    free_data:
+      value: 3
+      note: More if you take part in its promotions.
+      sources: [home]
 
   ethics:
     misleading_claims:
@@ -239,6 +297,11 @@ criteria:
       sources: [affiliates]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [support]
 
 refs:
   pq-blog:
@@ -320,7 +383,7 @@ refs:
     url: https://adguard-vpn.com/en/server-locations.html
     title: AdGuard VPN server locations
   github-repos:
-    url: https://adguard-vpn.com/kb/miscellaneous/github-repos/
+    url: https://adguard-vpn.com/kb/about-the-project/github-repos/
     title: AdGuard VPN’s GitHub repositories
   extension-repo:
     url: https://github.com/AdguardTeam/AdGuardVPNExtension
@@ -337,3 +400,36 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  contact-us:
+    url: https://adguard-vpn.com/en/contact-us.html
+    title: Contact AdGuard VPN
+  account-2fa:
+    url: https://adguard.com/kb/general/account/2fa/
+    title: AdGuard account two-factor authentication
+  streaming:
+    url: https://adguard-vpn.com/en/support/vpn_for_windows/technical_problem/streaming.html
+    title: AdGuard VPN support, unable to stream (supported streaming platforms)
+  why-adguard:
+    url: https://adguard-vpn.com/kb/general/why-adguard-vpn/
+    title: Benefits of AdGuard VPN Unlimited
+  versions-windows:
+    url: https://adguard-vpn.com/en/versions/windows/release.html
+    title: AdGuard VPN for Windows release versions
+  versions-mac:
+    url: https://adguard-vpn.com/en/versions/mac/release.html
+    title: AdGuard VPN for macOS release versions
+  versions-android:
+    url: https://adguard-vpn.com/en/versions/android/release.html
+    title: AdGuard VPN for Android release versions
+  app-store:
+    url: https://apps.apple.com/us/app/adguard-vpn-free-your-privacy/id1525373602
+    title: 'AdGuard VPN: Free Your Privacy on the App Store'
+  android-tv:
+    url: https://adguard-vpn.com/en/android-tv/overview.html
+    title: AdGuard VPN for Android TV
+  subscription-kb:
+    url: https://adguard-vpn.com/kb/general/subscription/
+    title: AdGuard VPN subscription
+  support:
+    url: https://adguard-vpn.com/en/support.html
+    title: AdGuard VPN support center
