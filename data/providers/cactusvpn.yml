@@ -31,6 +31,9 @@ criteria:
       value: []
       note: The founders say they've turned down offers to buy all or part of it.
       sources: [about]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -72,6 +75,10 @@ criteria:
     policy:
       value: https://www.cactusvpn.com/terms-conditions/
       note: The privacy and no-logs policy sit inside the terms of service.
+    shared:
+      value: partners
+      note: Besides payment processors, it says only non-personal usage trends and diagnostics go to analytics tools like Google Analytics.
+      sources: [terms]
 
   transparency:
     audits:
@@ -108,6 +115,9 @@ criteria:
       value: [card, paypal, bank, bitcoin, other_crypto]
       note: Crypto payments aren't refundable.
       sources: [faq-general, pricing]
+    deletion:
+      value: on_request
+      sources: [terms]
 
   security:
     protocols:
@@ -133,6 +143,9 @@ criteria:
     countries:
       value: 25
       sources: [server-locations]
+    server_countries:
+      value: [AU, BR, CA, FR, DE, HK, IN, IT, JP, LV, LU, MY, MD, NL, PL, PT, RO, RU, SG, ES, SE, CH, UA, GB, US]
+      sources: [server-locations]
 
   features:
     connections:
@@ -151,6 +164,24 @@ criteria:
       value: true
       sources: [apps, features]
     blocking: []
+    torrenting:
+      value: all
+      note: Seven servers are tagged P2P, but nothing limits torrenting to them.
+      sources: [features, server-locations, faq-vpn]
+    dedicated_ip:
+      value: false
+      sources: [faq-vpn]
+    data_cap:
+      value: unlimited
+      note: The terms let it limit your bandwidth if your use affects others.
+      sources: [terms]
+    streaming:
+      value: [iplayer, prime_video, disney_plus, hulu, max]
+      note: Through its Smart DNS, which comes with every plan.
+      sources: [unblocked]
+    smart_dns:
+      value: true
+      sources: [smart-dns]
 
   clients:
     platforms:
@@ -163,6 +194,24 @@ criteria:
       note: Both app stores list no data collected, but the terms say usage trends and platform diagnostics may be shared with Google Analytics.
       sources: [play, app-store, terms]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      sources: [downloads]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-05-05
+          source: app-store
+    store_label:
+      value: not_collected
+      sources: [app-store]
+    tv:
+      value: [android_tv, fire_tv]
+      sources: [apps, downloads]
+    verifiable:
+      value: [signed]
+      note: MD5 checksums, for the Windows app only.
+      sources: [windows-updates]
 
   pricing:
     monthly:
@@ -187,6 +236,10 @@ criteria:
       value: 30
       note: Only if the service doesn't work as advertised, and not for speed issues, unsupported devices or crypto payments.
       sources: [pricing, faq-general]
+    trial_days:
+      value: 0
+      note: The pricing page says there's no free trial, though its FAQ and the Play listing still mention a 3-day one.
+      sources: [pricing, faq-vpn, play]
 
   ethics:
     misleading_claims:
@@ -199,6 +252,11 @@ criteria:
       sources: [affiliates]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, tickets]
+      sources: [features]
 
 refs:
   about:
@@ -255,3 +313,12 @@ refs:
   versprite-2018-007:
     url: https://github.com/VerSprite/research/blob/master/advisories/VS-2018-007.md
     title: VerSprite VS-2018-007, CactusVPN macOS privileged helper
+  smart-dns:
+    url: https://www.cactusvpn.com/smart-dns/
+    title: CactusVPN Smart DNS
+  unblocked:
+    url: https://www.cactusvpn.com/smart-dns/unblocked-websites/
+    title: Smart DNS unblocked websites
+  windows-updates:
+    url: https://www.cactusvpn.com/vpn-software/windows-updates/
+    title: CactusVPN app for Windows updates, with MD5 checksums
