@@ -31,6 +31,9 @@ criteria:
     acquisitions:
       value: []
       sources: [register, about]
+    funding:
+      value: [subscriptions, ads, grants]
+      sources: [home, subscriptions, otf]
 
   jurisdiction:
     hq:
@@ -77,6 +80,10 @@ criteria:
         public case to check. No audit has tested the no-logs claim.
       sources: [trust-center]
     policy: https://psiphon.ca/en/privacy.html
+    shared:
+      value: partners
+      note: Through Google AdMob ads in the free app, which use your device's ad identifier.
+      sources: [policy, subscriptions]
 
   transparency:
     audits:
@@ -181,6 +188,9 @@ criteria:
           handled: well
           source: bulletin
       sources: [bulletin]
+    disclosure:
+      value: true
+      sources: [security-policy]
 
   account:
     email:
@@ -217,6 +227,10 @@ criteria:
       value: third_party
       note: Lookups go through the tunnel to unnamed third-party resolvers.
       sources: [dns-handling]
+    ipv6:
+      value: blocked
+      note: It says it stops IPv6 leaks, and on Android it blocks all IPv6 traffic while connected.
+      sources: [connection-security]
 
   infra:
     ram_only:
@@ -259,6 +273,15 @@ criteria:
       value: [malware]
       note: Servers block connections to known malware IP addresses and domains and alert you.
       sources: [malware]
+    data_cap:
+      value: unlimited
+      sources: [why]
+    censorship:
+      value: [IR, MM, CU]
+      note: >-
+        Going by its own daily user counts during blocking and shutdowns in Iran (2018, 2022 and 2026),
+        Myanmar and Cuba (2021).
+      sources: [about]
 
   clients:
     platforms:
@@ -281,6 +304,21 @@ criteria:
     fdroid:
       value: false
       sources: [fdroid]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-02
+          source: app-store
+        - platform: windows
+          date: 2026-08-13
+          source: windows-release
+    store_label:
+      value: tracking
+      sources: [app-store]
+    verifiable:
+      value: [signed]
+      note: It publishes the signing certificate fingerprints for the Android APK and Windows app, not checksums or PGP signatures.
+      sources: [trust-center, windows-authentic]
 
   pricing:
     monthly:
@@ -307,9 +345,13 @@ criteria:
     refund_days:
       value: null
       note: >-
-        Google Play refunds within 48 hours, and after that you can ask Psiphon by email, with no stated
-        window. App Store refunds go through Apple.
-      sources: [refunds]
+        Its terms send every refund to Apple or Google, though its help page says to email it about Google
+        Play purchases after Google's 48 hours.
+      sources: [terms, refunds]
+    cancel:
+      value: self
+      note: Through your App Store or Google Play subscriptions.
+      sources: [terms, app-store]
 
   ethics:
     misleading_claims: false
@@ -321,6 +363,11 @@ criteria:
         It exists to get people past censorship, keeps a free tier for them, and has said it'll leave
         Canada rather than build in the access Bill C-22 could require.
       sources: [about, home, c22]
+
+  other:
+    support:
+      value: [email]
+      sources: [contact]
 
 refs:
   home:
@@ -461,3 +508,12 @@ refs:
   fdroid:
     url: https://search.f-droid.org/?q=psiphon&lang=en
     title: F-Droid search for psiphon
+  windows-release:
+    url: https://github.com/Psiphon-Inc/psiphon-windows/releases/tag/v189
+    title: Psiphon for Windows v189 release
+  windows-authentic:
+    url: https://psiphon.ca/en/faq.html#windows-authentic
+    title: Is my Psiphon for Windows (Legacy) authentic?
+  contact:
+    url: https://psiphon.ca/en/faq.html#contact-us
+    title: Contact us
