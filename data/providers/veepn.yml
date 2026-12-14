@@ -281,8 +281,10 @@ criteria:
       sources: [free-vpn]
     refund_days:
       value: 30
-      note: On plans of 6 months or more. Monthly plans get 14 days and weekly ones 2, and renewals or discounted trials aren't refunded.
-      sources: [terms]
+      note: >-
+        On plans of 6 months or more. Monthly plans get 14 days, and weekly ones 2 by the terms or 14 by the
+        help centre. Renewals and discounted trials aren't refunded.
+      sources: [terms, help-refund]
     refund_terms:
       value: [once_only, app_store_excluded]
       note: Renewals and discounted trial fees aren't refunded, and App Store refunds go through Apple.
