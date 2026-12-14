@@ -30,6 +30,9 @@ criteria:
     acquisitions:
       value: []
       sources: [about]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -68,6 +71,10 @@ criteria:
       note: The only published audit covers the browser extensions, not logging or the servers.
       sources: [audit-cure53-2021]
     policy: https://veepn.com/privacy-policy/
+    shared:
+      value: partners
+      note: AppsFlyer, Amplitude and Google Analytics get app data to track its ad campaigns, and the iOS app's advertising ID is used to track you.
+      sources: [privacy-sharing, app-store]
 
   transparency:
     audits:
@@ -127,6 +134,10 @@ criteria:
       value: [card, paypal, bank, app_store, other_crypto]
       note: The pricing FAQ lists cryptocurrencies without naming which. Bank here is Giropay, Sofort and iDEAL. WebMoney and UnionPay are also taken.
       sources: [pricing, terms]
+    deletion:
+      value: on_request
+      note: The policy only offers erasure by email to people in the EU and California.
+      sources: [privacy-access]
 
   security:
     protocols:
@@ -193,6 +204,28 @@ criteria:
       value: [ads, trackers, malware]
       note: NetGuard. On iOS it only works with OpenVPN and WireGuard.
       sources: [netguard]
+    dedicated_ip:
+      value: false
+      sources: [help-ips]
+    data_cap:
+      value: unlimited
+      note: Its fair usage policy bars excessive bandwidth use without giving a figure.
+      sources: [pricing, terms]
+    streaming:
+      value: [netflix, iplayer, prime_video]
+      note: Its streaming page also names Sling TV, YouTube TV and HBO Now.
+      sources: [streaming]
+    smart_dns:
+      value: true
+      note: For Apple TV and games consoles, set up from your account.
+      sources: [help-smart-tv]
+    auto_connect:
+      value: true
+      sources: [help-android, help-windows]
+    custom_dns:
+      value: true
+      note: Only documented for Windows.
+      sources: [help-windows]
 
   clients:
     platforms:
@@ -210,6 +243,21 @@ criteria:
         The no-logs page says crash data can be switched off in the app.
       sources: [no-log, privacy]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      sources: [help-linux, help-router]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-14
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+    tv:
+      value: [android_tv, fire_tv]
+      note: Apple TV only through Smart DNS or a router.
+      sources: [help-platforms, help-smart-tv]
 
   pricing:
     monthly:
@@ -235,6 +283,26 @@ criteria:
       value: 30
       note: On plans of 6 months or more. Monthly plans get 14 days and weekly ones 2, and renewals or discounted trials aren't refunded.
       sources: [terms]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      note: Renewals and discounted trial fees aren't refunded, and App Store refunds go through Apple.
+      sources: [terms-refunds, help-refund]
+    trial_days:
+      value: 3
+      note: On iOS, Android and the site's longer plans. The Mac and TV apps get 7 days, and Windows gets 7 days for $1.
+      sources: [vpn-free-trial, pricing, help-trial]
+    cancel:
+      value: support
+      note: Website subscriptions are cancelled by emailing support. App store ones cancel through the store.
+      sources: [terms-payments, help-cancel]
+    free_data:
+      value: unlimited
+      note: Sessions stop after two hours, on one random location.
+      sources: [free-vpn]
+    bundle:
+      value: [antivirus, identity_monitoring]
+      note: Antivirus, breach alerts and data broker removal come with every plan. The antivirus is Windows and Android only, and data removal US only.
+      sources: [pricing, help-bundle, privacy]
 
   ethics:
     misleading_claims:
@@ -252,6 +320,12 @@ criteria:
       value: false
       note: Names no campaigns, donations or groups it backs.
       sources: [about]
+
+  other:
+    support:
+      value: [live_chat, email, tickets]
+      note: Billing and account changes go through the contact form, not chat.
+      sources: [help-contact, terms-payments]
 
 refs:
   about:
@@ -332,3 +406,60 @@ refs:
   masa-2026:
     url: https://cert.appdefensealliance.org/certifications/10244/report/download
     title: DEKRA, MASA compliance report for VeePN for Android 3.9.3.1 (June 2026)
+  privacy-sharing:
+    url: https://veepn.com/privacy-policy/#section_3
+    title: VeePN Privacy Policy, who it shares data with
+  privacy-access:
+    url: https://veepn.com/privacy-policy/#section_4
+    title: VeePN Privacy Policy, how you can access your information
+  terms-payments:
+    url: https://veepn.com/terms-of-service/#section_4
+    title: VeePN Terms of Service, payments and cancelling
+  terms-refunds:
+    url: https://veepn.com/terms-of-service/#section_5
+    title: VeePN Terms of Service, refund policy
+  app-store:
+    url: https://apps.apple.com/us/app/super-proxy-vpn-wifi-veepn/id1246703610
+    title: Super Proxy VPN & WiFi | VeePN on the App Store
+  streaming:
+    url: https://veepn.com/streaming-media/
+    title: Stream media with VeePN
+  vpn-free-trial:
+    url: https://veepn.com/vpn-free-trial/
+    title: VPN Free Trial
+  help-trial:
+    url: https://help.veepn.com/hc/en-us/articles/19506333732626-Do-You-Offer-a-Free-Trial
+    title: Do You Offer a Free Trial?
+  help-refund:
+    url: https://help.veepn.com/hc/en-us/articles/19506056702994-What-Is-Your-Refund-Policy
+    title: What Is Your Refund Policy?
+  help-cancel:
+    url: https://help.veepn.com/hc/en-us/articles/19506140053394-How-Can-I-Cancel-the-Auto-renewal
+    title: How Can I Cancel the Auto-renewal?
+  help-contact:
+    url: https://help.veepn.com/hc/en-us/articles/19495389979154-Contacting-Customer-Support
+    title: Contacting Customer Support
+  help-platforms:
+    url: https://help.veepn.com/hc/en-us/articles/19496261089170-Supported-Platforms-and-Applications
+    title: Supported Platforms and Applications
+  help-smart-tv:
+    url: https://help.veepn.com/hc/en-us/articles/19525964836882-VeePN-Smart-TV-Setup
+    title: VeePN Smart TV Setup
+  help-bundle:
+    url: https://help.veepn.com/hc/en-us/articles/19496750325394-VeePN-Security-Bundle
+    title: VeePN Security Bundle
+  help-ips:
+    url: https://help.veepn.com/hc/en-us/articles/19497031555218-Will-I-Receive-Different-IPs-Every-Time
+    title: Will I Receive Different IPs Every Time?
+  help-windows:
+    url: https://help.veepn.com/hc/en-us/articles/19525687386514-Veepn-Windows-Setup
+    title: VeePN Windows Setup
+  help-android:
+    url: https://help.veepn.com/hc/en-us/articles/19524467565714-Veepn-Android-Setup
+    title: VeePN Android Setup
+  help-linux:
+    url: https://help.veepn.com/hc/en-us/articles/19525834017810-VeePN-Linux-Setup
+    title: VeePN Linux Setup
+  help-router:
+    url: https://help.veepn.com/hc/en-us/articles/19525903296914-VeePN-Router-Setup
+    title: VeePN Router Setup
