@@ -36,6 +36,9 @@ criteria:
     acquisitions:
       value: []
       sources: [about]
+    funding:
+      value: [subscriptions]
+      sources: [uk-terms]
 
   jurisdiction:
     hq:
@@ -93,6 +96,10 @@ criteria:
       note: Kaspersky's own audits cover its antivirus and threat data systems, not the VPN.
       sources: [transparency-center]
     policy: https://products.s.kaspersky-labs.com/homeuser/ksecwin5.0/21.27.6.532a/english-GB-0.172.0/2be179ad40c9406e941367fb2f9f1c23/ksde_vpn_statement_gdpr_pure_en-gb.txt
+    shared:
+      value: partners
+      note: The policy says it may share data with advertising and web analytics vendors, and the iOS app's label says it tracks you.
+      sources: [privacy-policy, app-store]
 
   transparency:
     audits:
@@ -154,6 +161,9 @@ criteria:
           handled: poorly
           source: interfax-2019
       sources: [advisories, bis-2024, bleepingcomputer-2024, interfax-2019]
+    disclosure:
+      value: true
+      sources: [bug-bounty]
 
   account:
     email:
@@ -169,6 +179,14 @@ criteria:
       value: [card, app_store]
       note: Visa, Mastercard, Eurocard and American Express on its website, or in the iOS and Android apps.
       sources: [nexway-faq, app-store]
+    deletion:
+      value: self
+      note: Not while a subscription managed in the account is still active.
+      sources: [delete-account]
+    two_factor:
+      value: true
+      note: By text message, or an authenticator app once that's set up. It isn't offered in some regions.
+      sources: [two-step]
 
   security:
     protocols:
@@ -217,6 +235,9 @@ criteria:
       value: 93
       note: Including territories such as Hong Kong, Puerto Rico and Bermuda. The app is limited to 8+ locations in Russia.
       sources: [locations, app-store]
+    server_countries:
+      value: [AF, AL, DZ, AD, AO, AR, AM, AW, AU, AT, AZ, BS, BH, BD, BB, BY, BE, BM, BT, BO, BA, BR, VG, BN, BG, KH, CA, KY, CL, CN, CO, CR, HR, CY, CZ, DK, EC, EG, EE, FI, FR, GE, DE, GR, GT, HK, HU, IS, IN, ID, IE, IT, JP, KZ, LV, LT, LU, MY, MX, MD, MC, NL, NZ, NG, 'NO', OM, PA, PE, PH, PL, PT, PR, RO, RU, RS, SG, SK, SI, ZA, KR, ES, SE, CH, TW, TH, TR, AE, UA, GB, UY, US, VE, VN]
+      sources: [locations]
 
   features:
     connections:
@@ -245,6 +266,17 @@ criteria:
       value: []
       note: Its help and product pages don't mention any blocklists in the VPN itself.
       sources: [windows-account, product]
+    data_cap:
+      value: unlimited
+      sources: [windows-account]
+    streaming:
+      value: [netflix, iplayer, disney_plus, prime_video, max, hulu]
+      note: From its list of 39 services, each with recommended locations.
+      sources: [streaming]
+    auto_connect:
+      value: true
+      note: On Android, through a Smart Protection rule for unsecured Wi-Fi.
+      sources: [unsecured-wifi]
 
   clients:
     platforms:
@@ -269,6 +301,18 @@ criteria:
         Privacy's tracker list. The app is no longer on Google Play.
       sources: [android-apk, exodus-signatures, android-page]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      note: Depending on your subscription.
+      sources: [routers, other-devices]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-10-08
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -293,6 +337,17 @@ criteria:
     refund_days:
       value: 30
       sources: [pricing, uk-terms]
+    refund_terms:
+      value: []
+      note: Renewals can be refunded within 30 days too. The terms cover purchases on Kaspersky's own site.
+      sources: [uk-terms]
+    trial_days:
+      value: 7
+      note: Started from its website or the iOS App Store.
+      sources: [pricing]
+    cancel:
+      value: self
+      sources: [uk-terms, managing-subscriptions]
 
   ethics:
     misleading_claims:
@@ -312,6 +367,12 @@ criteria:
       value: true
       note: A founding member of the Coalition Against Stalkerware in 2019.
       sources: [stalkerware]
+
+  other:
+    support:
+      value: [live_chat, email]
+      note: Plus phone lines in some countries, such as the UK.
+      sources: [contact]
 
 refs:
   product:
@@ -443,3 +504,24 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  delete-account:
+    url: https://support.kaspersky.com/my-kaspersky/95252
+    title: My Kaspersky, how to delete your account
+  two-step:
+    url: https://support.kaspersky.com/ksec-for-android/11.134/179815
+    title: Kaspersky VPN for Android, about two-step verification
+  streaming:
+    url: https://support.kaspersky.com/ksec/common/230996
+    title: Kaspersky VPN, supported streaming services
+  unsecured-wifi:
+    url: https://support.kaspersky.com/ksec-for-android/11.134/140378
+    title: Kaspersky VPN for Android, setting VPN rules for unsecured Wi-Fi networks
+  other-devices:
+    url: https://support.kaspersky.com/ksec-for-windows/5.27/201523
+    title: Kaspersky VPN for Windows, how to download it for other platforms or configure OpenVPN or WireGuard
+  managing-subscriptions:
+    url: https://support.kaspersky.com/ksec-for-windows/5.27/246904
+    title: Kaspersky VPN for Windows, managing subscriptions
+  contact:
+    url: https://support.kaspersky.co.uk/b2c/gb
+    title: Kaspersky Customer Service for home applications (UK)
