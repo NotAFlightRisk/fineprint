@@ -33,6 +33,10 @@ criteria:
       value: []
       note: Its 2026 move from the Swiss company to the Icelandic one was between affiliated companies.
       sources: [terms]
+    funding:
+      value: [subscriptions]
+      note: It says paid plans fund the free one, and its policy adds that website ads and analytics help too.
+      sources: [sell-data, privacy-policy]
 
   jurisdiction:
     hq:
@@ -70,6 +74,10 @@ criteria:
       value: []
       note: No audit, court case or server seizure has tested the no-logs claim.
     policy: https://privadovpn.com/privacy-policy/
+    shared:
+      value: partners
+      note: Website data goes to ad and analytics partners, and the apps use your advertising ID to measure marketing partners.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -86,6 +94,10 @@ criteria:
       sources: [bug-report]
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: Bug reports go to its general support address, and it has no security.txt.
+      sources: [bug-report]
 
   account:
     email:
@@ -98,6 +110,13 @@ criteria:
       value: [card, paypal, bank, app_store, bitcoin, other_crypto]
       note: Bank means SEPA direct debit and iDEAL, shown to European visitors. It added Coinbase crypto payments in 2022.
       sources: [pricing, coinbase, terms]
+    retention:
+      value: set_period
+      note: Account details go within 30 days of asking, but payment records stay seven years and support tickets up to two.
+      sources: [privacy-policy]
+    deletion:
+      value: on_request
+      sources: [privacy-policy, cancel-kb]
 
   security:
     protocols:
@@ -139,6 +158,9 @@ criteria:
     countries:
       value: 49
       sources: [server-list, servers]
+    server_countries:
+      value: [AL, AR, AT, AU, BE, BG, BR, CA, CH, CZ, DE, DK, ES, FI, FR, GB, GR, HK, HU, ID, IE, IL, IN, IS, IT, JP, KR, LV, MX, MY, NL, NO, NZ, PH, PL, PT, RO, RS, RU, SE, SG, SI, SK, TH, TR, TW, UA, US, ZA]
+      sources: [server-list]
 
   features:
     connections:
@@ -166,6 +188,24 @@ criteria:
       value: [ads, trackers, malware]
       note: Through Control Tower, its filtering DNS, on paid plans.
       sources: [control-tower, pricing]
+    torrenting:
+      value: all
+      sources: [torrents, fast-downloads]
+    data_cap:
+      value: unlimited
+      sources: [bandwidth-kb]
+    streaming:
+      value: [netflix, iplayer, disney_plus, prime_video, max, hulu]
+      note: Its list says Amazon and BBC rather than Prime Video and iPlayer, and names plenty more.
+      sources: [streaming]
+    smart_dns:
+      value: true
+      note: Control Tower, its filtering DNS, which also works on TVs, consoles and routers.
+      sources: [control-tower, smart-dns-kb]
+    auto_connect:
+      value: true
+      note: Through its Trusted Networks setting.
+      sources: [windows-log, macos-log, android-log, ios-log]
 
   clients:
     platforms:
@@ -189,6 +229,30 @@ criteria:
       note: Sentry and Snowplow, in version 3.37 from December 2025, the newest report that would load. Google Play has 4.5.0.
       sources: [exodus, play]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      note: Premium accounts only.
+      sources: [config-generator]
+    releases:
+      value:
+        - platform: macos
+          date: 2026-12-11
+          source: macos-log
+        - platform: ios
+          date: 2026-12-03
+          source: app-store
+        - platform: android
+          date: 2026-11-13
+          source: android-log
+        - platform: windows
+          date: 2026-09-10
+          source: windows-log
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv, fire_tv]
+      sources: [software]
 
   pricing:
     monthly:
@@ -216,6 +280,24 @@ criteria:
       value: 30
       note: Only on 1 and 2-year plans bought direct, once per person, and not on crypto payments.
       sources: [terms, refund-kb]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      note: Monthly plans and crypto payments aren't refundable either.
+      sources: [terms]
+    trial_days:
+      value: 0
+      note: The free plan stands in for one.
+      sources: [pricing]
+    cancel:
+      value: self
+      sources: [cancel-kb]
+    free_data:
+      value: 10
+      sources: [free-plans]
+    bundle:
+      value: []
+      note: Antivirus is a $1.99 a month add-on. Premium does include Email Relay forwarding addresses, but no mailbox.
+      sources: [antivirus, email-relay]
 
   ethics:
     misleading_claims:
@@ -234,6 +316,12 @@ criteria:
       value: false
       note: Its pages talk up free speech, but name no campaigns, donations or groups it backs.
       sources: [media]
+
+  other:
+    support:
+      value: [tickets, email]
+      note: Its feature pages mention chat too, but its support pages only offer a ticket form and email.
+      sources: [support, bug-report]
 
 refs:
   about:
@@ -377,3 +465,33 @@ refs:
   play:
     url: https://play.google.com/store/apps/details?id=io.privado.android
     title: PrivadoVPN on Google Play
+  sell-data:
+    url: https://support.privadovpn.com/kb/article/876-will-you-sell-my-information/
+    title: Will you sell my information?
+  cancel-kb:
+    url: https://support.privadovpn.com/kb/article/327-how-do-i-cancel-my-privadovpn-account/
+    title: How do I cancel my PrivadoVPN account?
+  fast-downloads:
+    url: https://privadovpn.com/features/fast-downloads/
+    title: Quick, secure file transfers with a VPN
+  bandwidth-kb:
+    url: https://support.privadovpn.com/kb/article/343-does-privadovpn-have-bandwidth-usage-limits/
+    title: Does PrivadoVPN have bandwidth usage limits?
+  streaming:
+    url: https://privadovpn.com/streaming/
+    title: The best VPN for streaming
+  smart-dns-kb:
+    url: https://support.privadovpn.com/kb/article/1128-how-to-manually-configure-smart-dns/
+    title: How to manually configure Smart DNS
+  app-store:
+    url: https://apps.apple.com/us/app/privadovpn-fast-vpn-and-proxy/id1498920805
+    title: PrivadoVPN on the App Store
+  email-relay:
+    url: https://support.privadovpn.com/kb/article/1880-how-to-create-a-forwarding-email-with-email-relay/
+    title: How to create a forwarding email with Email Relay
+  support:
+    url: https://privadovpn.com/24-7-customer-support/
+    title: PrivadoVPN support
+  antivirus:
+    url: https://privadovpn.com/antivirus/
+    title: PrivadoVPN antivirus
