@@ -681,7 +681,7 @@ categories:
         type: set
         description: >-
           Ways to check the app you installed is the real one. Reproducible builds prove it matches
-          the published code.
+          the published code, and signed means PGP signatures or checksums on the downloads.
         options:
           reproducible: Reproducible builds
           signed: Signed downloads
@@ -741,7 +741,7 @@ categories:
         options:
           usage_limit: Only if you've barely used it
           app_store_excluded: Not for app store purchases
-          first_purchase_only: First purchase only
+          once_only: Once per customer
         rules:
           good: { max: 0 }
           ok: {}
