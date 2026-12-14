@@ -151,6 +151,10 @@ criteria:
         Cards, PayPal, Apple Pay and Google Pay at checkout, with Amazon Pay also in the pricing FAQ,
         plus app store purchases. There's no crypto or cash option.
       sources: [pricing, checkout, privacy-policy]
+    deletion:
+      value: on_request
+      note: By emailing its privacy team.
+      sources: [delete-account]
 
   security:
     protocols:
@@ -169,6 +173,9 @@ criteria:
     dns:
       value: first_party
       sources: [no-logs]
+    ipv6:
+      value: blocked
+      sources: [ipv6]
 
   infra:
     ram_only:
@@ -216,6 +223,16 @@ criteria:
       value: [ads, trackers, malware]
       note: Through Threat Protection's DNS filtering.
       sources: [features]
+    torrenting:
+      value: all
+      sources: [limits]
+    dedicated_ip:
+      value: true
+      note: A paid add-on, in five cities so far.
+      sources: [dedicated-ip]
+    data_cap:
+      value: unlimited
+      sources: [limits]
 
   clients:
     platforms:
@@ -241,6 +258,20 @@ criteria:
         Exodus Privacy's tracker list.
       sources: [play-android, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [wireguard-asus, openvpn-windows]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-10
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv, fire_tv]
+      sources: [android-tv, apple-tv, fire-tv-guide]
 
   pricing:
     monthly:
@@ -264,6 +295,17 @@ criteria:
       value: 30
       note: On yearly and 2-year plans only.
       sources: [refund, tos]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      note: Only for annual or longer plans bought on its website.
+      sources: [refund-help, money-back]
+    trial_days:
+      value: 7
+      note: Only on annual plans bought in the iOS or Android app.
+      sources: [free-trial]
+    cancel:
+      value: self
+      sources: [cancel-help]
 
   ethics:
     misleading_claims:
@@ -286,6 +328,12 @@ criteria:
       evidence: claimed
       note: Its no-logs page says it has supported the EFF, Fight for the Future, Access Now and the ACLU, without saying how.
       sources: [no-logs]
+
+  other:
+    support:
+      value: [live_chat, email]
+      note: There's phone support on weekdays too.
+      sources: [contact]
 
 refs:
   privacy-policy:
@@ -420,3 +468,45 @@ refs:
   masa-2026:
     url: https://cert.appdefensealliance.org/certifications/10256/report/download
     title: DEKRA, MASA compliance report for IPVanish for Android 4.1.20 (June 2026)
+  delete-account:
+    url: https://support.ipvanish.com/hc/en-us/articles/360053609773-How-do-I-delete-my-IPVanish-account
+    title: How do I delete my IPVanish account?
+  ipv6:
+    url: https://support.ipvanish.com/hc/en-us/articles/33788722461083-Does-IPVanish-support-IPv6
+    title: Does IPVanish support IPv6?
+  limits:
+    url: https://support.ipvanish.com/hc/en-us/articles/115002074534-Limits
+    title: Limits
+  dedicated-ip:
+    url: https://support.ipvanish.com/hc/en-us/articles/57762572344219-Dedicated-IP
+    title: Dedicated IP
+  wireguard-asus:
+    url: https://support.ipvanish.com/hc/en-us/articles/32477102551707-WireGuard-setup-for-AsusWRT-routers
+    title: WireGuard setup for AsusWRT routers
+  openvpn-windows:
+    url: https://support.ipvanish.com/hc/en-us/articles/360006067893-Installing-the-OpenVPN-client-for-Windows
+    title: Installing the OpenVPN client for Windows
+  app-store:
+    url: https://apps.apple.com/us/app/ipvanish-vpn-fast-secure/id763638165
+    title: IPVanish on the App Store
+  android-tv:
+    url: https://support.ipvanish.com/hc/en-us/articles/5180290195355-Android-TV-Setup
+    title: Android TV Setup
+  apple-tv:
+    url: https://support.ipvanish.com/hc/en-us/articles/18931259672475-IPVanish-for-AppleTV-tvOS-Guide
+    title: IPVanish for AppleTV (tvOS) Guide
+  refund-help:
+    url: https://support.ipvanish.com/hc/en-us/articles/115002080273-Can-I-get-a-Refund
+    title: Can I get a Refund?
+  money-back:
+    url: https://support.ipvanish.com/hc/en-us/articles/115002074794-30-day-money-back-guarantee
+    title: 30-day money back guarantee
+  free-trial:
+    url: https://support.ipvanish.com/hc/en-us/articles/115002075514-Do-you-offer-a-free-trial
+    title: Do you offer a free trial?
+  cancel-help:
+    url: https://support.ipvanish.com/hc/en-us/articles/115002074814-Cancelling-your-IPVanish-account
+    title: Cancelling your IPVanish account
+  contact:
+    url: https://support.ipvanish.com/hc/en-us/articles/115002080033-Contacting-Support
+    title: Contacting Support
