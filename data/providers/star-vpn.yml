@@ -1,0 +1,235 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Star VPN
+icon: star-vpn.png
+checked: 2026-12-14
+
+criteria:
+  identity:
+    website: https://starvpnapp.com
+    legal_entity:
+      value: Senight LLC
+      note: >-
+        Named in the terms and on the App Store. The Android app is published by AVATARA LTD, TOV in Odesa. Not
+        StarVPN Inc., or the Star VPN that Now VPN's developer puts out.
+      sources: [terms, app-store, play, starvpn-inc, now-vpn-star]
+    owner:
+      value: null
+      note: Who owns Senight LLC or AVATARA isn't published.
+      sources: [terms, play]
+    founded:
+      value: 2016
+      note: The iOS app came out in May 2016.
+      sources: [lookup]
+    team:
+      value: anonymous
+      sources: [home, terms]
+    sister_brands:
+      value: [VPN Prime]
+      note: VPN Prime - Super Master Proxy is also sold by Senight LLC on the App Store.
+      sources: [developer-apps]
+
+  jurisdiction:
+    hq:
+      value: UA
+      evidence: claimed
+      note: >-
+        Only the Android developer gives an address, in Odesa. Senight LLC's terms pick the law of Georgia without
+        saying whether that's the country or the US state.
+      sources: [play, terms]
+    entities:
+      value: [UA]
+      note: AVATARA, the Android developer, is a Ukrainian company. Where Senight LLC is registered isn't published.
+      sources: [play, terms]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    timestamps:
+      value: null
+      note: >-
+        It records that a device connected and deletes those records "on a fixed schedule" without saying when,
+        and notes whether you've used it in the last 30 days.
+      sources: [privacy]
+    bandwidth:
+      value: null
+      note: The privacy policy doesn't mention data use.
+      sources: [privacy]
+    source_ip:
+      value: null
+      note: Says it doesn't store "full" IP addresses, which leaves partial ones open.
+      sources: [privacy]
+    proven:
+      value: []
+    policy: https://starvpnapp.com/privacy.html
+
+  transparency:
+    audits:
+      value: []
+    report:
+      value: none
+      sources: [home]
+    canary:
+      value: none
+      sources: [home]
+    bug_bounty:
+      value: false
+      sources: [home]
+    incidents:
+      value: []
+
+  account:
+    email:
+      value: optional
+      note: The apps work without signing up. Buying on the website, or using Premium on more than one device, needs an email.
+      sources: [play, order]
+    personal_data:
+      value: []
+      sources: [privacy]
+    payment:
+      value: [card, paypal, app_store]
+      note: The website's checkout is PayPal's, which also takes cards.
+      sources: [order, app-store, play]
+
+  security:
+    protocols:
+      value: [openvpn, other]
+      note: Its Windows installer bundles OpenVPN 3 and Xray-core. Nothing says what the mobile apps use.
+      sources: [windows-msi, download]
+    post_quantum:
+      value: null
+    kill_switch:
+      value: null
+    dns:
+      value: null
+
+  infra:
+    ram_only:
+      value: null
+    virtual_locations:
+      value: null
+    servers:
+      value: null
+      note: Its site claims 1,000+ servers and its Google Play listing 800+.
+      sources: [home, play]
+    countries:
+      value: null
+      note: It only says 50+ locations.
+      sources: [home]
+
+  features:
+    connections:
+      value: 6
+      note: Both app store listings say 6. Its website says 8.
+      sources: [play, app-store, home]
+    multihop:
+      value: null
+    obfuscation:
+      value: null
+      note: Its Windows app bundles Xray-core, but nothing says whether you can use it to disguise your traffic.
+      sources: [windows-msi]
+    port_forwarding:
+      value: null
+    split_tunnel:
+      value: null
+    blocking:
+      value: null
+
+  clients:
+    platforms:
+      value: [windows, macos, ios, android]
+      sources: [download]
+    open_source:
+      value: none
+      note: The apps' source code isn't published.
+    telemetry:
+      value: null
+      note: >-
+        The App Store label lists analytics on your device ID, usage and rough location, and the policy says device
+        identifiers may be used for marketing. Nothing says whether it can be turned off.
+      sources: [app-store, privacy]
+    fdroid: false
+
+  pricing:
+    monthly:
+      value: { amount: 9.99, currency: USD }
+      sources: [home]
+    best:
+      value: { amount: 4.17, currency: USD }
+      note: $49.99 a year.
+      sources: [home]
+    best_term:
+      value: 12
+      sources: [home]
+    renewal_increase:
+      value: 0
+      sources: [app-store]
+    free_tier:
+      value: true
+      note: Free servers, without signing up. Premium drops the ads.
+      sources: [play]
+    refund_days:
+      value: 30
+      note: For website purchases. App Store and Google Play purchases follow their own refund rules.
+      sources: [terms, order]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        The App Store listing says "No logs saved" and promises you can browse anonymously, while the policy keeps
+        connection records for an unstated time.
+      sources: [app-store, privacy]
+    affiliates:
+      value: null
+      note: Its policy mentions affiliate cookies for partners' referrals, but no programme is advertised.
+      sources: [privacy]
+    review_sites:
+      value: false
+      sources: [home]
+    activism:
+      value: false
+      sources: [home]
+
+refs:
+  home:
+    url: https://starvpnapp.com/
+    title: Star VPN, secure and private access to the Internet
+  privacy:
+    url: https://starvpnapp.com/privacy.html
+    title: Star VPN Privacy Policy
+  terms:
+    url: https://starvpnapp.com/terms.html
+    title: Star VPN Terms of Service
+  order:
+    url: https://starvpnapp.com/order.html
+    title: Star VPN Premium checkout
+  download:
+    url: https://starvpnapp.com/download.html
+    title: Download Star VPN
+  windows-msi:
+    url: https://ddog1sfjmlk2b.cloudfront.net/win/StarVPNSetup.msi
+    title: Star VPN Windows installer (bundles OpenVPN 3.11.7 and Xray-core)
+  app-store:
+    url: https://apps.apple.com/us/app/star-vpn-super-fast-proxy/id1115864690
+    title: Star VPN - Super Fast Proxy on the App Store (description, in-app purchases and privacy label)
+  lookup:
+    url: https://itunes.apple.com/lookup?id=1115864690
+    title: App Store lookup for Star VPN (seller, release date, version)
+  developer-apps:
+    url: https://apps.apple.com/us/developer/senight-llc/id1115864689
+    title: Senight LLC on the App Store
+  play:
+    url: https://play.google.com/store/apps/details?id=com.peach.vpn
+    title: Star VPN - Secure VPN Proxy on Google Play (AVATARA LTD, TOV, Odesa)
+  starvpn-inc:
+    url: https://www.starvpn.com/
+    title: StarVPN, a separate Toronto provider
+  now-vpn-star:
+    url: https://play.google.com/store/apps/details?id=com.nord.star.vpn
+    title: Star VPN on Google Play, from Now VPN's developer Star Core Studio
