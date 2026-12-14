@@ -27,6 +27,10 @@ criteria:
       value: null
       note: FREE VPN PLANET S.R.L. was only registered in 2021, four years after launch, and who ran Planet VPN before that isn't public.
       sources: [register, about]
+    funding:
+      value: [subscriptions, ads]
+      note: Ads only show to free users in the apps.
+      sources: [help-free]
 
   jurisdiction:
     hq:
@@ -60,6 +64,10 @@ criteria:
       sources: [policy, no-logs]
     proven: []
     policy: https://freevpnplanet.com/policy/
+    shared:
+      value: partners
+      note: Adjust gets app data for attribution, and eight ad networks, AdMob and Meta Audience Network among them, serve the free apps' ads.
+      sources: [policy, app-store]
 
   transparency:
     audits:
@@ -86,6 +94,10 @@ criteria:
       value: [card, app_store, bitcoin, other_crypto]
       note: It also takes Telegram Stars. The checkout offers more than 16 cryptocurrencies but doesn't list them up front.
       sources: [order, refund, telegram-stars]
+    deletion:
+      value: on_request
+      note: Through a form on the website, done within 24 hours. The iOS app has its own delete button.
+      sources: [help-delete]
 
   security:
     protocols:
@@ -116,6 +128,9 @@ criteria:
       value: 71
       note: It advertises 100+ locations, but its server list names 71 countries.
       sources: [servers]
+    server_countries:
+      value: [AL, AR, AM, AU, AT, BH, BY, BE, BA, BR, BG, CA, CL, CO, CR, HR, CY, CZ, DK, EC, EG, EE, FI, FR, GE, DE, GR, GT, HK, HU, IN, ID, IE, IL, IT, JP, KZ, LV, LT, MY, MX, NL, NO, PK, PA, PY, PE, PH, PL, PT, KR, MD, RO, RU, SA, RS, SG, SK, ZA, ES, SE, CH, TW, TH, TR, UA, AE, GB, US, UZ, VN]
+      sources: [servers]
 
   features:
     connections:
@@ -135,6 +150,16 @@ criteria:
       value: [ads, trackers, malware]
       note: Smart Filters are a Premium feature, and the plans page says they work in the browser.
       sources: [download, plans]
+    data_cap:
+      value: unlimited
+      sources: [help-included]
+    streaming:
+      value: [netflix, iplayer, disney_plus, prime_video, max, hulu]
+      sources: [streaming]
+    auto_connect:
+      value: true
+      note: Only documented for Mac and Linux.
+      sources: [mac, linux]
 
   clients:
     platforms:
@@ -151,6 +176,21 @@ criteria:
       note: Version 8.2.6, from January 2026. Google Play is on 8.6.3 now.
       sources: [exodus]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      note: Premium only. It also gives out L2TP/IPsec and PPTP settings.
+      sources: [help-included]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-04
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+    tv:
+      value: [android_tv, fire_tv]
+      sources: [android-tv, help-android-tv]
 
   pricing:
     monthly:
@@ -175,6 +215,24 @@ criteria:
       value: 14
       note: You have to give a reason, and renewals and Telegram Stars purchases aren't refundable.
       sources: [refund]
+    refund_terms:
+      value: [app_store_excluded]
+      note: Crypto payments only come back by bank transfer, less fees.
+      sources: [refund]
+    trial_days:
+      value: 0
+      note: The free plan stands in for one.
+      sources: [plans]
+    cancel:
+      value: self
+      sources: [refund, help-cancel]
+    free_data:
+      value: unlimited
+      note: On mobile a free connection drops after two hours, and you reconnect.
+      sources: [home]
+    bundle:
+      value: []
+      sources: [help-included]
 
   ethics:
     misleading_claims:
@@ -186,6 +244,12 @@ criteria:
       sources: [affiliate]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      note: Chat is a Zendesk messenger on the site, and Telegram and WhatsApp work too.
+      sources: [contact]
 
 refs:
   terms:
@@ -211,7 +275,7 @@ refs:
     title: Planet VPN plans and pricing
   refund:
     url: https://freevpnplanet.com/refund/
-    title: Planet VPN refund policy (March 13, 2026)
+    title: Planet VPN refund policy (November 27, 2026)
   order:
     url: https://account.freevpnplanet.com/order/
     title: Buy Planet VPN Premium
@@ -269,3 +333,30 @@ refs:
   rusvpn-2023:
     url: https://web.archive.org/web/20230202083823/https://rusvpn.com/
     title: rusvpn.com redirecting to freevpnplanet.com, February 2023 (Wayback copy)
+  help-free:
+    url: https://freevpnplanet.com/help/how-is-planet-vpn-free/
+    title: How is Planet VPN free?
+  help-delete:
+    url: https://freevpnplanet.com/help/how-to-delete-planet-vpn-account/
+    title: How to delete your Planet VPN account
+  help-included:
+    url: https://freevpnplanet.com/help/whats-included-in-planet-vpn-subscription/
+    title: What's included in the Planet VPN subscription
+  help-cancel:
+    url: https://freevpnplanet.com/help/how-to-cancel-planet-vpn-subscription/
+    title: How to cancel your Planet VPN subscription
+  help-android-tv:
+    url: https://freevpnplanet.com/help/how-to-install-planet-vpn-on-android-tv/
+    title: How to install and connect Planet VPN on Android TV
+  android-tv:
+    url: https://freevpnplanet.com/vpn-android-tv/
+    title: Planet VPN for Android TV
+  mac:
+    url: https://freevpnplanet.com/mac/
+    title: Planet VPN for Mac
+  streaming:
+    url: https://freevpnplanet.com/streaming-watch/
+    title: The Best VPN for Streaming
+  contact:
+    url: https://freevpnplanet.com/contact-us/
+    title: Contact Planet VPN
