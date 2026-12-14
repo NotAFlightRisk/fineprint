@@ -27,6 +27,10 @@ criteria:
     acquisitions:
       value: []
       sources: [about, ethics]
+    funding:
+      value: [subscriptions]
+      note: It says it's entirely self-funded, with no outside investors.
+      sources: [ethics]
 
   jurisdiction:
     hq:
@@ -76,6 +80,10 @@ criteria:
         no data was ever asked of it.
       sources: [ukraine-disclosure, dutch-seizure, greek-case, packetlabs-2024]
     policy: https://windscribe.com/privacy
+    shared:
+      value: service_providers
+      note: It says account data never leaves Windscribe.
+      sources: [share-data]
 
   transparency:
     audits:
@@ -143,6 +151,9 @@ criteria:
         The Dutch seizure is dated to the month only. For the Greek case that's when Windscribe
         learnt of the charge.
       sources: [dutch-seizure, greek-cyberinsider, ukraine-techradar, ukraine-followup]
+    disclosure:
+      value: true
+      sources: [vdp]
 
   account:
     email:
@@ -155,6 +166,12 @@ criteria:
       value: [card, paypal, app_store, bitcoin, lightning, monero, other_crypto, cash]
       note: Cash by post only buys a year of Pro.
       sources: [payment-options, crypto, cash]
+    deletion:
+      value: self
+      sources: [delete-account, privacy]
+    two_factor:
+      value: true
+      sources: [two-factor]
 
   security:
     protocols:
@@ -176,6 +193,10 @@ criteria:
       value: first_party
       note: Answered by R.O.B.E.R.T. on the VPN server you're connected to.
       sources: [flexible-dns]
+    ipv6:
+      value: tunnelled
+      note: Only some locations have IPv6 exits so far. The rest stay on IPv4.
+      sources: [ipv6, features]
 
   infra:
     ram_only:
@@ -229,6 +250,24 @@ criteria:
       value: [ads, trackers, malware]
       note: Server-side through R.O.B.E.R.T. The free plan gets fewer lists.
       sources: [robert]
+    torrenting:
+      value: some
+      note: Blocked on its locations in 11 countries where P2P is restricted, and on a few North American ones.
+      sources: [p2p]
+    dedicated_ip:
+      value: false
+      note: It sells static IPs, but several people share each one.
+      sources: [dedicated-ips]
+    data_cap:
+      value: unlimited
+      sources: [pro-trial, upgrade]
+    auto_connect:
+      value: true
+      note: Auto-secure turns the VPN on whenever you join a network you haven't marked as safe.
+      sources: [network-options]
+    custom_dns:
+      value: true
+      sources: [custom-dns]
 
   clients:
     platforms:
@@ -253,6 +292,35 @@ criteria:
     fdroid:
       value: true
       sources: [fdroid]
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [features]
+    releases:
+      value:
+        - platform: windows
+          date: 2026-11-10
+          source: desktop-release
+        - platform: macos
+          date: 2026-11-10
+          source: desktop-release
+        - platform: linux_gui
+          date: 2026-11-10
+          source: desktop-release
+        - platform: linux_cli
+          date: 2026-11-10
+          source: desktop-release
+        - platform: android
+          date: 2026-11-03
+          source: github-android
+        - platform: ios
+          date: 2026-11-29
+          source: app-store
+    store_label:
+      value: not_collected
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv, fire_tv]
+      sources: [download]
 
   pricing:
     monthly:
@@ -276,6 +344,21 @@ criteria:
       value: 7
       note: Business days, on the first payment only, and only if you've used under 10 GB.
       sources: [terms]
+    refund_terms:
+      value: [usage_limit, once_only]
+      note: Only the payment that started the subscription, not renewals, and only under 10 GB used.
+      sources: [terms, refund-policy]
+    trial_days:
+      value: 0
+      note: The free plan stands in for one.
+      sources: [pro-trial]
+    cancel:
+      value: self
+      sources: [cancel]
+    free_data:
+      value: 10
+      note: 2 GB without a confirmed email.
+      sources: [use-for-free]
 
   ethics:
     misleading_claims:
@@ -296,6 +379,12 @@ criteria:
       value: true
       note: Co-signed a 2026 open letter asking Canada to amend its lawful access bill, C-22.
       sources: [c22-letter]
+
+  other:
+    support:
+      value: [tickets]
+      note: Plus Garry, its support chatbot, and a subreddit and Discord.
+      sources: [refund-policy, share-data]
 
 refs:
   terms:
@@ -451,3 +540,42 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  share-data:
+    url: https://windscribe.com/knowledge-base/articles/does-windscribe-sell-or-share-my-data
+    title: Does Windscribe sell or share my data?
+  delete-account:
+    url: https://windscribe.com/knowledge-base/articles/how-to-delete-your-windscribe-account
+    title: How to delete your Windscribe account
+  two-factor:
+    url: https://windscribe.com/knowledge-base/articles/how-do-i-enable-2-factor-authentication-on-my-account
+    title: How do I enable 2-factor authentication on my account?
+  ipv6:
+    url: https://windscribe.com/knowledge-base/articles/does-windscribe-support-ipv6
+    title: Does Windscribe support IPv6?
+  p2p:
+    url: https://windscribe.com/knowledge-base/articles/does-windscribe-allow-peer-to-peer-p2p-traffic
+    title: Does Windscribe allow peer-to-peer (P2P) traffic?
+  dedicated-ips:
+    url: https://windscribe.com/knowledge-base/articles/does-windscribe-offer-dedicated-ips
+    title: Does Windscribe offer dedicated IPs?
+  pro-trial:
+    url: https://windscribe.com/knowledge-base/articles/can-i-get-a-pro-trial-for-free
+    title: Can I get a Pro trial for free?
+  network-options:
+    url: https://windscribe.com/knowledge-base/articles/how-to-use-the-windscribe-app-network-options
+    title: How to use the Windscribe app Network Options
+  custom-dns:
+    url: https://windscribe.com/knowledge-base/articles/how-to-use-custom-dns-in-the-windscribe-app
+    title: How to use custom DNS in the Windscribe app
+  desktop-release:
+    url: https://github.com/Windscribe/Desktop-App/releases/tag/v2.25.8
+    title: Windscribe desktop v2.25.8 release
+  app-store:
+    url: https://apps.apple.com/us/app/private-vpn-proxy-windscribe/id1129435228
+    title: Windscribe on the App Store
+  refund-policy:
+    url: https://windscribe.com/knowledge-base/articles/what-is-the-refund-policy-for-windscribe-plans
+    title: What is the refund policy for Windscribe plans?
+  cancel:
+    url: https://windscribe.com/knowledge-base/articles/how-to-cancel-a-paid-subscription
+    title: How to cancel a paid subscription
