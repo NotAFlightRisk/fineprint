@@ -175,6 +175,13 @@ criteria:
       value: []
       note: Only one internal DNS resolver is offered, with no filtering.
       sources: [servers]
+    data_cap:
+      value: unlimited
+      sources: [faq]
+    streaming:
+      value: [netflix, prime_video, disney_plus]
+      note: It isn't built for streaming, but says users have had them work.
+      sources: [faq]
 
   clients:
     platforms:
@@ -197,6 +204,18 @@ criteria:
     fdroid:
       value: false
       sources: [fdroid-search]
+    manual_config:
+      value: [wireguard]
+      note: OpenVPN support ended in March 2025.
+      sources: [linux-guide, openwrt-guide, openvpn-end]
+    releases:
+      value:
+        - platform: ios
+          date: 2025-11-20
+          source: app-store
+    store_label:
+      value: not_collected
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -237,6 +256,11 @@ criteria:
       value: true
       note: The only example found is a donation to WireGuard's development.
       sources: [pricing]
+
+  other:
+    support:
+      value: [email]
+      sources: [faq]
 
 refs:
   home:
