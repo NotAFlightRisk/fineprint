@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Mysterium VPN
 icon: mysterium-vpn.svg
-checked: 2026-11-11
+checked: 2026-12-14
 
 criteria:
   identity:
@@ -154,8 +154,8 @@ criteria:
   features:
     connections:
       value: 10
-      note: 6 on Basic, 10 on Plus (the cheapest plan) and 15 on Pro. The terms still cap use at six connections.
-      sources: [devices, terms]
+      note: 6 on Basic, 10 on Plus (the cheapest plan) and 15 on Pro.
+      sources: [devices]
     multihop:
       value: true
       note: Every connection goes through two nodes.
@@ -205,8 +205,8 @@ criteria:
     best:
       value: { amount: 2.59, currency: USD }
       note: >-
-        Basic at $62.16 for two years, before the Black Friday deal that's run since October and sells two years
-        of Plus for $54.96.
+        Basic at $62.16 for two years, before the deal that's run since October (Black Friday, now "Holiday
+        Savings") and sells two years of Plus for $54.96.
       sources: [pricing-2026-05, pricing]
     best_term:
       value: 24
@@ -221,8 +221,8 @@ criteria:
     refund_days:
       value: 7
       note: >-
-        The terms and the monthly and 1-year plans give 7 days, 2-year plans 30. Refunds only apply under
-        10 GB of use.
+        7 days on monthly and 1-year plans, 30 on 2-year plans. In the EU and UK you also get 14 days to withdraw.
+        One refund per person.
       sources: [terms, refund, pricing]
 
   ethics:
@@ -286,16 +286,16 @@ refs:
     url: https://www.mysteriumvpn.com/downloads
     title: Download Mysterium VPN
   refund:
-    url: https://help.mysteriumvpn.com/en/articles/11088944-what-is-mysteriumvpn-s-refund-policy
+    url: https://help.mysteriumvpn.com/en/articles/11088944-what-is-mysterium-vpn-refund-policy
     title: What is MysteriumVPN's refund policy?
   kill-switch:
-    url: https://help.mysteriumvpn.com/en/articles/11864509-does-mysteriumvpn-offer-killswitch-feature
+    url: https://help.mysteriumvpn.com/en/articles/11864509-does-mysterium-vpn-offer-killswitch-feature
     title: Does MysteriumVPN offer KillSwitch feature?
   split-tunnel:
-    url: https://help.mysteriumvpn.com/en/articles/11864554-does-mysteriumvpn-offer-split-tunneling-feature
+    url: https://help.mysteriumvpn.com/en/articles/11864554-does-mysterium-vpn-offer-split-tunneling-feature
     title: Does MysteriumVPN offer Split Tunneling feature?
   double-vpn:
-    url: https://help.mysteriumvpn.com/en/articles/14533053-what-is-double-vpn-standard-on-mysteriumvpn
+    url: https://help.mysteriumvpn.com/en/articles/14533053-what-is-double-vpn-standard-on-mysterium-vpn
     title: What is Double VPN Standard on MysteriumVPN?
   original-ip:
     url: https://help.mysteriumvpn.com/en/articles/14532459-if-i-am-connected-will-someone-be-able-to-use-or-view-my-original-ip
@@ -307,7 +307,7 @@ refs:
     url: https://help.mysteriumvpn.com/en/articles/8954751-what-payment-methods-does-mysterium-vpn-accept
     title: What payment methods does Mysterium VPN accept?
   devices:
-    url: https://help.mysteriumvpn.com/en/articles/8954849-can-i-use-the-vpn-on-multiple-devices
+    url: https://help.mysteriumvpn.com/en/articles/8954849-can-i-use-mysteirum-vpn-on-multiple-devices
     title: Can I use the VPN on multiple devices?
   dark-app:
     url: https://help.mysteriumvpn.com/en/articles/8072972-mysterium-vpn-apps-key-differences-and-cross-platform-compatibility-explained
@@ -316,7 +316,7 @@ refs:
     url: https://help.mysteriumvpn.com/en/articles/8954727-how-to-purchase-a-mysterium-vpn-subscription
     title: How to purchase a Mysterium VPN subscription?
   login:
-    url: https://help.mysteriumvpn.com/en/articles/12647414-how-to-log-in-to-mysteriumvpn
+    url: https://help.mysteriumvpn.com/en/articles/12647414-how-to-log-in-to-mysterium-vpn
     title: How to log in to MysteriumVPN?
   blocker:
     url: https://help.mysteriumvpn.com/en/articles/12701363-how-to-toggle-malware-and-nsfw-blocker-available-in-pro-plans-only
@@ -331,7 +331,7 @@ refs:
     url: https://help.mysteriumvpn.com/en/articles/8954878-how-frequently-are-new-servers-added
     title: How frequently are new servers added?
   residential-servers:
-    url: https://help.mysteriumvpn.com/en/articles/8954867-does-the-vpn-offer-residential-servers
+    url: https://help.mysteriumvpn.com/en/articles/8954867-does-mysterium-vpn-offer-residential-servers
     title: Does the VPN offer residential servers?
   source-code:
     url: https://github.com/mysteriumnetwork/mysterium-vpn
