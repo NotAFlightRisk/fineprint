@@ -31,6 +31,10 @@ criteria:
       value: []
       note: VPN Pro hasn't changed hands. Kunlun's buyout of Opera Norway AS was in 2016, before it launched.
       sources: [annual-report]
+    funding:
+      value: [subscriptions]
+      note: Opera itself mostly earns from selling ads in its free browsers.
+      sources: [pricing, privacy-policy]
 
   jurisdiction:
     hq:
@@ -71,6 +75,10 @@ criteria:
       note: Deloitte's no-logs audit covered only Opera's free browser VPN, and Opera says VPN Pro wasn't part of it.
       sources: [audit-post]
     policy: https://www.opera.com/legal/privacy
+    shared:
+      value: partners
+      note: VPN Pro only passes a random ID to its VPN provider, but the Opera browsers it runs in share data with ad partners if you agree.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -93,6 +101,9 @@ criteria:
     incidents:
       value: []
       sources: [advisories]
+    disclosure:
+      value: true
+      sources: [security-txt, bug-bounty]
 
   account:
     email:
@@ -107,6 +118,13 @@ criteria:
       value: [card, app_store]
       note: Card on desktop through a payment provider, or Google Play on Android.
       sources: [terms, subscribe]
+    retention:
+      value: on_close
+      note: Deleted seven days after you delete your Opera account, in case you change your mind.
+      sources: [privacy-policy]
+    deletion:
+      value: self
+      sources: [privacy-policy]
 
   security:
     protocols:
@@ -151,6 +169,10 @@ criteria:
       value: 47
       note: The VPN Pro page says both 47 and 48 locations.
       sources: [locations, product]
+    server_countries:
+      value: [AR, AU, AT, BD, BE, BR, BG, CA, CL, HR, DK, EG, FI, FR, DE, GR, HK, HU, ID, IE, IL, IT, JP, KZ, KE, MY, MX, NL, 'NO', PH, PL, PT, RO, RS, SG, SK, ZA, KR, ES, SE, CH, TH, TR, AE, GB, US, VN]
+      note: The locations it lists, though it says the servers physically sit in just over 30 countries.
+      sources: [locations]
 
   features:
     connections:
@@ -173,6 +195,9 @@ criteria:
       value: []
       note: The Opera browser has its own ad blocker, but VPN Pro doesn't block anything itself.
       sources: [product]
+    data_cap:
+      value: unlimited
+      sources: [bandwidth]
 
   clients:
     platforms:
@@ -199,6 +224,15 @@ criteria:
         Pangle ads module against Exodus Privacy's tracker list.
       sources: [play-android, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: windows
+          date: 2026-12-10
+          source: desktop-release
+        - platform: macos
+          date: 2026-12-10
+          source: desktop-release
+      note: For the Opera browser VPN Pro runs in on desktop.
 
   pricing:
     monthly:
@@ -225,6 +259,17 @@ criteria:
       value: 30
       note: For the first payment. The terms also refund a first renewal paid by card if you ask within 48 hours.
       sources: [terms, refund]
+    refund_terms:
+      value: [once_only]
+      note: Only the first payment, and it can be refused if you've cancelled three or more subscriptions before.
+      sources: [terms, refund]
+    trial_days:
+      value: 7
+      note: For new users, and the terms only say Opera may offer one.
+      sources: [terms, revamp-press]
+    cancel:
+      value: self
+      sources: [cancel]
 
   ethics:
     misleading_claims:
@@ -241,6 +286,11 @@ criteria:
       value: false
       sources: [annual-report]
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email, tickets]
+      sources: [cancel, tickets]
 
 refs:
   product:
@@ -321,3 +371,18 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  security-txt:
+    url: https://opera.com/.well-known/security.txt
+    title: Opera security.txt
+  bandwidth:
+    url: https://operavpnpro.freshdesk.com/support/solutions/articles/80001124887-are-there-any-speed-or-bandwidth-limitations-with-vpn-pro-
+    title: Are there any speed or bandwidth limitations with VPN Pro?
+  cancel:
+    url: https://operavpnpro.freshdesk.com/support/solutions/articles/80001124758-how-to-cancel-a-recurring-payment-
+    title: How to cancel a recurring payment?
+  tickets:
+    url: https://operavpnpro.freshdesk.com/support/tickets/new
+    title: Opera VPN Pro help centre, submit a ticket
+  desktop-release:
+    url: https://blogs.opera.com/desktop/2026/12/opera-142-0-6098-32-stable-update/
+    title: Opera 142.0.6098.32 stable update (December 2026)
