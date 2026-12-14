@@ -27,6 +27,10 @@ criteria:
     acquisitions:
       value: []
       sources: [is-it-safe]
+    funding:
+      value: [subscriptions]
+      note: It says it makes no money from the free plan.
+      sources: [free-vs-paid]
 
   jurisdiction:
     hq:
@@ -67,6 +71,10 @@ criteria:
       evidence: verified
       sources: [securitum-2024]
     policy: https://hide.me/en/privacy
+    shared:
+      value: service_providers
+      note: Only its payment and email providers.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -102,6 +110,10 @@ criteria:
         2019 (CVE-2019-12174). The macOS one was fixed in 2.4.4, but there's no record of how hide.me
         responded to either.
       sources: [exploit-db-40071, cve-2019-12174]
+    disclosure:
+      value: false
+      note: No disclosure policy or security.txt.
+      sources: [help-centre]
 
   account:
     email:
@@ -114,6 +126,12 @@ criteria:
     payment:
       value: [card, paypal, bank, app_store, bitcoin, other_crypto]
       sources: [pricing, terms]
+    retention:
+      value: on_close
+      sources: [privacy-policy]
+    two_factor:
+      value: true
+      sources: [restore-2fa]
 
   security:
     protocols:
@@ -137,6 +155,10 @@ criteria:
       value: first_party
       note: Each VPN server runs its own resolver.
       sources: [zero-logging-dns, securitum-2024]
+    ipv6:
+      value: tunnelled
+      note: Dual stack on every server.
+      sources: [ipv6]
 
   infra:
     ram_only:
@@ -158,6 +180,9 @@ criteria:
     countries:
       value: 57
       sources: [network, press]
+    server_countries:
+      value: [NL, GR, RS, FR, SK, BE, RO, HU, MD, DK, IE, DE, FI, TR, UA, PT, GB, LU, ES, IT, NO, CZ, IS, LT, BG, SE, AL, AT, PL, HR, CH, US, CO, AR, CA, PE, MX, CL, BR, NZ, TH, EG, BD, AE, VN, HK, ID, ZA, MY, PH, MA, AU, KH, KR, SG, TW, JP]
+      sources: [network]
 
   features:
     connections:
@@ -183,6 +208,23 @@ criteria:
       value: [ads, trackers, malware]
       note: SmartGuard, a DNS filter.
       sources: [smartguard]
+    torrenting:
+      value: some
+      note: Not on its streaming servers.
+      sources: [server-types]
+    dedicated_ip:
+      value: false
+      note: A Fixed IP option reserves an address on one server, but someone else can get it when the server's busy.
+      sources: [static-ip]
+    data_cap:
+      value: unlimited
+      sources: [pricing]
+    streaming:
+      value: [netflix, iplayer, disney_plus, prime_video, hulu]
+      sources: [unblock, server-types]
+    auto_connect:
+      value: true
+      sources: [auto-connect-android, auto-connect-ios]
 
   clients:
     platforms:
@@ -202,6 +244,15 @@ criteria:
       note: Sentry crash reporting, found by checking the 6.1.4 APK from its site against Exodus Privacy's tracker list.
       sources: [android-app, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [wireguard-config, openvpn-config]
+    store_label:
+      value: not_collected
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv, fire_tv]
+      sources: [android-tv, apple-tv, fire-tv]
 
   pricing:
     monthly:
@@ -230,6 +281,18 @@ criteria:
       value: 30
       note: First order only. App store purchases follow the store's own refund rules.
       sources: [terms]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      note: First order only, so renewals don't qualify.
+      sources: [refund-policy]
+    cancel:
+      value: self
+      note: Orders through Cleverbridge are cancelled from the link in the confirmation email.
+      sources: [cancel]
+    free_data:
+      value: unlimited
+      note: Its homepage FAQ still says 10 GB a month.
+      sources: [pricing, free-vs-paid, home]
 
   ethics:
     misleading_claims:
@@ -247,6 +310,11 @@ criteria:
       value: true
       note: It says it donates to the Electronic Frontier Foundation, without saying how much.
       sources: [about]
+
+  other:
+    support:
+      value: [live_chat, tickets, email, forum]
+      sources: [help-centre]
 
 refs:
   privacy-policy:
@@ -384,3 +452,51 @@ refs:
   openvpn-obfuscation:
     url: https://hide.me/en/blog/security-hardened-openvpn-config-with-traffic-obfuscation/
     title: Security-hardened OpenVPN config with traffic obfuscation
+  free-vs-paid:
+    url: https://hide.me/en/help/what-is-the-difference-between-free-and-paid-account/
+    title: What's the difference between a free and paid account?
+  restore-2fa:
+    url: https://hide.me/en/help/how-to-restore-2fa-credentials/
+    title: How to restore 2FA credentials
+  ipv6:
+    url: https://hide.me/en/features/ipv6-vpn
+    title: hide.me IPv6 VPN
+  server-types:
+    url: https://hide.me/en/help/differences-between-hide-me-vpn-streaming-standard-and-multihop-servers/
+    title: Differences between hide.me streaming, standard and multihop servers
+  static-ip:
+    url: https://hide.me/en/help/can-i-get-a-static-ip-address-when-connected/
+    title: Can I get a static IP address when connected?
+  unblock:
+    url: https://hide.me/en/unblock
+    title: Unblock websites with hide.me VPN
+  auto-connect-android:
+    url: https://hide.me/en/help/how-to-configure-auto-connect-on-android/
+    title: How to configure auto-connect on Android
+  auto-connect-ios:
+    url: https://hide.me/en/help/how-to-configure-auto-connect-on-ios-device/
+    title: How to configure auto-connect on iOS
+  wireguard-config:
+    url: https://hide.me/en/help/how-to-connect-via-wireguard-configuration-file/
+    title: How to connect via WireGuard configuration file
+  openvpn-config:
+    url: https://hide.me/en/help/where-can-i-download-openvpn-configuration-files/
+    title: Where can I download OpenVPN configuration files?
+  app-store:
+    url: https://apps.apple.com/us/app/hide-me-vpn/id953040671
+    title: hide.me VPN on the App Store
+  android-tv:
+    url: https://hide.me/en/software/android-tv
+    title: hide.me VPN for Android TV
+  apple-tv:
+    url: https://hide.me/en/software/apple-tv
+    title: hide.me VPN for Apple TV
+  fire-tv:
+    url: https://hide.me/en/software/amazon-fire-vpn
+    title: hide.me VPN for Amazon Fire TV
+  refund-policy:
+    url: https://hide.me/en/help/money-back-guarantee-refund-policy/
+    title: Money-back guarantee and refund policy
+  cancel:
+    url: https://hide.me/en/help/how-can-i-cancel-hide-me-subscription/
+    title: How can I cancel my hide.me subscription?
