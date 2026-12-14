@@ -205,9 +205,9 @@ criteria:
       value: false
       sources: [locations, windows-vpn]
     blocking:
-      value: []
-      note: The Ad Blocker is a separate extension for desktop Chrome, Edge and Firefox, not a blocklist in the VPN.
-      sources: [product]
+      value: [trackers]
+      note: Ad Tracker Blocking is in the apps. The Ad Blocker is a separate extension for desktop Chrome, Edge and Firefox.
+      sources: [features-help, product]
     split_tunnel:
       value: true
       note: Not on iOS.
@@ -282,8 +282,8 @@ criteria:
       sources: [product, renewal]
     free_tier:
       value: false
-      note: Only a 30-day free trial, which needs a payment method.
-      sources: [windows-vpn]
+      note: Only a free trial, which needs a payment method. Norton's pages give it as 7 or 30 days.
+      sources: [windows-vpn, downloads]
     refund_days:
       value: 60
       note: For annual plans. Monthly subscriptions get 14 days.
@@ -463,3 +463,9 @@ refs:
   support-policy:
     url: https://support.norton.com/sp/en/us/home/current/solutions/v74023230
     title: Norton support policy
+  features-help:
+    url: https://support.norton.com/sp/en/us/home/current/solutions/v117552006
+    title: Features of Norton VPN
+  downloads:
+    url: https://us.norton.com/downloads
+    title: Norton free trials
