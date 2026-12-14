@@ -30,6 +30,10 @@ criteria:
       value: []
       note: Brave has sold it since 2020. DNSFilter bought Guardian, which runs the network, in August 2022.
       sources: [guardian-brave-pr, dnsfilter-acquisition]
+    funding:
+      value: [subscriptions]
+      note: Brave as a whole also earns from ads in the browser and in Brave Search.
+      sources: [vpn-faq, brave-ads]
 
   jurisdiction:
     hq:
@@ -80,6 +84,10 @@ criteria:
       value: https://brave.com/privacy/browser/
       note: Brave's policy covers the VPN briefly and its VPN page links Guardian's no-logs policy for the servers.
       sources: [privacy, guardian-policy]
+    shared:
+      value: service_providers
+      note: Only Guardian, which runs the VPN and its support, and Stripe for desktop payments.
+      sources: [privacy, terms]
 
   transparency:
     audits:
@@ -103,6 +111,9 @@ criteria:
       sources: [hackerone]
     incidents:
       value: []
+    disclosure:
+      value: true
+      sources: [security-txt, hackerone]
 
   account:
     email:
@@ -117,6 +128,13 @@ criteria:
       value: [card, app_store]
       note: Cards through Stripe on desktop. Paying with BAT is promised but not yet available.
       sources: [terms, vpn-faq]
+    retention:
+      value: on_close
+      note: Deleting the account purges your email and purchase history, while Stripe keeps its own payment records.
+      sources: [delete-account]
+    deletion:
+      value: self
+      sources: [delete-account]
 
   security:
     protocols:
@@ -183,6 +201,10 @@ criteria:
       value: [ads, trackers]
       note: The firewall blocks trackers for every app on the device, not just the browser.
       sources: [vpn, guardian-home]
+    auto_connect:
+      value: true
+      note: Through Android's always-on VPN and iOS's Connect on Demand, which connect on any network rather than just untrusted Wi-Fi.
+      sources: [auto-connect]
 
   clients:
     platforms:
@@ -207,6 +229,29 @@ criteria:
     fdroid:
       value: false
       sources: [fdroid-search]
+    releases:
+      value:
+        - platform: windows
+          date: 2026-12-09
+          source: release-notes
+        - platform: macos
+          date: 2026-12-09
+          source: release-notes
+        - platform: android
+          date: 2026-12-02
+          source: release-notes
+        - platform: ios
+          date: 2026-12-01
+          source: app-store
+      note: Releases of the Brave browser, which the VPN is built into.
+    store_label:
+      value: not_linked
+      note: For the Brave browser app the VPN comes in.
+      sources: [app-store]
+    verifiable:
+      value: [signed]
+      note: SHA-256 checksums with PGP signatures for every download in its GitHub releases.
+      sources: [github-release]
 
   pricing:
     monthly:
@@ -232,6 +277,12 @@ criteria:
         All sales are final, though the 7-day free trial can be cancelled without paying. Refunds are only
         considered when technical problems block access, and app store purchases follow Apple's and Google's rules.
       sources: [terms]
+    trial_days:
+      value: 7
+      sources: [vpn-faq]
+    cancel:
+      value: self
+      sources: [cancel]
 
   ethics:
     misleading_claims:
@@ -250,6 +301,14 @@ criteria:
       value: true
       note: Brave filed GDPR complaints against Google and the wider adtech industry in 2018.
       sources: [adtech-complaint]
+
+  other:
+    onion:
+      value: brave4u7jddbv7cyviptqjc7jusxh72uik7zt6adtckl5f4nwy2v72qd.onion
+      sources: [onion]
+    support:
+      value: [email, tickets, forum]
+      sources: [contact, vpn]
 
 refs:
   vpn:
@@ -357,3 +416,33 @@ refs:
   adtech-complaint:
     url: https://brave.com/blog/adtech-data-breach-complaint/
     title: Brave files formal GDPR complaint against adtech industry
+  brave-ads:
+    url: https://brave.com/brave-ads/
+    title: Brave Ads, for advertisers
+  security-txt:
+    url: https://brave.com/.well-known/security.txt
+    title: Brave security.txt
+  delete-account:
+    url: https://support.brave.app/hc/en-us/articles/34785330801037-How-do-I-delete-my-Brave-Premium-account
+    title: How do I delete my Brave Premium account?
+  auto-connect:
+    url: https://support.brave.app/hc/en-us/articles/29918727663373-How-do-I-connect-to-Brave-VPN-automatically
+    title: How do I connect to Brave VPN automatically?
+  release-notes:
+    url: https://brave.com/latest/
+    title: Brave Release Notes
+  app-store:
+    url: https://apps.apple.com/us/app/brave-browser-search-engine/id1052879175
+    title: Brave Browser & Search Engine on the App Store
+  github-release:
+    url: https://github.com/brave/brave-browser/releases/tag/v1.101.63
+    title: Brave browser v1.101.63 release on GitHub
+  cancel:
+    url: https://support.brave.app/hc/en-us/articles/22359136255885-How-do-I-cancel-my-Brave-VPN-subscription
+    title: How do I cancel my Brave VPN subscription?
+  onion:
+    url: https://support.brave.app/hc/en-us/articles/4537609459469-List-of-Brave-Onion-Addresses
+    title: List of Brave Onion Addresses
+  contact:
+    url: https://support.brave.app/hc/en-us/articles/37023022787085-How-do-I-contact-Brave-Support
+    title: How do I contact Brave Support?
