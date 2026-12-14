@@ -80,6 +80,10 @@ criteria:
       evidence: verified
       sources: [deloitte-2022, deloitte-2025]
     policy: https://surfshark.com/privacy
+    shared:
+      value: partners
+      note: If you agree to it, advertising IDs go to its ad partners to attribute sales and target ads.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -147,6 +151,9 @@ criteria:
           handled: well
           source: incident-2026
       sources: [incident-2026, incident-2026-news]
+    disclosure:
+      value: true
+      sources: [security-txt]
 
   account:
     email:
@@ -161,6 +168,13 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto]
       note: Crypto goes through CoinGate, which lists Bitcoin, Ethereum, Litecoin and others but not Monero.
       sources: [payment, crypto, refund-help]
+    deletion:
+      value: on_request
+      note: Through live chat.
+      sources: [delete-account]
+    two_factor:
+      value: true
+      sources: [two-factor]
 
   security:
     protocols:
@@ -232,6 +246,14 @@ criteria:
     blocking:
       value: [ads, trackers, malware]
       sources: [clean-web, features-help]
+    dedicated_ip:
+      value: true
+      note: A paid add-on, one per account.
+      sources: [dedicated-ip]
+    auto_connect:
+      value: true
+      note: It connects as soon as it finds a Wi-Fi or ethernet network.
+      sources: [auto-connect]
 
   clients:
     platforms:
@@ -258,6 +280,20 @@ criteria:
     fdroid:
       value: false
       sources: [fdroid]
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [wireguard-manual, openvpn-windows]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-09
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv, fire_tv]
+      sources: [dedicated-ip, fire-tv, apple-tv]
 
   pricing:
     monthly:
@@ -285,6 +321,17 @@ criteria:
       value: 30
       note: First purchase only, and not for gift cards or most resellers.
       sources: [terms, refund-help]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      note: Add-ons like Dedicated IP aren't refundable either.
+      sources: [refund-help]
+    trial_days:
+      value: 7
+      note: Only on 12- and 24-month plans bought on its website, and you're charged when it ends.
+      sources: [free-trial]
+    cancel:
+      value: self
+      sources: [cancel-help]
 
   ethics:
     misleading_claims:
@@ -307,6 +354,11 @@ criteria:
         Gives free VPN access to journalists and activists facing censorship, and runs a fund of up to
         €100,000 a year for digital rights projects.
       sources: [emergency-vpn, advocacy-fund]
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [contact]
 
 refs:
   privacy:
@@ -519,3 +571,39 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  security-txt:
+    url: https://surfshark.com/.well-known/security.txt
+    title: security.txt
+  delete-account:
+    url: https://support.surfshark.com/hc/en-us/articles/11271665782034-How-to-delete-my-Surfshark-account
+    title: How to delete my Surfshark account
+  two-factor:
+    url: https://support.surfshark.com/hc/en-us/articles/360011448319-How-to-enable-2FA-on-your-Surfshark-account
+    title: How to enable 2FA on your Surfshark account
+  dedicated-ip:
+    url: https://support.surfshark.com/hc/en-us/articles/10516770619026-What-is-Dedicated-IP
+    title: What is Dedicated IP?
+  auto-connect:
+    url: https://support.surfshark.com/hc/en-us/articles/6628420453778-What-is-auto-connect-and-how-to-use-it
+    title: What is auto-connect and how to use it
+  wireguard-manual:
+    url: https://support.surfshark.com/hc/en-us/articles/6586553044498-How-to-set-up-a-manual-WireGuard-connection-on-Windows
+    title: How to set up a manual WireGuard connection on Windows
+  openvpn-windows:
+    url: https://support.surfshark.com/hc/en-us/articles/360003204233-How-to-set-up-the-OpenVPN-Connect-app-on-Windows
+    title: How to set up the OpenVPN Connect app on Windows
+  fire-tv:
+    url: https://support.surfshark.com/hc/en-us/articles/360018591494-How-to-set-up-Surfshark-on-Amazon-Fire-TV-Stick
+    title: How to set up Surfshark on Amazon Fire TV Stick
+  apple-tv:
+    url: https://support.surfshark.com/hc/en-us/articles/18098962438802-How-to-set-up-Surfshark-on-Apple-TV
+    title: How to set up Surfshark on Apple TV
+  app-store:
+    url: https://apps.apple.com/us/app/surfshark-vpn-fast-private/id1391782046
+    title: Surfshark VPN on the App Store
+  cancel-help:
+    url: https://support.surfshark.com/hc/en-us/articles/360003069694-How-to-cancel-auto-renewal-for-your-Surfshark-subscription
+    title: How to cancel auto-renewal for your Surfshark subscription
+  contact:
+    url: https://support.surfshark.com/hc/en-us/articles/360003069114-How-to-contact-Surfshark-s-customer-support
+    title: How to contact Surfshark's customer support
