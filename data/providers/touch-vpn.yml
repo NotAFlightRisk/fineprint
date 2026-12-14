@@ -53,6 +53,10 @@ criteria:
         December 2018 and AnchorFree by April 2019. Point Wild was formed when Pango Group merged with Total
         Security in December 2024.
       sources: [policy-2018, policy-2019, aura-pango-2020, aura-split-2024, point-wild-merger]
+    funding:
+      value: [subscriptions, ads]
+      note: The free app is paid for by ads.
+      sources: [privacy-policy]
 
   jurisdiction:
     hq:
@@ -102,6 +106,10 @@ criteria:
       note: Pango's 2023 Aon reviews cover Hotspot Shield, Betternet, UltraVPN and VPN360, not Touch VPN.
       sources: [point-wild-reports]
     policy: https://www.touchvpn.net/privacy-notice.html
+    shared:
+      value: partners
+      note: Ad networks such as Unity Ads, ironSource and Google get free users' advertising IDs and IP addresses.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -188,6 +196,14 @@ criteria:
       value: [malware]
       note: It may block sites known to be malicious.
       sources: [privacy-notice]
+    data_cap:
+      value: unlimited
+      note: Premium only.
+      sources: [premium-mac]
+    auto_connect:
+      value: true
+      note: A Premium setting on iOS.
+      sources: [ios-settings]
 
   clients:
     platforms:
@@ -211,6 +227,17 @@ criteria:
         Mixpanel, found by checking version 4.2.0 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-16
+          source: ios-app
+        - platform: macos
+          date: 2026-11-16
+          source: mac-app
+    store_label:
+      value: tracking
+      sources: [ios-app]
 
   pricing:
     monthly:
@@ -238,6 +265,10 @@ criteria:
         The terms say direct purchases aren't refundable unless the law requires it. App Store purchases go
         through Apple's own refund process.
       sources: [tos, refund]
+    cancel:
+      value: self
+      note: Through the app store you bought it from.
+      sources: [cancel-ios]
 
   ethics:
     misleading_claims:
@@ -256,6 +287,12 @@ criteria:
       note: Point Wild also owns Comparitech, a VPN review site, which discloses it.
       sources: [comparitech-disclosure]
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      note: Premium gets 24/7 chat and email.
+      sources: [premium-mac, refund]
 
 refs:
   home:
