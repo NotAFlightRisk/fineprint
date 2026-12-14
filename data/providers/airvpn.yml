@@ -190,12 +190,16 @@ criteria:
       evidence: claimed
       sources: [home, faq-locations]
     servers:
-      value: 246
+      value: 251
       note: Leaves out the separate geo-unblocking routing servers.
       sources: [status, status-api]
     countries:
-      value: 22
+      value: 23
       sources: [status, status-api]
+    server_countries:
+      value: [AT, BE, BR, BG, CA, CZ, EE, DE, IE, JP, LV, NL, NZ, NO, RO, RS, SG, ES, SE, CH, TW, GB, US]
+      note: The geo-unblocking routing servers in Australia and France don't take VPN connections.
+      sources: [status]
 
   features:
     connections:
