@@ -31,6 +31,9 @@ criteria:
     acquisitions:
       value: []
       sources: [about]
+    funding:
+      value: [subscriptions, donations]
+      sources: [pay, about]
 
   jurisdiction:
     hq:
@@ -70,6 +73,9 @@ criteria:
       note: Its three audits covered the apps and protocol code, not the servers or the no-logs claim.
       sources: [audit-2025, audit-2024, audit-2022]
     policy: https://amnezia.org/policy
+    shared:
+      value: service_providers
+      sources: [policy]
 
   transparency:
     audits:
@@ -120,6 +126,10 @@ criteria:
       value: [card, bank, app_store, bitcoin, other_crypto]
       note: Bank is Russia's SBP system. Other crypto includes USDT and ETH.
       sources: [pay, terms, app-store]
+    deletion:
+      value: on_request
+      note: By emailing its privacy address.
+      sources: [policy]
 
   security:
     protocols:
@@ -175,6 +185,17 @@ criteria:
       note: By app on Android and Windows. By IP address on every platform, except on Amnezia Free.
       sources: [split-tunnel]
     blocking: []
+    torrenting:
+      value: some
+      note: Only on the Switzerland location.
+      sources: [docs-faq, choose-location]
+    data_cap:
+      value: unlimited
+      sources: [premium]
+    censorship:
+      value: [RU, TR, AE]
+      note: It says it hasn't tested China, so can't promise it works there.
+      sources: [docs-faq]
 
   clients:
     platforms:
@@ -202,6 +223,29 @@ criteria:
     fdroid:
       value: false
       sources: [fdroid]
+    releases:
+      value:
+        - platform: windows
+          date: 2026-11-19
+          source: github-release
+        - platform: macos
+          date: 2026-11-19
+          source: github-release
+        - platform: linux_gui
+          date: 2026-11-19
+          source: github-release
+        - platform: android
+          date: 2026-11-19
+          source: github-release
+        - platform: ios
+          date: 2026-11-23
+          source: app-store
+    store_label:
+      value: not_collected
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      sources: [android-tv, docs-faq]
 
   pricing:
     monthly:
@@ -228,6 +272,21 @@ criteria:
       value: 14
       note: App store purchases follow the store's rules.
       sources: [terms, premium]
+    refund_terms:
+      value: [app_store_excluded]
+      note: Refunds come minus any payment or network fees.
+      sources: [terms, docs-faq]
+    trial_days:
+      value: 7
+      note: On request, by email or through its Telegram support bot.
+      sources: [docs-faq]
+    cancel:
+      value: self
+      note: Website plans are one-off payments that don't renew, and store subscriptions are cancelled in the store.
+      sources: [docs-faq]
+    free_data:
+      value: unlimited
+      sources: [free]
 
   ethics:
     misleading_claims:
@@ -244,6 +303,12 @@ criteria:
       value: true
       note: Runs Amnezia Free for people in censored countries and publishes monthly digests on Russia's internet blocking.
       sources: [free, shutdown-digest]
+
+  other:
+    support:
+      value: [email]
+      note: Also through a Telegram support bot, around the clock.
+      sources: [about, free]
 
 refs:
   incident-summary:
@@ -333,3 +398,12 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  docs-faq:
+    url: https://docs.amnezia.org/faq/
+    title: Amnezia FAQ
+  github-release:
+    url: https://github.com/amnezia-vpn/amnezia-client/releases/tag/5.1.1.10
+    title: AmneziaVPN 5.1.1.10 release
+  android-tv:
+    url: https://docs.amnezia.org/documentation/instructions/android_tv_connect/
+    title: Connecting AmneziaVPN on Android TV
