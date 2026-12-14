@@ -202,8 +202,10 @@ criteria:
   clients:
     platforms:
       value: [windows, macos, ios, android]
-      note: Also Android TV. Linux and routers get OpenVPN config files, not an app.
-      sources: [downloads]
+      note: >-
+        Also Android TV. The downloads page still offers Linux config files, but the installation files
+        page says Linux is no longer supported.
+      sources: [downloads, installation-files]
     open_source:
       value: none
       sources: [downloads]
@@ -374,3 +376,6 @@ refs:
   app-store:
     url: https://apps.apple.com/us/app/hma-hotspot-vpn-proxy/id675102189
     title: HMA Hotspot VPN & Proxy on the App Store
+  installation-files:
+    url: https://www.hidemyass.com/en-us/installation-files
+    title: HMA installation files
