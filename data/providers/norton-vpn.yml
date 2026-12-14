@@ -26,6 +26,9 @@ criteria:
       value: []
       note: Symantec renamed itself NortonLifeLock in 2019 when it sold its enterprise arm to Broadcom, then renamed itself Gen Digital after merging with Avast in 2022. Norton itself was never sold.
       sources: [nll-rename, gen-avast-merger]
+    funding:
+      value: [subscriptions]
+      sources: [product]
 
   jurisdiction:
     hq:
@@ -65,6 +68,10 @@ criteria:
       evidence: verified
       sources: [audit-2025, audit-2024]
     policy: https://us.norton.com/privacy/products-privacy-notice
+    shared:
+      value: partners
+      note: The apps use Google's Firebase analytics, which you can turn off, and Gen's general notice shares online identifiers with ad partners.
+      sources: [vpn-notice, gen-privacy]
 
   transparency:
     audits:
@@ -110,6 +117,9 @@ criteria:
           handled: poorly
           source: talos-2025-2276
       sources: [gen-advisories]
+    disclosure:
+      value: true
+      sources: [security]
 
   account:
     email:
@@ -123,6 +133,13 @@ criteria:
       value: [card, paypal, app_store]
       note: Gen's privacy notice names cards and PayPal, and the Android app is sold through Google Play.
       sources: [gen-privacy, play]
+    deletion:
+      value: self
+      note: From Privacy Options in your Norton account, once your subscriptions are cancelled.
+      sources: [delete-account]
+    two_factor:
+      value: true
+      sources: [two-factor]
 
   security:
     protocols:
@@ -141,6 +158,11 @@ criteria:
       value: null
       note: The VPN privacy notice says DNS queries aren't collected, but nothing says whose DNS servers answer them.
       sources: [vpn-notice]
+    ipv6:
+      value: leaks
+      evidence: claimed
+      note: Norton says the VPN only works over IPv4, and to turn IPv6 off if your real IP address shows through.
+      sources: [ipv6-help]
 
   infra:
     ram_only:
@@ -161,6 +183,9 @@ criteria:
     countries:
       value: 103
       note: Includes territories such as Hong Kong, Puerto Rico and Jersey.
+      sources: [locations]
+    server_countries:
+      value: [AL, DZ, AD, AR, AM, AU, AT, AZ, BS, BD, BE, BM, BA, BR, BN, BG, KH, CA, CL, CO, CR, HR, CY, CZ, DK, EC, EG, EE, ET, FI, FR, GE, DE, GH, GR, HK, HU, IS, IN, ID, IE, IL, IT, CI, JM, JP, JE, JO, KZ, KE, KW, LA, LV, LB, LY, LI, LT, LU, MY, MT, MX, MD, MC, ME, MA, MM, NP, NL, NZ, NG, NO, PK, PA, PE, PH, PL, PT, PR, QA, RO, SA, SN, RS, SG, SK, SI, ZA, KR, ES, LK, SE, CH, TW, TZ, TH, TN, TR, UA, AE, GB, US, UZ, VN]
       sources: [locations]
 
   features:
@@ -187,6 +212,14 @@ criteria:
       value: true
       note: Not on iOS.
       sources: [split-mac]
+    torrenting:
+      value: some
+      note: Only through the P2P-optimised region you pick in the apps.
+      sources: [p2p-help]
+    auto_connect:
+      value: true
+      note: On public networks.
+      sources: [auto-connect]
 
   clients:
     platforms:
@@ -209,6 +242,26 @@ criteria:
         26.20.0.261030325 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: windows
+          date: 2026-12-09
+          source: release-windows
+        - platform: macos
+          date: 2026-12-11
+          source: release-macos
+        - platform: android
+          date: 2026-12-11
+          source: release-android
+        - platform: ios
+          date: 2026-12-07
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv, fire_tv]
+      sources: [windows-vpn]
 
   pricing:
     monthly:
@@ -235,6 +288,17 @@ criteria:
       value: 60
       note: For annual plans. Monthly subscriptions get 14 days.
       sources: [refund]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      note: Renewals get the same 60 days.
+      sources: [refund]
+    cancel:
+      value: self
+      sources: [refund]
+    bundle:
+      value: []
+      note: The Plus plan adds a password manager, 10 GB of cloud backup and dark web monitoring.
+      sources: [product]
 
   ethics:
     misleading_claims:
@@ -250,6 +314,12 @@ criteria:
       value: true
       note: A founding member of the Coalition Against Stalkerware in 2019.
       sources: [stalkerware]
+
+  other:
+    support:
+      value: [live_chat, forum]
+      note: Phone support too, for paid and trial subscriptions.
+      sources: [support-policy]
 
 refs:
   product:
@@ -363,3 +433,33 @@ refs:
   masa-2026:
     url: https://cert.appdefensealliance.org/certifications/10275/report/download
     title: NowSecure, MASA compliance report for Norton VPN for Android 26.14 (August 2026)
+  delete-account:
+    url: https://support.norton.com/sp/en/us/home/current/solutions/v20220512171520504
+    title: Delete my Norton account
+  two-factor:
+    url: https://support.norton.com/sp/en/us/home/current/solutions/v100023155
+    title: Set up two-factor authentication for your Norton account
+  ipv6-help:
+    url: https://support.norton.com/sp/en/us/home/current/solutions/v133522079
+    title: Fix Norton VPN displaying your actual IP address after changing location
+  p2p-help:
+    url: https://support.norton.com/sp/en/us/home/current/solutions/v138332888
+    title: Set up Norton VPN to use P2P file sharing
+  auto-connect:
+    url: https://support.norton.com/sp/en/us/home/current/solutions/v131313563
+    title: Learn more about Auto Connect in Norton VPN
+  release-windows:
+    url: https://community.norton.com/t/norton-vpn-standard-plus-ultimate-26-12-for-windows/543240
+    title: Norton VPN 26.12 for Windows release notes (9 December 2026)
+  release-macos:
+    url: https://community.norton.com/t/norton-vpn-standard-plus-ultimate-26-11-1-for-macos/543910
+    title: Norton VPN 26.11.1 for macOS release notes (11 December 2026)
+  release-android:
+    url: https://community.norton.com/t/norton-vpn-standard-plus-ultimate-v26-23-1-for-android/543949
+    title: Norton VPN 26.23.1 for Android release notes (11 December 2026)
+  app-store:
+    url: https://apps.apple.com/us/app/norton-vpn-fast-secure/id1095519285
+    title: Norton VPN - Fast & Secure on the App Store
+  support-policy:
+    url: https://support.norton.com/sp/en/us/home/current/solutions/v74023230
+    title: Norton support policy
