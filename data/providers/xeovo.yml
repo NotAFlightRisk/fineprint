@@ -169,6 +169,21 @@ criteria:
       value: [ads, trackers]
       note: Off by default. You pick it when generating WireGuard, AmneziaWG or OpenVPN configs.
       sources: [xeovo-2]
+    torrenting:
+      value: some
+      note: Some locations block P2P, marked on its status page.
+      sources: [faq, status]
+    dedicated_ip:
+      value: false
+      sources: [faq]
+    streaming:
+      value: []
+      note: It says Netflix and other big services block its IPs.
+      sources: [faq]
+    censorship:
+      value: [CN, RU, EG, IR, AE]
+      note: Using its stealth protocols, where they're available in your region.
+      sources: [faq, status]
 
   clients:
     platforms:
@@ -195,6 +210,9 @@ criteria:
     fdroid:
       value: false
       sources: [fdroid-search]
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [guides]
 
   pricing:
     monthly:
@@ -218,6 +236,16 @@ criteria:
       value: 30
       note: Once per customer, and not on crypto payments.
       sources: [refund, tos]
+    refund_terms:
+      value: [once_only]
+      note: Crypto payments aren't refundable.
+      sources: [refund]
+    trial_days:
+      value: 0
+      sources: [faq]
+    cancel:
+      value: self
+      sources: [faq]
 
   ethics:
     misleading_claims:
@@ -237,6 +265,11 @@ criteria:
       value: true
       note: Gave 10,000 USD to the Tor x Funding the Commons pool in 2026 and campaigns against the EU's Chat Control law.
       sources: [tor-donation, chat-control]
+
+  other:
+    support:
+      value: [tickets]
+      sources: [faq]
 
 refs:
   home:
