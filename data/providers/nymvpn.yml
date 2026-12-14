@@ -114,6 +114,10 @@ criteria:
       value: [card, app_store, bitcoin, lightning, monero, other_crypto, cash]
       note: Other crypto includes Zcash, Litecoin, Ether, USDT and its own NYM token, which takes 50% off. It also takes GNU Taler.
       sources: [pricing, refund]
+    deletion:
+      value: none
+      note: The account ID is kept on a blockchain for good, though it holds no personal details.
+      sources: [delete-account]
 
   security:
     protocols:
@@ -132,6 +136,10 @@ criteria:
       value: third_party
       note: Cloudflare and Quad9 by default, queried from the exit server. You can set your own.
       sources: [dns-help]
+    ipv6:
+      value: blocked
+      note: Some platforms carry IPv6 through the tunnel, and the rest block it.
+      sources: [leaks]
 
   infra:
     ram_only:
@@ -180,6 +188,17 @@ criteria:
       value: [ads]
       note: An ad blocker based on Brave's. Nym says it doesn't block malware.
       sources: [pricing, malware]
+    torrenting:
+      value: all
+      note: Exit operators in countries that restrict it may block P2P.
+      sources: [torrenting]
+    data_cap:
+      value: 2000
+      note: A 2 TB fair use limit, used up faster by connecting from lots of devices or servers.
+      sources: [bandwidth-reset, data-limit]
+    custom_dns:
+      value: true
+      sources: [dns-help]
 
   clients:
     platforms:
@@ -202,6 +221,35 @@ criteria:
     fdroid:
       value: true
       sources: [fdroid]
+    manual_config:
+      value: []
+      sources: [wg-config]
+    releases:
+      value:
+        - platform: windows
+          date: 2026-12-03
+          source: release-2026-17
+        - platform: macos
+          date: 2026-12-03
+          source: release-2026-17
+        - platform: linux_gui
+          date: 2026-12-03
+          source: release-2026-17
+        - platform: linux_cli
+          date: 2026-12-03
+          source: release-2026-17
+        - platform: android
+          date: 2026-12-03
+          source: release-2026-17
+        - platform: ios
+          date: 2026-12-03
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    tv:
+      value: []
+      sources: [router-tv]
 
   pricing:
     monthly:
@@ -228,6 +276,17 @@ criteria:
       value: 30
       note: Pro-rata, for the unused days. No refunds on cash payments.
       sources: [refund]
+    refund_terms:
+      value: [app_store_excluded]
+      sources: [refund]
+    trial_days:
+      value: 7
+      note: On 6-month and 1-year plans, paid by card or through an app store.
+      sources: [free-trial]
+    cancel:
+      value: self
+      note: Crypto subscriptions need a support request.
+      sources: [cancel-help]
 
   ethics:
     misleading_claims:
@@ -245,6 +304,11 @@ criteria:
       value: true
       note: Sponsors Tails and co-founded the Universal Privacy Alliance.
       sources: [trust-center, about]
+
+  other:
+    support:
+      value: [tickets]
+      sources: [contact]
 
 refs:
   imprint:
@@ -400,3 +464,30 @@ refs:
   download:
     url: https://nym.com/download
     title: Download NymVPN
+  delete-account:
+    url: https://support.nym.com/hc/en-us/articles/22693209639953-How-can-I-delete-my-NymVPN-account
+    title: How can I delete my NymVPN account?
+  leaks:
+    url: https://support.nym.com/hc/en-us/articles/24630824940305-Fix-NymVPN-DNS-WebRTC-or-IPv6-leaks
+    title: Fix NymVPN DNS, WebRTC, or IPv6 leaks
+  bandwidth-reset:
+    url: https://support.nym.com/hc/en-us/articles/47338567054225-How-do-I-request-a-bandwidth-reset
+    title: How do I request a bandwidth reset?
+  data-limit:
+    url: https://support.nym.com/hc/en-us/articles/34845187865105-Why-do-I-get-a-monthly-data-limit-reached-error
+    title: Why do I get a "monthly data limit reached" error?
+  wg-config:
+    url: https://support.nym.com/hc/en-us/articles/32489677253137-Where-can-I-find-the-NymVPN-WireGuard-configuration-files
+    title: Where can I find the NymVPN WireGuard configuration files?
+  router-tv:
+    url: https://support.nym.com/hc/en-us/articles/47614672319121-Can-I-use-NymVPN-on-a-router-smart-TV-or-games-console
+    title: Can I use NymVPN on a router, smart TV, or games console?
+  app-store:
+    url: https://apps.apple.com/us/app/nymvpn-anonymous-no-log-vpn/id6471254143
+    title: NymVPN on the App Store
+  cancel-help:
+    url: https://support.nym.com/hc/en-us/articles/47338567023377-How-do-I-cancel-my-NymVPN-subscription
+    title: How do I cancel my NymVPN subscription?
+  contact:
+    url: https://support.nym.com/hc/en-us/articles/31470176030353-Contact-us
+    title: Contact us
