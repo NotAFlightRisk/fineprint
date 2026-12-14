@@ -39,6 +39,9 @@ criteria:
           acquirer: AVG Technologies
           source: avg-privax
       note: AVG bought Privax, HMA's original company, and came with it when Avast bought AVG. NortonLifeLock renamed itself Gen Digital after merging with Avast.
+    funding:
+      value: [subscriptions]
+      sources: [subscription]
 
   jurisdiction:
     hq:
@@ -81,6 +84,10 @@ criteria:
         policy keeps more for longer than the one it checked.
       sources: [versprite-audit, privacy-policy]
     policy: https://www.hidemyass.com/en-us/legal/privacy
+    shared:
+      value: partners
+      note: The apps send data to Singular to track which ad campaigns brought you in, and use Google's Firebase analytics.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -110,6 +117,9 @@ criteria:
           handled: well
           source: lulzsec-blog
       sources: [register-lulzsec, lulzsec-original]
+    disclosure:
+      value: true
+      sources: [security]
 
   account:
     email:
@@ -123,6 +133,10 @@ criteria:
       value: [card, paypal, app_store]
       note: Varies by country. Bank options such as iDEAL and Sofort were offered in a few countries in 2021. No crypto option is listed.
       sources: [payment-options]
+    retention:
+      value: set_period
+      note: Billing details are kept for up to 10 years after you leave, or longer for legal disputes.
+      sources: [privacy-policy]
 
   security:
     protocols:
@@ -152,6 +166,9 @@ criteria:
       value: 65
       note: The server page says 65+ countries across 100+ locations.
       sources: [servers]
+    server_countries:
+      value: [AL, AR, AU, AT, AZ, BE, BA, BR, BG, CA, CL, CO, CR, HR, CY, CZ, DK, EC, EE, FI, FR, DE, GR, HK, HU, IS, ID, IE, IL, IT, JP, LV, LY, LT, LU, MY, MX, MD, MA, NL, NZ, NG, NO, PA, PE, PH, PL, PT, RO, RS, SG, SK, SI, ZA, KR, ES, SE, CH, TW, TH, TR, UA, GB, US, VN]
+      sources: [servers]
 
   features:
     connections:
@@ -174,6 +191,13 @@ criteria:
     blocking:
       value: []
       sources: [features, windows-app, android-app]
+    torrenting:
+      value: some
+      note: Only on the servers the apps mark for P2P sharing.
+      sources: [windows-app, servers]
+    auto_connect:
+      value: true
+      sources: [windows-app, auto-connect]
 
   clients:
     platforms:
@@ -189,6 +213,17 @@ criteria:
       note: The apps send usage events kept for 18 months. Firebase analytics can be turned off in settings, but Crashlytics can't.
       sources: [privacy-policy, no-log-page]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-02-28
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      sources: [downloads]
 
   pricing:
     monthly:
@@ -214,6 +249,19 @@ criteria:
     refund_days:
       value: 30
       sources: [refund, home]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      note: No second refund for the same product within six months. Google Play purchases are covered.
+      sources: [refund]
+    trial_days:
+      value: 7
+      sources: [pricing]
+    cancel:
+      value: self
+      sources: [subscription]
+    bundle:
+      value: []
+      sources: [pricing]
 
   ethics:
     misleading_claims:
@@ -226,6 +274,11 @@ criteria:
       sources: [about]
     review_sites: false
     activism: null
+
+  other:
+    support:
+      value: [live_chat, tickets]
+      sources: [contact-form, servers]
 
 refs:
   home:
@@ -312,3 +365,12 @@ refs:
   troubleshooting:
     url: https://support.hidemyass.com/s/article/connection-issues-with-hma-vpn-client-version-5
     title: Troubleshooting connection issues with HMA VPN
+  auto-connect:
+    url: https://support.hidemyass.com/s/article/enabling-auto-connect-in-hma-android
+    title: Enabling Auto Connect in HMA VPN for Android
+  contact-form:
+    url: https://support.hidemyass.com/s/contact-form?form=general
+    title: HMA support, submit a request
+  app-store:
+    url: https://apps.apple.com/us/app/hma-hotspot-vpn-proxy/id675102189
+    title: HMA Hotspot VPN & Proxy on the App Store
