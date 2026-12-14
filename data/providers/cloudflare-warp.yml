@@ -34,6 +34,10 @@ criteria:
     acquisitions:
       value: []
       sources: [sec]
+    funding:
+      value: [subscriptions]
+      note: WARP+ is the paid part. Cloudflare says free WARP barely adds to the cost of the network it already runs.
+      sources: [warp-intro, warp-launch]
 
   jurisdiction:
     hq:
@@ -85,6 +89,9 @@ criteria:
         resolver.
       sources: [kpmg-2026, kpmg-2020]
     policy: https://www.cloudflare.com/application/privacypolicy/
+    shared:
+      value: service_providers
+      sources: [policy]
 
   transparency:
     audits:
@@ -125,6 +132,9 @@ criteria:
             IPv6 network. Fixed in version 2023.7.160.0 and disclosed in an advisory.
           handled: well
           source: dns-leak
+    disclosure:
+      value: true
+      sources: [disclosure]
 
   account:
     email:
@@ -138,6 +148,10 @@ criteria:
       value: [app_store]
       note: WARP+ is only sold through Apple and Google. Desktop apps take a licence key from a phone.
       sources: [warp-modes, terms, linux]
+    retention:
+      value: set_period
+      note: Account and connection data are kept for up to two years after you last use the app.
+      sources: [policy]
 
   security:
     protocols:
@@ -214,6 +228,17 @@ criteria:
       value: [malware]
       note: 1.1.1.1 for Families blocks malware, or malware and adult content. There's no ad or tracker blocking.
       sources: [macos]
+    data_cap:
+      value: unlimited
+      sources: [app-store]
+    streaming:
+      value: []
+      note: Cloudflare says WARP won't make you look like you're in another country, and streaming sites may not work through it.
+      sources: [warp-modes, faq]
+    custom_dns:
+      value: true
+      note: Through Traffic only mode, which leaves DNS to your device's own settings.
+      sources: [warp-modes]
 
   clients:
     platforms:
@@ -233,6 +258,26 @@ criteria:
     fdroid:
       value: false
       sources: [fdroid-search]
+    releases:
+      value:
+        - platform: windows
+          date: 2026-12-01
+          source: release-windows
+        - platform: macos
+          date: 2026-11-30
+          source: release-macos
+        - platform: linux_gui
+          date: 2026-11-30
+          source: release-linux
+        - platform: linux_cli
+          date: 2026-11-30
+          source: release-linux
+        - platform: ios
+          date: 2026-10-20
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -257,6 +302,12 @@ criteria:
       value: null
       note: WARP+ is only sold through Apple and Google, so refunds are up to them.
       sources: [terms]
+    cancel:
+      value: self
+      sources: [terms]
+    free_data:
+      value: unlimited
+      sources: [warp-launch]
 
   ethics:
     misleading_claims:
@@ -276,6 +327,12 @@ criteria:
       value: true
       note: Cloudflare spent nearly four years fighting an FBI National Security Letter gag order in court, with the EFF.
       sources: [nsl-eff, nsl-ninth]
+
+  other:
+    support:
+      value: [forum]
+      note: The apps also take feedback and bug reports, which need an email address.
+      sources: [faq, policy]
 
 refs:
   home:
@@ -383,3 +440,12 @@ refs:
   about:
     url: https://www.cloudflare.com/about-overview/
     title: About Cloudflare
+  release-windows:
+    url: https://developers.cloudflare.com/changelog/post/2026-12-01-warp-windows-ga/
+    title: Cloudflare One Client for Windows 2026.9.4083.0 (December 2026)
+  release-macos:
+    url: https://developers.cloudflare.com/changelog/post/2026-11-30-warp-macos-ga/
+    title: Cloudflare One Client for macOS 2026.9.3927.0 (November 2026)
+  release-linux:
+    url: https://developers.cloudflare.com/changelog/post/2026-11-30-warp-linux-ga/
+    title: Cloudflare One Client for Linux 2026.9.3927.0 (November 2026)
