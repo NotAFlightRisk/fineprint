@@ -211,6 +211,13 @@ criteria:
         Gift cards here are prepaid NordVPN cards sold for cash in shops. Other crypto includes
         Ethereum, Litecoin and stablecoins.
       sources: [pricing, payment-help]
+    deletion:
+      value: self
+      note: Deleting your Nord Account also deletes NordPass and NordLocker.
+      sources: [delete-account]
+    two_factor:
+      value: true
+      sources: [mfa]
 
   security:
     protocols:
@@ -280,6 +287,24 @@ criteria:
     blocking:
       value: [ads, trackers, malware]
       sources: [vpn-notice]
+    torrenting:
+      value: all
+      note: Every standard server allows P2P since the separate P2P servers went.
+      sources: [p2p-servers]
+    dedicated_ip:
+      value: true
+      note: A paid add-on, tied to your email address.
+      sources: [dedicated-ip]
+    smart_dns:
+      value: true
+      sources: [smartdns]
+    auto_connect:
+      value: true
+      note: It can connect on any Wi-Fi, ethernet or mobile network, but not on Apple TV.
+      sources: [auto-connect]
+    custom_dns:
+      value: true
+      sources: [custom-dns]
 
   clients:
     platforms:
@@ -301,6 +326,20 @@ criteria:
       note: AppsFlyer, Crashlytics and Firebase Analytics. The newest report that would load was for version 8.31.2, from February 2026.
       sources: [exodus]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      sources: [manual-windows]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-17
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv, fire_tv]
+      sources: [android-tv, apple-tv, fire-tv]
 
   pricing:
     monthly:
@@ -327,6 +366,16 @@ criteria:
       value: 30
       note: First purchase only. App Store purchases go through Apple.
       sources: [subscription-terms, terms]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      sources: [refund-help]
+    trial_days:
+      value: 7
+      note: For new users in 15 countries, including the US and UK, on 1- and 2-year plans.
+      sources: [free-trial]
+    cancel:
+      value: self
+      sources: [cancel-help]
 
   ethics:
     misleading_claims:
@@ -349,6 +398,12 @@ criteria:
         Donated 5,521 accounts to over 360 non-profits in 2025, for journalists, rights defenders and
         educators, and partners with Internews.
       sources: [trust, internews]
+
+  other:
+    support:
+      value: [live_chat, email]
+      note: Chat starts with an AI bot before a person.
+      sources: [contact]
 
 refs:
   privacy-policy:
@@ -555,3 +610,51 @@ refs:
   internews:
     url: https://nordsecurity.com/press-area/nordvpn-and-internews-launch-partnership-to-strengthen-digital-safety-for-journalists-and-at-risk-communities/
     title: NordVPN and Internews launch partnership
+  delete-account:
+    url: https://support.nordvpn.com/hc/en-us/articles/19477434542865-How-to-delete-my-NordVPN-account
+    title: How to delete my NordVPN account?
+  mfa:
+    url: https://support.nordvpn.com/hc/en-us/articles/19442299167889-What-is-MFA-and-how-to-enable-it
+    title: What is MFA, and how to enable it
+  p2p-servers:
+    url: https://support.nordvpn.com/hc/en-us/articles/45840292778897-I-can-t-find-NordVPN-P2P-servers
+    title: I can't find NordVPN P2P servers
+  dedicated-ip:
+    url: https://support.nordvpn.com/hc/en-us/articles/19484196251921-How-to-purchase-a-dedicated-IP-address
+    title: How to purchase a dedicated IP address
+  smartdns:
+    url: https://support.nordvpn.com/hc/en-us/articles/19442825306257-What-is-SmartDNS
+    title: What is SmartDNS?
+  auto-connect:
+    url: https://support.nordvpn.com/hc/en-us/articles/38467188541201-How-to-set-up-auto-connect-on-the-NordVPN-app
+    title: How to set up auto-connect on the NordVPN app?
+  custom-dns:
+    url: https://support.nordvpn.com/hc/en-us/articles/35512783419281-How-to-change-your-DNS-using-the-NordVPN-app
+    title: How to change your DNS using the NordVPN app
+  manual-windows:
+    url: https://support.nordvpn.com/hc/en-us/articles/19749554331793-How-to-set-up-a-manual-connection-to-NordVPN-on-Windows-using-OpenVPN
+    title: How to set up a manual connection to NordVPN on Windows using OpenVPN?
+  android-tv:
+    url: https://support.nordvpn.com/hc/en-us/articles/19928244437777-Installing-and-using-NordVPN-on-Android-TV-or-Nvidia-Shield
+    title: Installing and using NordVPN on Android TV or Nvidia Shield
+  apple-tv:
+    url: https://support.nordvpn.com/hc/en-us/articles/36766089313681-I-can-t-connect-to-the-VPN-on-Apple-TV
+    title: I can't connect to the VPN on Apple TV
+  fire-tv:
+    url: https://support.nordvpn.com/hc/en-us/articles/19453529667089-Installing-NordVPN-on-Amazon-Fire-devices
+    title: Installing NordVPN on Amazon Fire devices
+  app-store:
+    url: https://apps.apple.com/us/app/nordvpn-vpn-fast-secure/id905953485
+    title: NordVPN on the App Store
+  refund-help:
+    url: https://support.nordvpn.com/hc/en-us/articles/19476991311121-What-is-your-refund-policy
+    title: What is your refund policy?
+  free-trial:
+    url: https://support.nordvpn.com/hc/en-us/articles/19744837091217-Does-NordVPN-have-a-free-trial
+    title: Does NordVPN have a free trial?
+  cancel-help:
+    url: https://support.nordvpn.com/hc/en-us/articles/19556844985489-How-to-cancel-auto-renewal-for-your-NordVPN-subscription
+    title: How to cancel auto-renewal for your NordVPN subscription
+  contact:
+    url: https://support.nordvpn.com/hc/en-us/articles/19482416296593-How-to-reach-NordVPN-customer-support
+    title: How to reach NordVPN customer support?
