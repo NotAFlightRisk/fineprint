@@ -176,9 +176,9 @@ criteria:
       note: Only in the old Privacy Protection app.
       sources: [one-vs-pp]
     blocking:
-      value: []
-      note: The old Privacy Protection app had MACE, PIA's DNS blocklist, but Intego ONE's VPN has no blocking.
-      sources: [one-vs-pp]
+      value: [ads, trackers, malware]
+      note: Advanced Protection switches in the Mac app's VPN settings. The iPhone guide doesn't mention them.
+      sources: [vpn-settings, ios-guide]
 
   clients:
     platforms:
@@ -296,6 +296,9 @@ refs:
   protocol-help:
     url: https://integosupport.zendesk.com/hc/en-us/articles/44711214127643-How-to-change-the-VPN-protocol-in-Intego-ONE
     title: How to change the VPN protocol in Intego ONE
+  vpn-settings:
+    url: https://integosupport.zendesk.com/hc/en-us/articles/58749793447579-How-to-customize-VPN-settings-in-Intego-ONE
+    title: How to customize VPN settings in Intego ONE (Advanced Protection)
   kill-switch:
     url: https://integosupport.zendesk.com/hc/en-us/articles/44711270158235-How-to-Enable-or-Disable-Kill-Switch-in-Intego-ONE-VPN
     title: How to enable or disable Kill Switch in Intego ONE VPN
