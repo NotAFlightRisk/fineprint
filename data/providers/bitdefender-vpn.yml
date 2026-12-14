@@ -29,6 +29,9 @@ criteria:
     acquisitions:
       value: []
       sources: [about]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -73,6 +76,10 @@ criteria:
       note: Bitdefender says the VPN's infrastructure passed a no-logs audit in 2025, but names no auditor and publishes no report.
       sources: [no-log]
     policy: https://www.bitdefender.com/en-us/site/view/legal-privacy-policy-for-home-users-solutions
+    shared:
+      value: service_providers
+      note: IPVanish runs the VPN for it, and resellers only see the customers they bring in.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -106,6 +113,9 @@ criteria:
           source: va-8430
       note: It says its kill switch stops TunnelVision, which hit VPNs in general.
       sources: [va-10016, va-8430, advisories, tunnelvision]
+    disclosure:
+      value: true
+      sources: [bug-bounty]
 
   account:
     email:
@@ -120,6 +130,17 @@ criteria:
       value: [card, paypal, app_store]
       note: Card payments go through Adyen. The apps are also sold through Google Play.
       sources: [privacy-policy, play]
+    retention:
+      value: set_period
+      note: Sales and licence records are kept for five years after the subscription ends.
+      sources: [privacy-policy]
+    deletion:
+      value: self
+      sources: [delete-account]
+    two_factor:
+      value: true
+      note: By email code or an authenticator app.
+      sources: [two-factor]
 
   security:
     protocols:
@@ -164,6 +185,9 @@ criteria:
       value: 109
       note: Counted from the FAQ's list, which says 110. The VPN page says 100+.
       sources: [faq, pricing]
+    server_countries:
+      value: [AL, DZ, AD, AR, AM, AU, AT, AZ, BS, BD, BE, BZ, BM, BT, BO, BA, BR, BN, BG, KH, CA, KY, CL, CO, CR, HR, CY, CZ, DK, DO, EC, EG, EE, FI, FR, GE, DE, GH, GR, GT, HT, HN, HK, HU, IS, IN, ID, IE, IM, IL, IT, JM, JP, JE, JO, KE, LA, LV, LB, LI, LT, LU, MO, MY, MT, MX, MD, MC, MN, ME, MA, MM, NP, NL, NZ, NI, NG, MK, NO, PK, PA, PY, PE, PH, PL, PT, PR, RO, RS, SG, SK, SI, ZA, KR, ES, LK, SE, CH, TW, TH, TT, TR, UA, AE, GB, US, UY, VE, VN]
+      sources: [faq]
 
   features:
     connections:
@@ -190,6 +214,18 @@ criteria:
       value: [ads, trackers]
       note: Not with WireGuard or OpenVPN.
       sources: [mac-settings, features-availability]
+    data_cap:
+      value: unlimited
+      note: The standard version that comes with Bitdefender's security products gets 200 MB a day per device.
+      sources: [pricing, faq]
+    censorship:
+      value: []
+      note: It restricts itself in 11 countries that limit VPNs, including China, Russia, Iran, Turkey and the UAE.
+      sources: [restricted]
+    auto_connect:
+      value: true
+      note: On unsecured Wi-Fi, at startup, or when a peer-to-peer app opens.
+      sources: [windows-guide, mac-settings]
 
   clients:
     platforms:
@@ -206,6 +242,21 @@ criteria:
         but its default isn't stated.
       sources: [windows-guide]
     fdroid: false
+    manual_config:
+      value: []
+      note: It gives out no config files or credentials for other apps.
+      sources: [faq]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-09
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv]
+      sources: [tv-install]
 
   pricing:
     monthly:
@@ -234,6 +285,17 @@ criteria:
     refund_days:
       value: 30
       sources: [pricing]
+    refund_terms:
+      value: [app_store_excluded]
+      note: Monthly VPN plans only get the current month back, and only if cancelling didn't work.
+      sources: [refund, refund-monthly]
+    trial_days:
+      value: 7
+      note: No card needed.
+      sources: [app-store, play]
+    cancel:
+      value: self
+      sources: [auto-renewal, refund-monthly]
 
   ethics:
     misleading_claims:
@@ -247,6 +309,12 @@ criteria:
       value: false
       sources: [about]
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email, forum]
+      note: Phone support too.
+      sources: [contact-support, support-home]
 
 refs:
   vitruvian-2017:
@@ -312,3 +380,30 @@ refs:
   affiliates:
     url: https://www.bitdefender.com/en-us/partners/affiliate-partners/
     title: Bitdefender affiliate program
+  delete-account:
+    url: https://www.bitdefender.com/consumer/support/answer/10849/
+    title: How to Delete Your Bitdefender Central Account
+  two-factor:
+    url: https://www.bitdefender.com/consumer/support/answer/1581/
+    title: How to Set Up & Use Two-Factor Authentication in Bitdefender Central
+  restricted:
+    url: https://www.bitdefender.com/consumer/support/answer/8249/
+    title: Countries Where Bitdefender VPN Is Restricted, Unavailable, or Blocked
+  app-store:
+    url: https://apps.apple.com/us/app/bitdefender-vpn-fast-secure/id1499633482
+    title: 'Bitdefender VPN: Fast & Secure on the App Store'
+  tv-install:
+    url: https://www.bitdefender.com/consumer/support/answer/137477/
+    title: How to Install Bitdefender VPN on Android TV and Apple TV
+  refund:
+    url: https://www.bitdefender.com/consumer/support/answer/7217/
+    title: How do I get a refund? Cancel a subscription from Bitdefender
+  auto-renewal:
+    url: https://www.bitdefender.com/consumer/support/answer/29081/
+    title: 'Bitdefender Subscription Auto-Renewal: Configure your preferences'
+  contact-support:
+    url: https://www.bitdefender.com/consumer/support/help/
+    title: Contact Bitdefender Support
+  support-home:
+    url: https://www.bitdefender.com/consumer/support/
+    title: Bitdefender Support Center
