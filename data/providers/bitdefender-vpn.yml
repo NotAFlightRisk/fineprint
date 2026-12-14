@@ -128,8 +128,10 @@ criteria:
       sources: [privacy-policy]
     payment:
       value: [card, paypal, app_store]
-      note: Card payments go through Adyen. The apps are also sold through Google Play.
-      sources: [privacy-policy, play]
+      note: >-
+        The privacy policy names Adyen for card payments, while its support pages say online orders are
+        sold through 2Checkout. The apps are also sold through Google Play.
+      sources: [privacy-policy, refund, play]
     retention:
       value: set_period
       note: Sales and licence records are kept for five years after the subscription ends.
