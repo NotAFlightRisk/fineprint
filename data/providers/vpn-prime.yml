@@ -1,0 +1,251 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: VPN Prime
+icon: vpn-prime.png
+checked: 2026-12-14
+
+criteria:
+  identity:
+    website: https://vpnprime.net
+    legal_entity:
+      value: Senight LLC
+      note: Named in the terms and on the App Store. The Android app is published by AVATARA LTD, TOV in Odesa.
+      sources: [terms, app-store, play]
+    owner:
+      value: null
+      note: Who owns Senight LLC or AVATARA isn't published.
+      sources: [terms, play]
+    founded:
+      value: 2017
+      note: The iOS app came out in June 2017.
+      sources: [lookup]
+    team:
+      value: anonymous
+      sources: [home, terms]
+    sister_brands:
+      value: [Star VPN]
+      note: Its checkout script says it shares Star VPN's backend, PayPal account and billing plans.
+      sources: [order-js, developer-apps]
+
+  jurisdiction:
+    hq:
+      value: UA
+      evidence: claimed
+      note: >-
+        Only the Android developer gives an address, in Odesa. Senight LLC's terms pick the law of Georgia without
+        saying whether that's the country or the US state.
+      sources: [play, terms]
+    entities:
+      value: [UA]
+      note: AVATARA, the Android developer, is a Ukrainian company. Where Senight LLC is registered isn't published.
+      sources: [play, terms]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    timestamps:
+      value: null
+      note: >-
+        It records that a device connected and deletes those records "on a fixed schedule" without saying when,
+        and notes whether you've used it in the last 30 days.
+      sources: [privacy]
+    bandwidth:
+      value: null
+      note: The privacy policy doesn't mention data use.
+      sources: [privacy]
+    source_ip:
+      value: null
+      note: Says it doesn't store "full" IP addresses, which leaves partial ones open.
+      sources: [privacy]
+    proven:
+      value: []
+    policy: https://vpnprime.net/privacy.html
+
+  transparency:
+    audits:
+      value: []
+    report:
+      value: none
+      sources: [home]
+    canary:
+      value: none
+      sources: [home]
+    bug_bounty:
+      value: false
+      sources: [home]
+    incidents:
+      value: []
+
+  account:
+    email:
+      value: null
+      note: Buying on its website needs an email. Nothing says whether the apps do.
+      sources: [order, download]
+    personal_data:
+      value: []
+      sources: [privacy]
+    payment:
+      value: [card, paypal, app_store]
+      note: The website's checkout is PayPal's, which also takes cards.
+      sources: [order, app-store, play]
+
+  security:
+    protocols:
+      value: [openvpn, other]
+      note: >-
+        Its Android app bundles OpenVPN 3 and Xray-core. The app's protocol list also names IKEv2 and IKEv1, which
+        the Android build has no code for.
+      sources: [apk]
+    post_quantum:
+      value: null
+    kill_switch:
+      value: app
+      note: On Android the setting sends you to the system's Always-on VPN switch.
+      sources: [play, apk]
+    dns:
+      value: null
+
+  infra:
+    ram_only:
+      value: null
+    virtual_locations:
+      value: null
+    servers:
+      value: null
+      note: Its site claims 1,000+ and its Play listing 2,000+.
+      sources: [home, play]
+    countries:
+      value: null
+      note: Its site claims 30+ and its Play listing 60+.
+      sources: [home, play]
+
+  features:
+    connections:
+      value: 6
+      note: Its App Store and Play listings say 6. Its website says 8.
+      sources: [app-store, play, home]
+    multihop:
+      value: null
+    obfuscation:
+      value: [v2ray]
+      note: Two "obfuscated" protocol options, over TCP or UDP, which run on Xray-core in the Android app.
+      sources: [apk]
+    port_forwarding:
+      value: null
+    split_tunnel:
+      value: false
+      note: Its Android app has no code for it.
+      sources: [apk]
+    blocking:
+      value: [trackers, malware]
+      note: Malicious sites and trackers, going by its site and Play listing.
+      sources: [home, play]
+
+  clients:
+    platforms:
+      value: [macos, ios, android]
+      sources: [download, mac-app]
+    open_source:
+      value: none
+      note: The apps' source code isn't published.
+    telemetry:
+      value: null
+      note: >-
+        The App Store label lists analytics on your device ID and usage, and the policy says device identifiers may
+        be used for marketing. Nothing says whether it can be turned off.
+      sources: [app-store, privacy]
+    trackers:
+      value: 2
+      evidence: tested
+      note: >-
+        Crashlytics and Sentry, found by checking the 26.23.0 build from November 2026, signed by Google Play,
+        against Exodus Privacy's tracker list.
+      sources: [apk, exodus-signatures]
+    fdroid: false
+
+  pricing:
+    monthly:
+      value: { amount: 9.99, currency: USD }
+      sources: [home]
+    best:
+      value: { amount: 4.17, currency: USD }
+      note: $49.99 a year.
+      sources: [home]
+    best_term:
+      value: 12
+      sources: [home]
+    renewal_increase:
+      value: 0
+      sources: [app-store]
+    free_tier:
+      value: false
+      note: There's a free trial, but no free plan.
+      sources: [home, app-store]
+    refund_days:
+      value: 30
+      note: For website purchases. App Store and Google Play purchases follow their own refund rules.
+      sources: [terms, order]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its site and Play listing promise a "strict no-logs policy", while the privacy policy keeps connection
+        records for an unstated time.
+      sources: [home, play, privacy]
+    affiliates:
+      value: null
+      note: Its policy mentions affiliate cookies for partners' referrals, but no programme is advertised.
+      sources: [privacy]
+    review_sites:
+      value: false
+      sources: [home]
+    activism:
+      value: false
+      sources: [home]
+
+refs:
+  home:
+    url: https://vpnprime.net/
+    title: VPN Prime, premium VPN for privacy and speed
+  privacy:
+    url: https://vpnprime.net/privacy.html
+    title: VPN Prime Privacy Policy
+  terms:
+    url: https://vpnprime.net/terms.html
+    title: VPN Prime Terms of Service
+  order:
+    url: https://vpnprime.net/order.html
+    title: VPN Prime Premium checkout
+  order-js:
+    url: https://vpnprime.net/js/order.js
+    title: VPN Prime checkout script (shares Star VPN's backend, PayPal account and billing plans)
+  download:
+    url: https://vpnprime.net/download.html
+    title: Download VPN Prime
+  app-store:
+    url: https://apps.apple.com/us/app/vpn-prime-super-master-proxy/id1248773446
+    title: VPN Prime - Super Master Proxy on the App Store (description, in-app purchases and privacy label)
+  mac-app:
+    url: https://apps.apple.com/us/app/vpn-prime-unlimited-proxy/id1237859486
+    title: VPN Prime - Unlimited Proxy on the Mac App Store
+  lookup:
+    url: https://itunes.apple.com/lookup?id=1248773446
+    title: App Store lookup for VPN Prime (seller, release date, version)
+  developer-apps:
+    url: https://apps.apple.com/us/developer/senight-llc/id1115864689
+    title: Senight LLC on the App Store
+  play:
+    url: https://play.google.com/store/apps/details?id=com.aegis.android
+    title: VPN Prime - Unlimited Proxy on Google Play (AVATARA LTD, TOV, Odesa)
+  apk:
+    url: https://apkpure.com/vpn-prime-unlimited-proxy/com.aegis.android
+    title: VPN Prime 26.23.0 for Android on APKPure, a React Native app with OpenVPN 3 and Xray cores
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
