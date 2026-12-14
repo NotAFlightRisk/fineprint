@@ -38,6 +38,9 @@ criteria:
         F-Secure Corporation listed on Nasdaq Helsinki, and the old company was renamed WithSecure.
         It was split off rather than sold, so it isn't counted as changing hands.
       sources: [story]
+    funding:
+      value: [subscriptions]
+      sources: [home]
 
   jurisdiction:
     hq:
@@ -81,6 +84,10 @@ criteria:
       note: No independent audit, court case or seizure has tested the logging policy.
       sources: [security, privacy]
     policy: https://www.f-secure.com/en/legal/privacy/total
+    shared:
+      value: partners
+      note: Analytics go to a few outside partners unless you opt out, though it says VPN data is never sold or shared.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -107,6 +114,9 @@ criteria:
             quashed and the data destroyed, and won in May 2019 and again on appeal in October 2020.
           handled: well
           source: seizure-2019
+    disclosure:
+      value: true
+      sources: [security-txt]
 
   account:
     email:
@@ -120,6 +130,16 @@ criteria:
     payment:
       value: [card, paypal, app_store]
       sources: [store, help-buy]
+    retention:
+      value: set_period
+      note: Kept for six months after the subscription ends, then deleted or anonymised.
+      sources: [privacy]
+    deletion:
+      value: self
+      sources: [help-delete]
+    two_factor:
+      value: true
+      sources: [help-2fa]
 
   security:
     protocols:
@@ -162,6 +182,9 @@ criteria:
       value: 24
       note: The help guide lists 24 countries, the product page says over 20.
       sources: [help-locations, home]
+    server_countries:
+      value: [AU, AT, BE, CA, CZ, DK, FI, FR, DE, IE, IT, JP, MX, NL, NO, PL, PT, SG, KR, ES, SE, CH, GB, US]
+      sources: [help-locations]
 
   features:
     connections:
@@ -184,6 +207,20 @@ criteria:
     blocking:
       value: [trackers, malware]
       sources: [help-tracking, help-what]
+    torrenting:
+      value: some
+      note: P2P is blocked on 12 of its 24 locations, including the US, UK and Germany.
+      sources: [help-bittorrent]
+    data_cap:
+      value: unlimited
+      sources: [home]
+    censorship:
+      value: []
+      note: Its help says it doesn't work in China, where VPNs are blocked.
+      sources: [help-china]
+    auto_connect:
+      value: true
+      sources: [help-autowifi]
 
   clients:
     platforms:
@@ -208,6 +245,17 @@ criteria:
       value: false
       note: Sold through F-Secure's site, Google Play and the App Store only.
       sources: [help-buy]
+    releases:
+      value:
+        - platform: ios
+          date: 2025-09-23
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      sources: [help-android-tv]
 
   pricing:
     monthly:
@@ -235,6 +283,17 @@ criteria:
     refund_days:
       value: 30
       sources: [home, store]
+    trial_days:
+      value: 30
+      note: The same page's FAQ says 5 days, and the iOS app offers 7.
+      sources: [home, app-store]
+    cancel:
+      value: self
+      sources: [help-cancel]
+    bundle:
+      value: []
+      note: F-Secure Total adds antivirus, a password manager and identity monitoring.
+      sources: [privacy]
 
   ethics:
     misleading_claims:
@@ -253,6 +312,12 @@ criteria:
     activism:
       value: false
       sources: [about]
+
+  other:
+    support:
+      value: [live_chat]
+      note: Chat runs 24/7 and starts with a bot, which hands over to a person.
+      sources: [support]
 
 refs:
   seizure-2019:
@@ -324,3 +389,30 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  security-txt:
+    url: https://www.f-secure.com/.well-known/security.txt
+    title: F-Secure security.txt
+  help-delete:
+    url: https://help.f-secure.com/product.html#home/total-windows/latest/en/task_62B0BC649449495FB3E6E9D22131D79D-latest-en
+    title: 'F-Secure help: Deleting your F-Secure account'
+  help-2fa:
+    url: https://help.f-secure.com/product.html#home/total-windows/latest/en/task_EA1B1F672EE944E7AD98DCB370B3A950-latest-en
+    title: 'F-Secure help: Taking 2-step verification into use in My F-Secure'
+  help-cancel:
+    url: https://help.f-secure.com/product.html#home/total-windows/latest/en/task_28F0FC0AC8D845849A94D3853BDF874B-latest-en
+    title: 'F-Secure help: Canceling automatic subscription renewal'
+  help-china:
+    url: https://help.f-secure.com/product.html#home/freedome/latest/en/id_90052-freedome-latest-en
+    title: 'F-Secure VPN help: Why does F-Secure VPN not work in China?'
+  help-autowifi:
+    url: https://help.f-secure.com/product.html#home/freedome/latest/en/task_32175B4320104FC49D46BD334E7A7C08-freedome-latest-en
+    title: 'F-Secure VPN help: Automatic WiFi protection'
+  help-android-tv:
+    url: https://help.f-secure.com/product.html#home/freedome/latest/en/task_BB6F289FED7C43399A820DB55AEAD015-freedome-latest-en
+    title: 'F-Secure VPN help: How do I install F-Secure VPN on an Android TV?'
+  app-store:
+    url: https://apps.apple.com/us/app/f-secure-freedome-vpn/id771791010
+    title: F-Secure FREEDOME VPN on the App Store
+  support:
+    url: https://www.f-secure.com/en/support
+    title: F-Secure support
