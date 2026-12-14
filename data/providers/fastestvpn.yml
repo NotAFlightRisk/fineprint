@@ -272,8 +272,8 @@ criteria:
       sources: [download]
     refund_days:
       value: 31
-      note: No refunds on crypto payments.
-      sources: [terms]
+      note: No refunds on crypto payments. Its help centre's FAQ still says 15 days.
+      sources: [terms, help-home]
     trial_days:
       value: 0
       note: Its 31-day refund window stands in for one.
@@ -323,6 +323,9 @@ refs:
   terms:
     url: https://fastestvpn.com/terms-of-service
     title: Terms of service
+  help-home:
+    url: https://support.fastestvpn.com/
+    title: FastestVPN help centre
   faq:
     url: https://fastestvpn.com/faq
     title: FAQs
