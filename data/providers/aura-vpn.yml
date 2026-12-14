@@ -35,6 +35,10 @@ criteria:
       value: []
       note: Aura split from Pango, now Point Wild, in 2024, with the same shareholders owning both.
       sources: [aura-split-2024]
+    funding:
+      value: [subscriptions]
+      note: Its policy says the app isn't ad-supported.
+      sources: [pricing, privacy-policy]
 
   jurisdiction:
     hq:
@@ -84,6 +88,12 @@ criteria:
       note: No audit of Aura's VPN has been published. Aon's 2023 no-logs review covered Hotspot Shield, Point Wild's own VPN.
       sources: [audit-aon-2023]
     policy: https://www.aura.com/privacy/vpn-products
+    shared:
+      value: partners
+      note: >-
+        The policy says the app shares nothing with ad services, but its website cookies may count as a sale
+        and the iOS app's label says its identifiers are used to track you.
+      sources: [privacy-policy, ios-app]
 
   transparency:
     audits:
@@ -126,6 +136,10 @@ criteria:
       value: [card, paypal, app_store]
       note: Prepaid cards aren't accepted. The Android app also sells subscriptions through Google Play.
       sources: [enroll, play]
+    two_factor:
+      value: true
+      note: By text, email or an authenticator app.
+      sources: [two-factor]
 
   security:
     protocols:
@@ -168,6 +182,10 @@ criteria:
       value: 85
       note: Counted from its location list. Aura says choosing a location isn't available on every plan.
       sources: [locations, change-location]
+    server_countries:
+      value: [US, AR, BS, BZ, BR, CA, CL, CO, CR, EC, MX, PA, PE, UY, VE, AT, BY, BE, BA, BG, HR, CZ, DK, EE, FI, FR, DE, GR, HU, IS, IE, IM, IT, LV, LI, LT, LU, MT, MD, MC, ME, NL, 'NO', PL, PT, RO, RU, SK, ES, SE, CH, TR, UA, GB, AM, AZ, BD, BT, BN, KH, CN, GE, HK, IN, ID, IL, JP, KZ, KG, LA, MY, NP, PK, PH, SG, KR, TW, TH, AE, VN, DZ, EG, ZA, AU, NZ]
+      note: Aura calls them all virtual locations, without saying where the servers sit.
+      sources: [locations]
 
   features:
     connections:
@@ -215,6 +233,23 @@ criteria:
         the VPN comes inside, against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: []
+      note: It only works inside the Aura app, and not on routers.
+      sources: [compatibility]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-14
+          source: ios-app
+    store_label:
+      value: tracking
+      note: For the Aura app the VPN comes in.
+      sources: [ios-app]
+    tv:
+      value: []
+      note: Aura says it can't be installed on smart TVs or streaming sticks.
+      sources: [compatibility]
 
   pricing:
     monthly:
@@ -244,6 +279,21 @@ criteria:
       value: 60
       note: Only for annual plans bought from Aura directly, not monthly plans or app store purchases.
       sources: [refund-policy]
+    refund_terms:
+      value: [app_store_excluded]
+      note: Monthly plans aren't covered either, and renewals only get a refund if support agrees.
+      sources: [refund-policy, refund-help]
+    trial_days:
+      value: 14
+      note: Once per customer, and the sign-up asks for a card.
+      sources: [free-trial, enroll]
+    cancel:
+      value: self
+      sources: [cancellation-options]
+    bundle:
+      value: [antivirus]
+      note: That's the Antivirus plan behind the cheapest price, and dearer plans add a password manager and identity monitoring.
+      sources: [antivirus-plans]
 
   ethics:
     misleading_claims:
@@ -261,6 +311,12 @@ criteria:
         belongs to Point Wild, which runs Aura's VPN and is chaired by Aura's CEO.
       sources: [comparitech-disclosure, s1]
     activism: false
+
+  other:
+    support:
+      value: [live_chat]
+      note: Plus a phone line around the clock.
+      sources: [contact]
 
 refs:
   vpn-page:
@@ -350,3 +406,21 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  two-factor:
+    url: https://help.aura.com/s/article/2-factor-authentication-via-text
+    title: Enable two-factor authentication (2FA) on the website
+  cancellation-options:
+    url: https://help.aura.com/s/article/cancellation-options
+    title: Choose how to cancel your Aura subscription
+  free-trial:
+    url: https://help.aura.com/s/article/free-trial
+    title: What's included in Aura's free trial?
+  refund-help:
+    url: https://help.aura.com/s/article/request-a-refund
+    title: Aura refunds and charges after canceling
+  contact:
+    url: https://help.aura.com/s/article/contact-customer-support
+    title: Contact Aura support
+  ios-app:
+    url: https://apps.apple.com/us/app/aura-security-protection/id1547735089
+    title: 'Aura: Security & Protection on the App Store'
