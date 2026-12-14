@@ -48,6 +48,10 @@ criteria:
         December 2017 and AnchorFree by August 2018. Point Wild was formed when Pango Group merged with
         Total Security in December 2024.
       sources: [policy-2017, policy-2018, aura-pango-2020, aura-split-2024, point-wild-merger]
+    funding:
+      value: [subscriptions, ads]
+      note: The free app is paid for by ads.
+      sources: [privacy-policy, bandwidth-limit]
 
   jurisdiction:
     hq:
@@ -98,6 +102,10 @@ criteria:
       note: Aon's 2023 review checked that browsing activity isn't logged with your IP or another identifier.
       sources: [audit-aon-2023]
     policy: https://www.pango.co/legal/vpn-products-privacy-notice
+    shared:
+      value: partners
+      note: Ad networks such as AdMob, Unity Ads and InMobi get free users' advertising IDs and IP addresses.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -174,6 +182,10 @@ criteria:
       value: 80
       note: Including India via Singapore.
       sources: [features]
+    server_countries:
+      value: [US, GB, AR, DZ, AM, AU, AT, AZ, BS, BY, BZ, BE, BA, BR, BG, KH, CA, CL, CN, CO, CR, HR, CZ, DK, EC, EE, EG, FI, FR, GE, DE, GR, HK, HU, IS, IN, ID, IE, IM, IL, IT, JP, KZ, KG, LA, LV, LI, LT, LU, MY, MT, MX, MC, ME, MD, NP, NL, NZ, 'NO', PK, PA, PE, PH, PL, PT, RO, RU, SG, SK, ZA, KR, ES, SE, CH, TW, TH, TR, UA, UY, AE]
+      note: India is served from Singapore.
+      sources: [features]
 
   features:
     connections:
@@ -197,6 +209,21 @@ criteria:
       value: [malware]
       note: It warns about or blocks sites known for malware or phishing, not ads or trackers.
       sources: [security-audit]
+    torrenting:
+      value: all
+      sources: [torrents]
+    data_cap:
+      value: unlimited
+      note: Premium only. The help centre caps the free plan at 500 MB a day.
+      sources: [bandwidth-limit]
+    streaming:
+      value: [netflix, disney_plus, prime_video]
+      note: Its streaming mode is sold as optimised for them.
+      sources: [features]
+    auto_connect:
+      value: true
+      note: On unsecured Wi-Fi in the Windows and iOS apps.
+      sources: [features-settings, ios-settings]
 
   clients:
     platforms:
@@ -219,6 +246,22 @@ criteria:
         against Exodus Privacy's tracker list.
       sources: [play-android, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: []
+      note: The help centre says it sets everything up dynamically, so there's no way to configure a device or router by hand.
+      sources: [devices-supported]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-10
+          source: ios-app
+    store_label:
+      value: tracking
+      sources: [ios-app]
+    tv:
+      value: []
+      note: The help centre lists Fire TV, Apple TV, Android boxes and smart TVs as unsupported.
+      sources: [devices-supported]
 
   pricing:
     monthly:
@@ -246,6 +289,16 @@ criteria:
       value: 45
       note: Apple and Microsoft Store purchases go through the store's own refund process.
       sources: [refund-policy]
+    refund_terms:
+      value: [app_store_excluded]
+      sources: [refund-policy]
+    trial_days:
+      value: 7
+      sources: [premium-trial]
+    cancel:
+      value: support
+      note: Card and PayPal subscriptions are cancelled through support. App store ones cancel in the store.
+      sources: [cancel-renewal]
 
   ethics:
     misleading_claims:
@@ -263,6 +316,11 @@ criteria:
       note: Point Wild also owns Comparitech, a VPN review site, which discloses it.
       sources: [comparitech-disclosure]
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [contact, cancel-renewal]
 
 refs:
   home:
@@ -388,3 +446,12 @@ refs:
   play-android:
     url: https://play.google.com/store/apps/details?id=com.freevpnintouch
     title: 'Betternet: Secure VPN Hotspot on Google Play'
+  torrents:
+    url: https://support.betternet.co/en/faq-s/general-questions/is-downloading-torrent-files-allowed
+    title: Is downloading torrent files allowed?
+  contact:
+    url: https://support.betternet.co/en/faq-s/general-questions/how-do-i-contact-the-betternet-support-team
+    title: How do I contact the Betternet support team?
+  ios-app:
+    url: https://apps.apple.com/us/app/betternet-vpn-super-fast-vpn/id946659216
+    title: Betternet VPN on the App Store
