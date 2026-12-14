@@ -67,6 +67,10 @@ criteria:
       note: Mullvad's audits cover the servers it runs on, not Mozilla's side. Mozilla's own audits are of its apps.
       sources: [mullvad-audit-relay-2022, audit-cure53-2023]
     policy: https://www.mozilla.org/en-US/privacy/subscription-services/
+    shared:
+      value: partners
+      note: Which ad campaigns you engaged with and your device identifiers go to Adjust, an ad attribution firm.
+      sources: [privacy-notice]
 
   transparency:
     audits:
@@ -117,6 +121,9 @@ criteria:
           source: mfsa-2022-08
       note: The macOS and Windows flaws are dated by their advisories, as the bug reports aren't public.
       sources: [advisories, mfsa-2023-39]
+    disclosure:
+      value: true
+      sources: [security-txt, client-bounty]
 
   account:
     email:
@@ -197,6 +204,9 @@ criteria:
     blocking:
       value: [ads, trackers, malware]
       sources: [features, dns-src]
+    data_cap:
+      value: unlimited
+      sources: [features]
 
   clients:
     platforms:
@@ -223,6 +233,26 @@ criteria:
       value: false
       note: A version without Google Play services has been on GitHub since April 2026, but not on F-Droid.
       sources: [fdroid-search, release-2-36]
+    releases:
+      value:
+        - platform: windows
+          date: 2026-12-03
+          source: release-2-41
+        - platform: macos
+          date: 2026-12-03
+          source: release-2-41
+        - platform: linux_gui
+          date: 2026-12-03
+          source: release-2-41
+        - platform: android
+          date: 2026-12-03
+          source: release-2-41
+        - platform: ios
+          date: 2026-12-03
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -249,6 +279,12 @@ criteria:
       value: 30
       note: Only for your first subscription, and not when bought through the app stores.
       sources: [terms, pricing]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      sources: [terms, pricing]
+    cancel:
+      value: self
+      sources: [terms]
 
   ethics:
     misleading_claims:
@@ -419,3 +455,9 @@ refs:
   play-android:
     url: https://play.google.com/store/apps/details?id=org.mozilla.firefox.vpn
     title: Mozilla VPN - Secure & Private on Google Play
+  security-txt:
+    url: https://www.mozilla.org/.well-known/security.txt
+    title: security.txt
+  app-store:
+    url: https://apps.apple.com/us/app/mozilla-vpn-secure-private/id1489407738
+    title: Mozilla VPN on the App Store
