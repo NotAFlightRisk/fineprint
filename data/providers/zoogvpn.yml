@@ -28,6 +28,10 @@ criteria:
       value: null
       note: Its ownership isn't public, so a change of hands wouldn't necessarily show.
       sources: [about]
+    funding:
+      value: [subscriptions, ads]
+      note: Ads only show to free users of the Android app.
+      sources: [privacy-policy]
 
   jurisdiction:
     hq:
@@ -63,6 +67,10 @@ criteria:
       sources: [privacy-policy]
     proven: []
     policy: https://zoogvpn.com/privacy/
+    shared:
+      value: partners
+      note: Its policy says it shares nothing, but the free Android app runs Google AdMob ads and carries AppsFlyer.
+      sources: [privacy-policy, exodus]
 
   transparency:
     audits:
@@ -86,6 +94,10 @@ criteria:
       note: It doesn't mention a bug bounty or a way to report security flaws.
       sources: [faq]
     incidents: []
+    disclosure:
+      value: false
+      note: Its contact page only lists general support, and there's no security.txt.
+      sources: [contact]
 
   account:
     email:
@@ -137,6 +149,9 @@ criteria:
       value: 84
       note: Other pages say 35+, 55+ or 80+ countries.
       sources: [network, faq, pricing]
+    server_countries:
+      value: [AE, AL, AM, AR, AT, AU, AZ, BD, BE, BG, BH, BO, BR, BY, CA, CH, CL, CO, CY, CZ, DE, DK, EC, EE, EG, ES, FI, FR, GB, GE, GR, GT, HK, HR, HU, ID, IE, IL, IN, IQ, IS, IT, JP, KH, KR, KZ, LA, LT, LV, MA, MD, MK, MX, MY, NG, NL, NO, NP, NZ, OM, PA, PE, PH, PK, PL, PR, PT, QA, RO, RS, RU, SA, SE, SG, SI, SV, TH, TR, TW, UA, US, UZ, VN, ZA]
+      sources: [network]
 
   features:
     connections:
@@ -147,9 +162,9 @@ criteria:
       value: false
       sources: [features]
     obfuscation:
-      value: [proprietary]
-      note: The Shadow protocol, which it describes as an obfuscated proxy combined with a VPN.
-      sources: [shadow]
+      value: [proprietary, amneziawg]
+      note: The Shadow protocol, which it describes as an obfuscated proxy combined with a VPN, and an AmneziaWG toggle for WireGuard.
+      sources: [shadow, app-settings]
     port_forwarding:
       value: false
       sources: [features]
@@ -159,6 +174,15 @@ criteria:
     blocking:
       value: [ads, trackers, malware]
       sources: [ad-blocker]
+    data_cap:
+      value: unlimited
+      sources: [faq]
+    streaming:
+      value: [netflix, iplayer, disney_plus, prime_video, max, hulu]
+      sources: [faq, network]
+    censorship:
+      value: [CN]
+      sources: [china]
 
   clients:
     platforms:
@@ -180,6 +204,20 @@ criteria:
       note: In version 4.0.5 from January 2026. Most are ad networks for the free plan's ads.
       sources: [exodus]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      sources: [glinet]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-16
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+    tv:
+      value: [android_tv, fire_tv]
+      sources: [android-tv, fire-tv]
 
   pricing:
     monthly:
@@ -199,13 +237,30 @@ criteria:
     free_tier:
       value: true
       note: >-
-        10 GB a month on one device, with slower speeds and a few locations (5 on the pricing page, 3 on
-        the free VPN page). The Android app shows ads to free users.
+        10 GB a month on one device, with slower speeds and 5 locations. The Android app shows ads to free
+        users.
       sources: [pricing, free-vpn, terms]
     refund_days:
       value: 7
       note: First payment only, bought on its own site, with under 10 GB used, and minus a 5% admin fee.
       sources: [refund]
+    refund_terms:
+      value: [usage_limit, app_store_excluded, once_only]
+      note: It also wants you to have let support try to fix any technical problem first.
+      sources: [refund]
+    trial_days:
+      value: 3
+      note: Only in the mobile apps, and it bills you unless you cancel.
+      sources: [faq]
+    cancel:
+      value: self
+      sources: [cancel-help]
+    free_data:
+      value: 10
+      sources: [free-vpn]
+    bundle:
+      value: []
+      sources: [faq]
 
   ethics:
     misleading_claims:
@@ -223,6 +278,11 @@ criteria:
       note: Who owns Softoria isn't public, so ties to review sites can't be ruled out.
       sources: [about]
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [contact]
 
 refs:
   softoria:
@@ -309,3 +369,24 @@ refs:
   exodus:
     url: https://web.archive.org/web/20260214074453/https://reports.exodus-privacy.eu.org/en/reports/com.zoogvpn.android/latest/
     title: Exodus Privacy report for com.zoogvpn.android (archived February 2026)
+  contact:
+    url: https://zoogvpn.com/contact/
+    title: Contact ZoogVPN
+  china:
+    url: https://zoogvpn.com/servers/china/
+    title: ZoogVPN for China
+  android-tv:
+    url: https://zoogvpn.com/download/android-tv/
+    title: ZoogVPN for Android TV
+  fire-tv:
+    url: https://zoogvpn.com/download/fire-tv/
+    title: ZoogVPN for Amazon Fire TV Stick
+  cancel-help:
+    url: https://zoogvpn.com/help/account/cancel-subscription/
+    title: How to cancel my ZoogVPN subscription
+  glinet:
+    url: https://zoogvpn.com/help/setup/router/glinet/
+    title: How to set up ZoogVPN on a GL.iNet router
+  app-settings:
+    url: https://zoogvpn.com/help/app-settings/
+    title: ZoogVPN app settings
