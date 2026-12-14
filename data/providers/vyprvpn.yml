@@ -140,6 +140,9 @@ criteria:
       value: [card, paypal, app_store]
       note: Cards include UnionPay, plus Apple Pay and Google Pay. It takes no crypto.
       sources: [payment-methods, crypto, pricing]
+    deletion:
+      value: self
+      sources: [delete-account]
 
   security:
     protocols:
@@ -159,6 +162,10 @@ criteria:
       value: first_party
       note: The Windows, Mac and Android apps can be set to use third-party DNS instead.
       sources: [vyprdns, vyprdns-when]
+    ipv6:
+      value: null
+      note: It only tunnels IPv4 and doesn't say whether the apps block IPv6.
+      sources: [ipv6]
 
   infra:
     ram_only:
@@ -206,6 +213,19 @@ criteria:
     blocking:
       value: []
       sources: [features]
+    torrenting:
+      value: all
+      sources: [p2p]
+    dedicated_ip:
+      value: false
+      sources: [static-ip]
+    auto_connect:
+      value: true
+      note: On startup, or on any Wi-Fi network you haven't marked as trusted.
+      sources: [wifi-protection, connect-on-boot]
+    custom_dns:
+      value: true
+      sources: [third-party-dns]
 
   clients:
     platforms:
@@ -227,6 +247,20 @@ criteria:
       note: Adjust, Google Analytics, Google Tag Manager and Sentry, in version 6.0.1 from August 2025. Google Play has 6.1.1.
       sources: [exodus, trackers-faq]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      sources: [routers]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-10-13
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv, fire_tv]
+      sources: [tv]
 
   pricing:
     monthly:
@@ -252,6 +286,17 @@ criteria:
       value: 30
       note: Only for signups on its website. App store purchases are refunded through Apple or Google.
       sources: [money-back, refund]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      note: Only for new accounts signed up on its website.
+      sources: [money-back, refund]
+    trial_days:
+      value: 3
+      note: Only for signups through Apple's or Google's app store.
+      sources: [money-back]
+    cancel:
+      value: self
+      sources: [help-cancel]
 
   ethics:
     misleading_claims:
@@ -269,6 +314,11 @@ criteria:
         Golden Frog worked with the Center for Democracy & Technology on its 2018 signals of a
         trustworthy VPN, but there's nothing since Certida took over.
       sources: [our-commitment, no-log-2018]
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [support-contact]
 
 refs:
   home:
@@ -445,3 +495,33 @@ refs:
   affiliate-signup:
     url: https://www.vyprvpn.com/affiliate-program
     title: Affiliate program signup (Certida on HasOffers)
+  delete-account:
+    url: https://support.vyprvpn.com/hc/en-us/articles/16908888537997-How-do-I-Delete-my-Account
+    title: How do I Delete my Account?
+  ipv6:
+    url: https://support.vyprvpn.com/hc/en-us/articles/360038600131-Does-VyprVPN-support-IPv6
+    title: Does VyprVPN support IPv6?
+  p2p:
+    url: https://support.vyprvpn.com/hc/en-us/articles/360037729072-Can-I-use-VyprVPN-with-Peer-to-Peer-P2P-or-torrent-services
+    title: Can I use VyprVPN with Peer-to-Peer (P2P) or torrent services?
+  static-ip:
+    url: https://support.vyprvpn.com/hc/en-us/articles/360038096111-Do-you-offer-Static-Dedicated-IPs
+    title: Do you offer Static/Dedicated IPs?
+  wifi-protection:
+    url: https://support.vyprvpn.com/hc/en-us/articles/360039000492-How-do-I-use-Public-Wifi-Protection-on-Windows
+    title: How do I use Public Wifi Protection on Windows?
+  connect-on-boot:
+    url: https://support.vyprvpn.com/hc/en-us/articles/360038095911-Why-is-the-Connect-on-System-Boot-option-not-working
+    title: Why is the "Connect on System Boot" option not working?
+  third-party-dns:
+    url: https://support.vyprvpn.com/hc/en-us/articles/360037715512-How-can-I-use-3rd-Party-DNS-on-Windows
+    title: How can I use 3rd Party DNS on Windows?
+  app-store:
+    url: https://apps.apple.com/us/app/vyprvpn-vpn-secure-private/id577635689
+    title: VyprVPN on the App Store
+  help-cancel:
+    url: https://support.vyprvpn.com/hc/en-us/articles/360038082651-How-can-I-cancel-my-subscription
+    title: How can I cancel my subscription?
+  support-contact:
+    url: https://support.vyprvpn.com/hc/en-us/articles/360040299591-How-can-I-reach-the-VyprVPN-support-team
+    title: How can I reach the VyprVPN support team?
