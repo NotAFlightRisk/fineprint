@@ -31,6 +31,9 @@ criteria:
       value: []
       note: The 2015 change from Simplex Solutions to KeepSolid was a rename, not a sale.
       sources: [history]
+    funding:
+      value: [subscriptions]
+      sources: [privacy]
 
   jurisdiction:
     hq:
@@ -71,6 +74,10 @@ criteria:
       note: Its no-log page calls the policy "proven" and mentions "regular audits", but no audit has been published.
       sources: [no-log]
     policy: https://www.keepsolid.com/privacy-policy
+    shared:
+      value: partners
+      note: Its policy shares data with providers that help sell and market it, and the Android app carries AppsFlyer and Facebook's SDKs.
+      sources: [privacy, exodus]
 
   transparency:
     audits:
@@ -102,6 +109,10 @@ criteria:
           handled: well
           source: cve-2018-8739
       sources: [lawsuit-2022, cve-2018-8739]
+    disclosure:
+      value: false
+      note: Its contact page has no security contact, and there's no security.txt.
+      sources: [contacts]
 
   account:
     email:
@@ -115,6 +126,16 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto, gift_card]
       note: Crypto goes through BitPay, which also takes Bitcoin Cash, Ethereum and stablecoins. KeepSolid's own KS Coin token, Klarna and Telegram Stars are accepted too.
       sources: [payment-methods, account-faq, refund]
+    retention:
+      value: set_period
+      note: Account data goes when you close the account, but records it needs for legal or contract reasons stay at least seven years.
+      sources: [privacy]
+    deletion:
+      value: self
+      sources: [user-office]
+    two_factor:
+      value: true
+      sources: [two-factor]
 
   security:
     protocols:
@@ -174,6 +195,24 @@ criteria:
       value: []
       note: Ad and malware blocking moved to KeepSolid's separate DNS Firewall app in 2021.
       sources: [payment-blog]
+    torrenting:
+      value: some
+      note: Only on three P2P servers, in Toronto, Bucharest and Paris.
+      sources: [torrents]
+    dedicated_ip:
+      value: true
+      note: Sold separately as a Personal Static IP.
+      sources: [static-ip]
+    data_cap:
+      value: unlimited
+      note: The fair use policy's 900GB a month throttle only covers personal servers and static IPs.
+      sources: [fire-tv, fair-use]
+    streaming:
+      value: [iplayer, disney_plus, prime_video, max, hulu]
+      sources: [streaming]
+    censorship:
+      value: [CN]
+      sources: [china]
 
   clients:
     platforms:
@@ -198,6 +237,22 @@ criteria:
     fdroid:
       value: false
       sources: [exodus]
+    manual_config:
+      value: [openvpn]
+      note: Its WireGuard guides still point to the config generator, but the generator's own manual only lists IKEv2 and OpenVPN.
+      sources: [manual-config]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-01
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [fire_tv]
+      note: Apple TV only gets AirPlay from a phone or Mac, not an app of its own.
+      sources: [fire-tv, apple-tv]
 
   pricing:
     monthly:
@@ -224,6 +279,16 @@ criteria:
       value: 30
       note: Not for renewals, or for anything paid with gift cards or redemption codes.
       sources: [refund, eua]
+    refund_terms:
+      value: [app_store_excluded]
+      note: App store purchases go to Apple, Google, Amazon or Microsoft, and renewals aren't refundable.
+      sources: [refund]
+    trial_days:
+      value: 7
+      sources: [account-faq]
+    cancel:
+      value: self
+      sources: [account-faq]
 
   ethics:
     misleading_claims:
@@ -238,6 +303,11 @@ criteria:
       value: false
       note: It gave Ukrainians free VPN access after the 2022 invasion and donated to Ukraine's army, but doesn't fund or campaign for privacy causes.
       sources: [history]
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [account-faq, contacts]
 
 refs:
   home:
@@ -348,3 +418,39 @@ refs:
   play-android:
     url: https://play.google.com/store/apps/details?id=com.simplexsolutionsinc.vpn_unlimited
     title: KeepSolid VPN Unlimited on Google Play
+  two-factor:
+    url: https://www.vpnunlimited.com/help/manuals/two-factor-authentication
+    title: How to enable two-factor authentication in KeepSolid User Office
+  user-office:
+    url: https://www.vpnunlimited.com/help/manuals/user-office
+    title: KeepSolid User Office manual
+  contacts:
+    url: https://www.keepsolid.com/contacts
+    title: KeepSolid contact center
+  torrents:
+    url: https://www.vpnunlimited.com/help/torrents
+    title: VPN Unlimited for torrenting
+  static-ip:
+    url: https://www.vpnunlimited.com/extras/personal-static-ip
+    title: VPN Unlimited Personal Static IP
+  fair-use:
+    url: https://www.keepsolid.com/fair_use_policy
+    title: KeepSolid Fair Use Policy
+  fire-tv:
+    url: https://www.vpnunlimited.com/downloads/amazon-fire-tv
+    title: VPN Unlimited for Amazon Fire TV
+  apple-tv:
+    url: https://www.vpnunlimited.com/help/manuals/apple-tv
+    title: How to set up VPN Unlimited on Apple TV
+  streaming:
+    url: https://www.vpnunlimited.com/help/streaming
+    title: VPN Unlimited for streaming
+  china:
+    url: https://www.vpnunlimited.com/help/countries/china-vpn
+    title: How to use VPN Unlimited in China
+  manual-config:
+    url: https://www.vpnunlimited.com/help/manuals/how-to-manually-create-vpn-conf
+    title: How to manually create VPN configurations
+  app-store:
+    url: https://apps.apple.com/us/app/vpn-unlimited-fast-proxy/id694633015
+    title: VPN Unlimited on the App Store
