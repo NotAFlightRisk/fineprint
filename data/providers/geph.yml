@@ -28,6 +28,9 @@ criteria:
     acquisitions:
       value: []
       sources: [register]
+    funding:
+      value: [subscriptions]
+      sources: [home]
 
   jurisdiction:
     hq:
@@ -74,6 +77,10 @@ criteria:
       note: Atredis Partners' 2025 audit tested the servers' security, not the no-logs claim.
       sources: [audit-2025]
     policy: https://github.com/geph-official/geph5/blob/master/PRIVACY.md
+    shared:
+      value: service_providers
+      note: Only the payment processors it names, Stripe, ChangeNOW and providers for Alipay and WeChat Pay.
+      sources: [policy]
 
   transparency:
     audits:
@@ -149,9 +156,9 @@ criteria:
 
   features:
     connections:
-      value: null
-      note: No device limit is stated. The broker signs up to 20 tokens per account a day.
-      sources: [audit-2025]
+      value: 5
+      note: The iOS app's release notes say Plus now shows a 5-device limit before you buy.
+      sources: [app-store]
     multihop:
       value: false
       note: >-
@@ -175,6 +182,10 @@ criteria:
       value: [ads]
       note: Optional ad and adult-site blocklists, applied at the exit from OISD's lists.
       sources: [exit-dns]
+    censorship:
+      value: [CN, IR]
+      note: It extends paid users' time for any part of a month it's blocked by China's three big carriers or Iran's TCI.
+      sources: [sla]
 
   clients:
     platforms:
@@ -199,6 +210,14 @@ criteria:
     fdroid:
       value: false
       sources: [fdroid]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-09-28
+          source: app-store
+    store_label:
+      value: not_collected
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -226,6 +245,10 @@ criteria:
       value: null
       note: No refund policy is published.
       sources: [policy]
+    cancel:
+      value: self
+      note: Auto-renewal on Plus bought from the site can be turned off in the user portal.
+      sources: [portal-code]
 
   ethics:
     misleading_claims:
@@ -243,6 +266,12 @@ criteria:
         It exists to get people past censorship in China and Iran, keeps a free plan, and extends paid
         users' time for any period it's blocked there.
       sources: [home, sla]
+
+  other:
+    support:
+      value: [email, forum]
+      note: Its terms say official support is by email only, and the forum is for the community.
+      sources: [policy, home]
 
 refs:
   home:
@@ -344,3 +373,6 @@ refs:
   fdroid:
     url: https://search.f-droid.org/?q=geph&lang=en
     title: F-Droid search for geph
+  portal-code:
+    url: https://github.com/geph-official/geph-website/blob/master/src/routes/%5Blang%5D/portal/%2Bpage.svelte
+    title: geph-website, user portal page with auto-renewal cancellation
