@@ -32,6 +32,9 @@ criteria:
       value: []
       note: ESET, spol. s r.o. has been registered in Bratislava since 1992 and is still owned by individuals.
       sources: [register]
+    funding:
+      value: [subscriptions]
+      sources: [plans]
 
   jurisdiction:
     hq:
@@ -76,6 +79,10 @@ criteria:
       value: https://help.eset.com/evpn/1/en-US/nologs_policy.html
       note: ESET VPN's own no-logs policy. Its privacy policy link on ESET's legal hub redirects to the general ESET HOME policy.
       sources: [legal-hub]
+    shared:
+      value: service_providers
+      note: Only ESET's own affiliates and sales and support partners get licensing, billing and support data.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -95,6 +102,9 @@ criteria:
       value: []
       note: None found involving the VPN or its users.
       sources: [changelog]
+    disclosure:
+      value: true
+      sources: [vuln, security-txt]
 
   account:
     email:
@@ -109,6 +119,13 @@ criteria:
       value: null
       note: Neither the VPN page, the plans page nor the refund policy lists the ways to pay.
       sources: [plans, returns]
+    deletion:
+      value: self
+      note: Deleting your ESET HOME account also removes its VPN data.
+      sources: [delete-account]
+    two_factor:
+      value: true
+      sources: [two-factor]
 
   security:
     protocols:
@@ -150,6 +167,10 @@ criteria:
       value: 70
       note: On Ultimate. ESET says 71, counting a location called Fake Antarctica. Premium lists 40 countries.
       sources: [countries, faq-locations]
+    server_countries:
+      value: [US, CA, GB, HK, FR, DE, NL, CH, NO, RO, TR, IT, ES, SE, IE, DK, PL, AT, CZ, HU, FI, BG, BE, LV, LT, LU, PT, SK, SI, MD, HR, GR, EE, TN, AL, RS, BA, CY, MK, IS, UA, IN, RU, AZ, IL, ZA, AR, BR, CO, MX, PA, PE, CL, AU, NZ, JP, SG, KR, TW, MY, VN, TH, ID, PH, KH, EC, KE, GH, AE, GE]
+      note: Ultimate's list, leaving out Fake Antarctica. Premium gets 40 of these.
+      sources: [countries]
 
   features:
     connections:
@@ -173,6 +194,13 @@ criteria:
     blocking:
       value: []
       sources: [launch, vpn-help]
+    data_cap:
+      value: unlimited
+      sources: [vpn-help]
+    auto_connect:
+      value: true
+      note: Per network, with an option to secure every new network automatically.
+      sources: [advanced-setup]
 
   clients:
     platforms:
@@ -196,6 +224,18 @@ criteria:
     fdroid:
       value: false
       sources: [play]
+    manual_config:
+      value: [wireguard, openvpn]
+      note: Only for routers, on Ultimate.
+      sources: [router]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-25
+          source: app-store
+    store_label:
+      value: not_collected
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -220,6 +260,13 @@ criteria:
     refund_days:
       value: 30
       sources: [returns]
+    cancel:
+      value: self
+      sources: [autorenewal]
+    bundle:
+      value: [antivirus]
+      note: Ultimate adds identity theft protection.
+      sources: [plans]
 
   ethics:
     misleading_claims:
@@ -237,6 +284,12 @@ criteria:
       value: null
       note: ESET's about page points to education and science work. No privacy causes were found.
       sources: [about]
+
+  other:
+    support:
+      value: [live_chat, tickets, forum]
+      note: Chat is weekdays only, and there's phone support too.
+      sources: [contact]
 
 refs:
   nologs-policy:
@@ -326,3 +379,24 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  security-txt:
+    url: https://www.eset.com/.well-known/security.txt
+    title: ESET security.txt
+  delete-account:
+    url: https://help.eset.com/home_eset/en-US/delete_account.html
+    title: Delete your ESET HOME account
+  two-factor:
+    url: https://help.eset.com/home_eset/en-US/two_factor_authentication.html
+    title: ESET HOME Two-Factor Authentication
+  autorenewal:
+    url: https://help.eset.com/home_eset/en-US/license_autorenewal.html
+    title: ESET HOME Subscription Auto-Renewal
+  advanced-setup:
+    url: https://help.eset.com/evpn/1/en-US/advanced_setup.html
+    title: ESET VPN online help, Advanced setup
+  app-store:
+    url: https://apps.apple.com/us/app/eset-vpn/id6463002278
+    title: ESET VPN on the App Store
+  contact:
+    url: https://www.eset.com/us/support/contact/
+    title: Contact ESET Technical Support
