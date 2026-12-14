@@ -131,6 +131,9 @@ criteria:
       value: first_party
       note: Its own resolvers, pushed to clients inside the tunnel.
       sources: [ts, doh]
+    ipv6:
+      value: tunnelled
+      sources: [faq]
 
   infra:
     ram_only:
@@ -183,6 +186,16 @@ criteria:
       value: [ads, trackers]
       note: Opt-in DNS filtering with HaGeZi's Pro++ list.
       sources: [ts]
+    torrenting:
+      value: all
+      sources: [faq]
+    data_cap:
+      value: unlimited
+      sources: [faq]
+    censorship:
+      value: [RU]
+      note: Its Russian customers say obfs4 and HTTPS tunnels still work. In China it depends where you are.
+      sources: [faq]
 
   clients:
     platforms:
@@ -210,6 +223,9 @@ criteria:
     fdroid:
       value: false
       sources: [fdroid-search]
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [wireguard, routers]
 
   pricing:
     monthly:
@@ -236,6 +252,14 @@ criteria:
         Only if half the token's time or less has been used, which is about 15 days into a monthly token.
         Lifetime tokens can't be refunded.
       sources: [refund]
+    refund_terms:
+      value: [usage_limit]
+      note: It also limits how many refunds one customer can get.
+      sources: [refund]
+    trial_days:
+      value: 0
+      note: It stopped offering one after its first 10 years.
+      sources: [faq]
 
   ethics:
     misleading_claims:
@@ -256,6 +280,11 @@ criteria:
         Runs free public encrypted DNS resolvers, and publicly refuses to build in age or ID checks while
         arguing against the laws that demand them.
       sources: [doh, tos]
+
+  other:
+    support:
+      value: [email]
+      sources: [refund]
 
 refs:
   home:
