@@ -144,6 +144,9 @@ criteria:
           handled: well
           source: typeform-2018
       sources: [secuvera-2024, ptp-2023, versprite-2018, typeform-2018]
+    disclosure:
+      value: true
+      sources: [security-txt, bug-bounty]
 
   account:
     email:
@@ -161,6 +164,9 @@ criteria:
         Checkout offers cards, PayPal, Apple Pay and Google Pay, plus Amazon Pay in the US. The privacy
         policy still mentions Bitcoin through BitPay, but checkout doesn't offer it.
       sources: [pricing, privacy-policy]
+    deletion:
+      value: self
+      sources: [delete-account]
 
   security:
     protocols:
@@ -177,6 +183,10 @@ criteria:
     dns:
       value: first_party
       sources: [features]
+    ipv6:
+      value: null
+      note: CyberGhost says it doesn't support IPv6 and suggests turning it off, but not whether the apps block it.
+      sources: [ipv6-help]
 
   infra:
     ram_only:
@@ -221,6 +231,21 @@ criteria:
       value: [ads, trackers, malware]
       note: Through its DNS-based Content Blocker.
       sources: [features]
+    torrenting:
+      value: some
+      note: Only on its P2P servers.
+      sources: [p2p-what]
+    dedicated_ip:
+      value: true
+      sources: [dedicated-ip-faq]
+    smart_dns:
+      value: true
+      note: It no longer works with streaming services.
+      sources: [smart-dns]
+    auto_connect:
+      value: true
+      note: Wi-Fi Protection can connect it on any unsecured network.
+      sources: [wifi-protection]
 
   clients:
     platforms:
@@ -240,6 +265,21 @@ criteria:
         doesn't say whether you can turn this off.
       sources: [privacy-policy]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      sources: [devices]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-14
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, fire_tv]
+      note: Apple TV only gets Smart DNS.
+      sources: [android-tv, fire-tv, devices]
 
   pricing:
     monthly:
@@ -265,6 +305,13 @@ criteria:
       value: 45
       note: On plans of 6 months or more. The monthly plan gets 14 days, and app store purchases go through the store.
       sources: [tos]
+    refund_terms:
+      value: [app_store_excluded]
+      note: Gift cards and resellers have their own refund rules.
+      sources: [refund-help]
+    cancel:
+      value: self
+      sources: [cancel-help]
 
   ethics:
     misleading_claims:
@@ -285,6 +332,11 @@ criteria:
       value: true
       note: Offers free accounts to journalists and NGOs that campaign for a free internet, and donated to WireGuard in 2020.
       sources: [freedom, wireguard-donation]
+
+  other:
+    support:
+      value: [live_chat, email, tickets]
+      sources: [delete-account, refund-help]
 
 refs:
   home:
@@ -419,3 +471,39 @@ refs:
   safety-detectives:
     url: https://www.safetydetectives.com/
     title: Safety Detectives homepage
+  security-txt:
+    url: https://www.cyberghostvpn.com/.well-known/security.txt
+    title: security.txt
+  delete-account:
+    url: https://support.cyberghostvpn.com/hc/en-us/articles/360017378259-How-Can-I-Delete-My-CyberGhost-VPN-Account
+    title: How Can I Delete My CyberGhost VPN Account?
+  ipv6-help:
+    url: https://support.cyberghostvpn.com/hc/en-us/articles/360012633939-How-to-Disable-IPv6-on-Windows
+    title: How to Disable IPv6 on Windows
+  p2p-what:
+    url: https://support.cyberghostvpn.com/hc/en-us/articles/214479345-What-is-Peer-to-Peer-Torrents-Traffic
+    title: What is Peer-to-Peer (Torrents) Traffic?
+  smart-dns:
+    url: https://support.cyberghostvpn.com/hc/en-us/articles/360015373219-How-Does-Smart-DNS-Work
+    title: How Does Smart DNS Work?
+  wifi-protection:
+    url: https://support.cyberghostvpn.com/hc/en-us/articles/360006574133-How-to-Automatically-Protect-Wi-Fi-Networks-with-CyberGhost-VPN-for-Android
+    title: How to Automatically Protect Wi-Fi Networks with CyberGhost VPN for Android
+  devices:
+    url: https://support.cyberghostvpn.com/hc/en-us/articles/213898525-What-Devices-and-Platforms-Do-You-Support
+    title: What Devices and Platforms Do You Support?
+  android-tv:
+    url: https://support.cyberghostvpn.com/hc/en-us/articles/360016303514-How-to-Automatically-Protect-Wi-Fi-with-CyberGhost-VPN-for-Android-TV
+    title: How to Automatically Protect Wi-Fi with CyberGhost VPN for Android TV
+  fire-tv:
+    url: https://support.cyberghostvpn.com/hc/en-us/articles/360008388454-How-to-Install-CyberGhost-VPN-on-Amazon-Fire-TV-Fire-Stick
+    title: How to Install CyberGhost VPN on Amazon Fire TV / Fire Stick
+  app-store:
+    url: https://apps.apple.com/us/app/cyberghost-safe-private-vpn/id583009522
+    title: CyberGhost VPN on the App Store
+  refund-help:
+    url: https://support.cyberghostvpn.com/hc/en-us/articles/213834369-CyberGhost-VPN-s-Refund-Policy
+    title: CyberGhost VPN's Refund Policy
+  cancel-help:
+    url: https://support.cyberghostvpn.com/hc/en-us/articles/360017373799-How-Can-I-Cancel-My-Subscription
+    title: How Can I Cancel My Subscription?
