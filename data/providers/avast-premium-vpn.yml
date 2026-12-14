@@ -32,6 +32,9 @@ criteria:
           acquirer: NortonLifeLock (now Gen Digital)
           source: gen-avast-merger
       note: NortonLifeLock renamed itself Gen Digital after merging with Avast.
+    funding:
+      value: [subscriptions]
+      sources: [subscription]
 
   jurisdiction:
     hq:
@@ -69,6 +72,10 @@ criteria:
       value: []
       note: No audit, court case or raid has tested the no-logs claim.
     policy: https://www.avast.com/en-us/vpn-policy
+    shared:
+      value: partners
+      note: The apps send data to Singular and AppsFlyer to track which ad campaigns brought you in, and use Google's Firebase analytics.
+      sources: [vpn-policy]
 
   transparency:
     audits:
@@ -96,6 +103,9 @@ criteria:
           handled: well
           source: abiss
       sources: [ftc-complaint, jumpshot-wind-down]
+    disclosure:
+      value: true
+      sources: [security]
 
   account:
     email:
@@ -109,6 +119,17 @@ criteria:
       value: [card, paypal, app_store]
       note: Gen's privacy notice names cards and PayPal, and the iOS and Android apps are sold through their app stores.
       sources: [gen-privacy, store]
+    retention:
+      value: set_period
+      note: Account data is kept for the life of your subscription plus two years.
+      sources: [vpn-policy]
+    deletion:
+      value: self
+      note: From Privacy options in your Avast account, once your subscriptions are cancelled.
+      sources: [delete-account]
+    two_factor:
+      value: true
+      sources: [two-factor]
 
   security:
     protocols:
@@ -144,6 +165,9 @@ criteria:
       value: 74
       note: The location list has 116 cities across 74 countries.
       sources: [home]
+    server_countries:
+      value: [AL, AR, AU, AT, AZ, BE, BA, BR, BN, BG, KH, CA, CL, CO, CR, HR, CY, CZ, DK, EC, EE, FI, FR, DE, GR, HK, HU, IS, IN, ID, IE, IL, IT, JP, LA, LV, LY, LT, LU, MY, MX, MD, MA, NL, NZ, NG, NO, PK, PA, PE, PH, PL, PT, QA, RO, SA, RS, SG, SK, SI, ZA, KR, ES, SE, CH, TW, TH, TN, TR, UA, AE, GB, US, VN]
+      sources: [home]
 
   features:
     connections:
@@ -166,6 +190,14 @@ criteria:
     blocking:
       value: [trackers]
       sources: [faq]
+    torrenting:
+      value: some
+      note: Only through its P2P-optimised servers in the US, Netherlands, Japan, Spain and Australia.
+      sources: [faq]
+    auto_connect:
+      value: true
+      note: On untrusted or unsecured Wi-Fi.
+      sources: [auto-connect]
 
   clients:
     platforms:
@@ -179,6 +211,17 @@ criteria:
       note: The apps send connection and usage events kept for 12 and 18 months. Firebase and AppsFlyer can be turned off in settings, but the policy offers no opt-out for the rest.
       sources: [vpn-policy]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-10
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      sources: [home]
 
   pricing:
     monthly:
@@ -204,6 +247,20 @@ criteria:
     refund_days:
       value: 30
       sources: [subscription]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      note: Google Play purchases are covered, and so is each yearly renewal.
+      sources: [refund-request, refund-policy]
+    trial_days:
+      value: 60
+      note: For Premium VPN in the Avast One app, and it needs payment details. The standalone app's FAQ gives 7 days.
+      sources: [home, faq]
+    cancel:
+      value: self
+      sources: [subscription]
+    bundle:
+      value: []
+      sources: [home]
 
   ethics:
     misleading_claims:
@@ -219,6 +276,12 @@ criteria:
       value: true
       note: A partner in the Coalition Against Stalkerware.
       sources: [stalkerware]
+
+  other:
+    support:
+      value: [tickets, forum]
+      note: Through a web form, with replies by email.
+      sources: [contact]
 
 refs:
   home:
@@ -299,3 +362,24 @@ refs:
   stalkerware:
     url: https://stopstalkerware.org/partners/avast/
     title: Coalition Against Stalkerware, Avast
+  delete-account:
+    url: https://support.avast.com/avast/en/us/home/current/solutions/avast-privacy-requests
+    title: Submitting data subject rights and privacy requests
+  two-factor:
+    url: https://support.avast.com/avast/en/us/home/current/solutions/account-2-step-verification
+    title: Protecting your Avast Account with 2-step verification
+  auto-connect:
+    url: https://support.avast.com/avast/en/us/home/current/solutions/secureline-vpn-auto-connect
+    title: Enabling auto-connect in Avast VPN
+  contact:
+    url: https://support.avast.com/avast/en/us/home/current/solutions/contact-support
+    title: Contacting Avast Support
+  refund-request:
+    url: https://support.avast.com/avast/en/us/home/current/solutions/refund-request
+    title: Requesting a refund for an Avast subscription
+  refund-policy:
+    url: https://www.avast.com/cancellation-refund-policy
+    title: Avast cancellation and refund policy (August 2026)
+  app-store:
+    url: https://apps.apple.com/us/app/avast-vpn-secure-fast/id793096595
+    title: Avast VPN - Secure & Fast on the App Store
