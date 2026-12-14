@@ -138,6 +138,10 @@ criteria:
       value: [card, paypal, app_store]
       note: Through Stripe, PayPal or Google Pay on the website, or in-app through Apple and Google.
       sources: [privacy-notice, terms]
+    two_factor:
+      value: true
+      note: On the Mozilla account it signs in with.
+      sources: [accounts-notice]
 
   security:
     protocols:
@@ -461,3 +465,6 @@ refs:
   app-store:
     url: https://apps.apple.com/us/app/mozilla-vpn-secure-private/id1489407738
     title: Mozilla VPN on the App Store
+  accounts-notice:
+    url: https://www.mozilla.org/en-US/privacy/mozilla-accounts/
+    title: Mozilla accounts privacy notice
