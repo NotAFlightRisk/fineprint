@@ -44,6 +44,10 @@ criteria:
           source: ttp-2025
       note: Qihoo 360 bought the parent company, Lemon Seed Technology, in December 2019. The 2020 sale is TTP's reading of an unnamed "Project L" in Qihoo's annual report.
       sources: [ttp-2025]
+    funding:
+      value: [subscriptions, ads]
+      note: Ads pay for the free version.
+      sources: [pricing, help-subscription]
 
   jurisdiction:
     hq:
@@ -81,6 +85,10 @@ criteria:
       sources: [privacy, terms, hidden-links-2025]
     proven: []
     policy: https://turbovpn.com/policy
+    shared:
+      value: partners
+      note: Adjust measures its ad campaigns, and ad networks including AdMob, Liftoff and InMobi can collect data about you in the free version.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -120,6 +128,9 @@ criteria:
       value: [card, app_store, bank, bitcoin, other_crypto, gift_card]
       note: Also Apple Pay and local e-wallets through third-party processors. Gift card codes are redeemed on its website.
       sources: [help-payments, pricing, gift-card]
+    deletion:
+      value: self
+      sources: [help-delete]
 
   security:
     protocols:
@@ -158,6 +169,9 @@ criteria:
       value: 80
       note: It advertises 111 locations, counting cities.
       sources: [servers]
+    server_countries:
+      value: [AL, DZ, AR, AU, AT, AZ, BH, BD, BE, BA, BR, BG, KH, CA, CL, CO, CR, CY, CZ, DK, EC, EG, EE, FI, FR, GE, DE, GR, HK, HU, IS, IN, ID, IQ, IE, IM, IL, IT, JP, KZ, KE, LA, LT, MY, MX, MD, MA, NP, NL, NZ, NG, MK, NO, OM, PK, PA, PE, PH, PL, PT, QA, RO, SA, RS, SG, SK, ZA, KR, ES, SE, CH, TW, TH, TR, UA, AE, GB, US, UY, VN]
+      sources: [servers]
 
   features:
     connections:
@@ -177,6 +191,20 @@ criteria:
       value: true
       sources: [split-tunnel, help-subscription]
     blocking: []
+    dedicated_ip:
+      value: true
+      note: A static IP on the Platinum plan, added to the iOS app in version 4.2.0.
+      sources: [multihop-ios]
+    data_cap:
+      value: unlimited
+      sources: [help-subscription]
+    streaming:
+      value: [netflix, iplayer, disney_plus, prime_video, hulu]
+      note: Through its streaming servers rather than the general ones.
+      sources: [help-streaming-servers, help-prime-video]
+    smart_dns:
+      value: true
+      sources: [help-smart-dns]
 
   clients:
     platforms:
@@ -199,6 +227,14 @@ criteria:
       note: Version 4.2.9.6, mostly advertising SDKs that pay for the free version. Google Play is on 4.4.1 now.
       sources: [exodus]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-24
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -223,6 +259,21 @@ criteria:
       value: 30
       note: Website purchases only, and first-time buyers only. App store purchases follow the store's own refund rules.
       sources: [terms, help-refund]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      note: Only your first purchase, not renewals or anyone refunded before. Google Play purchases aren't refunded, and Apple decides App Store ones.
+      sources: [help-refund, help-refund-play, help-refund-apple]
+    trial_days:
+      value: 7
+      note: Through Google Play. The App Store trial is 3 days, and both need a payment method.
+      sources: [help-trial]
+    cancel:
+      value: support
+      note: Website subscriptions are cancelled through live chat with your receipt, three working days before renewal. App store ones cancel in the store.
+      sources: [help-cancel-website, help-cancel]
+    free_data:
+      value: unlimited
+      sources: [free-vpn]
 
   ethics:
     misleading_claims:
@@ -235,6 +286,11 @@ criteria:
       sources: [affiliate]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [money-back, servers]
 
 refs:
   home:
@@ -348,3 +404,36 @@ refs:
   hidden-links-2025:
     url: https://www.petsymposium.org/foci/2025/foci-2025-0008.php
     title: 'Mixon-Baca, Knockel and Crandall, Hidden Links: Analyzing Secret Families of VPN Apps (FOCI 2025)'
+  help-delete:
+    url: https://support.turbovpn.com/hc/en-sg/articles/25301437350553-How-to-delete-my-Turbo-VPN-account
+    title: How to delete my Turbo VPN account?
+  help-streaming-servers:
+    url: https://support.turbovpn.com/hc/en-sg/articles/39997801995545-What-is-the-difference-between-a-general-server-and-a-streaming-server
+    title: What is the difference between a general server and a streaming server
+  help-prime-video:
+    url: https://support.turbovpn.com/hc/en-sg/articles/39698353653913-Connected-but-can-t-watch-Amazon-Prime-Video
+    title: Connected but can't watch Amazon Prime Video
+  help-smart-dns:
+    url: https://support.turbovpn.com/hc/en-sg/articles/40041648952089-What-is-Turbo-VPN-s-smart-DNS
+    title: What is Turbo VPN's smart DNS?
+  help-refund-play:
+    url: https://support.turbovpn.com/hc/en-sg/articles/4407708546969-Can-I-get-my-refund-if-I-purchased-the-Turbo-VPN-from-Google-Play-Store
+    title: Can I get my refund if I purchased the Turbo VPN from Google Play Store?
+  help-refund-apple:
+    url: https://support.turbovpn.com/hc/en-sg/articles/4407708595737-Can-I-get-my-refund-if-I-purchased-Turbo-VPN-from-Apple-Store
+    title: Can I get my refund if I purchased Turbo VPN from Apple Store?
+  help-trial:
+    url: https://support.turbovpn.com/hc/en-sg/articles/39919795382297-Does-Turbo-VPN-offer-a-free-trial
+    title: Does Turbo VPN offer a free trial?
+  help-cancel:
+    url: https://support.turbovpn.com/hc/en-sg/articles/900004773563-How-to-unsubscribe-Turbo-VPN
+    title: How to unsubscribe Turbo VPN?
+  help-cancel-website:
+    url: https://support.turbovpn.com/hc/en-sg/articles/900004829423-How-to-unsubscribe-Website
+    title: How to unsubscribe? (Website)
+  free-vpn:
+    url: https://turbovpn.com/free-vpn
+    title: Turbo VPN free VPN
+  money-back:
+    url: https://turbovpn.com/money-back-guarantee
+    title: Turbo VPN 30-day money-back guarantee
