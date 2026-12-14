@@ -99,6 +99,10 @@ criteria:
     policy:
       value: https://www.ovpn.com/en/privacy-notice
       sources: [privacy]
+    shared:
+      value: service_providers
+      note: Also with other companies in the Point Wild group, and with a buyer if OVPN's sold.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -129,6 +133,9 @@ criteria:
           handled: well
           source: court-win
       sources: [court-update, court-verdict]
+    disclosure:
+      value: true
+      sources: [security-txt]
 
   account:
     email:
@@ -146,6 +153,10 @@ criteria:
         Checkout only offers card or PayPal, as a help article updated in November 2026 says. An older article
         still lists Bitcoin and Ethereum, and the security page still offers cash, which went in February 2024.
       sources: [payment-methods, crypto-payment, payment-change, app-store, security]
+    deletion:
+      value: on_request
+      note: Through support, with a one-time code from your profile.
+      sources: [delete-account]
 
   security:
     protocols:
@@ -164,6 +175,10 @@ criteria:
     dns:
       value: first_party
       sources: [dns-help, adblock-dns]
+    ipv6:
+      value: tunnelled
+      note: Each connection gets a public IPv6 address of its own.
+      sources: [ipv6-help]
 
   infra:
     ram_only:
@@ -216,6 +231,16 @@ criteria:
     blocking:
       value: [ads, trackers]
       sources: [adblock-dns, block-ads]
+    torrenting:
+      value: all
+      sources: [p2p-help]
+    dedicated_ip:
+      value: true
+      note: A paid add-on called Public IPv4.
+      sources: [shared-ip-help, public-ipv4]
+    streaming:
+      value: [netflix, iplayer, disney_plus, prime_video, max, hulu]
+      sources: [netflix-help, iplayer-help, disney-help, prime-help, max-help, hulu-help]
 
   clients:
     platforms:
@@ -240,6 +265,20 @@ criteria:
       note: Sentry, found by checking version 0.18.0 against Exodus Privacy's tracker list.
       sources: [play-store, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [guides, config-generator]
+    releases:
+      value:
+        - platform: macos
+          date: 2026-10-15
+          source: desktop-221
+        - platform: ios
+          date: 2024-01-18
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -264,6 +303,13 @@ criteria:
       value: 10
       note: First purchase only, by card or PayPal.
       sources: [refund]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      note: Card and PayPal payments only, so crypto isn't refundable either.
+      sources: [refund, refund-policy]
+    cancel:
+      value: self
+      sources: [cancel-help]
 
   ethics:
     misleading_claims:
@@ -285,6 +331,11 @@ criteria:
         It gave WireGuard's developers a one-off donation in 2020 and people in Ukraine free accounts from 2022,
         but has backed no privacy causes since.
       sources: [wireguard-donation, ukraine, about]
+
+  other:
+    support:
+      value: [live_chat, email, tickets]
+      sources: [delete-account]
 
 refs:
   home:
@@ -467,3 +518,45 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  delete-account:
+    url: https://support.ovpn.com/hc/en-us/articles/46236232621203-How-do-I-delete-my-account
+    title: How do I delete my account?
+  ipv6-help:
+    url: https://support.ovpn.com/hc/en-us/articles/46236295057427-Does-OVPN-support-IPv6
+    title: Does OVPN support IPv6?
+  p2p-help:
+    url: https://support.ovpn.com/hc/en-us/articles/46236228127891-Does-OVPN-allow-file-sharing-P2P-Bittorrent-uTorrent
+    title: Does OVPN allow file sharing/P2P/Bittorrent/uTorrent?
+  shared-ip-help:
+    url: https://support.ovpn.com/hc/en-us/articles/46236222497043-Shared-or-dedicated-IP-addresses
+    title: Shared or dedicated IP addresses?
+  netflix-help:
+    url: https://support.ovpn.com/hc/en-us/articles/46236186824979-Watch-American-Netflix
+    title: Watch American Netflix
+  iplayer-help:
+    url: https://support.ovpn.com/hc/en-us/articles/46236186315539-Watch-BBC-iPlayer-outside-of-Great-Britain
+    title: Watch BBC iPlayer outside of Great Britain
+  disney-help:
+    url: https://support.ovpn.com/hc/en-us/articles/46236208820627-Stream-Disney-Plus
+    title: Stream Disney Plus
+  prime-help:
+    url: https://support.ovpn.com/hc/en-us/articles/46236217549715-Watch-American-Amazon-Prime-Video
+    title: Watch American Amazon Prime Video
+  max-help:
+    url: https://support.ovpn.com/hc/en-us/articles/46236186379027-Watch-HBO-Max-from-anywhere
+    title: Watch HBO Max from anywhere
+  hulu-help:
+    url: https://support.ovpn.com/hc/en-us/articles/46236186647443-Watch-Hulu
+    title: Watch Hulu
+  config-generator:
+    url: https://support.ovpn.com/hc/en-us/articles/46236349941523-How-do-I-enter-a-public-key-in-the-configuration-generator
+    title: How do I enter a public key in the configuration generator?
+  desktop-221:
+    url: https://www.ovpn.com/en/blog/mac-fix
+    title: 'Desktop client 2.21.1: Important update for macOS 27'
+  refund-policy:
+    url: https://support.ovpn.com/hc/en-us/articles/46236323987603-What-is-OVPN-s-refund-policy
+    title: What is OVPN's refund policy?
+  cancel-help:
+    url: https://support.ovpn.com/hc/en-us/articles/46236242441363-Cancel-Subscription
+    title: Cancel Subscription
