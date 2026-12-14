@@ -32,6 +32,9 @@ criteria:
         - date: 2022-08-10
           acquirer: DNSFilter
           source: dnsfilter-acquisition
+    funding:
+      value: [subscriptions]
+      sources: [cost]
 
   jurisdiction:
     hq:
@@ -86,6 +89,10 @@ criteria:
     policy:
       value: https://guardianapp.com/policy/service-policies/
       sources: [guardian-policy]
+    shared:
+      value: service_providers
+      note: Payments go through Stripe or Apple, and nothing is shared for advertising.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -140,6 +147,10 @@ criteria:
       value: [card, app_store]
       note: Cards through Stripe on the website.
       sources: [pricing, privacy]
+    deletion:
+      value: on_request
+      note: Through the support form. App Store subscribers have no account to delete.
+      sources: [cancel, device-limits]
 
   security:
     protocols:
@@ -212,6 +223,10 @@ criteria:
         The firewall blocks trackers and aggressive ads for every app on the device, on Guardian's servers.
         Malware and phishing blocking through DNSFilter needs Pro.
       sources: [capabilities, pro]
+    auto_connect:
+      value: true
+      note: It connects by itself whenever you leave a network you've marked as trusted.
+      sources: [trusted-networks]
 
   clients:
     platforms:
@@ -238,6 +253,21 @@ criteria:
     fdroid:
       value: false
       sources: [fdroid-search]
+    manual_config:
+      value: [wireguard]
+      note: Pro only, exported from the app.
+      sources: [linux-config, pricing]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-02
+          source: app-store
+    store_label:
+      value: not_collected
+      sources: [app-store]
+    tv:
+      value: [android_tv, fire_tv]
+      sources: [pricing, amazon-appstore]
 
   pricing:
     monthly:
@@ -261,6 +291,15 @@ criteria:
       value: 30
       note: For website purchases. App Store purchases follow Apple's refund process.
       sources: [refund]
+    refund_terms:
+      value: [app_store_excluded]
+      sources: [refund]
+    trial_days:
+      value: 7
+      sources: [cost]
+    cancel:
+      value: self
+      sources: [cancel]
 
   ethics:
     misleading_claims:
@@ -279,6 +318,11 @@ criteria:
       value: true
       note: Guardian publishes research exposing apps that track people, like AccuWeather sharing location data without permission.
       sources: [research]
+
+  other:
+    support:
+      value: [email, tickets]
+      sources: [contact, support-ticket]
 
 refs:
   windows-killswitch:
@@ -392,3 +436,18 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  cancel:
+    url: https://help.guardianapp.com/help-center-articles/how-to-cancel-your-guardian-subscription
+    title: How to Cancel Your Guardian Subscription
+  trusted-networks:
+    url: https://help.guardianapp.com/help-center-articles/how-can-i-set-up-trusted-networks
+    title: How can I set up trusted networks?
+  amazon-appstore:
+    url: https://www.amazon.com/DNSFilter-Inc-Guardian-Firewall-VPN/dp/B0CLKW189C
+    title: Guardian Firewall + VPN on the Amazon Appstore
+  contact:
+    url: https://guardianapp.com/company/contact/
+    title: Contact Guardian Firewall
+  support-ticket:
+    url: https://guardianapp.com/customer-support/submit-new/
+    title: Guardian Firewall new support ticket
