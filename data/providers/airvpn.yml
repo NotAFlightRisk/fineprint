@@ -79,6 +79,10 @@ criteria:
     policy:
       value: https://airvpn.org/privacy/
       sources: [privacy]
+    shared:
+      value: service_providers
+      note: Only with whoever handles your payment, if it isn't crypto.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -120,6 +124,9 @@ criteria:
           source: toronto-seizure
       note: AirVPN gives only the year of the Toronto seizure.
       sources: [eddie-cve-thread, eddie-225, fluid-github-issue]
+    disclosure:
+      value: true
+      sources: [security-txt, security-policy]
 
   account:
     email:
@@ -136,6 +143,10 @@ criteria:
         Other crypto is Litecoin, Bitcoin Cash and Dogecoin, taken directly. Vouchers are plan coupons bought
         for someone else.
       sources: [buy, faq-bitcoin]
+    deletion:
+      value: on_request
+      note: By email.
+      sources: [privacy]
 
   security:
     protocols:
@@ -156,6 +167,9 @@ criteria:
     dns:
       value: first_party
       note: Every VPN server runs its own resolver.
+      sources: [specs]
+    ipv6:
+      value: tunnelled
       sources: [specs]
 
   infra:
@@ -209,6 +223,12 @@ criteria:
       value: [ads, trackers, malware]
       note: Opt-in, from third-party lists. AirVPN doesn't add domains of its own.
       sources: [specs, home]
+    torrenting:
+      value: all
+      sources: [faq-p2p]
+    data_cap:
+      value: unlimited
+      sources: [home]
 
   clients:
     platforms:
@@ -235,6 +255,24 @@ criteria:
       value: false
       note: The APK is offered on AirVPN's own site.
       sources: [fdroid-search, android-eddie]
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [faq-wireguard]
+    releases:
+      value:
+        - platform: windows
+          date: 2026-11-30
+          source: eddie-release
+        - platform: macos
+          date: 2026-11-30
+          source: eddie-release
+        - platform: linux_gui
+          date: 2026-11-30
+          source: eddie-release
+    tv:
+      value: [android_tv, fire_tv]
+      note: Sideloaded, as the app isn't in either TV store.
+      sources: [android-eddie]
 
   pricing:
     monthly:
@@ -258,6 +296,9 @@ criteria:
       value: 30
       note: Within 30 business days of payment, and only if you haven't used it for more than 30 days.
       sources: [tos]
+    refund_terms:
+      value: []
+      sources: [tos]
 
   ethics:
     misleading_claims:
@@ -277,6 +318,14 @@ criteria:
       value: true
       note: Funds 20 Tor exit relays and has given to the EFF, EDRi, Xnet and others.
       sources: [mission]
+
+  other:
+    onion:
+      value: airvpn3epnw2fnsbx5x2ppzjs6vxtdarldas7wjyqvhscj7x43fxylqd.onion
+      sources: [specs]
+    support:
+      value: [email, forum]
+      sources: [contact]
 
 refs:
   home:
@@ -423,3 +472,15 @@ refs:
   play-android:
     url: https://play.google.com/store/apps/details?id=org.airvpn.eddie
     title: AirVPN Eddie Client on Google Play
+  security-txt:
+    url: https://airvpn.org/.well-known/security.txt
+    title: security.txt
+  eddie-release:
+    url: https://github.com/AirVPN/Eddie/releases/tag/2.27.3
+    title: Eddie 2.27.3 release
+  contact:
+    url: https://airvpn.org/contact/
+    title: Contact us
+  faq-p2p:
+    url: https://airvpn.org/faq/p2p/
+    title: Do you allow p2p?
