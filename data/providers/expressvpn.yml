@@ -84,6 +84,10 @@ criteria:
         the servers against the privacy policy in 2025.
       sources: [karlov-istiklal, karlov-torrentfreak, audit-kpmg-2025, audit-cure53-trustedserver]
     policy: https://www.expressvpn.com/privacy-policy
+    shared:
+      value: partners
+      note: Partners that help with its marketing, fraud checks and sign-ins can get your IP address.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -224,6 +228,9 @@ criteria:
           handled: well
           source: karlov-torrentfreak
       sources: [gericke-response, gericke-left, karlov-istiklal, audit-nettitude-2024]
+    disclosure:
+      value: true
+      sources: [security-txt, bug-bounty]
 
   account:
     email:
@@ -239,6 +246,9 @@ criteria:
         Checkout offers cards, PayPal, Apple Pay and Google Pay. The privacy policy says gift cards and
         Bitcoin may be available, but the payments page lists neither and its Bitcoin pages are gone.
       sources: [payments, privacy-policy]
+    deletion:
+      value: self
+      sources: [delete-account]
 
   security:
     protocols:
@@ -305,6 +315,18 @@ criteria:
     blocking:
       value: [ads, trackers, malware]
       sources: [threat-manager, ad-blocker, pricing]
+    dedicated_ip:
+      value: true
+      note: On the Pro plan, or as an add-on.
+      sources: [dedicated-ip-help]
+    smart_dns:
+      value: true
+      note: Called MediaStreamer.
+      sources: [mediastreamer]
+    auto_connect:
+      value: true
+      note: Off by default.
+      sources: [auto-connect]
 
   clients:
     platforms:
@@ -331,6 +353,32 @@ criteria:
       note: AppsFlyer, Mixpanel, Google Firebase Analytics and Crashlytics, in version 12.51.0 from February 2026.
       sources: [exodus]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      sources: [manual-setup, manual-windows]
+    releases:
+      value:
+        - platform: windows
+          date: 2026-12-14
+          source: windows-notes
+        - platform: macos
+          date: 2026-12-10
+          source: mac-notes
+        - platform: linux_gui
+          date: 2026-12-10
+          source: linux-notes
+        - platform: android
+          date: 2026-12-14
+          source: android-notes
+        - platform: ios
+          date: 2026-12-11
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv, fire_tv]
+      sources: [android-tv, apple-tv, fire-tv]
 
   pricing:
     monthly:
@@ -356,6 +404,13 @@ criteria:
       value: 30
       note: First-time customers buying on the website only. App store purchases go through Apple or Google.
       sources: [tos]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      sources: [refund-help]
+    cancel:
+      value: self
+      note: On its website or through the app store, not in the app.
+      sources: [cancel-help]
 
   ethics:
     misleading_claims:
@@ -379,6 +434,11 @@ criteria:
         Says it funds the EFF, Access Now, Fight for the Future, OpenMedia and the Internet Defense
         League.
       sources: [no-logs, about]
+
+  other:
+    support:
+      value: [live_chat]
+      sources: [live-chat]
 
 refs:
   home:
@@ -606,3 +666,54 @@ refs:
   safety-detectives:
     url: https://www.safetydetectives.com/
     title: Safety Detectives homepage
+  security-txt:
+    url: https://www.expressvpn.com/.well-known/security.txt
+    title: security.txt
+  delete-account:
+    url: https://www.expressvpn.com/support/manage-account/delete-expressvpn-account/
+    title: How to delete your ExpressVPN account
+  dedicated-ip-help:
+    url: https://www.expressvpn.com/support/dedicated-ip/
+    title: Dedicated IP
+  mediastreamer:
+    url: https://www.expressvpn.com/support/vpn-setup/amazon-fire-tv-mediastreamer/
+    title: How to set up MediaStreamer on Amazon Fire TV
+  auto-connect:
+    url: https://www.expressvpn.com/support/vpn-setup/android-auto-connect/
+    title: How to use Auto-connect on Android
+  manual-setup:
+    url: https://www.expressvpn.com/support/knowledge-hub/expressvpn-app-vs-manual-configuration/
+    title: ExpressVPN app vs manual configuration
+  manual-windows:
+    url: https://www.expressvpn.com/support/vpn-setup/manual-config-for-windows-with-openvpn/
+    title: Manual configuration for Windows with OpenVPN
+  windows-notes:
+    url: https://www.expressvpn.com/support/vpn-setup/release-notes/windows-app/
+    title: Release notes for the Windows app
+  mac-notes:
+    url: https://www.expressvpn.com/support/vpn-setup/release-notes/mac-app/
+    title: Release notes for the Mac app
+  android-notes:
+    url: https://www.expressvpn.com/support/vpn-setup/release-notes/android-app/
+    title: Release notes for the Android app
+  app-store:
+    url: https://apps.apple.com/us/app/expressvpn-secure-fast-vpn/id886492891
+    title: ExpressVPN on the App Store
+  android-tv:
+    url: https://www.expressvpn.com/support/vpn-setup/setup-android-tv/
+    title: How to set up ExpressVPN on Android TV
+  apple-tv:
+    url: https://www.expressvpn.com/support/vpn-setup/app-for-apple-tv/
+    title: How to set up the ExpressVPN app for Apple TV
+  fire-tv:
+    url: https://www.expressvpn.com/support/vpn-setup/setup-amazon-fire-stick-fire-tv/
+    title: How to set up ExpressVPN on Fire TV
+  refund-help:
+    url: https://www.expressvpn.com/support/manage-account/what-is-expressvpns-refund-policy/
+    title: What is ExpressVPN's refund policy?
+  cancel-help:
+    url: https://www.expressvpn.com/support/manage-account/cancel-expressvpn-subscription/
+    title: How to cancel your ExpressVPN subscription
+  live-chat:
+    url: https://www.expressvpn.com/support/troubleshooting/contact-support-live-chat/
+    title: Contact support via Live Chat
