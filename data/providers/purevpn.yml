@@ -178,6 +178,13 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto]
       note: Crypto goes through CoinPayments, and those payments can't be refunded.
       sources: [pricing, refund]
+    deletion:
+      value: on_request
+      note: By emailing support.
+      sources: [delete-account]
+    two_factor:
+      value: true
+      sources: [two-factor]
 
   security:
     protocols:
@@ -248,6 +255,14 @@ criteria:
       value: [ads, trackers]
       note: Through its Tracker and Ad Blocker, included in every plan.
       sources: [pricing, privacy-policy]
+    torrenting:
+      value: some
+      note: Only on servers in a list of countries it publishes.
+      sources: [p2p]
+    dedicated_ip:
+      value: true
+      note: A paid add-on.
+      sources: [dedicated-ip]
 
   clients:
     platforms:
@@ -275,6 +290,20 @@ criteria:
         Exodus Privacy's tracker list. Google Play has 9.4.78.
       sources: [android-download, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [wireguard-linux, openvpn-manual]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-09
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv, fire_tv]
+      sources: [android-tv, apple-tv, fire-tv]
 
   pricing:
     monthly:
@@ -303,6 +332,13 @@ criteria:
       value: 31
       note: Not for renewals, or for crypto, App Store or Google Play payments.
       sources: [refund]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      note: Crypto payments aren't refundable either.
+      sources: [refund, refund-31, payment-processors]
+    cancel:
+      value: self
+      sources: [cancel-help]
 
   ethics:
     misleading_claims:
@@ -320,6 +356,11 @@ criteria:
       note: Disrupt, which owns PureVPN, doesn't list any among its companies, but its shareholdings aren't published.
       sources: [disrupt]
     activism: false
+
+  other:
+    support:
+      value: [email, tickets]
+      sources: [refund-31, support-ticket]
 
 refs:
   home:
@@ -457,3 +498,45 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  delete-account:
+    url: https://intercom.help/purevpn-support/en/articles/9929140-how-to-delete-my-purevpn-account
+    title: How to delete my PureVPN account?
+  two-factor:
+    url: https://intercom.help/purevpn-support/en/articles/8794756-how-to-set-up-two-factor-authentication
+    title: How to set up Two-Factor Authentication
+  p2p:
+    url: https://intercom.help/purevpn-support/en/articles/5785464-is-it-safe-to-use-p2p-file-sharing-with-a-purevpn
+    title: Is it safe to use P2P/file sharing with a PureVPN?
+  dedicated-ip:
+    url: https://intercom.help/purevpn-support/en/articles/5797551-how-to-connect-dedicated-ip-in-purevpn-windows-app
+    title: How to connect dedicated IP in PureVPN Windows app
+  wireguard-linux:
+    url: https://intercom.help/purevpn-support/en/articles/9991953-how-to-set-up-wireguard-on-linux
+    title: How to set up WireGuard on Linux
+  openvpn-manual:
+    url: https://intercom.help/purevpn-support/en/articles/5792034-how-to-setup-openvpn-for-raspberry-pi-desktop-debian
+    title: How to setup OpenVPN for Raspberry Pi Desktop (Debian)
+  app-store:
+    url: https://apps.apple.com/us/app/purevpn-secure-private-vpn/id594506418
+    title: PureVPN on the App Store
+  android-tv:
+    url: https://intercom.help/purevpn-support/en/articles/5871553-how-to-set-up-purevpn-on-android-tv-new-version
+    title: How to set up PureVPN on Android TV new version
+  apple-tv:
+    url: https://intercom.help/purevpn-support/en/articles/8570056-set-up-purevpn-apple-tv
+    title: Set up PureVPN Apple TV
+  fire-tv:
+    url: https://intercom.help/purevpn-support/en/articles/5779031-how-to-set-up-purevpn-with-amazon-fire-tv-and-amazon-fire-tv-stick
+    title: How to set up PureVPN with Amazon Fire TV and Amazon Fire TV Stick?
+  refund-31:
+    url: https://intercom.help/purevpn-support/en/articles/9929159-how-does-the-31-days-money-back-guarantee-work
+    title: How does the 31-days money-back guarantee work?
+  payment-processors:
+    url: https://intercom.help/purevpn-support/en/articles/5785471-payment-processors-refundable-non-refundable
+    title: 'Payment Processors: Refundable & Non-Refundable'
+  cancel-help:
+    url: https://intercom.help/purevpn-support/en/articles/9979720-how-to-cancel-auto-recurring-payments
+    title: How to cancel Auto-Recurring payments
+  support-ticket:
+    url: https://intercom.help/purevpn-support/en/articles/5759217-how-to-open-a-support-ticket-via-purevpn-android-app
+    title: How to open a support ticket via PureVPN Android app
