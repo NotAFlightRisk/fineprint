@@ -37,6 +37,10 @@ criteria:
         Bright Data paid $15.35 million for it. Bright Data began as Luminati, the proxy business Hola
         built on its free users' connections, and EMK Capital bought a majority of it in 2017.
       sources: [accounts-2020, emk-luminati]
+    funding:
+      value: [subscriptions]
+      note: The free version is paid for by charging businesses to use free users' connections, through Bright Data.
+      sources: [help-make-money, free-version]
 
   jurisdiction:
     hq:
@@ -72,6 +76,10 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://hola.org/legal/privacy
+    shared:
+      value: partners
+      note: Microsoft Clarity and Microsoft Advertising record how you use its services, including session replays, to help market them.
+      sources: [policy]
 
   transparency:
     audits:
@@ -124,6 +132,9 @@ criteria:
           source: securityweek-2015
       note: After the May 2015 pair, Hola promised a security chief, an outside audit and a bug bounty.
       sources: [threatpost-2015, securityweek-2015, bleeping-2018, bleeping-2026, class-action-notice]
+    disclosure:
+      value: true
+      sources: [bug-bounty]
 
   account:
     email:
@@ -134,6 +145,12 @@ criteria:
     payment:
       value: [card, paypal, app_store]
       sources: [billing-faq]
+    deletion:
+      value: on_request
+      sources: [help-remove-account]
+    two_factor:
+      value: true
+      sources: [help-2sv]
 
   security:
     protocols:
@@ -190,6 +207,12 @@ criteria:
       note: The Android app only routes the apps you pick, and the extension only the sites you unblock.
       sources: [policy, faq]
     blocking: []
+    torrenting:
+      value: banned
+      sources: [help-torrents]
+    smart_dns:
+      value: true
+      sources: [help-smart-dns]
 
   clients:
     platforms:
@@ -206,6 +229,18 @@ criteria:
         extension report events to Hola's own server, with no setting to turn any of it off.
       sources: [play, chrome-store, play-data-safety]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-09-14
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [fire_tv, apple_tv, smart_tv]
+      note: The smart TV app is for LG. Other TVs and consoles use Smart DNS.
+      sources: [help-fire-tv, help-apple-tv, help-lg-tv]
 
   pricing:
     monthly:
@@ -235,6 +270,13 @@ criteria:
         Only if you haven't used Premium at all. The terms promise a pro-rata refund when you cancel, which
         the help pages contradict, and in-app purchases aren't refunded.
       sources: [refunds, terms]
+    refund_terms:
+      value: [usage_limit, app_store_excluded]
+      note: Only if you haven't used Premium at all. Apple and Amazon in-app purchases aren't refunded.
+      sources: [help-refund]
+    cancel:
+      value: self
+      sources: [help-cancel]
 
   ethics:
     misleading_claims:
@@ -258,6 +300,9 @@ criteria:
             node for Bright Data's proxy customers, so other people's traffic leaves through your IP address.
           severity: serious
           source: free-version
+    support:
+      value: [email, tickets]
+      sources: [contact]
 
 refs:
   policy:
@@ -344,3 +389,39 @@ refs:
   class-action-notice:
     url: https://yitzugit.co.il/custom-newspaper/%D7%94%D7%A1%D7%9B%D7%9D-%D7%A4%D7%A9%D7%A8%D7%94-62567-02-22-%D7%99%D7%A2%D7%A7%D7%91-%D7%A1%D7%95%D7%98%D7%95-%D7%95-jean-michel-salamon-%D7%A0-%D7%94%D7%95%D7%9C%D7%94-%D7%95%D7%99-%D7%A4/
     title: Notice of the settlement in Soto and Salamon v. Hola VPN and Bright Data, Tel Aviv District Court 62567-02-22 (in Hebrew)
+  help-make-money:
+    url: https://support.hola.org/en/articles/9636342-how-does-hola-make-money
+    title: How does Hola make money? (Hola Help Center)
+  help-remove-account:
+    url: https://support.hola.org/en/articles/9636493-removing-my-hola-account
+    title: Removing my Hola account (Hola Help Center)
+  help-2sv:
+    url: https://support.hola.org/en/articles/9636490-how-do-i-turn-off-2-step-verification
+    title: How do I turn off 2-step verification? (Hola Help Center)
+  help-torrents:
+    url: https://support.hola.org/en/articles/9636461-are-torrents-supported
+    title: Are torrents supported? (Hola Help Center)
+  help-smart-dns:
+    url: https://support.hola.org/en/articles/9706810-setting-up-samsung-smart-tv-with-smart-dns
+    title: Setting up Samsung Smart TV with Smart DNS (Hola Help Center)
+  help-fire-tv:
+    url: https://support.hola.org/en/articles/9619568-how-to-set-up-hola-on-fire-tv-firestick
+    title: How to set up Hola on Fire TV / Firestick (Hola Help Center)
+  help-apple-tv:
+    url: https://support.hola.org/en/articles/9615600-how-to-set-up-hola-on-apple-tv
+    title: How to set up Hola on Apple TV (Hola Help Center)
+  help-lg-tv:
+    url: https://support.hola.org/en/articles/9619578-how-to-set-up-hola-on-lg-smarttv-with-webos
+    title: How to set up Hola on LG SmartTV with webOS (Hola Help Center)
+  help-refund:
+    url: https://support.hola.org/en/articles/9615369-refund-cancelation-policy
+    title: Refund & Cancelation policy (Hola Help Center)
+  help-cancel:
+    url: https://support.hola.org/en/articles/9615363-how-can-i-cancel-my-recurring-payment
+    title: How can I cancel my recurring payment? (Hola Help Center)
+  app-store:
+    url: https://apps.apple.com/us/app/hola-vpn/id1553473179
+    title: Hola VPN on the App Store
+  contact:
+    url: https://hola.org/contact
+    title: Contact Hola VPN
