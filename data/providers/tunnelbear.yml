@@ -166,6 +166,13 @@ criteria:
       value: [card, app_store]
       note: Cards through Stripe on the website. It dropped PayPal, except through the app stores.
       sources: [help-payment, help-paypal, transparency-2023]
+    deletion:
+      value: self
+      note: Only once paid time has run out, unless you ask support.
+      sources: [delete-account, delete-premium]
+    two_factor:
+      value: true
+      sources: [two-factor]
 
   security:
     protocols:
@@ -233,6 +240,13 @@ criteria:
       value: []
       note: Its tracker blocker is a separate Chrome extension, not part of the VPN.
       sources: [blocker]
+    dedicated_ip:
+      value: false
+      sources: [static-ip]
+    streaming:
+      value: []
+      note: It says streaming services often block it, and it focuses on privacy instead.
+      sources: [streaming-help]
 
   clients:
     platforms:
@@ -252,6 +266,20 @@ criteria:
         this off.
       sources: [privacy-policy]
     fdroid: false
+    manual_config:
+      value: []
+      sources: [manual-config]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-20
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: []
+      sources: [devices]
 
   pricing:
     monthly:
@@ -277,6 +305,17 @@ criteria:
       value: 30
       note: Only on the first year of an annual plan bought on its website, not monthly or app store plans.
       sources: [tos]
+    refund_terms:
+      value: [app_store_excluded]
+      note: Only annual plans bought on its website, in their first year.
+      sources: [tos, refund-help]
+    cancel:
+      value: self
+      sources: [help-cancel]
+    free_data:
+      value: 2
+      note: 10 GB in some censored countries.
+      sources: [pricing, help-free-data]
 
   ethics:
     misleading_claims:
@@ -445,3 +484,30 @@ refs:
   versprite-2018:
     url: https://github.com/VerSprite/research/blob/master/advisories/VS-2018-022.md
     title: VerSprite, TunnelBear for Windows privilege escalation (CVE-2018-10381)
+  delete-account:
+    url: https://help.tunnelbear.com/hc/en-us/articles/360007083371-How-do-I-delete-my-account
+    title: How do I delete my account?
+  delete-premium:
+    url: https://help.tunnelbear.com/hc/en-us/articles/360061418291-Why-can-t-I-delete-my-premium-account
+    title: Why can't I delete my premium account?
+  two-factor:
+    url: https://help.tunnelbear.com/hc/en-us/articles/16123360922267-2FA-Secure-your-account-with-Two-Factor-Authentication
+    title: '2FA: Secure your account with Two-Factor Authentication'
+  static-ip:
+    url: https://help.tunnelbear.com/hc/en-us/articles/360040280431-Does-TunnelBear-offer-Static-IP
+    title: Does TunnelBear offer Static IP?
+  streaming-help:
+    url: https://help.tunnelbear.com/hc/en-us/articles/360039378292-Why-can-t-I-access-Netflix-Hulu-Disney-while-TunnelBear-is-connected
+    title: Why can't I access Netflix/Hulu/Disney+ while TunnelBear is connected?
+  manual-config:
+    url: https://help.tunnelbear.com/hc/en-us/articles/360061194991-Does-TunnelBear-provide-manual-configuration-for-the-VPN-connection
+    title: Does TunnelBear provide manual configuration for the VPN connection?
+  devices:
+    url: https://help.tunnelbear.com/hc/en-us/articles/360006708972-What-devices-will-TunnelBear-work-on
+    title: What devices will TunnelBear work on?
+  app-store:
+    url: https://apps.apple.com/us/app/tunnelbear-safe-and-fast-vpn/id564842283
+    title: TunnelBear on the App Store
+  refund-help:
+    url: https://help.tunnelbear.com/hc/en-us/articles/360032170811-How-do-I-get-a-refund
+    title: How do I get a refund?
