@@ -37,6 +37,9 @@ criteria:
           source: carbonite-2019
       note: OpenText bought Carbonite, and Webroot with it, nine months after Carbonite bought Webroot.
       sources: [carbonite-2019, opentext-2019]
+    funding:
+      value: [subscriptions]
+      sources: [pricing-table]
 
   jurisdiction:
     hq:
@@ -92,6 +95,10 @@ criteria:
       note: No audit of the VPN has been published.
       sources: [kb-overview]
     policy: https://www.opentext.com/about/privacy
+    shared:
+      value: partners
+      note: OpenText's policy shares data with marketing agencies and third-party networks, and says its ad cookies can count as sharing for targeted advertising.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -110,6 +117,9 @@ criteria:
       note: OpenText takes vulnerability reports and credits researchers, but offers no payment.
       sources: [security-ack]
     incidents: []
+    disclosure:
+      value: true
+      sources: [security-ack]
 
   account:
     email:
@@ -124,6 +134,10 @@ criteria:
       value: [card, app_store]
       note: The apps also sell plans in-app.
       sources: [kb-card, app-store, play]
+    deletion:
+      value: on_request
+      note: Through OpenText's data request form or by emailing its data protection officer.
+      sources: [privacy-policy]
 
   security:
     protocols:
@@ -190,6 +204,9 @@ criteria:
     blocking:
       value: []
       sources: [kb-settings, kb-overview]
+    data_cap:
+      value: unlimited
+      sources: [kb-overview]
 
   clients:
     platforms:
@@ -212,6 +229,15 @@ criteria:
         against Exodus Privacy's tracker list. Google Play has 1.3.2.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-10-29
+          source: app-store
+    store_label:
+      value: not_collected
+      note: The Android app still sends analytics to Firebase and Mixpanel.
+      sources: [app-store, apk]
 
   pricing:
     monthly:
@@ -236,6 +262,10 @@ criteria:
       value: 70
       note: For purchases from Webroot. App store purchases follow the store's rules.
       sources: [product, consumer-terms]
+    trial_days:
+      value: 7
+      note: Only in the iOS app.
+      sources: [app-store]
 
   ethics:
     misleading_claims:
@@ -249,6 +279,12 @@ criteria:
       value: false
       sources: [about]
     activism: false
+
+  other:
+    support:
+      value: [tickets]
+      note: Phone and chat are only for people who bought it from Best Buy.
+      sources: [support]
 
 refs:
   product:
@@ -350,3 +386,6 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  support:
+    url: https://www.webroot.com/support/
+    title: Get Webroot support
