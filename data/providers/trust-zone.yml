@@ -166,6 +166,12 @@ criteria:
     blocking:
       value: []
       sources: [premium-features]
+    torrenting:
+      value: all
+      sources: [faq]
+    data_cap:
+      value: unlimited
+      sources: [faq]
 
   clients:
     platforms:
@@ -190,6 +196,18 @@ criteria:
       note: Version 2.0.0-alpha.32, checked against Exodus Privacy's tracker list.
       sources: [google-play-v2, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      sources: [faq, setup]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-19
+          source: app-store-v2
+    store_label:
+      value: not_collected
+      note: For the V2 app. The older app hasn't been updated since November 2025.
+      sources: [app-store-v2, app-store-classic]
 
   pricing:
     monthly:
@@ -216,6 +234,13 @@ criteria:
       value: 10
       note: First purchase on its website only.
       sources: [terms]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      sources: [terms]
+    trial_days:
+      value: 3
+      note: No card needed, but only for 1,000 users a month.
+      sources: [faq]
 
   ethics:
     misleading_claims:
