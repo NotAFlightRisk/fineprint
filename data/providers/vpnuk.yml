@@ -28,6 +28,9 @@ criteria:
       value: []
       note: VPNUK Limited, owned by Jayne Burton, ran from 2014 to 2018. Online Privacy Services Ltd was set up in 2023, with her as a director until 2024.
       sources: [vpnuk-limited, vpnuk-limited-psc, register-officers]
+    funding:
+      value: [subscriptions]
+      sources: [product]
 
   jurisdiction:
     hq:
@@ -62,6 +65,10 @@ criteria:
       value: []
       sources: [logs-policy]
     policy: https://www.vpnuk.net/terms/
+    shared:
+      value: partners
+      note: Its processors only cover payments, email and analytics, but the analytics are Firebase in the Android app and Google Analytics on the site.
+      sources: [privacy, play]
 
   transparency:
     audits:
@@ -91,6 +98,13 @@ criteria:
       value: [card, paypal, bank, app_store]
       note: Bank is direct debit through GoCardless. The policy and checkout also take cryptocurrency through PayGate.to, without saying which coins.
       sources: [sale, store-api]
+    retention:
+      value: set_period
+      note: Up to two years after you last use the service.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      sources: [privacy]
 
   security:
     protocols:
@@ -150,6 +164,29 @@ criteria:
     blocking:
       value: []
       sources: [windows-app]
+    torrenting:
+      value: some
+      note: Blocked only on its US servers.
+      sources: [p2p]
+    dedicated_ip:
+      value: true
+      sources: [compare]
+    data_cap:
+      value: unlimited
+      sources: [bandwidth]
+    streaming:
+      value: [netflix, iplayer, disney_plus, prime_video, hulu]
+      sources: [shared]
+    censorship:
+      value: [CN, AE, SA, TR, IR, EG, PK]
+      note: Its FAQ also names places that don't block VPNs, such as Mexico and Brazil.
+      sources: [censored]
+    smart_dns:
+      value: true
+      sources: [smart-tv]
+    custom_dns:
+      value: true
+      sources: [custom-dns]
 
   clients:
     platforms:
@@ -174,6 +211,23 @@ criteria:
     fdroid:
       value: false
       sources: [android-app]
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [wireguard-generator, openvpn-generator]
+    releases:
+      value:
+        - platform: windows
+          date: 2026-11-06
+          source: windows-release
+        - platform: ios
+          date: 2026-06-16
+          source: app-store-ios
+    store_label:
+      value: not_linked
+      sources: [app-store-ios]
+    tv:
+      value: [apple_tv, fire_tv]
+      sources: [app-store-tv, fire-tv]
 
   pricing:
     monthly:
@@ -197,6 +251,13 @@ criteria:
       value: 30
       note: Not for one-off crypto payments.
       sources: [sale, refund]
+    trial_days:
+      value: 30
+      note: No payment details needed.
+      sources: [free-trial]
+    cancel:
+      value: self
+      sources: [billing-cancellation, cancelling]
 
   ethics:
     misleading_claims:
@@ -209,6 +270,12 @@ criteria:
       sources: [affiliate, affiliate-tos]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, tickets]
+      note: Also by phone, WhatsApp and Telegram.
+      sources: [contact-us]
 
 refs:
   home:
@@ -325,3 +392,39 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  p2p:
+    url: https://www.vpnuk.net/faq/compatibility/p2p-services/
+    title: P2P services
+  bandwidth:
+    url: https://www.vpnuk.net/faq/about-vpnuk/bandwidth-limits/
+    title: Bandwidth limits
+  censored:
+    url: https://www.vpnuk.net/faq/compatibility/censored-locations/
+    title: Censored locations
+  smart-tv:
+    url: https://www.vpnuk.net/support/bespoke/smart-tv-gaming/
+    title: VPN on Smart TV and gaming consoles
+  openvpn-generator:
+    url: https://www.vpnuk.net/support/config/openvpn-generator/
+    title: OpenVPN config generator
+  wireguard-generator:
+    url: https://www.vpnuk.net/support/config/wireguard-generator/
+    title: WireGuard config generator
+  windows-release:
+    url: https://github.com/vpnuk/windows/releases/tag/v1.4.0
+    title: VPNUK for Windows v1.4.0 release
+  fire-tv:
+    url: https://www.vpnuk.net/setup-amazon-fire-tv/
+    title: Amazon Fire TV VPN setup guides
+  free-trial:
+    url: https://www.vpnuk.net/support/account/free-trial/
+    title: Free one-month trial
+  billing-cancellation:
+    url: https://www.vpnuk.net/support/account/billing-cancellation/
+    title: Billing and cancellation
+  cancelling:
+    url: https://www.vpnuk.net/faq/accounts/cancelling-subscription/
+    title: Cancelling subscription
+  contact-us:
+    url: https://www.vpnuk.net/faq/about-vpnuk/contact-us/
+    title: Contact us
