@@ -159,6 +159,10 @@ criteria:
     payment:
       value: [card, paypal, app_store]
       sources: [paypal, app-store, privacy-policy]
+    deletion:
+      value: self
+      note: From the iOS and Android apps.
+      sources: [delete-account]
 
   security:
     protocols:
@@ -227,6 +231,13 @@ criteria:
       value: [malware]
       note: It blocks sites known for malware or phishing, not ads or trackers.
       sources: [pricing, antivirus]
+    data_cap:
+      value: unlimited
+      note: Premium only. The free plan has a daily cap on iOS and Android.
+      sources: [pricing, basic-premium]
+    auto_connect:
+      value: true
+      sources: [auto-connect]
 
   clients:
     platforms:
@@ -245,6 +256,18 @@ criteria:
         doesn't mention a way to turn this off.
       sources: [privacy-policy, privacy-vpn]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-14
+          source: ios-app
+    store_label:
+      value: tracking
+      sources: [ios-app]
+    tv:
+      value: [android_tv, fire_tv]
+      note: Premium only.
+      sources: [android-tv, fire-tv-netflix]
 
   pricing:
     monthly:
@@ -272,6 +295,12 @@ criteria:
       value: 45
       note: For purchases made directly or through Google Play.
       sources: [pricing, refund-google-play]
+    refund_terms:
+      value: [app_store_excluded]
+      sources: [pricing, refund-google-play]
+    cancel:
+      value: self
+      sources: [cancel-help]
 
   ethics:
     misleading_claims:
@@ -286,6 +315,12 @@ criteria:
       note: Point Wild also owns Comparitech, a VPN review site, which discloses it.
       sources: [comparitech-disclosure]
     activism: false
+
+  other:
+    support:
+      value: [live_chat]
+      note: Chat is for Premium accounts.
+      sources: [chat-support]
 
 refs:
   pango-transparency-2023:
@@ -417,3 +452,24 @@ refs:
   veepee:
     url: https://apps.apple.com/us/app/veepee-vpn-proxy/id1168760298
     title: VeePee VPN Proxy on the App Store, sold by TouchVPN Inc
+  delete-account:
+    url: https://support.hotspotshield.com/en/how-to/account-management/how-to-delete-your-account
+    title: How to delete your account?
+  auto-connect:
+    url: https://support.hotspotshield.com/en/android-hotspot-shield/general-information/how-do-i-auto-connect-on-android
+    title: How do I auto-connect on Android?
+  ios-app:
+    url: https://apps.apple.com/us/app/vpn-hotspot-shield-fast-proxy/id443369807
+    title: Hotspot Shield on the App Store
+  android-tv:
+    url: https://support.hotspotshield.com/en/tv/installation/how-do-i-install-hotspot-shield-on-my-android-tv
+    title: How do I install Hotspot Shield on my Android TV?
+  fire-tv-netflix:
+    url: https://support.hotspotshield.com/en/tv/can-t-access-a-site/why-can-t-i-stream-netflix-on-firetv
+    title: Why can't I stream Netflix on FireTV?
+  cancel-help:
+    url: https://support.hotspotshield.com/en/payments-subscriptions/manage-your-subscription/how-do-i-cancel-my-hotspot-shield-subscription
+    title: How do I cancel my Hotspot Shield subscription?
+  chat-support:
+    url: https://support.hotspotshield.com/en/how-to/getting-started/how-do-i-access-chat-support-from-my-mobile-or-desktop-device
+    title: How do I access chat support from my mobile or desktop device?
