@@ -155,6 +155,13 @@ criteria:
     blocking:
       value: [ads]
       sources: [download-linux]
+    dedicated_ip:
+      value: true
+      note: A paid monthly add-on on selected servers.
+      sources: [faq, pricing]
+    data_cap:
+      value: unlimited
+      sources: [pricing]
 
   clients:
     platforms:
@@ -176,6 +183,14 @@ criteria:
     fdroid:
       value: false
       sources: [download-android]
+    releases:
+      value:
+        - platform: ios
+          date: 2025-09-09
+          source: app-store
+    store_label:
+      value: not_collected
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -199,6 +214,10 @@ criteria:
       value: 0
       note: All sales are final.
       sources: [refund-policy, faq]
+    trial_days:
+      value: 0
+      note: One FAQ answer still mentions a 7-day trial, but its trial answer and refund policy both say there isn't one.
+      sources: [faq, refund-policy]
 
   ethics:
     misleading_claims:
@@ -211,6 +230,11 @@ criteria:
       sources: [affiliates, special]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email, tickets]
+      sources: [faq, support]
 
 refs:
   about:
@@ -297,3 +321,9 @@ refs:
   play-android:
     url: https://play.google.com/store/apps/details?id=com.astrill.astrillvpn
     title: Astrill VPN on Google Play
+  app-store:
+    url: https://apps.apple.com/us/app/astrill-vpn-client/id572953702
+    title: Astrill VPN Client on the App Store
+  support:
+    url: https://www.astrill.com/support
+    title: Astrill VPN support
