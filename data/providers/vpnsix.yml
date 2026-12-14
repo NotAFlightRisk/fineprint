@@ -1,0 +1,223 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: VPNSix
+icon: vpnsix.png
+checked: 2026-12-14
+
+criteria:
+  identity:
+    website: https://ivpnsix.wunderbhr.com
+    legal_entity:
+      value: Wunderbau Projektentwicklungs GmbH
+      note: The App Store's seller. Its policy and terms only name "Intensive Apps", the developer name on the listing.
+      sources: [app-store-at, register, terms]
+    owner:
+      value: null
+      grade: na
+      note: The Austrian register names one person, Seyed Roham Sadigh Loghmani, as its sole shareholder.
+      sources: [register]
+    founded:
+      value: 2025
+      note: Version 1.0 came out in June 2025. Wunderbau was registered in Vienna in August 2024 as a property developer.
+      sources: [lookup, register]
+    team:
+      value: partial
+      note: Neither the app nor its site names anyone. The register names Wunderbau's sole shareholder.
+      sources: [register, home]
+    sister_brands:
+      value: []
+      note: Intensive Apps has no other apps on the App Store.
+      sources: [developer-apps]
+
+  jurisdiction:
+    hq:
+      value: AT
+      sources: [register]
+    entities:
+      value: [AT]
+      sources: [register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      note: The policy only says it doesn't "intentionally" keep browsing history or traffic content.
+      sources: [privacy]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    timestamps:
+      value: null
+      note: >-
+        Says it keeps no VPN connection logs "for user tracking", which doesn't rule out ones kept for anything
+        else.
+      sources: [privacy]
+    bandwidth:
+      value: null
+      note: The privacy policy doesn't mention data use.
+      sources: [privacy]
+    source_ip:
+      value: null
+      note: >-
+        The policy doesn't say whether your IP address is kept when you connect, only that network information may
+        be processed by the VPN and by its ad and analytics services.
+      sources: [privacy]
+    proven:
+      value: []
+    policy: https://ivpnsix.wunderbhr.com/privacy.html
+
+  transparency:
+    audits:
+      value: []
+    report:
+      value: none
+      sources: [home]
+    canary:
+      value: none
+      sources: [home]
+    bug_bounty:
+      value: false
+      sources: [home]
+    incidents:
+      value: []
+
+  account:
+    email:
+      value: none
+      note: Neither the free app nor a subscription needs an account.
+      sources: [privacy, app-store]
+    personal_data:
+      value: []
+      sources: [privacy]
+    payment:
+      value: [app_store]
+      note: Only sold through in-app purchases on the App Store.
+      sources: [privacy, app-store]
+
+  security:
+    protocols:
+      value: null
+      note: The listing and site only mention its own "VPNCore", without naming a protocol.
+      sources: [app-store, home]
+    post_quantum:
+      value: null
+    kill_switch:
+      value: null
+    dns:
+      value: null
+      note: The site offers custom DNS but doesn't say whose resolvers answer by default.
+      sources: [home]
+
+  infra:
+    ram_only:
+      value: null
+    virtual_locations:
+      value: null
+    countries:
+      value: null
+      note: Neither the listing nor the site says how many locations there are.
+      sources: [app-store, home]
+
+  features:
+    connections:
+      value: null
+    multihop:
+      value: null
+    obfuscation:
+      value: null
+    port_forwarding:
+      value: null
+    split_tunnel:
+      value: null
+    blocking:
+      value: null
+
+  clients:
+    platforms:
+      value: [ios]
+      note: iPhone and iPad, and the same app runs on Apple silicon Macs and Vision Pro.
+      sources: [app-store]
+    open_source:
+      value: none
+      note: The app's source code isn't published.
+    telemetry:
+      value: null
+      note: >-
+        The policy names Firebase Analytics and Crashlytics, and the App Store label declares identifiers and usage
+        data used to track you across other companies' apps. Nothing says whether the analytics can be turned off.
+      sources: [privacy, app-store]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [developer-apps]
+    fdroid: false
+
+  pricing:
+    monthly:
+      value: { amount: 8.99, currency: USD }
+      note: The US App Store price. There's no pricing page.
+      sources: [app-store]
+    best:
+      value: { amount: 6.66, currency: USD }
+      note: $19.99 for three months. A week is $3.99.
+      sources: [app-store]
+    best_term:
+      value: 3
+      sources: [app-store]
+    renewal_increase:
+      value: 0
+      sources: [app-store]
+    free_tier:
+      value: true
+      note: With ads, and without an account.
+      sources: [app-store]
+    refund_days:
+      value: null
+      note: >-
+        It's only sold through the App Store, so refunds follow Apple's process. Wunderbau hasn't declared itself a
+        trader there, which Apple says means EU consumer rights don't cover your contract with it.
+      sources: [apple-refund, app-store-at]
+
+  ethics:
+    misleading_claims:
+      value: false
+      sources: [app-store, home]
+    affiliates:
+      value: null
+      note: Doesn't say whether it pays anyone for installs.
+    review_sites:
+      value: false
+      sources: [home]
+    activism:
+      value: false
+      sources: [home]
+
+refs:
+  home:
+    url: https://ivpnsix.wunderbhr.com/
+    title: VPNSix, Fast & Private VPN
+  privacy:
+    url: https://ivpnsix.wunderbhr.com/privacy.html
+    title: VPNSix Privacy Policy (16 August 2026)
+  terms:
+    url: https://ivpnsix.wunderbhr.com/terms.html
+    title: VPNSix Terms of Use (16 August 2026)
+  app-store:
+    url: https://apps.apple.com/us/app/vpnsix-protect-your-privacy/id6745017073
+    title: VPNSix on the App Store (description, in-app purchases, version history and privacy label)
+  app-store-at:
+    url: https://apps.apple.com/at/app/vpnsix-protect-your-privacy/id6745017073
+    title: VPNSix on the Austrian App Store (seller and trader status)
+  lookup:
+    url: https://itunes.apple.com/lookup?id=6745017073
+    title: App Store lookup for VPNSix (seller, release date, version)
+  developer-apps:
+    url: https://apps.apple.com/us/developer/intensive-apps/id1810426143
+    title: Intensive Apps on the App Store
+  register:
+    url: https://www.evi.gv.at/f/633806v
+    title: Wunderbau Projektentwicklungs GmbH, FN 633806v, Austrian company register (EVI)
+  apple-refund:
+    url: https://support.apple.com/en-us/118223
+    title: Request a refund for apps or content that you bought from Apple
