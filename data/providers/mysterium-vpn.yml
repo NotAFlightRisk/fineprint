@@ -109,6 +109,10 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto]
       note: Crypto goes through CoinGate, which takes Ethereum and others besides Bitcoin. Apple Pay and Google Pay too.
       sources: [payment-methods]
+    deletion:
+      value: on_request
+      note: Through live chat, with proof of payment. An older article describing a button in the app is out of date.
+      sources: [delete-account]
 
   security:
     protocols:
@@ -196,6 +200,18 @@ criteria:
       value: false
       note: Only the older Mysterium Dark app is on F-Droid.
       sources: [fdroid-dark]
+    manual_config:
+      value: [wireguard]
+      note: One router config per account, which takes up a device slot.
+      sources: [router]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-08
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -224,6 +240,12 @@ criteria:
         7 days on monthly and 1-year plans, 30 on 2-year plans. In the EU and UK you also get 14 days to withdraw.
         One refund per person.
       sources: [terms, refund, pricing]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      sources: [terms]
+    cancel:
+      value: self
+      sources: [cancel-help]
 
   ethics:
     misleading_claims:
@@ -238,6 +260,11 @@ criteria:
       sources: [affiliates]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [support-contact]
 
 refs:
   terms:
@@ -348,3 +375,15 @@ refs:
   fdroid-dark:
     url: https://f-droid.org/en/packages/network.mysterium.vpn/
     title: Mysterium Dark on F-Droid
+  delete-account:
+    url: https://help.mysteriumvpn.com/en/articles/12032477-how-to-delete-your-mysterium-vpn-account
+    title: How to delete your Mysterium VPN account
+  app-store:
+    url: https://apps.apple.com/us/app/mysterium-vpn-fast-secure/id6446624307
+    title: Mysterium VPN on the App Store
+  cancel-help:
+    url: https://help.mysteriumvpn.com/en/articles/11492367-how-do-i-cancel-my-mysterium-vpn-subscription
+    title: How do I cancel my Mysterium VPN subscription?
+  support-contact:
+    url: https://help.mysteriumvpn.com/en/articles/8954758-how-can-i-reach-mysterium-vpn-support
+    title: How can I reach Mysterium VPN support
