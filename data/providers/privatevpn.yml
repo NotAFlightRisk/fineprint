@@ -114,6 +114,12 @@ criteria:
       value: [card, paypal, app_store, bitcoin]
       note: Cards go through Stripe, Apple Pay or Google Pay. Bitcoin payments can't be refunded.
       sources: [terms, faq]
+    deletion:
+      value: self
+      sources: [delete-account]
+    two_factor:
+      value: true
+      sources: [mfa]
 
   security:
     protocols:
@@ -177,6 +183,16 @@ criteria:
     blocking:
       value: []
       sources: [apps, help-centre]
+    torrenting:
+      value: all
+      sources: [faq]
+    dedicated_ip:
+      value: true
+      note: Dynamic dedicated IPs in some locations, over OpenVPN.
+      sources: [faq, dedicated-ip]
+    data_cap:
+      value: unlimited
+      sources: [faq]
 
   clients:
     platforms:
@@ -201,6 +217,21 @@ criteria:
     fdroid:
       value: false
       sources: [google-play]
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [wireguard-guides, openvpn-configs]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-10
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    tv:
+      value: [apple_tv, fire_tv]
+      note: The Fire TV app is sideloaded.
+      sources: [apple-tv, fire-tv]
 
   pricing:
     monthly:
@@ -225,6 +256,13 @@ criteria:
       value: 30
       note: New customers only, and not on crypto payments, App Store purchases, renewals or orders under 400 SEK (45 USD).
       sources: [terms, money-back]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      note: Crypto payments and orders under 400 SEK aren't refundable either.
+      sources: [terms, money-back]
+    cancel:
+      value: self
+      sources: [cancel-help]
 
   ethics:
     misleading_claims:
@@ -243,6 +281,11 @@ criteria:
       value: false
       note: No campaigns, donations or sponsorships on its site.
       sources: [about, home]
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [faq]
 
 refs:
   home:
@@ -341,3 +384,30 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  delete-account:
+    url: https://help.privatevpn.com/en/articles/302286-how-to-delete-privatevpn-account
+    title: How to delete PrivateVPN account
+  mfa:
+    url: https://help.privatevpn.com/en/articles/302328-how-to-activate-multi-factor-authentication-on-the-privatevpn-website
+    title: How to activate Multi-factor Authentication on the PrivateVPN website
+  dedicated-ip:
+    url: https://help.privatevpn.com/en/articles/302302-how-to-access-dynamic-dedicated-ip-address-with-privatevpn-app
+    title: How to access dynamic dedicated IP address with PrivateVPN app
+  wireguard-guides:
+    url: https://help.privatevpn.com/en/articles/302391-wireguard-setup-guides
+    title: WireGuard setup guides
+  openvpn-configs:
+    url: https://help.privatevpn.com/en/articles/302433-openvpn-configuration-files-udp-1194
+    title: OpenVPN configuration files (UDP 1194)
+  app-store:
+    url: https://apps.apple.com/us/app/privatevpn/id1168424870
+    title: PrivateVPN on the App Store
+  apple-tv:
+    url: https://help.privatevpn.com/en/articles/879257-privatevpn-app-installation-guide-for-apple-tv
+    title: PrivateVPN app installation guide for Apple TV
+  fire-tv:
+    url: https://help.privatevpn.com/en/articles/741280-how-to-sideload-privatevpn-app-on-amazon-firetv
+    title: How to sideload PrivateVPN app on Amazon FireTV
+  cancel-help:
+    url: https://help.privatevpn.com/en/articles/302313-how-to-cancel-vpn-subscription
+    title: How to cancel VPN subscription
