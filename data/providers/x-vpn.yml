@@ -40,6 +40,10 @@ criteria:
         No sale is on record. The service moved from Free Connected Limited in Hong Kong to a new Singapore
         company in 2025, months after TTP's report, without saying whether the owners changed.
       sources: [privacy-2025, register, ttp-2025-04]
+    funding:
+      value: [subscriptions, ads]
+      note: Ads only show in the free mobile apps.
+      sources: [free-vpn]
 
   jurisdiction:
     hq:
@@ -76,6 +80,10 @@ criteria:
       value: [audit]
       sources: [audit-2026]
     policy: https://xvpn.io/policy
+    shared:
+      value: partners
+      note: The free version carries ads from AdMob, InMobi, Chartboost and Liftoff, and Firebase measures its ad campaigns.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -125,6 +133,9 @@ criteria:
           handled: well
           source: stx-rat
       sources: [cve-2026-2638]
+    disclosure:
+      value: true
+      sources: [bug-bounty]
 
   account:
     email:
@@ -136,6 +147,14 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto]
       note: Crypto goes through CoinPayments as a one-off payment that can't be refunded.
       sources: [payment-methods, pricing]
+    deletion:
+      value: self
+      note: In the iOS, Android and Mac App Store apps. Everyone else emails support.
+      sources: [delete-account]
+    two_factor:
+      value: true
+      note: Two-step verification by email code, passkey or authenticator app.
+      sources: [passkey]
 
   security:
     protocols:
@@ -154,6 +173,10 @@ criteria:
       value: first_party
       evidence: claimed
       sources: [private-dns]
+    ipv6:
+      value: null
+      note: It says it doesn't support IPv6 and won't connect on IPv6-only networks, but not whether the apps block it.
+      sources: [ipv6-help]
 
   infra:
     ram_only:
@@ -176,6 +199,9 @@ criteria:
       value: 94
       note: Countries and territories on its server list. Its own pages say 80+.
       sources: [servers]
+    server_countries:
+      value: [AR, BR, CA, CL, CO, EC, MX, PE, PR, US, AU, BD, BT, BN, KH, HK, ID, JP, KZ, LA, MO, MY, MN, MM, NP, NZ, PK, PH, SG, KR, LK, TW, TH, VN, AL, AD, AT, BY, BE, BA, BG, HR, CZ, DK, EE, FI, FR, DE, GR, HU, IS, IE, IM, IT, JE, LV, LI, LT, LU, MT, MD, MC, ME, NL, MK, NO, PL, PT, RO, SM, RS, SK, SI, ES, SE, CH, UA, GB, AM, AZ, CY, EG, GH, IQ, IL, KE, MA, NG, OM, QA, SA, ZA, TR, AE]
+      sources: [servers]
 
   features:
     connections:
@@ -196,6 +222,17 @@ criteria:
     blocking:
       value: [ads, trackers, malware]
       sources: [web-protection]
+    dedicated_ip:
+      value: false
+      note: It offers a shared static IP on iOS and Android instead.
+      sources: [static-ip]
+    data_cap:
+      value: unlimited
+      sources: [pricing]
+    streaming:
+      value: [netflix, iplayer, disney_plus, prime_video, max, hulu]
+      note: On its Premium streaming servers.
+      sources: [streaming, servers]
 
   clients:
     platforms:
@@ -218,6 +255,21 @@ criteria:
       note: Google AdMob, Crashlytics and Firebase Analytics, in version 207.0.5. Google Play reviews show 208.6 in use now.
       sources: [exodus]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      note: Premium only, from your account page.
+      sources: [router-asus]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-07
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv, fire_tv]
+      sources: [android-tv, apple-tv, fire-tv]
 
   pricing:
     monthly:
@@ -241,6 +293,25 @@ criteria:
       value: 30
       note: First purchases only, and not for crypto payments.
       sources: [terms, pricing]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      note: Google Play purchases are covered. Crypto, gift card, phone credit and Microsoft Store payments can't be refunded.
+      sources: [refund-policy]
+    trial_days:
+      value: 7
+      note: Through the App Store, Google Play or Microsoft Store in most regions. The website has none.
+      sources: [free-trial]
+    cancel:
+      value: self
+      sources: [cancel]
+    free_data:
+      value: unlimited
+      note: Its FAQ says unlimited on most platforms, though its table ticks all six.
+      sources: [free-vpn]
+    bundle:
+      value: [identity_monitoring]
+      note: Dark web monitoring comes with its PC security tools, alongside download scanning and a PC cleaner.
+      sources: [pricing]
 
   ethics:
     misleading_claims:
@@ -258,6 +329,11 @@ criteria:
       value: true
       note: Says it's an EFF supporter and an Internet Society organisation member.
       sources: [about, trust-center]
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [contact]
 
 refs:
   vpn-server:
@@ -398,6 +474,45 @@ refs:
   ambassador:
     url: https://xvpn.io/campus-ambassador
     title: X-VPN Campus Ambassador Programme
+  delete-account:
+    url: https://xvpn.io/help-center/how-to-delete-a-vpn-account
+    title: How to delete an X-VPN account?
+  passkey:
+    url: https://xvpn.io/help-center/what-is-a-passkey-and-how-to-use-it-with-x-vpn
+    title: What is a passkey and how to use it with X-VPN?
+  static-ip:
+    url: https://xvpn.io/help-center/how-to-enable-static-ip-with-x-vpn
+    title: How to Enable Static IP with X-VPN?
+  streaming:
+    url: https://xvpn.io/streaming
+    title: X-VPN for streaming
+  router-asus:
+    url: https://xvpn.io/help-center/how-to-set-up-x-vpn-on-asus-routers-openvpn
+    title: How to set up X-VPN on ASUS routers (OpenVPN)?
+  android-tv:
+    url: https://xvpn.io/help-center/set-up-a-vpn-on-android-tv-x-vpn
+    title: How to set up X-VPN on Android TV?
+  apple-tv:
+    url: https://xvpn.io/help-center/set-up-a-vpn-on-apple-tv-x-vpn
+    title: How to set up X-VPN on Apple TV?
+  fire-tv:
+    url: https://xvpn.io/help-center/set-up-a-vpn-on-fire-tv-and-fire-stick-x-vpn
+    title: How to set up X-VPN on Fire TV and Fire Stick?
+  refund-policy:
+    url: https://xvpn.io/help-center/refund-policy-of-x-vpn
+    title: What is the refund policy of X-VPN?
+  free-trial:
+    url: https://xvpn.io/help-center/can-i-have-a-free-trial-with-x-vpn
+    title: Can I have a free trial with X-VPN?
+  cancel:
+    url: https://xvpn.io/help-center/how-to-cancel-a-vpn-subscription
+    title: How to cancel an X-VPN subscription?
+  contact:
+    url: https://xvpn.io/help-center/how-to-contact-x-vpn-support
+    title: How to contact X-VPN support?
+  ipv6-help:
+    url: https://xvpn.io/help-center/how-to-disable-ipv6-on-windows
+    title: How to disable IPv6 on Windows?
 
   hidden-links-2025:
     url: https://www.petsymposium.org/foci/2025/foci-2025-0008.php
