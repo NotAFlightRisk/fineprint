@@ -31,6 +31,10 @@ criteria:
       sources: [play-developer, exyte]
     acquisitions:
       value: []
+    funding:
+      value: [subscriptions, ads]
+      note: The free version shows ads, and Premium removes them.
+      sources: [home, terms]
 
   jurisdiction:
     hq:
@@ -59,6 +63,10 @@ criteria:
     proven:
       value: []
     policy: https://ping-vpn.vercel.app/privacy-policy/en
+    shared:
+      value: partners
+      note: Appodeal and its ad partners get your IP address and advertising ID, and the app uses Firebase Analytics.
+      sources: [policy]
 
   transparency:
     audits:
@@ -70,6 +78,10 @@ criteria:
     bug_bounty: false
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: Its security.txt paths just serve the site's empty app shell, and there's no disclosure policy.
+      sources: [home]
 
   account:
     email:
@@ -136,6 +148,9 @@ criteria:
       evidence: claimed
       note: Its site says built-in DNS filtering blocks ads, tracking scripts and malicious content.
       sources: [home]
+    streaming:
+      value: [netflix, hulu, disney_plus]
+      sources: [home]
 
   clients:
     platforms:
@@ -161,6 +176,11 @@ criteria:
         Analytics.
       sources: [apkpure, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-11
+          source: play
 
   pricing:
     monthly:
@@ -180,6 +200,9 @@ criteria:
       value: null
       note: The returns policy lets you ask for a refund through the in-app chat, without giving a time limit.
       sources: [returns]
+    cancel:
+      value: self
+      sources: [returns]
 
   ethics:
     misleading_claims:
@@ -192,6 +215,12 @@ criteria:
       value: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      note: The chat is in the app.
+      sources: [returns, terms]
 
 refs:
   home:
