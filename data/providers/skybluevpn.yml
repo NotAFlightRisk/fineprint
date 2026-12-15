@@ -35,6 +35,9 @@ criteria:
     acquisitions:
       value: []
       sources: [app-store-2019, app-store]
+    funding:
+      value: [subscriptions, ads]
+      sources: [pricing, faq]
 
   jurisdiction:
     hq:
@@ -74,6 +77,10 @@ criteria:
       value: https://skybluevpn.co/privacy-policy
       note: The App Store listing still links an older policy on WordPress, which has been deleted.
       sources: [app-store]
+    shared:
+      value: partners
+      note: The policy says no user data is shared, but the iOS app's privacy label lists purchases, identifiers and usage data used to track you.
+      sources: [privacy, app-store]
 
   transparency:
     audits: []
@@ -81,6 +88,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or vulnerability disclosure page on its site.
+      sources: [home]
 
   account:
     email:
@@ -143,6 +154,13 @@ criteria:
       evidence: claimed
       note: Advertised as blocking malware and phishing sites, with nothing published on how.
       sources: [home]
+    data_cap:
+      value: unlimited
+      note: There's no cap, but the terms can suspend anyone using far more than the average for a long stretch.
+      sources: [terms]
+    streaming:
+      value: [netflix, hulu]
+      sources: [home]
 
   clients:
     platforms:
@@ -167,6 +185,14 @@ criteria:
       note: The Android app is no longer on Google Play.
       sources: [home, play-2022]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2022-09-13
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -191,6 +217,16 @@ criteria:
       value: 0
       note: The terms and FAQ say it doesn't give refunds, though the homepage promises a 60-day satisfaction guarantee.
       sources: [terms, faq, home]
+    trial_days:
+      value: 3
+      note: The App Store listing mentions a one-week trial instead, if offered.
+      sources: [pricing, faq, app-store]
+    cancel:
+      value: self
+      sources: [terms, faq]
+    free_data:
+      value: unlimited
+      sources: [app-store, terms]
 
   ethics:
     misleading_claims:
@@ -200,6 +236,11 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [faq]
 
 refs:
   home:
