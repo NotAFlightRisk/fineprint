@@ -33,6 +33,9 @@ criteria:
       note: KONDAKOV&GORIN LLC lists all three as its products, and Ben's VPN's site also names CODE ASSET LTD.
       sources: [company, bensvpn]
     acquisitions: []
+    funding:
+      value: [subscriptions]
+      sources: [home]
 
   jurisdiction:
     hq:
@@ -70,6 +73,10 @@ criteria:
       sources: [app-policy, play]
     proven: []
     policy: https://vanyavpn.com/app-privacy-policy
+    shared:
+      value: partners
+      note: Besides payment and email processors, its site runs Yandex Metrica and its apps report to Firebase and Sentry, which it calls anonymous.
+      sources: [app-policy]
 
   transparency:
     audits: []
@@ -80,6 +87,10 @@ criteria:
       note: KONDAKOV&GORIN LLC takes vulnerability reports by email but doesn't offer rewards.
       sources: [company]
     incidents: []
+    disclosure:
+      value: true
+      note: Through KONDAKOV&GORIN LLC, which publishes a security.txt, though vanyavpn.com itself has none.
+      sources: [company, company-security-txt]
 
   account:
     email:
@@ -91,6 +102,9 @@ criteria:
       value: [card, bank, app_store, other_crypto]
       note: Cards through Stripe or Russian cards, bank is Russia's SBP, and crypto goes through Cryptomus without naming coins.
       sources: [buy, help, app-terms]
+    deletion:
+      value: on_request
+      sources: [app-policy]
 
   security:
     protocols:
@@ -127,7 +141,11 @@ criteria:
       note: It gives a count of countries, and says it puts no more than 10 customers on a server.
       sources: [home]
     countries:
-      value: 187
+      value: 189
+      sources: [locations]
+    server_countries:
+      value: [RU, US, KZ, TR, AR, AU, BY, BR, GB, VN, DE, HK, EG, IN, ES, CA, MX, NL, AE, PL, SG, FR, KR, JP, CN, ZA, AM, KG, AT, AZ, AL, DZ, AO, AD, AW, AF, BS, BD, BB, BH, BZ, BE, BJ, BM, BG, BO, BA, BW, VG, BN, BF, BT, VA, HU, VE, GA, HT, GY, GM, GH, GP, GT, GN, HN, GL, GR, GE, GU, DK, JE, DO, CD, ZM, ZW, IL, ID, JO, IQ, IR, IE, IS, IT, YE, CV, KY, KH, CM, QA, KE, CY, CO, KM, CG, CR, CI, CU, KW, CW, LA, LV, LR, LB, LY, LT, LI, LU, MU, MR, MG, YT, MO, MK, MW, MY, MV, MT, MA, MQ, MH, MZ, MD, MC, MN, MM, NA, NP, NG, NI, NZ, NC, NO, OM, IM, PK, PS, PA, PG, PY, PE, PT, PR, RE, RW, RO, SV, SA, SC, SN, LC, RS, SY, SK, SI, SO, SD, SR, SL, TJ, TH, TW, TZ, TG, TT, TN, TM, UG, UZ, UA, UY, FJ, PH, FI, GF, HR, TD, ME, CZ, CL, CH, SE, LK, EC, GQ, ER, EE, ET, SS, JM]
+      note: Kosovo makes 189 but has no ISO code.
       sources: [locations]
 
   features:
@@ -148,6 +166,13 @@ criteria:
       note: By site, IP address or app, plus a mode that sends Russian sites around the VPN.
       sources: [play, company]
     blocking: []
+    data_cap:
+      value: unlimited
+      sources: [home]
+    censorship:
+      value: [RU]
+      note: It says the app gets round the whitelists on Russia's mobile networks by itself.
+      sources: [white-list]
 
   clients:
     platforms:
@@ -173,6 +198,28 @@ criteria:
       note: Version 1.21.1, checked against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      note: The .ovpn files are meant for routers.
+      sources: [router]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-06
+          source: app-store
+        - platform: macos
+          date: 2026-10-24
+          source: mac-app-store
+        - platform: android
+          date: 2026-11-04
+          source: play
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      note: Android TV 10 or newer. Samsung and LG TVs need a router or an Android TV box.
+      sources: [android-tv]
 
   pricing:
     monthly:
@@ -198,6 +245,13 @@ criteria:
       value: 14
       note: Only if the account used under 1 GB in the last 30 days, and never for crypto. App Store purchases go through Apple.
       sources: [refunds, app-terms]
+    refund_terms:
+      value: [usage_limit, app_store_excluded]
+      sources: [refunds]
+    cancel:
+      value: self
+      note: Auto-renewal turns off from the account page, or by email.
+      sources: [recurrent]
 
   ethics:
     misleading_claims: false
@@ -207,6 +261,12 @@ criteria:
       sources: [partners]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      note: Also on Telegram, around the clock.
+      sources: [contacts]
 
 refs:
   home:
@@ -269,6 +329,18 @@ refs:
   company:
     url: https://kondakovgorin.us/
     title: KONDAKOV&GORIN LLC, mobile app development
+  company-security-txt:
+    url: https://kondakovgorin.us/.well-known/security.txt
+    title: KONDAKOV&GORIN LLC security.txt
+  android-tv:
+    url: https://vanyavpn.com/vpn/android-tv
+    title: VPN для Android TV, Дядя Ваня VPN
+  recurrent:
+    url: https://vanyavpn.com/recurrent-payments
+    title: Соглашение о рекуррентных платежах, Дядя Ваня VPN
+  contacts:
+    url: https://vanyavpn.com/contacts
+    title: Контакты, Дядя Ваня VPN
   bensvpn:
     url: https://bensvpn.com/
     title: Ben's VPN homepage
