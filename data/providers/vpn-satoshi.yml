@@ -40,6 +40,9 @@ criteria:
         Majority ownership passed from Elina to Rafayel Manvelyan in October 2024, with Mikhail Mikhaylov taking 20%.
         Nothing says whether that was a sale.
       sources: [register-owners-2023, register-owners-2026]
+    funding:
+      value: [subscriptions, ads]
+      sources: [price, android]
 
   jurisdiction:
     hq:
@@ -78,6 +81,10 @@ criteria:
       sources: [policy, apk, express-policy]
     proven: []
     policy: https://vpnsatoshi.com/privacy-policy/
+    shared:
+      value: partners
+      note: The site runs Google Ads remarketing, and the free Android app carries AdMob, Yandex and other ad SDKs.
+      sources: [policy, play]
 
   transparency:
     audits: []
@@ -85,6 +92,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or security contact, only a general contact form.
+      sources: [contacts]
 
   account:
     email:
@@ -98,6 +109,9 @@ criteria:
         Website payments are in roubles through YooMoney. The policy's mention of Bitcoin is copied from ExpressVPN,
         and no crypto option is offered.
       sources: [price, policy, apk]
+    deletion:
+      value: on_request
+      sources: [policy]
 
   security:
     protocols:
@@ -154,6 +168,19 @@ criteria:
       note: On Android and iOS.
       sources: [apk, app-store]
     blocking: []
+    torrenting:
+      value: banned
+      sources: [terms]
+    data_cap:
+      value: unlimited
+      sources: [price]
+    streaming:
+      value: [netflix, max]
+      sources: [windows, ios]
+    custom_dns:
+      value: true
+      note: In the Android app.
+      sources: [apk]
 
   clients:
     platforms:
@@ -181,6 +208,23 @@ criteria:
         new package name the list doesn't catch yet.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-16
+          source: app-store
+        - platform: android
+          date: 2026-11-27
+          source: play
+        - platform: browser
+          date: 2026-12-06
+          source: chrome
+    store_label:
+      value: tracking
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      sources: [android-tv]
 
   pricing:
     monthly:
@@ -189,7 +233,7 @@ criteria:
       sources: [price, app-store]
     best:
       value: { amount: 249, currency: RUB }
-      note: 2,988 roubles a year.
+      note: 2,990 roubles a year.
       sources: [price]
     best_term:
       value: 12
@@ -206,6 +250,17 @@ criteria:
       value: 30
       note: Not for App Store purchases, which Apple refunds.
       sources: [terms]
+    refund_terms:
+      value: [app_store_excluded]
+      note: App Store and Google Play refunds are left to Apple and Google.
+      sources: [price, terms]
+    trial_days:
+      value: 3
+      sources: [home]
+    cancel:
+      value: self
+      note: From your account on the site, or in the app store you subscribed through.
+      sources: [terms]
 
   ethics:
     misleading_claims:
@@ -217,6 +272,12 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [tickets, email]
+      note: Through a contact form or email, plus a Telegram support bot.
+      sources: [contacts, terms]
 
 refs:
   home:
