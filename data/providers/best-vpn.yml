@@ -40,6 +40,10 @@ criteria:
         No sale is on record, but who owns the company isn't public. Google Play gave a Pleasanton, California
         address in 2020 and 2023, and one in Gardena, California by 2026.
       sources: [play-2020, play-2023, play-2026]
+    funding:
+      value: [subscriptions, ads]
+      note: Free users earn VPN time by watching ads.
+      sources: [faq-ios, app-store]
 
   jurisdiction:
     hq:
@@ -78,6 +82,10 @@ criteria:
       sources: [privacy, hibp, databreaches]
     proven: []
     policy: https://thevpnapp.com/privacy-policy/
+    shared:
+      value: partners
+      note: The policy says nothing is collected or shared, but the Android app carries ad network and analytics SDKs, and free time is earned by watching ads.
+      sources: [privacy, apk, faq-ios]
 
   transparency:
     audits: []
@@ -93,6 +101,10 @@ criteria:
         In 2021 a researcher found an open database he attributed to ActMobile, whose backend this app is built
         on, but he named Dash VPN and FreeVPN.org among the apps affected rather than this one.
       sources: [databreaches, hibp]
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy, and bugs go to the support address.
+      sources: [home, faq-ios]
 
   account:
     email:
@@ -164,6 +176,13 @@ criteria:
       evidence: claimed
       note: DNS-based, and a premium feature.
       sources: [faq-ios, adblock, apk]
+    data_cap:
+      value: unlimited
+      sources: [app-store]
+    auto_connect:
+      value: true
+      note: Premium on iOS, and it connects on any network whenever an app goes online.
+      sources: [faq-ios]
 
   clients:
     platforms:
@@ -192,6 +211,14 @@ criteria:
         checking the 3.897 APK from its site (a February 2024 build) against Exodus Privacy's tracker list.
       sources: [apk, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-01
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -215,6 +242,10 @@ criteria:
       value: null
       note: Refunds are left to Apple and Google.
       sources: [faq-ios]
+    cancel:
+      value: self
+      note: Through the app store you bought it from.
+      sources: [faq-ios]
 
   ethics:
     misleading_claims:
@@ -226,6 +257,12 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email, tickets]
+      note: Tickets through a contact form on the site or a support request in the app.
+      sources: [faq-ios]
 
 refs:
   home:
