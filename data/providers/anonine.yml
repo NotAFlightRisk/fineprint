@@ -40,6 +40,9 @@ criteria:
         Edelino Commerce Inc. The About page calls it a move offshore, and whether it was also a sale isn't
         published.
       sources: [wayback-2015, breus-register, wayback-2016, about]
+    funding:
+      value: [subscriptions]
+      sources: [purchase]
 
   jurisdiction:
     hq:
@@ -76,6 +79,10 @@ criteria:
       sources: [privacy-policy]
     proven: []
     policy: https://anonine.com/privacy-policy/
+    shared:
+      value: partners
+      note: Its policy names Google Analytics, Hotjar and Amplitude, and its terms say cookies can target ads at you on other sites.
+      sources: [privacy-policy, app-terms]
 
   transparency:
     audits: []
@@ -91,6 +98,10 @@ criteria:
       value: false
       sources: [help]
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [help]
 
   account:
     email:
@@ -105,6 +116,13 @@ criteria:
         Cards go through PayPal. It also takes Perfect Money, and Cellsynt phone billing for Swedish customers.
         The order page's description mentions Bitcoin, but no crypto option is offered.
       sources: [purchase, app-store]
+    retention:
+      value: set_period
+      note: Your email, payment history and support tickets are kept for up to three years after you last use it.
+      sources: [privacy-policy]
+    deletion:
+      value: on_request
+      sources: [privacy-policy]
 
   security:
     protocols:
@@ -141,9 +159,12 @@ criteria:
       note: It says "more than 150 servers", and the About page over 100.
       sources: [home, about]
     countries:
-      value: 34
-      note: Other pages say 32 countries, and the About page 56 locations.
-      sources: [home, network, applications, about]
+      value: 29
+      note: Its server list covers 29 countries, though the same page's heading says 34, other pages 32 and the About page 56 locations.
+      sources: [network, home, applications, about]
+    server_countries:
+      value: [AU, BR, CA, HK, CR, CZ, DK, FI, FR, DE, IE, IL, IT, JP, KR, LU, MY, NL, NZ, NO, PL, SG, ES, SE, CH, TR, UA, GB, US]
+      sources: [network]
 
   features:
     connections:
@@ -162,6 +183,13 @@ criteria:
       value: false
       sources: [app-windows]
     blocking: []
+    torrenting:
+      value: all
+      note: Its terms ban sharing copyrighted files.
+      sources: [purchase, service, app-terms]
+    data_cap:
+      value: unlimited
+      sources: [purchase]
 
   clients:
     platforms:
@@ -189,6 +217,17 @@ criteria:
         list.
       sources: [app-android, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [openvpn-configs, wireguard-windows]
+    releases:
+      value:
+        - platform: android
+          date: 2019-04-28
+          source: apkpure
+        - platform: ios
+          date: 2019-04-09
+          source: app-store
 
   pricing:
     monthly:
@@ -215,6 +254,13 @@ criteria:
       value: 7
       note: A full refund if you ask within 7 days of ordering. After that it's at its discretion.
       sources: [app-terms, applications]
+    trial_days:
+      value: 0
+      sources: [app-store]
+    cancel:
+      value: self
+      note: Through PayPal or the app stores, though its terms say to ask support, which Swedish phone billing still needs.
+      sources: [cancel-help, app-terms]
 
   ethics:
     misleading_claims:
@@ -231,6 +277,11 @@ criteria:
       value: null
       note: No sign it owns any, but who owns Edelino Commerce isn't published.
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email, tickets]
+      sources: [home, help, privacy-policy]
 
 refs:
   home:
@@ -290,9 +341,21 @@ refs:
   help:
     url: https://help.anonine.com/support/solutions
     title: Anonine knowledge base
+  cancel-help:
+    url: https://help.anonine.com/support/solutions/articles/5000684563-how-do-i-cancel-my-anonine-subscription-
+    title: How do I cancel my Anonine subscription?
+  openvpn-configs:
+    url: https://help.anonine.com/support/solutions/articles/5000606718-step-3-configure-your-client-using-anonine-s-server-lists-download-openvpn-file-
+    title: Configure your client using Anonine's server lists and OpenVPN files
+  wireguard-windows:
+    url: https://help.anonine.com/support/solutions/articles/5000817193-anonine-wireguard-installation-guide-for-windows-10
+    title: WireGuard installation guide for Windows 10
   app-store:
     url: https://apps.apple.com/us/app/anonine-best-vpn-service/id969103391
     title: Anonine - Best VPN Service on the App Store
+  apkpure:
+    url: https://apkpure.com/anonine-vpn-protect-your-privacy-online/com.oneonone.anonine/versions
+    title: Anonine for Android on APKPure, version history
   developer:
     url: https://apps.apple.com/us/developer/digit-capital/id957308225
     title: Digit Capital on the App Store
