@@ -30,6 +30,9 @@ criteria:
     acquisitions:
       value: []
       sources: [register-officers, register-psc]
+    funding:
+      value: [subscriptions]
+      sources: [home]
 
   jurisdiction:
     hq:
@@ -71,6 +74,10 @@ criteria:
       value: https://www.flowvpn.com/terms-vpn/
       note: The VPN's data handling is in the terms. The separate privacy page only covers the website.
       sources: [terms, privacy]
+    shared:
+      value: partners
+      note: Its website runs Google Analytics, which the privacy page doesn't mention.
+      sources: [privacy, terms]
 
   transparency:
     audits: []
@@ -78,6 +85,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy, so security bugs go through its support form.
+      sources: [support]
 
   account:
     email:
@@ -89,6 +100,9 @@ criteria:
       value: [card, paypal, app_store]
       note: The terms also name PaymentWall and Amazon as payment routes.
       sources: [terms, signup]
+    deletion:
+      value: on_request
+      sources: [privacy]
 
   security:
     protocols:
@@ -156,6 +170,13 @@ criteria:
       value: [ads]
       note: Through dedicated ad-blocking servers.
       sources: [about]
+    torrenting:
+      value: banned
+      sources: [no-bittorrent, terms]
+    data_cap:
+      value: unlimited
+      note: Fair use limits apply, and the terms let it suspend heavy users or make them upgrade.
+      sources: [home, terms]
 
   clients:
     platforms:
@@ -173,6 +194,23 @@ criteria:
       note: Version 2.31.212, checked against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-04
+          source: play
+        - platform: ios
+          date: 2026-10-26
+          source: app-store
+        - platform: browser
+          date: 2026-05-30
+          source: chrome
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [apple_tv, android_tv, fire_tv]
+      sources: [download, apple-tv]
 
   pricing:
     monthly:
@@ -199,6 +237,14 @@ criteria:
         The terms rule out refunds because of the free trial, unless a sign-up page offers one, and then only
         if the account was used fewer than 10 times and under 5 GB.
       sources: [terms]
+    trial_days:
+      value: null
+      note: The homepage offers a 5-day free trial, while its sign-up and About pages still say 3 days.
+      sources: [home, signup, about]
+    cancel:
+      value: self
+      note: Through PayPal or whichever store or payment service you paid with.
+      sources: [kb, terms]
 
   ethics:
     misleading_claims:
@@ -213,6 +259,12 @@ criteria:
       sources: [affiliate]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [tickets, email]
+      note: Around the clock.
+      sources: [support, privacy]
 
 refs:
   home:
@@ -269,3 +321,15 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  support:
+    url: https://www.flowvpn.com/support/
+    title: Flow VPN support
+  kb:
+    url: https://www.flowvpn.com/support/knowledgebase/
+    title: Flow VPN knowledgebase, including how to cancel
+  chrome:
+    url: https://chromewebstore.google.com/detail/kpcohkmfnfhcbdmgfkgeomilakgmfeeo
+    title: Flow VPN on the Chrome Web Store
+  apple-tv:
+    url: https://apps.apple.com/us/app/id6466297880
+    title: 'FlowVPN: Secure Streaming on the App Store (Apple TV)'
