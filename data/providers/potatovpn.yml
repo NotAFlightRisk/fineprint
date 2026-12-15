@@ -38,6 +38,9 @@ criteria:
       value: null
       note: No sale is on record, and who owns it isn't public. The company went from four shareholders to seven in July 2025.
       sources: [register-history]
+    funding:
+      value: [subscriptions, ads]
+      sources: [pricing, cooperation]
 
   jurisdiction:
     hq:
@@ -73,6 +76,10 @@ criteria:
       sources: [privacy, home]
     proven: []
     policy: https://potatovpn.com/privacy-policy
+    shared:
+      value: partners
+      note: AdMob, Chartboost, Firebase and Google Analytics can collect data from you directly.
+      sources: [privacy]
 
   transparency:
     audits: []
@@ -89,6 +96,9 @@ criteria:
         2025 research found the Android app open to attacks that let someone on the network infer who you're
         connecting to, the same as X-VPN's. No response from the company is on record, so it's graded ok rather than good.
       sources: [hidden-links-2025]
+    disclosure:
+      value: true
+      sources: [bug-bounty]
 
   account:
     email:
@@ -100,6 +110,9 @@ criteria:
       value: [card, paypal, app_store]
       note: Also Apple Pay, Google Pay, and crypto through CoinGate without saying which coins. Crypto can't be refunded.
       sources: [pricing, terms]
+    deletion:
+      value: on_request
+      sources: [privacy]
 
   security:
     protocols:
@@ -152,6 +165,12 @@ criteria:
       value: null
       note: It doesn't say whether the apps have it.
     blocking: []
+    data_cap:
+      value: unlimited
+      sources: [pricing]
+    streaming:
+      value: [netflix, hulu]
+      sources: [home]
 
   clients:
     platforms:
@@ -167,6 +186,20 @@ criteria:
         listing says no data is shared with third parties.
       sources: [privacy, play-data-safety, app-store]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-10-15
+          source: app-store
+        - platform: android
+          date: 2026-08-06
+          source: play
+        - platform: windows
+          date: 2026-08-14
+          source: ms-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -190,6 +223,17 @@ criteria:
       value: 30
       note: First purchases only, and not for crypto payments.
       sources: [terms]
+    refund_terms:
+      value: [once_only]
+      sources: [terms]
+    trial_days:
+      value: 7
+      note: In the App Store app, in most regions.
+      sources: [app-store]
+    cancel:
+      value: self
+      note: By turning off auto-renewal on the website, or through the app store.
+      sources: [terms, app-store]
 
   ethics:
     misleading_claims:
@@ -208,6 +252,12 @@ criteria:
       note: Its own blog runs "best VPN" lists that put PotatoVPN first and X-VPN near the top, without mentioning the link between them.
       sources: [blog-free-vpn, blog-netflix]
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      note: Live chat is in the app.
+      sources: [play, terms]
 
 refs:
   home:
