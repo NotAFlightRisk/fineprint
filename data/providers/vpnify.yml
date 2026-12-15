@@ -42,6 +42,9 @@ criteria:
       value: null
       note: No sale is on record, but who's behind the company isn't fully clear.
       sources: [ttp-spot-check-2025]
+    funding:
+      value: [subscriptions, ads]
+      sources: [privacy]
 
   jurisdiction:
     hq:
@@ -75,6 +78,12 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://vpnifyapp.com/privacy
+    shared:
+      value: partners
+      note: >-
+        The policy says it shares nothing of yours, but free users' AdMob ads run under Google's own data rules,
+        and Google Play says the app shares device IDs for ads and analytics.
+      sources: [privacy, play-data-safety]
 
   transparency:
     audits:
@@ -99,6 +108,10 @@ criteria:
       sources: [canary, canary-2025]
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt, and its site has no disclosure policy.
+      sources: [home]
 
   account:
     email:
@@ -153,6 +166,9 @@ criteria:
       value: 23
       note: As listed on Google Play. The App Store listing names fewer.
       sources: [play, app-store]
+    server_countries:
+      value: [US, GB, AT, BE, BG, CA, CZ, DK, FR, DE, HK, HU, IT, IE, NL, NO, PL, RO, SG, SK, ES, SE, CH]
+      sources: [play]
 
   features:
     connections:
@@ -172,6 +188,13 @@ criteria:
       value: [ads]
       note: A DNS ad blocker, sold as a Premium feature.
       sources: [blog-tiktok, apk]
+    data_cap:
+      value: unlimited
+      sources: [privacy]
+    censorship:
+      value: [RU]
+      note: Its blog says it works in Russia, though Google Play warns it can't promise it works in every country.
+      sources: [blog-russia, play]
 
   clients:
     platforms:
@@ -195,6 +218,20 @@ criteria:
         AppMetrica 6, whose new package name the list doesn't catch yet.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-15
+          source: play
+        - platform: ios
+          date: 2026-12-02
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    tv:
+      value: [apple_tv, android_tv]
+      sources: [home, app-store]
 
   pricing:
     monthly:
@@ -222,6 +259,14 @@ criteria:
       value: null
       note: It's only sold through the App Store and Google Play, so refunds follow their rules.
       sources: [play]
+    cancel:
+      value: self
+      note: Premium is an App Store or Google Play subscription, so you cancel it there.
+      sources: [app-store, play]
+    free_data:
+      value: unlimited
+      note: The store listings promise no session limits, but the Android app has messages for a free time limit.
+      sources: [play, apk]
 
   ethics:
     misleading_claims:
@@ -233,6 +278,12 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email, tickets]
+      note: Tickets go through the contact form on its site, and there's a Telegram group too.
+      sources: [contact, home]
 
 refs:
   home:
@@ -253,6 +304,9 @@ refs:
   canary:
     url: https://vpnifyapp.com/warrant-canary
     title: vpnify Warrant Canary
+  contact:
+    url: https://vpnifyapp.com/contact
+    title: vpnify Contact & Support
   canary-2025:
     url: https://web.archive.org/web/20250701231657/https://vpnifyapp.com/warrant-canary
     title: vpnify Warrant Canary (archived 1 July 2025, dated that day)
