@@ -42,6 +42,10 @@ criteria:
         Android app from a "Now VPN Team" developer account to World Creation's, without saying whether the owners
         changed.
       sources: [app-store-2022, app-store-2025, play-2022, play-2025]
+    funding:
+      value: [subscriptions, ads]
+      note: The free plan shows ads, which VIP subscribers don't get.
+      sources: [privacy, play]
 
   jurisdiction:
     hq:
@@ -78,6 +82,10 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://now-vpn.com/privacyPolicy.html
+    shared:
+      value: partners
+      note: Free users' ads come through ad partners the policy names as AdMob, Pangle and Facebook, alongside Google Analytics for Firebase.
+      sources: [privacy, play-data-safety]
 
   transparency:
     audits: []
@@ -85,6 +93,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: Both security.txt addresses just serve the homepage, and there's no disclosure policy.
+      sources: [home]
 
   account:
     email:
@@ -96,6 +108,10 @@ criteria:
       value: [app_store]
       note: The terms mention website purchases, crypto and Codashop, but it only sells through Google Play and the App Store.
       sources: [play, terms]
+    deletion:
+      value: on_request
+      note: You ask in the app or by email, and it's handled within 60 days.
+      sources: [account-deletion]
 
   security:
     protocols:
@@ -150,6 +166,10 @@ criteria:
         The privacy policy describes a Threat Protection feature that blocks ads, trackers and malware, but
         neither app listing mentions one.
       sources: [privacy, play]
+    data_cap:
+      value: unlimited
+      note: The policy says it may look into anyone whose data use affects other users.
+      sources: [privacy, terms]
 
   clients:
     platforms:
@@ -169,6 +189,17 @@ criteria:
       note: Version 4.2.295 from February 2026. The app's on 4.2.332 now.
       sources: [exodus, play]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-10-29
+          source: play
+        - platform: ios
+          date: 2026-07-15
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -196,6 +227,17 @@ criteria:
         The terms' 30-day guarantee only covers website purchases, and it only sells in the apps. Google Play
         purchases get no guarantee, and App Store ones are up to Apple.
       sources: [terms]
+    trial_days:
+      value: 7
+      note: Up to seven days of the paid features, offered on the App Store listing.
+      sources: [app-store]
+    cancel:
+      value: self
+      note: Through Google Play's or Apple's subscription settings.
+      sources: [play, app-store]
+    free_data:
+      value: unlimited
+      sources: [play, app-store]
 
   ethics:
     misleading_claims:
@@ -207,6 +249,11 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [terms]
 
 refs:
   home:
