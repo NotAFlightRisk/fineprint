@@ -31,6 +31,9 @@ criteria:
     acquisitions:
       value: []
       sources: [play-2023, play]
+    funding:
+      value: [subscriptions, ads]
+      sources: [terms, home]
 
   jurisdiction:
     hq:
@@ -66,6 +69,10 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://tegant.com/privacy/
+    shared:
+      value: partners
+      note: Firebase Analytics gets your advertising ID, and the App Store label lists a device ID used for third-party advertising.
+      sources: [policy, app-store]
 
   transparency:
     audits: []
@@ -73,6 +80,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
 
   account:
     email:
@@ -120,6 +131,9 @@ criteria:
       value: 18
       note: Xray is offered in 16 of them.
       sources: [play]
+    server_countries:
+      value: [AU, CA, FR, DE, HK, IT, JP, NL, PL, RO, SG, KR, ES, SE, CH, AE, GB, US]
+      sources: [play]
 
   features:
     connections:
@@ -144,6 +158,24 @@ criteria:
       value: [ads, malware]
       note: Premium only, at the DNS level.
       sources: [terms]
+    torrenting:
+      value: banned
+      sources: [terms]
+    data_cap:
+      value: unlimited
+      note: Some servers have a fair-usage quota, with no figure given, and show "Quota reached" once you hit it.
+      sources: [app-store]
+    streaming:
+      value: [iplayer]
+      sources: [home]
+    censorship:
+      value: [AE, BY, CN, QA, RU, SA]
+      note: Its homepage says its Premium Xray protocols get round censorship in all six.
+      sources: [home, app-store]
+    custom_dns:
+      value: true
+      note: Premium only.
+      sources: [app-store, apk]
 
   clients:
     platforms:
@@ -167,6 +199,17 @@ criteria:
         against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-04
+          source: play
+        - platform: ios
+          date: 2026-12-03
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -191,12 +234,22 @@ criteria:
       value: null
       note: Refunds follow Apple's and Google's own rules.
       sources: [terms]
+    cancel:
+      value: self
+      note: Through the App Store or Google Play.
+      sources: [terms]
 
   ethics:
     misleading_claims: false
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      note: The chat is in the app, and the contact form is answered by email.
+      sources: [contact, about]
 
 refs:
   policy:
@@ -205,6 +258,9 @@ refs:
   terms:
     url: https://tegant.com/terms/
     title: Tegant VPN Terms and Conditions (last updated 2 November 2026)
+  contact:
+    url: https://tegant.com/contact/
+    title: Contact Tegant VPN support
   about:
     url: https://tegant.com/about/
     title: About Tegant, the company behind the VPN
