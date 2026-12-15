@@ -35,6 +35,9 @@ criteria:
     acquisitions:
       value: null
       note: No sale is on record, but who owns the company isn't public.
+    funding:
+      value: [subscriptions, ads]
+      sources: [trust, faq]
 
   jurisdiction:
     hq:
@@ -73,6 +76,10 @@ criteria:
       sources: [privacy, org-privacy, hibp]
     proven: []
     policy: https://freevpnapp.org/privacy-policy/
+    shared:
+      value: partners
+      note: The free tier carries AdMob and ironSource, which may process device and general location data under their own policies.
+      sources: [privacy, trust]
 
   transparency:
     audits:
@@ -100,6 +107,9 @@ criteria:
           handled: poorly
           source: databreaches
       sources: [databreaches, hibp]
+    disclosure:
+      value: true
+      sources: [security-txt, trust]
 
   account:
     email:
@@ -193,6 +203,25 @@ criteria:
         Nothing says you can turn either off.
       sources: [play, app-store, privacy, cli-deb]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-11-27
+          source: play
+        - platform: ios
+          date: 2026-12-09
+          source: app-store
+    store_label:
+      value: not_collected
+      note: Though the policy says the free tier's ad SDKs may process device and location data.
+      sources: [app-store, privacy]
+    tv:
+      value: [apple_tv]
+      sources: [downloads, faq]
+    verifiable:
+      value: [signed]
+      note: SHA-256 checksums for the desktop and CLI downloads.
+      sources: [cli]
 
   pricing:
     monthly:
@@ -216,6 +245,10 @@ criteria:
       value: null
       note: The terms say nothing about refunds.
       sources: [terms]
+    cancel:
+      value: self
+      note: In the app store, or from Stripe's billing portal for desktop plans.
+      sources: [cli, cli-skill]
 
   ethics:
     misleading_claims:
@@ -227,6 +260,11 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [faq, contact]
 
 refs:
   home:
@@ -256,6 +294,9 @@ refs:
   faq:
     url: https://freevpnapp.org/faq/
     title: Free VPN FAQ
+  contact:
+    url: https://freevpnapp.org/contact/
+    title: Contact Free VPN
   downloads:
     url: https://freevpnapp.org/downloads/
     title: Download Free VPN for iPhone, Android, Windows, Mac & Linux
