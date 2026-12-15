@@ -29,6 +29,10 @@ criteria:
     acquisitions:
       value: null
       note: Its ownership isn't published, so there's no way to tell whether it has changed hands.
+    funding:
+      value: [subscriptions, ads]
+      note: Premium time is bought with points rather than a subscription, and ads on the site pay for the free servers.
+      sources: [terms, premium-vs-free]
 
   jurisdiction:
     hq:
@@ -46,15 +50,16 @@ criteria:
       value: null
       note: >-
         The terms say it monitors users' VPN connections to catch spam and torrenting, without saying what's
-        kept. The policy says it collects no browsing history.
+        kept.
       sources: [terms, policy]
     dns:
       value: null
       sources: [policy]
     timestamps:
-      value: null
-      note: The terms say it monitors users' VPN connections, without saying what's kept or for how long.
-      sources: [terms]
+      value: 'yes'
+      evidence: claimed
+      note: The policy says it keeps connection times and the server used while your account exists and for a limited period after.
+      sources: [policy]
     bandwidth:
       value: aggregate
       evidence: claimed
@@ -68,6 +73,10 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://www.vpnjantit.com/privacy-policy
+    shared:
+      value: partners
+      note: Google AdSense, Globalsun and Monetag get your IP address and device details for ads, and the site runs Google Analytics.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -75,6 +84,9 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
 
   account:
     email:
@@ -90,6 +102,10 @@ criteria:
         Bank is QRIS, Indonesia's QR code payments from bank and e-wallet apps. It also takes cryptocurrency,
         without saying which coins.
       sources: [policy, home]
+    deletion:
+      value: on_request
+      note: You email it to close the account.
+      sources: [policy, contact]
 
   security:
     protocols:
@@ -121,6 +137,9 @@ criteria:
       value: 58
       note: Its pages say up to 62.
       sources: [premium-status, free-xray]
+    server_countries:
+      value: [AR, AM, AU, AT, AZ, BH, BD, BE, BR, BG, KH, CA, CL, CN, CZ, DK, EE, FI, FR, DE, GR, HK, HU, IN, ID, IE, IL, IT, JP, KZ, LV, LT, LU, MY, MX, MD, NL, PK, PH, PL, PT, RO, RU, SA, SG, SK, ZA, KR, ES, SE, CH, TH, TR, UA, AE, GB, US, VN]
+      sources: [premium-status]
 
   features:
     connections:
@@ -139,6 +158,13 @@ criteria:
       note: There are no VPN Jantit apps, so it's down to the client you use.
       sources: [terms]
     blocking: []
+    torrenting:
+      value: banned
+      sources: [terms, policy]
+    data_cap:
+      value: unlimited
+      note: The terms ban abusing bandwidth, without putting a figure on it.
+      sources: [premium-vs-free, terms]
 
   clients:
     platforms:
@@ -161,6 +187,9 @@ criteria:
       note: There's no Android app.
       sources: [terms]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [vpn-apps, premium-wg, ovpn-config]
 
   pricing:
     monthly:
@@ -183,6 +212,10 @@ criteria:
       value: 0
       note: Unused time goes back as points, never money.
       sources: [terms]
+    free_data:
+      value: unlimited
+      note: Free accounts last up to seven days, though you can make new ones.
+      sources: [premium-vs-free, get-started]
 
   ethics:
     misleading_claims:
@@ -195,6 +228,12 @@ criteria:
     review_sites: false
     activism: false
 
+  other:
+    support:
+      value: [email]
+      note: It also answers on WhatsApp.
+      sources: [contact]
+
 refs:
   home:
     url: https://www.vpnjantit.com/
@@ -204,13 +243,19 @@ refs:
     title: VPN Jantit contact page
   policy:
     url: https://www.vpnjantit.com/privacy-policy
-    title: VPN Jantit privacy policy (January 2024)
+    title: VPN Jantit privacy policy (November 2026)
   terms:
     url: https://www.vpnjantit.com/terms-and-service
     title: VPN Jantit terms of service
   premium-vs-free:
     url: https://www.vpnjantit.com/premium-vs-free
     title: VPN Jantit Premium VPN vs Free VPN, with FAQ
+  vpn-apps:
+    url: https://www.vpnjantit.com/vpn-apps
+    title: VPN Jantit VPN apps by type and device
+  get-started:
+    url: https://www.vpnjantit.com/get-started
+    title: VPN Jantit get started guide
   premium-wg:
     url: https://www.vpnjantit.com/premium-wireguard-account
     title: VPN Jantit premium WireGuard servers and price
