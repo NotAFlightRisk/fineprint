@@ -34,6 +34,9 @@ criteria:
         Technology Limited by May 2025, which shares a registered office with Yolo Net Technology Limited.
         Whether either change was a sale isn't public.
       sources: [play-2017, play-2025, register-smile, register-yolo]
+    funding:
+      value: [ads]
+      sources: [apk]
 
   jurisdiction:
     hq:
@@ -71,6 +74,10 @@ criteria:
       sources: [policy, play-data-safety]
     proven: []
     policy: https://yogavpn.com
+    shared:
+      value: partners
+      note: The policy shares data with analytics partners, and the app carries AdMob and Firebase Analytics.
+      sources: [policy, apk]
 
   transparency:
     audits: []
@@ -78,6 +85,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt, and the site has no page on reporting security bugs.
+      sources: [policy]
 
   account:
     email:
@@ -170,6 +181,11 @@ criteria:
         tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-09-27
+          source: play
 
   pricing:
     monthly:
@@ -205,6 +221,11 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [policy, play]
 
 refs:
   policy:
