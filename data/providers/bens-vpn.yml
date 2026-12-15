@@ -32,6 +32,9 @@ criteria:
       note: KONDAKOV&GORIN LLC lists all three as its products, and VanyaVPN's site also names CODE ASSET LTD.
       sources: [company, vanya-offer]
     acquisitions: []
+    funding:
+      value: [subscriptions]
+      sources: [about, buy]
 
   jurisdiction:
     hq:
@@ -69,6 +72,10 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://bensvpn.com/app-privacy-policy
+    shared:
+      value: partners
+      note: Its site uses Google Analytics and pixels, and the apps send analytics to Firebase and App Center.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -79,6 +86,10 @@ criteria:
       note: KONDAKOV&GORIN LLC takes vulnerability reports by email but doesn't offer rewards.
       sources: [company]
     incidents: []
+    disclosure:
+      value: true
+      note: Through KONDAKOV&GORIN LLC, which publishes a security.txt and takes vulnerability reports by email.
+      sources: [company, company-security-txt]
 
   account:
     email:
@@ -90,6 +101,9 @@ criteria:
       value: [card, bank, app_store, other_crypto]
       note: Cards through Stripe or Russian Mir cards, bank is Russia's SBP, and crypto is offered without naming coins or a processor.
       sources: [buy, android]
+    deletion:
+      value: on_request
+      sources: [policy]
 
   security:
     protocols:
@@ -131,7 +145,11 @@ criteria:
       note: It gives a count of countries, and says no more than 10 customers share an IP address.
       sources: [home]
     countries:
-      value: 187
+      value: 189
+      sources: [locations]
+    server_countries:
+      value: [AF, AL, DZ, AD, AO, AR, AM, AW, AU, AT, AZ, BS, BH, BD, BB, BY, BE, BZ, BJ, BM, BT, BO, BA, BW, BR, VG, BN, BG, BF, KH, CM, CA, CV, KY, TD, CL, CN, CO, KM, CG, CR, HR, CU, CW, CY, CZ, DK, DO, CD, EC, EG, SV, GQ, ER, EE, ET, FJ, FI, FR, GF, GA, GM, GE, DE, GH, GR, GL, GP, GU, GT, GN, GY, HT, HN, HK, HU, IS, IN, ID, IR, IQ, IE, IM, IL, IT, CI, JM, JP, JE, JO, KZ, KE, KR, KW, KG, LA, LV, LB, LR, LY, LI, LT, LU, MO, MK, MG, MW, MY, MV, MT, MH, MQ, MR, MU, YT, MX, MD, MC, MN, ME, MA, MZ, MM, NA, NP, NL, NC, NZ, NI, NG, NO, OM, PK, PS, PA, PG, PY, PE, PH, PL, PT, PR, QA, RE, RO, RU, RW, LC, SA, SN, RS, SC, SL, SG, SK, SI, SO, ZA, SS, ES, LK, SD, SR, SE, CH, SY, TW, TJ, TZ, TH, TG, TT, TN, TR, TM, AE, UG, UA, GB, UY, US, UZ, VA, VE, VN, YE, ZM, ZW]
+      note: Kosovo makes 189 but has no ISO code.
       sources: [locations]
 
   features:
@@ -153,12 +171,20 @@ criteria:
       note: By site or IP address in every app, and by app on Android only.
       sources: [extension, android]
     blocking: []
+    data_cap:
+      value: unlimited
+      note: The terms bar "spikes" in bandwidth use that affect other users.
+      sources: [home, terms]
+    censorship:
+      value: [RU]
+      note: It says the app gets round the whitelists on Russia's mobile networks by itself.
+      sources: [blog-not-working]
 
   clients:
     platforms:
       value: [windows, macos, linux_gui, ios, android, router]
       note: >-
-        Also Android TV and Apple TV. The router app runs on Keenetic, OpenWrt and MikroTik, and other routers use
+        Also Android TV. The router app runs on Keenetic, OpenWrt and MikroTik, and other routers use
         OpenVPN or PPTP. There's no browser extension.
       sources: [apps, router, extension]
     open_source:
@@ -178,6 +204,24 @@ criteria:
       note: Version 1.21.1, checked against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      note: The .ovpn files are meant for routers.
+      sources: [router]
+    releases:
+      value:
+        - platform: android
+          date: 2026-11-04
+          source: play
+        - platform: ios
+          date: 2026-11-06
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      sources: [android, apps]
 
   pricing:
     monthly:
@@ -203,6 +247,12 @@ criteria:
       value: 14
       note: Only if the account used under 1 GB in the last 30 days, and never for crypto. App store purchases follow the store's rules.
       sources: [refunds, terms]
+    refund_terms:
+      value: [usage_limit, app_store_excluded]
+      sources: [refunds]
+    cancel:
+      value: self
+      sources: [trial, recurring]
 
   ethics:
     misleading_claims: false
@@ -222,6 +272,10 @@ criteria:
             people signing into iCloud with them or getting their phone number attached.
           severity: minor
           source: ios-russia
+    support:
+      value: [live_chat, email]
+      note: Also on Telegram, around the clock.
+      sources: [contacts]
 
 refs:
   home:
@@ -299,3 +353,15 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  company-security-txt:
+    url: https://kondakovgorin.us/.well-known/security.txt
+    title: KONDAKOV&GORIN LLC security.txt
+  contacts:
+    url: https://bensvpn.com/contacts
+    title: Contact Ben's VPN support
+  recurring:
+    url: https://bensvpn.com/recurrent-payments
+    title: Ben's VPN recurring payments agreement
+  blog-not-working:
+    url: https://bensvpn.com/blog/vpn-not-working
+    title: "3 causes of a VPN not working: network, account and server"
