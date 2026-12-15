@@ -24,6 +24,9 @@ criteria:
       sources: [home]
     sister_brands: []
     acquisitions: []
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -64,6 +67,10 @@ criteria:
       value: https://www.flyvpn.com/privacy
       note: Last updated in May 2020.
       sources: [policy]
+    shared:
+      value: partners
+      note: The policy names Google Analytics and AdWords remarketing, and uses phone ad IDs to credit advertising partners.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -71,6 +78,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy, so security bugs go to the support email.
+      sources: [policy]
 
   account:
     email:
@@ -83,6 +94,13 @@ criteria:
         Bank transfers are Malaysian, Indonesian, Philippine and Russian banking services, and the
         voucher is Neosurf. Alipay was greyed out when checked.
       sources: [pricing, play]
+    retention:
+      value: set_period
+      note: Personal data is kept for up to two years after you last use it.
+      sources: [policy]
+    deletion:
+      value: self
+      sources: [help-delete]
 
   security:
     protocols:
@@ -124,6 +142,9 @@ criteria:
       value: 39
       note: Hong Kong and Taiwan included. The site says 40 or more.
       sources: [servers]
+    server_countries:
+      value: [AU, HK, ID, JP, KR, KZ, MY, NZ, PH, SG, TH, TW, VN, AR, BR, CA, US, BE, CH, CZ, DE, DK, ES, FI, FR, GB, IT, LU, NL, NO, PL, PT, RU, SE, TR, UA, AE, IN, ZA]
+      sources: [servers]
 
   features:
     connections:
@@ -141,6 +162,19 @@ criteria:
       note: Android only, as Specify apps.
       sources: [guide-android]
     blocking: []
+    torrenting:
+      value: all
+      sources: [vpn-features]
+    dedicated_ip:
+      value: true
+      note: Sold as its own plan, in the US or South Korea.
+      sources: [pricing, dedicated-ip]
+    data_cap:
+      value: unlimited
+      sources: [free-usage, vpn-features]
+    streaming:
+      value: [netflix]
+      sources: [vpn-features]
 
   clients:
     platforms:
@@ -161,6 +195,17 @@ criteria:
         Firebase Analytics, found by checking version 6.12.2.0 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-05-27
+          source: app-store
+        - platform: android
+          date: 2026-09-03
+          source: play
+    store_label:
+      value: linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -184,6 +229,18 @@ criteria:
       value: 30
       note: The help page limits refunds to card and PayPal, though the terms also cover crypto. App Store purchases go through Apple.
       sources: [terms, refund, pricing]
+    refund_terms:
+      value: [app_store_excluded]
+      note: The help page says only card and PayPal payments can be refunded.
+      sources: [refund]
+    trial_days:
+      value: 3
+      note: The help page says the three days are for use on your phone.
+      sources: [free]
+    cancel:
+      value: self
+      note: Paymentwall subscriptions are cancelled by asking support.
+      sources: [cancel-card, cancel-paypal]
 
   ethics:
     misleading_claims:
@@ -198,6 +255,11 @@ criteria:
       sources: [home]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [home]
 
 refs:
   home:
@@ -263,6 +325,18 @@ refs:
   network-lock:
     url: https://www.flyvpn.com/help/network-lock
     title: Network lock
+  help-delete:
+    url: https://www.flyvpn.com/help/delete-account
+    title: How to delete the FlyVPN account?
+  cancel-card:
+    url: https://www.flyvpn.com/help/how-to-cancel-credit-card-subscriptions
+    title: How to cancel a credit card subscription?
+  cancel-paypal:
+    url: https://www.flyvpn.com/help/cancel-subscription
+    title: How to cancel PayPal subscription?
+  dedicated-ip:
+    url: https://www.flyvpn.com/help/dedicated-ip
+    title: The difference between Dedicated IP and shared IP, how to choose?
   guide-windows:
     url: https://www.flyvpn.com/help/apps-tutorials-windows
     title: FlyVPN Windows tutorial
