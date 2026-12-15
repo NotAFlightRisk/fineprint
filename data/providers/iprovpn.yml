@@ -35,6 +35,9 @@ criteria:
     acquisitions:
       value: null
       note: Its ownership isn't published, so there's no way to tell whether it has changed hands.
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -73,6 +76,10 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://iprovpn.com/privacy-policy
+    shared:
+      value: partners
+      note: Its website runs Google Analytics, and the Android app carries Firebase Analytics.
+      sources: [privacy, apk]
 
   transparency:
     audits:
@@ -89,6 +96,10 @@ criteria:
       sources: [support]
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
+      sources: [home]
 
   account:
     email:
@@ -134,9 +145,12 @@ criteria:
       value: 250
       sources: [servers]
     countries:
-      value: 34
+      value: 33
       note: It advertises 36+ countries, and its Google Play listing says 47.
       sources: [servers, play]
+    server_countries:
+      value: [AU, AT, BE, BG, CA, CO, CZ, DK, EG, FR, DE, GR, HK, HU, IN, ID, IE, IT, JP, LU, NO, PL, PT, RO, RS, SG, SK, ES, SE, CH, UA, GB, US]
+      sources: [servers]
 
   features:
     connections:
@@ -161,6 +175,12 @@ criteria:
     blocking:
       value: [ads, malware]
       sources: [features]
+    data_cap:
+      value: unlimited
+      sources: [features]
+    streaming:
+      value: [netflix, hulu, prime_video, disney_plus, max, iplayer]
+      sources: [faq, streaming-disney, streaming-max, ios]
 
   clients:
     platforms:
@@ -186,6 +206,31 @@ criteria:
     fdroid:
       value: false
       sources: [android]
+    manual_config:
+      value: [wireguard, openvpn]
+      note: WireGuard config files come from support by email.
+      sources: [openvpn-windows, wireguard-linux]
+    releases:
+      value:
+        - platform: android
+          date: 2026-10-23
+          source: play
+        - platform: ios
+          date: 2026-04-20
+          source: app-store
+        - platform: macos
+          date: 2026-04-20
+          source: mac-app
+        - platform: browser
+          date: 2025-02-05
+          source: chrome
+    store_label:
+      value: not_collected
+      sources: [app-store]
+    tv:
+      value: [fire_tv, android_tv]
+      note: The Fire TV app is sideloaded from its website, and some Android TV boxes need the APK too.
+      sources: [firetv-guide, androidtv-guide]
 
   pricing:
     monthly:
@@ -209,6 +254,15 @@ criteria:
       value: 30
       note: Purchases made through third parties don't qualify for a full refund.
       sources: [terms, faq]
+    refund_terms:
+      value: [app_store_excluded]
+      sources: [terms, faq]
+    cancel:
+      value: self
+      sources: [faq]
+    bundle:
+      value: [password_manager]
+      sources: [pricing, home]
 
   ethics:
     misleading_claims:
@@ -223,6 +277,11 @@ criteria:
       value: null
       note: No sign it owns any, but who owns it isn't published.
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [faq]
 
 refs:
   home:
@@ -297,6 +356,27 @@ refs:
   apk:
     url: https://iprovpn.s3.amazonaws.com/downloads/iprovpn.apk
     title: iProVPN Android app (direct download APK)
+  ios:
+    url: https://iprovpn.com/download/ios-vpn
+    title: iProVPN for iPhone and iPad
+  streaming-disney:
+    url: https://iprovpn.com/streaming-vpn/disney-plus-vpn
+    title: Best VPN for streaming Disney+
+  streaming-max:
+    url: https://iprovpn.com/streaming-vpn/hbo-max-vpn
+    title: HBO Max VPN
+  openvpn-windows:
+    url: https://support.iprovpn.com/tutorials/windows/openvpn/
+    title: Setup with OpenVPN on Windows
+  wireguard-linux:
+    url: https://support.iprovpn.com/tutorials/linux/wireguard/
+    title: Set up WireGuard VPN on Linux
+  firetv-guide:
+    url: https://support.iprovpn.com/tutorials/firestick/app/
+    title: Setup on Amazon Fire TV and Fire TV Stick
+  androidtv-guide:
+    url: https://support.iprovpn.com/tutorials/android/setup-iprovpn-on-amazon-fire-tv-and-android-tv-box/
+    title: Setup iProVPN on Android TV/ Box
   launch:
     url: https://www.newswire.com/news/iprovpn-promises-to-protect-digital-privacy-21300023
     title: iProVPN Promises to Protect Digital Privacy (Newswire, 2021)
