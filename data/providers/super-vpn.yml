@@ -38,6 +38,10 @@ criteria:
         No sale is on record. In 2020 its Play developer was Hotspot VPN & Proxy Master, and now it's TOPAPPS TECH,
         a company set up in 2022.
       sources: [play-2020, register]
+    funding:
+      value: [subscriptions, ads]
+      note: The free version shows ads, and VIP subscriptions don't.
+      sources: [app-privacy, app-store]
 
   jurisdiction:
     hq:
@@ -73,6 +77,10 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://www.supershell.me/about/privacy.html
+    shared:
+      value: partners
+      note: Free users get ads from AdMob, Facebook, Unity, Vungle and Smaato, which the policy says can collect data about you themselves.
+      sources: [app-privacy]
 
   transparency:
     audits: []
@@ -80,6 +88,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: Neither of its websites has a security.txt, and nothing says how to report a security bug.
+      sources: [home, app-privacy]
 
   account:
     email:
@@ -91,6 +103,9 @@ criteria:
       value: [app_store, bank]
       note: The Android app also sells one-off top-ups paid in a browser, including by Russia's SBP bank transfers.
       sources: [play, app-store, apk]
+    deletion:
+      value: on_request
+      sources: [app-privacy]
 
   security:
     protocols:
@@ -151,6 +166,10 @@ criteria:
       value: null
       note: Its websites say it blocks ads and malicious sites, a setting the Android app doesn't have.
       sources: [home, apk]
+    data_cap:
+      value: unlimited
+      note: The terms let it suspend anyone using well above the average user's bandwidth for long periods.
+      sources: [terms, app-privacy]
 
   clients:
     platforms:
@@ -177,6 +196,17 @@ criteria:
         tracker list. It also carries AppMetrica 6, whose new package name the list doesn't catch yet.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-11-17
+          source: play
+        - platform: ios
+          date: 2026-12-09
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -202,6 +232,12 @@ criteria:
       value: 30
       note: For 1 and 2-year plans. Plans of up to 6 months get 7 days, and the 1-day and 1-week plans can't be refunded.
       sources: [apk]
+    cancel:
+      value: self
+      sources: [app-store]
+    free_data:
+      value: unlimited
+      sources: [play, app-store]
 
   ethics:
     misleading_claims:
@@ -214,6 +250,11 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [app-privacy]
 
 refs:
   home:
