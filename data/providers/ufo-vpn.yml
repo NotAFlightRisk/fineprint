@@ -35,6 +35,9 @@ criteria:
       value: null
       note: No sale is on record, but the terms give another company's registration number.
       sources: [terms, register-future-ideal]
+    funding:
+      value: [subscriptions, ads]
+      sources: [pricing, app-store]
 
   jurisdiction:
     hq:
@@ -76,6 +79,10 @@ criteria:
       sources: [no-log, register-2020, wls-2020, android-policy]
     proven: []
     policy: https://ufovpn.io/privacy
+    shared:
+      value: partners
+      note: Its policy shares data with partners for storage and analytics, and the apps carry ad and tracking SDKs.
+      sources: [privacy, apk, app-store]
 
   transparency:
     audits:
@@ -98,6 +105,10 @@ criteria:
           handled: poorly
           source: register-2020
       sources: [register-2020, wls-2020, betanews-2020]
+    disclosure:
+      value: false
+      note: No disclosure policy or security.txt, so security bugs go to its general support address.
+      sources: [privacy]
 
   account:
     email:
@@ -109,6 +120,9 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto]
       note: The website checkout currently offers PayPal and crypto, shown with Bitcoin and Ethereum logos.
       sources: [faq, pricing]
+    deletion:
+      value: on_request
+      sources: [privacy]
 
   security:
     protocols:
@@ -153,6 +167,9 @@ criteria:
       value: 58
       note: It claims 100+ countries, but lists 58 locations.
       sources: [servers]
+    server_countries:
+      value: [AE, AT, AU, BE, BG, BR, CA, CH, CO, CZ, DE, DK, EE, EG, ES, FI, FR, GB, GR, HK, HR, HU, ID, IE, IL, IN, IQ, IR, IT, JP, KE, KR, LT, LU, LV, MD, MX, MY, NL, NO, NZ, PE, PH, PK, PL, PT, RO, RU, SE, SG, SI, TH, TR, TW, UA, US, VN, ZA]
+      sources: [servers]
 
   features:
     connections:
@@ -171,6 +188,20 @@ criteria:
     blocking:
       value: [ads, trackers]
       sources: [servers]
+    data_cap:
+      value: unlimited
+      note: The terms let it act against "substantially excessive" use, with no figure given.
+      sources: [pricing, terms]
+    streaming:
+      value: [netflix, iplayer, disney_plus, max, hulu]
+      sources: [media-netflix, media-bbc, media-disney, media-hbo, media-hulu]
+    auto_connect:
+      value: true
+      note: The Android app can connect by itself on public Wi-Fi, or on any Wi-Fi network.
+      sources: [apk]
+    custom_dns:
+      value: true
+      sources: [apk]
 
   clients:
     platforms:
@@ -195,6 +226,17 @@ criteria:
         carries AppMetrica 6, whose new package name the list doesn't catch yet.
       sources: [download-android, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-12
+          source: play
+        - platform: ios
+          date: 2026-11-17
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -221,6 +263,17 @@ criteria:
         The pricing and refund pages promise 30 days, but the terms give 7 days for website
         purchases, with anything later at its discretion. App store purchases follow the store's rules.
       sources: [terms, refund]
+    refund_terms:
+      value: [app_store_excluded]
+      sources: [terms, refund]
+    trial_days:
+      value: 3
+      note: Only on subscriptions bought through Google Play or the App Store.
+      sources: [faq, app-store]
+    cancel:
+      value: self
+      note: Its help centre still says to email support to turn off auto-renewal on website plans.
+      sources: [terms, pricing, faq]
 
   ethics:
     misleading_claims:
@@ -236,6 +289,11 @@ criteria:
       sources: [affiliate-2025]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email, tickets]
+      sources: [faq]
 
 refs:
   android-policy:
@@ -322,3 +380,18 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  media-netflix:
+    url: https://ufovpn.io/media/netflix
+    title: Best Free VPN for Netflix
+  media-bbc:
+    url: https://ufovpn.io/media/bbc
+    title: Best Free VPN for BBC iPlayer
+  media-disney:
+    url: https://ufovpn.io/media/disney
+    title: Best Free VPN for Disney+
+  media-hbo:
+    url: https://ufovpn.io/media/hbo
+    title: Best HBO Max VPN
+  media-hulu:
+    url: https://ufovpn.io/media/hulu
+    title: Best Streaming VPN for Hulu
