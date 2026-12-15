@@ -35,6 +35,9 @@ criteria:
         which World Creation Technology Limited of Hong Kong took over, and TTP found no link between the two.
       sources: [play-lite, ttp-2025]
     acquisitions: []
+    funding:
+      value: [subscriptions, ads]
+      sources: [pricing, privacy]
 
   jurisdiction:
     hq:
@@ -72,6 +75,10 @@ criteria:
       sources: [privacy, terms]
     proven: []
     policy: https://coolvpn.cc/privacy_policy.html
+    shared:
+      value: partners
+      note: Free users get ads from partners it names, including AdMob, Pangle and Facebook, and it uses Google Analytics for Firebase.
+      sources: [privacy]
 
   transparency:
     audits: []
@@ -79,6 +86,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt, disclosure policy or security contact on its site.
+      sources: [help, privacy]
 
   account:
     email:
@@ -90,6 +101,10 @@ criteria:
       value: [card, app_store, other_crypto]
       note: Crypto is USDT. The terms also mention paying through third-party platforms such as Codashop.
       sources: [pricing, terms, play]
+    deletion:
+      value: on_request
+      note: By email, handled within 30 days.
+      sources: [privacy, play-data-safety]
 
   security:
     protocols:
@@ -150,6 +165,14 @@ criteria:
       value: null
       note: Premium is sold as blocking malware and trackers, without saying how.
       sources: [home, features]
+    data_cap:
+      value: unlimited
+      note: The policy says it may look into anyone using more data than thousands of others combined.
+      sources: [pricing, privacy]
+    auto_connect:
+      value: true
+      note: On any Wi-Fi or mobile network, not just untrusted ones.
+      sources: [play, app-store]
 
   clients:
     platforms:
@@ -171,6 +194,17 @@ criteria:
         free version. It also has AppMetrica 6, which that list misses.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-10-20
+          source: play
+        - platform: ios
+          date: 2026-07-16
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -195,6 +229,14 @@ criteria:
       value: 30
       note: Website purchases only. App store purchases follow the store's own refund rules.
       sources: [terms, pricing]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      note: Only the first purchase is covered, not renewals.
+      sources: [terms]
+    cancel:
+      value: self
+      note: By turning off auto-renewal in your account settings, or in the app store.
+      sources: [terms, app-store]
 
   ethics:
     misleading_claims:
@@ -209,6 +251,12 @@ criteria:
       sources: [reseller]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      note: Also through feedback in the app.
+      sources: [privacy, terms]
 
 refs:
   home:
