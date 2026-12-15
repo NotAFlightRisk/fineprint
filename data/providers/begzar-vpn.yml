@@ -28,6 +28,9 @@ criteria:
       value: []
     acquisitions:
       value: []
+    funding:
+      value: [subscriptions, ads]
+      sources: [tos]
 
   jurisdiction:
     hq:
@@ -68,6 +71,10 @@ criteria:
     proven:
       value: []
     policy: https://begzar.app/privacy
+    shared:
+      value: partners
+      note: The policy names Firebase Analytics in its apps and on its website, and the free plan shows ads.
+      sources: [policy, tos]
 
   transparency:
     audits:
@@ -82,6 +89,10 @@ criteria:
       value: false
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: There's no security.txt, and its GitHub repo has no security policy.
+      sources: [home, github]
 
   account:
     email:
@@ -97,6 +108,9 @@ criteria:
       value: [app_store, bank, other_crypto]
       note: TRX on the site, Google Play in the Android app, and Iranian bank card transfers through its Telegram bot.
       sources: [premium, payments-post]
+    deletion:
+      value: self
+      sources: [policy, release-8]
 
   security:
     protocols:
@@ -106,9 +120,10 @@ criteria:
     post_quantum:
       value: null
     kill_switch:
-      value: none
-      note: Neither the 8.0.0 app's settings nor its site mention one, though the source for 8.2.1, not released yet, adds one.
-      sources: [release-8, commit-821]
+      value: app
+      evidence: claimed
+      note: Added in version 8.2, and on Android it may also need the system's Always-on VPN and Block connections without VPN settings.
+      sources: [tos, commit-821, play]
     dns:
       value: third_party
       note: The app's DNS setting offers Cloudflare, Google, Quad9 and OpenDNS, or one you type in.
@@ -146,6 +161,16 @@ criteria:
       sources: [play]
     blocking:
       value: []
+    dedicated_ip:
+      value: true
+      note: A static IP comes with Premium.
+      sources: [home, premium]
+    data_cap:
+      value: unlimited
+      sources: [home]
+    custom_dns:
+      value: true
+      sources: [release-8, play]
 
   clients:
     platforms:
@@ -171,6 +196,17 @@ criteria:
         from Google Play, against Exodus Privacy's tracker list.
       sources: [release-8, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-13
+          source: play
+        - platform: windows
+          date: 2026-10-25
+          source: release-8
+    tv:
+      value: [android_tv]
+      sources: [home, tos]
 
   pricing:
     monthly:
@@ -191,8 +227,12 @@ criteria:
       sources: [home, release-8]
     refund_days:
       value: null
-      note: Its site has no terms or refund policy.
-      sources: [home]
+      note: There's no set refund window, as direct purchases are reviewed case by case, though buyers in the EEA and UK get the legal 14 days to withdraw.
+      sources: [tos]
+    cancel:
+      value: self
+      note: Plans bought on the website don't renew, and Google Play ones cancel in the store.
+      sources: [tos]
 
   ethics:
     misleading_claims:
@@ -206,6 +246,12 @@ criteria:
     review_sites: false
     activism: false
 
+  other:
+    support:
+      value: [email]
+      note: Also on Telegram.
+      sources: [tos]
+
 refs:
   home:
     url: https://begzar.app
@@ -213,6 +259,9 @@ refs:
   premium:
     url: https://begzar.app/premium
     title: Begzar Premium, prices per device and paying with TRX
+  tos:
+    url: https://begzar.app/terms-of-service
+    title: Begzar VPN Terms of Service (14 December 2026)
   signup:
     url: https://begzar.app/register
     title: Begzar, create an account
