@@ -30,6 +30,10 @@ criteria:
         2025, then to an individual developer account and RelyTech LLC in 2026, with no announcement.
         Whether these were sales isn't public.
       sources: [app-store-2019, app-store-2025, app-store-2026-06, app-store]
+    funding:
+      value: [subscriptions]
+      note: The app has no ads, even on the free plan.
+      sources: [pricing, home]
   jurisdiction:
     hq:
       value: US
@@ -68,6 +72,10 @@ criteria:
       sources: [policy, policy-2026-04]
     proven: []
     policy: https://relyvpn.com/privacy.html
+    shared:
+      value: partners
+      note: Google Analytics and X's ad pixel run on the website, opt-in on the English site, though analytics is on by default on the Chinese ones.
+      sources: [policy]
   transparency:
     audits: []
     report:
@@ -78,6 +86,10 @@ criteria:
       value: false
       sources: [downloads]
     incidents: []
+    disclosure:
+      value: false
+      note: No security.txt, disclosure policy or security contact beyond the in-app support chat.
+      sources: [downloads]
   account:
     email:
       value: none
@@ -89,6 +101,9 @@ criteria:
       value: [card, app_store, other_crypto]
       note: WeChat Pay and Alipay too, which the table has no option for. Crypto is USDT and non-refundable.
       sources: [pricing, refunds]
+    deletion:
+      value: on_request
+      sources: [data-requests]
   security:
     protocols:
       value: [other]
@@ -147,6 +162,9 @@ criteria:
     blocking:
       value: []
       sources: [apk]
+    data_cap:
+      value: unlimited
+      sources: [pricing]
   clients:
     platforms:
       value: [windows, macos, ios, android]
@@ -167,6 +185,18 @@ criteria:
     fdroid:
       value: false
       sources: [downloads]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-06
+          source: app-store
+        - platform: macos
+          date: 2026-12-06
+          source: app-store
+      note: The Mac app is the same App Store listing as the iOS one.
+    store_label:
+      value: not_linked
+      sources: [app-store]
   pricing:
     monthly:
       value: { amount: 49, currency: CNY }
@@ -191,6 +221,17 @@ criteria:
       value: 14
       note: Website purchases only, and only if the paid plan hasn't been used. Crypto is final, App Store refunds are Apple's call.
       sources: [refunds]
+    refund_terms:
+      value: [usage_limit, app_store_excluded]
+      sources: [refunds]
+    cancel:
+      value: self
+      note: Website passes don't renew, and subscriptions cancel in the app store or from the link in a card receipt.
+      sources: [pricing, refunds]
+    free_data:
+      value: unlimited
+      note: Only the first 300 MB is at full speed, then it's capped at 160 kbps.
+      sources: [pricing, terms]
   ethics:
     misleading_claims:
       value: true
@@ -208,6 +249,11 @@ criteria:
     activism:
       value: false
       sources: [home]
+  other:
+    support:
+      value: [live_chat]
+      note: Only through the chat in the app's Support Center.
+      sources: [data-requests, home]
 
 refs:
   home:
