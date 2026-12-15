@@ -36,6 +36,9 @@ criteria:
     acquisitions:
       value: null
       note: No sale is on record, but who's behind the two companies isn't clear.
+    funding:
+      value: [subscriptions, ads]
+      sources: [privacy, app-store]
 
   jurisdiction:
     hq:
@@ -76,6 +79,10 @@ criteria:
       sources: [privacy, android-privacy, apk]
     proven: []
     policy: https://fusvobvpn.com/privacy-policy.html
+    shared:
+      value: partners
+      note: Data goes to AdMob for personalised ads, and to Facebook's SDK and AppsFlyer for attribution.
+      sources: [privacy, android-privacy]
 
   transparency:
     audits: []
@@ -83,6 +90,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt on fusvobvpn.com, and its pages give no way to report security bugs.
+      sources: [home]
 
   account:
     email:
@@ -170,6 +181,17 @@ criteria:
         list. It also carries AppMetrica 6, whose new package name the list doesn't catch yet.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-10
+          source: app-store
+        - platform: android
+          date: 2026-12-14
+          source: play
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -197,6 +219,13 @@ criteria:
         For a first monthly or yearly card purchase (3 days for weekly). Any later purchase can't be refunded,
         and App Store purchases follow Apple's rules.
       sources: [refund, vpn-faq]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      sources: [refund, vpn-faq]
+    cancel:
+      value: self
+      note: The FAQ explains cancelling Apple subscriptions in iOS settings, but not how card renewals are stopped.
+      sources: [vpn-faq]
 
   ethics:
     misleading_claims:
@@ -208,6 +237,12 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email, tickets]
+      note: Tickets go through the Feedback form in the app.
+      sources: [home, vpn-faq, refund]
 
 refs:
   home:
