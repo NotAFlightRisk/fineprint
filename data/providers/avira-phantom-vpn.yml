@@ -36,6 +36,9 @@ criteria:
           source: investcorp-2020
       note: The Investcorp date is when it announced its purchase. NortonLifeLock renamed itself Gen Digital after merging with Avast.
       sources: [investcorp-2020-sale]
+    funding:
+      value: [subscriptions]
+      sources: [vpn-pro]
 
   jurisdiction:
     hq:
@@ -95,6 +98,9 @@ criteria:
       note: Through Gen Digital's vulnerability programme, which says not every report qualifies for a reward.
       sources: [security]
     incidents: []
+    disclosure:
+      value: true
+      sources: [security]
 
   account:
     email:
@@ -109,6 +115,17 @@ criteria:
       value: [card, paypal, app_store]
       note: Varies by country. The terms also allow bank transfer or direct debit in some places. No crypto option is listed.
       sources: [terms-of-sale, play-store]
+    retention:
+      value: set_period
+      note: Account and licence details are kept for three years after you stop using its products.
+      sources: [product-privacy]
+    deletion:
+      value: self
+      sources: [product-privacy, delete-account]
+    two_factor:
+      value: true
+      note: A PIN sent by text message.
+      sources: [product-privacy]
 
   security:
     protocols:
@@ -148,6 +165,9 @@ criteria:
       value: 36
       note: The Pro page lists 36 countries, the platform pages say 37, the help article 35 (no Isle of Man), and the Android listing says 38 locations.
       sources: [vpn-pro, windows, locations, play-store]
+    server_countries:
+      value: [AU, AT, BE, BR, BG, CA, CL, CZ, DK, FI, FR, DE, GR, HK, HU, IS, IM, IL, IT, IE, JP, MX, MD, NL, NZ, NO, PL, RO, RS, SG, SI, ES, SE, CH, GB, US]
+      sources: [vpn-pro, locations]
 
   features:
     connections:
@@ -168,6 +188,15 @@ criteria:
     blocking:
       value: []
       sources: [windows]
+    torrenting:
+      value: all
+      sources: [vpn-pro]
+    data_cap:
+      value: unlimited
+      sources: [free-limits, vpn-pro]
+    auto_connect:
+      value: true
+      sources: [auto-connect-android, unsecured-wifi]
 
   clients:
     platforms:
@@ -183,6 +212,17 @@ criteria:
       note: Diagnostic data is sent unless you switch it off in settings.
       sources: [tracking-info, data-stored]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-04-17
+          source: play-store
+        - platform: ios
+          date: 2025-09-18
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -208,6 +248,17 @@ criteria:
       value: 60
       note: For yearly plans. Monthly plans get 14 days.
       sources: [refund]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      note: Repeat purchases that were refunded before don't qualify.
+      sources: [refund]
+    cancel:
+      value: self
+      sources: [auto-renewal]
+    free_data:
+      value: 1
+      note: 500 MB unless you register an email address.
+      sources: [free-limits]
 
   ethics:
     misleading_claims:
@@ -223,6 +274,12 @@ criteria:
       value: true
       note: A founding member of the Coalition Against Stalkerware in 2019.
       sources: [stalkerware]
+
+  other:
+    support:
+      value: [email, forum]
+      note: Email support is for paying customers only.
+      sources: [support-channels]
 
 refs:
   home:
@@ -318,3 +375,21 @@ refs:
   avg-vpn:
     url: https://www.avg.com/en-us/secure-vpn
     title: AVG Secure VPN
+  delete-account:
+    url: https://support.avira.com/hc/en-us/articles/360000753557-Delete-your-Avira-account
+    title: Delete your Avira account
+  auto-renewal:
+    url: https://support.avira.com/hc/en-us/articles/360000924057-How-do-I-cancel-or-activate-Automatic-Renewal-for-my-Avira-subscription
+    title: How do I cancel or activate Automatic Renewal for my Avira subscription?
+  auto-connect-android:
+    url: https://support.avira.com/hc/en-us/articles/360016507817-Configure-an-automatic-Avira-Phantom-VPN-connection-on-your-Android-for-untrusted-Wi-Fi-networks
+    title: Configure an automatic Avira Phantom VPN connection on your Android for untrusted Wi-Fi networks
+  unsecured-wifi:
+    url: https://support.avira.com/hc/en-us/articles/360000028053-How-do-I-setup-my-Avira-Phantom-VPN-in-an-unsecured-Wi-Fi
+    title: How do I setup my Avira Phantom VPN in an unsecured Wi-Fi?
+  support-channels:
+    url: https://support.avira.com/hc/en-us/articles/360007758937-Where-do-I-receive-support-for-my-Avira-product
+    title: Where do I receive support for my Avira product?
+  app-store:
+    url: https://apps.apple.com/us/app/avira-phantom-vpn-wifi-proxy/id1112484006
+    title: Avira Phantom VPN on the App Store
