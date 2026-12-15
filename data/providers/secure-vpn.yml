@@ -31,6 +31,9 @@ criteria:
         Secure Signal Inc in 2025 research, or the Signal Secure VPN (now SOLO VPN) that TTP tied to Qihoo 360.
       sources: [play-dev, app-store, hidden-links-2025, ttp-spot-check-2025]
     acquisitions: []
+    funding:
+      value: [subscriptions, ads]
+      sources: [pricing, play]
 
   jurisdiction:
     hq:
@@ -68,6 +71,10 @@ criteria:
       sources: [privacy, no-logs-article]
     proven: []
     policy: https://securevpn.com/?page=privacy_policy
+    shared:
+      value: partners
+      note: The policy says it shares nothing beyond legal requests, but both store listings say device IDs, approximate location and usage data are shared for advertising.
+      sources: [privacy, play-data-safety, app-store]
 
   transparency:
     audits: []
@@ -75,6 +82,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
+      sources: [home]
 
   account:
     email:
@@ -133,6 +144,10 @@ criteria:
     port_forwarding: false
     split_tunnel: false
     blocking: []
+    data_cap:
+      value: unlimited
+      note: The terms let it throttle accounts it thinks are using too much.
+      sources: [pricing, terms]
 
   clients:
     platforms:
@@ -154,6 +169,20 @@ criteria:
         neither says whether you can opt out.
       sources: [play-data-safety, app-store, privacy]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      sources: [faq]
+    releases:
+      value:
+        - platform: android
+          date: 2024-06-03
+          source: play
+        - platform: ios
+          date: 2021-07-09
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -178,6 +207,10 @@ criteria:
       value: 7
       note: Website purchases.
       sources: [pricing]
+    trial_days:
+      value: 3
+      note: In the iOS app only.
+      sources: [app-store]
 
   ethics:
     misleading_claims:
@@ -187,6 +220,12 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [tickets]
+      note: A contact form on the website.
+      sources: [home]
 
 refs:
   home:
