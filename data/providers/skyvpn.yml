@@ -33,6 +33,9 @@ criteria:
       value: []
       note: The App Store seller changed from Dingtone Communications Limited to Telos Protocol Limited between 2020 and 2023, with nothing published about why.
       sources: [app-store-2020, app-store]
+    funding:
+      value: [subscriptions, ads]
+      sources: [pricing, free-data]
 
   jurisdiction:
     hq:
@@ -70,6 +73,10 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://www.skyvpn.net/privacy-policy
+    shared:
+      value: partners
+      note: It says no data goes to third parties, but the same policy allows Google Analytics in the apps and targeted ads from ad networks.
+      sources: [privacy]
 
   transparency:
     audits: []
@@ -77,6 +84,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: No disclosure policy or security.txt, so security bugs go to its general contact address.
+      sources: [privacy]
 
   account:
     email:
@@ -143,6 +154,21 @@ criteria:
       note: It doesn't say which apps have it.
       sources: [split-tunnel, download]
     blocking: []
+    torrenting:
+      value: some
+      note: The terms ban P2P on its US, UK, Canadian and French servers.
+      sources: [terms]
+    data_cap:
+      value: unlimited
+      note: Fair use applies, and it can throttle or cut off anyone going past a "reasonable" amount it doesn't define.
+      sources: [free-data, terms]
+    streaming:
+      value: [netflix]
+      sources: [windows, home]
+    censorship:
+      value: [AE, RU, TR]
+      note: Its homepage says it gets round government blocks in India, the UAE, Russia, Turkey and Cuba.
+      sources: [home]
 
   clients:
     platforms:
@@ -163,6 +189,17 @@ criteria:
         a log-reporting server.
       sources: [privacy, play, windows-setup]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-10-29
+          source: play
+        - platform: ios
+          date: 2021-11-21
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -187,6 +224,16 @@ criteria:
       value: 30
       note: First purchases only. Payments made through third parties, like the app stores, aren't refunded.
       sources: [terms]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      sources: [terms]
+    trial_days:
+      value: 7
+      note: Only on the app store plans that come with one.
+      sources: [terms, app-store]
+    cancel:
+      value: self
+      sources: [terms]
 
   ethics:
     misleading_claims:
@@ -198,6 +245,11 @@ criteria:
       sources: [affiliate]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [support, home]
 
 refs:
   home:
@@ -263,3 +315,6 @@ refs:
   windows-setup:
     url: https://www.skyvpn.net/download/window/SkyVPNSetup.exe
     title: SkyVPN for Windows installer
+  support:
+    url: https://www.skyvpn.net/support
+    title: SkyVPN customer support
