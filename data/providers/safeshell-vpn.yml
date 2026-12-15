@@ -28,6 +28,9 @@ criteria:
       note: GearUP Booster, the same company's gaming network accelerator, is linked as a partner.
       sources: [protocols]
     acquisitions: []
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -60,6 +63,10 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://www.safeshellvpn.com/license/Privacy-Policy.html
+    shared:
+      value: partners
+      note: The policy lists advertising networks among the companies it shares data with, and the Android app carries AppsFlyer and Facebook's SDK.
+      sources: [policy, play]
 
   transparency:
     audits:
@@ -70,6 +77,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt, and its site has no disclosure policy.
+      sources: [home]
 
   account:
     email:
@@ -83,6 +94,9 @@ criteria:
       value: [card, paypal, bank, app_store]
       note: Card payments include Apple Pay and Google Pay. Alipay and WeChat Pay are taken too.
       sources: [pricing, refunds]
+    deletion:
+      value: on_request
+      sources: [delete-account, policy]
 
   security:
     protocols:
@@ -95,6 +109,9 @@ criteria:
       value: first_party
       evidence: claimed
       sources: [features]
+    ipv6:
+      value: tunnelled
+      sources: [features, ipv6]
 
   infra:
     ram_only: null
@@ -105,9 +122,12 @@ criteria:
       note: It claims over 10,000 server nodes.
       sources: [countries]
     countries:
-      value: 40
-      note: The help centre says over 40 countries, while the features page says over 100 locations.
-      sources: [countries, features]
+      value: 60
+      note: Its server list names 60 countries and regions, though its header says 61, the help centre over 40 and the features page over 100 locations.
+      sources: [server-list, countries, features]
+    server_countries:
+      value: [AR, AM, AU, AT, BD, BE, BR, CA, CL, CO, CR, CZ, DK, EG, EE, FI, FR, DE, GR, HK, IN, ID, IR, IE, IL, IT, JP, LV, LT, MY, MX, NL, NZ, NG, MK, NO, PK, PE, PH, PL, PT, RU, SA, RS, SG, SK, ZA, KR, ES, SE, CH, TW, TH, TR, UA, AE, GB, US, VE, VN]
+      sources: [server-list]
 
   features:
     connections: 5
@@ -125,6 +145,16 @@ criteria:
       value: [ads, trackers]
       note: Its SafeNet ad and tracker blocking.
       sources: [features]
+    torrenting:
+      value: some
+      note: Its server list marks P2P on nine of its 60 countries, and its P2P guide points you to a separate Download (P2P) group in the app.
+      sources: [server-list, p2p]
+    data_cap:
+      value: unlimited
+      sources: [features]
+    streaming:
+      value: [netflix, disney_plus, prime_video]
+      sources: [features, server-list]
 
   clients:
     platforms:
@@ -146,6 +176,21 @@ criteria:
         checking version 3.1.3 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-04
+          source: play
+        - platform: ios
+          date: 2026-03-24
+          source: app-store
+    store_label:
+      value: tracking
+      note: Usage data may be used to track you across other companies' apps and websites.
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv]
+      sources: [devices, download]
 
   pricing:
     monthly:
@@ -172,6 +217,13 @@ criteria:
       value: 7
       note: Only for a first purchase made on its website, not renewals or app store subscriptions.
       sources: [refunds]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      sources: [refunds]
+    cancel:
+      value: self
+      note: Website subscriptions cancel in its subscription centre, app store ones in the store.
+      sources: [manage-subscription, subscription-terms]
 
   ethics:
     misleading_claims:
@@ -183,6 +235,12 @@ criteria:
     affiliates: null
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      note: Also through its Telegram account.
+      sources: [refunds]
 
 refs:
   home:
@@ -230,3 +288,24 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  server-list:
+    url: https://www.safeshellvpn.com/vpn-servers/
+    title: SafeShell VPN server list (updated 21 October 2025)
+  p2p:
+    url: https://www.safeshellvpn.com/blog/p2p-download-vpn.html
+    title: '[P2P Download] Experience Ultra-Fast Downloads With SafeShell'
+  ipv6:
+    url: https://www.safeshellvpn.com/blog/safeshell-vpn-supports-ipv6.html
+    title: 'SafeShell VPN: Complete IPv6 Support for Secure and Private Browsing'
+  delete-account:
+    url: https://www.safeshellvpn.com/help/delete-safeshell-account.html
+    title: How do I delete my SafeShell account?
+  manage-subscription:
+    url: https://www.safeshellvpn.com/help/manage-app-store-subscription.html
+    title: Why can't I manage my App Store subscription on the website?
+  subscription-terms:
+    url: https://www.safeshellvpn.com/license/Subscription-Terms.html
+    title: SafeShell VPN Subscription Terms
+  download:
+    url: https://www.safeshellvpn.com/download/
+    title: Download SafeShell VPN
