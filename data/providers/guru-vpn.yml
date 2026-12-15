@@ -38,6 +38,10 @@ criteria:
         Its site named Zilla Technology LP in 2024, TapGeneration LP in 2025 and GURU NETWORK S.R.L. now,
         and the iOS app moved to a new developer account. Whether any change was a sale isn't public.
       sources: [terms-2024, terms-2025, terms, register-zilla, app-store-dev]
+    funding:
+      value: [subscriptions, ads]
+      note: The Play listing says the Android app contains ads.
+      sources: [pricing, play]
 
   jurisdiction:
     hq:
@@ -84,6 +88,12 @@ criteria:
       sources: [no-logs]
     proven: []
     policy: https://guruvpn.com/policy
+    shared:
+      value: partners
+      note: >-
+        Besides the processors that run the service, it names AppsFlyer, Singular and Keitaro for marketing
+        and measurement, plus Amplitude and Firebase analytics.
+      sources: [policy]
 
   transparency:
     audits:
@@ -99,6 +109,10 @@ criteria:
       sources: [about]
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt, and its site has no disclosure policy.
+      sources: [home]
 
   account:
     email:
@@ -110,6 +124,10 @@ criteria:
       value: [card, app_store]
       note: Apple Pay too, through Stripe.
       sources: [pricing]
+    deletion:
+      value: self
+      note: In the app's settings, though analytics copies in BigQuery and records in Stripe, Sentry and PasarGuard stay behind.
+      sources: [data-deletion]
 
   security:
     protocols:
@@ -148,17 +166,18 @@ criteria:
       note: Its claim is "110+". The Android app says 79+.
       sources: [about]
     countries:
-      value: 42
+      value: 44
       note: Its other pages claim 49+ and 50+.
       sources: [servers, home, about]
+    server_countries:
+      value: [AR, AU, AT, BE, BR, BG, CA, CL, CO, CZ, DK, EE, FR, DE, HK, HU, IN, ID, IE, IL, IT, JP, KZ, MY, MX, NL, NO, PE, PH, PL, RO, RS, SG, ZA, KR, ES, CH, TH, TR, UA, AE, GB, US, VN]
+      sources: [servers]
 
   features:
     connections:
-      value: 4
-      note: >-
-        The pricing page says 10, but the privacy policy and the Android app both put the limit at 4
-        registered devices.
-      sources: [policy, apk, pricing]
+      value: 10
+      note: Up to 10 registered devices per account, with no separate cap on how many connect at once.
+      sources: [policy, pricing]
     multihop: false
     obfuscation:
       value: [proprietary]
@@ -173,6 +192,17 @@ criteria:
       value: [ads, trackers, malware]
       note: Its Clean Web DNS filter, which can also block adult sites.
       sources: [apk, features]
+    torrenting:
+      value: some
+      note: Its fair usage policy says P2P may be allowed on designated servers, without naming them.
+      sources: [fair-usage]
+    data_cap:
+      value: unlimited
+      note: The fair usage policy lets it throttle traffic during congestion, with no figure given.
+      sources: [fast-vpn, fair-usage]
+    streaming:
+      value: [netflix, iplayer, disney_plus, prime_video, max, hulu]
+      sources: [streaming]
 
   clients:
     platforms:
@@ -197,6 +227,17 @@ criteria:
         2.3.0 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-11
+          source: app-store
+        - platform: android
+          date: 2026-11-06
+          source: play
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -217,9 +258,18 @@ criteria:
       note: With limited daily access.
       sources: [play, app-store]
     refund_days:
-      value: 30
-      note: Website purchases only. App store purchases follow the store's own refund rules.
-      sources: [refund]
+      value: 0
+      note: >-
+        Website purchases from 7 December 2026 get no money-back guarantee, only the refunds the law
+        requires, like 14 days to withdraw in the EU and UK. App store purchases follow the store's rules.
+      sources: [refund, money-back]
+    trial_days:
+      value: 3
+      note: In the iOS and Android apps only, once a year and with a payment method up front. The website's first week costs $0.99.
+      sources: [vpn-trial, money-back]
+    cancel:
+      value: self
+      sources: [refund, terms]
 
   ethics:
     misleading_claims:
@@ -236,16 +286,21 @@ criteria:
     review_sites: false
     activism: false
 
+  other:
+    support:
+      value: [email, tickets]
+      sources: [money-back, policy]
+
 refs:
   home:
     url: https://guruvpn.com
     title: Guru VPN
   terms:
     url: https://guruvpn.com/terms
-    title: Guru VPN Terms of Service (last updated 1 July 2026)
+    title: Guru VPN Terms of Service (last updated 7 December 2026)
   policy:
     url: https://guruvpn.com/policy
-    title: GuruVPN Privacy Policy (last updated 1 July 2026)
+    title: Guru VPN Privacy Policy (effective 7 December 2026)
   no-logs:
     url: https://guruvpn.com/policy/no-logs
     title: Guru VPN No-Logs Policy
@@ -306,6 +361,24 @@ refs:
   register-zilla:
     url: https://find-and-update.company-information.service.gov.uk/company/SL032929
     title: ZILLA TECHNOLOGY LP (SL032929), Companies House
+  streaming:
+    url: https://guruvpn.com/streaming
+    title: Watch Any Streaming Service Anywhere
+  fair-usage:
+    url: https://guruvpn.com/policy/fair-usage
+    title: Guru VPN Fair Usage Policy
+  fast-vpn:
+    url: https://guruvpn.com/features/fast-vpn
+    title: Fast VPN with Unlimited Bandwidth
+  data-deletion:
+    url: https://guruvpn.com/data-deletion
+    title: Guru VPN Data Deletion Instructions
+  money-back:
+    url: https://guruvpn.com/features/money-back-guarantee
+    title: Guru VPN Refunds and Cancellation
+  vpn-trial:
+    url: https://guruvpn.com/features/vpn-trial
+    title: 'VPN Free Trial: 3 Days Free in the App'
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
