@@ -42,6 +42,10 @@ criteria:
         data.ai in March 2024. In 2020 BuzzFeed News found Sensor Tower had secretly run VPN and ad-blocking apps,
         Luna VPN among them, that fed its analytics without naming it.
       sources: [st-acquisition, play, apk, buzzfeed-2020]
+    funding:
+      value: [data]
+      note: It's free, and the app and web data it collects feeds the products Sensor Tower sells.
+      sources: [policy]
 
   jurisdiction:
     hq:
@@ -79,6 +83,10 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://sensortower.com/panel-privacy
+    shared:
+      value: sold
+      note: De-identified app and web data powers products Sensor Tower sells and licenses, though it says it never sells personal information to ad platforms or data brokers.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -89,6 +97,10 @@ criteria:
       note: Sensor Tower runs a responsible disclosure programme with no rewards.
       sources: [st-security]
     incidents: []
+    disclosure:
+      value: true
+      note: Through Sensor Tower's responsible disclosure programme.
+      sources: [st-security]
 
   account:
     email:
@@ -102,6 +114,10 @@ criteria:
     payment:
       value: []
       note: It's free.
+    deletion:
+      value: on_request
+      note: There's no account, but you can email its data protection officer to erase what it's collected.
+      sources: [policy]
 
   security:
     protocols:
@@ -180,6 +196,18 @@ criteria:
         checking version 6.2.0 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-04
+          source: play
+        - platform: ios
+          date: 2026-11-14
+          source: app-store
+    store_label:
+      value: linked
+      note: Browsing history and rough location are linked to you.
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -223,6 +251,9 @@ criteria:
             your rough location to Sensor Tower, which sells insights from it in anonymised form to its customers.
           severity: minor
           source: policy
+    support:
+      value: [email]
+      sources: [play]
 
 refs:
   home:
