@@ -28,6 +28,9 @@ criteria:
     acquisitions:
       value: []
       sources: [about]
+    funding:
+      value: [subscriptions]
+      sources: [order]
 
   jurisdiction:
     hq:
@@ -64,6 +67,10 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://www.bolehvpn.net/privacy-policy/
+    shared:
+      value: partners
+      note: The policy mentions website analytics, and the site runs Meta's Facebook pixel.
+      sources: [policy, home]
 
   transparency:
     audits: []
@@ -76,6 +83,10 @@ criteria:
     incidents:
       value: []
       note: Every page of the main website currently carries hundreds of hidden links to gambling sites.
+      sources: [home]
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
       sources: [home]
 
   account:
@@ -111,6 +122,9 @@ criteria:
     countries:
       value: 12
       sources: [clients, canary-archived]
+    server_countries:
+      value: [CA, FR, DE, JP, LU, MY, NL, SG, SE, CH, GB, US]
+      sources: [clients]
 
   features:
     connections:
@@ -131,6 +145,21 @@ criteria:
     blocking:
       value: []
       sources: [home]
+    torrenting:
+      value: some
+      note: P2P isn't allowed on its Surfing/Streaming servers.
+      sources: [clients]
+    data_cap:
+      value: unlimited
+      note: Fair use applies, and the terms let it end accounts that use heavy bandwidth for more than 12 hours straight.
+      sources: [terms]
+    streaming:
+      value: [netflix, hulu]
+      sources: [home, clients]
+    censorship:
+      value: [CN, IR]
+      note: Its Cloak servers are meant to get past China's and Iran's firewalls.
+      sources: [clients]
 
   clients:
     platforms:
@@ -150,6 +179,9 @@ criteria:
       note: The 0.6.64 APK from its site, checked against Exodus Privacy's tracker list.
       sources: [android, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      sources: [clients, ios, linux]
 
   pricing:
     monthly:
@@ -174,6 +206,10 @@ criteria:
       value: 14
       note: Not for renewals, and crypto payments only case by case. Support must get a chance to fix the problem first.
       sources: [terms]
+    trial_days:
+      value: 1
+      note: A free one-day trial for new users, on two or three servers.
+      sources: [crypto, portal]
 
   ethics:
     misleading_claims:
@@ -185,6 +221,11 @@ criteria:
       sources: [home]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [tickets, email]
+      sources: [getting-help, windows]
 
 refs:
   home:
@@ -235,6 +276,9 @@ refs:
   shadowsocks:
     url: https://www.bolehvpn.net/shadowsocks-setup-guide-windows/
     title: Shadowsocks Setup Guide (Windows)
+  getting-help:
+    url: https://www.bolehvpn.net/getting-help/
+    title: Troubleshooting and Getting Help
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
