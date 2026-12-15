@@ -31,6 +31,9 @@ criteria:
           source: merger
       note: Cloudbric Inc., whose name the VPN's page carried in 2022, merged into Penta Security.
       sources: [merger, page-2022]
+    funding:
+      value: [subscriptions]
+      sources: [plans-faq]
 
   jurisdiction:
     hq:
@@ -70,6 +73,10 @@ criteria:
     policy:
       value: https://www.cloudbric.com/vpn-privacy-policy/
       sources: [vpn-privacy]
+    shared:
+      value: service_providers
+      note: The policy only names Akamai for hosting, Google for app notifications and Zendesk for support, though the Android app also carries Sentry and parts of Facebook's SDK.
+      sources: [vpn-privacy, play]
 
   transparency:
     audits:
@@ -82,6 +89,10 @@ criteria:
       value: false
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: Neither cloudbric.com nor pentasecurity.com has a security.txt, and there's no disclosure policy.
+      sources: [page]
 
   account:
     email:
@@ -94,6 +105,13 @@ criteria:
       value: [app_store]
       note: Staking more than 200,000 of Cloudbric's own CLBK crypto tokens also unlocks the paid plan.
       sources: [paypal-faq, clbk]
+    retention:
+      value: set_period
+      note: Payment and contract records stay for five years under consumer protection law, and a scrambled copy of your email for a year.
+      sources: [vpn-privacy]
+    deletion:
+      value: self
+      sources: [delete-account]
 
   security:
     protocols:
@@ -140,6 +158,9 @@ criteria:
       value: null
     split_tunnel:
       value: null
+    data_cap:
+      value: unlimited
+      sources: [speed-faq]
 
   clients:
     platforms:
@@ -160,6 +181,17 @@ criteria:
       note: Facebook Login, Facebook Share and Sentry, found by checking version 3.0.0 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-30
+          source: app-store
+        - platform: android
+          date: 2026-11-16
+          source: play
+    store_label:
+      value: linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -181,6 +213,19 @@ criteria:
       value: 30
       note: Once per account.
       sources: [vpn-terms]
+    refund_terms:
+      value: [once_only]
+      sources: [vpn-terms]
+    trial_days:
+      value: 0
+      note: A promotion running to 31 December 2026 gives 90 free days on annual plans bought through its web console.
+      sources: [trial-faq, promo]
+    cancel:
+      value: self
+      sources: [vpn-terms, cancel-faq]
+    free_data:
+      value: unlimited
+      sources: [plans-faq, speed-faq]
 
   ethics:
     misleading_claims:
@@ -193,6 +238,11 @@ criteria:
       value: null
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [tickets]
+      sources: [support-faq]
 
 refs:
   page:
@@ -249,3 +299,24 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  plans-faq:
+    url: https://cloudbricvpn.zendesk.com/hc/en-us/articles/35578555195277
+    title: What Are the Plans and Prices of Cloudbric VPN Service?
+  delete-account:
+    url: https://cloudbricvpn.zendesk.com/hc/en-us/articles/35386719081101
+    title: How Can I Delete My Cloudbric VPN Account?
+  speed-faq:
+    url: https://cloudbricvpn.zendesk.com/hc/en-us/articles/35288999320845
+    title: How Does Cloudbric VPN Affect Speed and Bandwidth?
+  trial-faq:
+    url: https://cloudbricvpn.zendesk.com/hc/en-us/articles/35578411479565
+    title: Does Cloudbric VPN Have a Free Trial?
+  promo:
+    url: https://cloudbricvpn.zendesk.com/hc/en-us/articles/50697858935565
+    title: Celebrate the Launch of Cloudbric VPN 3.0.0 with Up to 90 Days Free! (to 31 December 2026)
+  cancel-faq:
+    url: https://cloudbricvpn.zendesk.com/hc/en-us/articles/35636139134861
+    title: How to Cancel Auto-Renewal for Your Subscription?
+  support-faq:
+    url: https://cloudbricvpn.zendesk.com/hc/en-us/articles/35197704729613
+    title: How Can I Reach Cloudbric VPN Customer Support?
