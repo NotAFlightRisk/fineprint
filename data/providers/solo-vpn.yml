@@ -49,6 +49,10 @@ criteria:
         Qihoo 360 bought Autumn Breeze, and Lemon Clove, the app's developer at the time, in December 2019. The 2020
         sale is TTP's reading of an unnamed "Project L" in Qihoo's annual report.
       sources: [ttp-2025, play-2020]
+    funding:
+      value: [subscriptions, ads]
+      note: The free tier shows ads, and paid subscriptions remove them.
+      sources: [privacy, play]
 
   jurisdiction:
     hq:
@@ -86,6 +90,10 @@ criteria:
       sources: [privacy, hidden-links-2025, apk]
     proven: []
     policy: https://www.signalsecurevpn.com/privacy.html
+    shared:
+      value: partners
+      note: Free users' device IDs go to ad partners such as AdMob and Unity Ads, which may use their own tracking.
+      sources: [privacy, play-data-safety]
 
   transparency:
     audits: []
@@ -111,6 +119,9 @@ criteria:
       value: [app_store]
       note: The terms also name the top-up sites Smileone and Codashop, which take their own payment methods.
       sources: [terms]
+    deletion:
+      value: on_request
+      sources: [privacy, play-data-safety]
 
   security:
     protocols:
@@ -163,6 +174,10 @@ criteria:
       value: true
       sources: [apk]
     blocking: []
+    data_cap:
+      value: unlimited
+      note: The policy promises unlimited data, but keeps each user's running total to enforce fair use.
+      sources: [privacy]
 
   clients:
     platforms:
@@ -185,6 +200,11 @@ criteria:
       note: Adjust, AdMob, Crashlytics and Firebase Analytics, found by checking version 2.5.5 against Exodus Privacy's tracker list.
       sources: [apk, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-04-29
+          source: play
 
   pricing:
     monthly:
@@ -210,6 +230,10 @@ criteria:
       value: null
       note: Refunds are left to Google Play and the top-up sites. Its own pro-rata refund only applies if the service was consistently unusable.
       sources: [terms]
+    cancel:
+      value: self
+      note: Through the subscription settings of Google Play or wherever you subscribed.
+      sources: [terms]
 
   ethics:
     misleading_claims:
@@ -221,6 +245,11 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [privacy]
 
 refs:
   home:
