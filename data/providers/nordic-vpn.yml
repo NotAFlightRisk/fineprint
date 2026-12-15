@@ -32,6 +32,9 @@ criteria:
       note: It talks about "our services" and servers since 2019 without naming any other brand.
       sources: [about]
     acquisitions: []
+    funding:
+      value: [subscriptions]
+      sources: [subscription]
 
   jurisdiction:
     hq:
@@ -74,6 +77,10 @@ criteria:
       sources: [security, remnawave-schema, remnawave-history]
     proven: []
     policy: https://vpn.nordic-devs.com/privacy?lang=en
+    shared:
+      value: partners
+      note: The account cabinet reports sign-in, trial and payment steps to Yandex Metrica and Google Analytics, unless Do Not Track is on.
+      sources: [site-privacy]
 
   transparency:
     audits: []
@@ -84,6 +91,9 @@ criteria:
       note: It takes reports by email or Telegram and promises not to pursue good-faith ones, but doesn't pay.
       sources: [security, security-txt]
     incidents: []
+    disclosure:
+      value: true
+      sources: [security-txt]
 
   account:
     email:
@@ -99,6 +109,10 @@ criteria:
         You top up a balance in roubles. Bank is Russia's SBP, and crypto only works in its Telegram bot, without
         saying which coins.
       sources: [subscription, recurring]
+    deletion:
+      value: on_request
+      note: The privacy policy only lets you ask for data to be destroyed if it's inaccurate, unlawfully obtained or no longer needed.
+      sources: [privacy]
 
   security:
     protocols:
@@ -145,6 +159,9 @@ criteria:
         Including Russia, Kazakhstan, Azerbaijan and Türkiye. Its changelog still says Italy and Switzerland were
         added in September, and neither is on the list now.
       sources: [servers, changelog]
+    server_countries:
+      value: [AZ, FI, FR, DE, IE, KZ, NL, PL, RU, TH, TR, GB, US]
+      sources: [servers]
 
   features:
     connections:
@@ -166,6 +183,14 @@ criteria:
       note: It has no apps of its own.
       sources: [apps]
     blocking: []
+    data_cap:
+      value: 100
+      note: On Start. The bigger plans get 250 GB to 2 TB a month, shared by all your devices.
+      sources: [subscription]
+    censorship:
+      value: [RU]
+      note: Its homepage pitches it for keeping WhatsApp, Telegram and YouTube working in Russia, with profiles for allowlisted mobile networks.
+      sources: [home, help-whitelists]
 
   clients:
     platforms:
@@ -212,6 +237,13 @@ criteria:
       value: 0
       note: The terms only refund if the service didn't work through its own fault, and you ask within 24 hours of paying.
       sources: [offer]
+    trial_days:
+      value: 1
+      sources: [subscription]
+    cancel:
+      value: self
+      note: Nothing renews unless you switch auto-renewal on, and it only ever takes your prepaid balance.
+      sources: [payment-help, recurring]
 
   ethics:
     misleading_claims: false
@@ -234,6 +266,10 @@ criteria:
             VPN, so its no-logs promise isn't part of the contract.
           severity: minor
           source: offer
+    support:
+      value: [email]
+      note: Mostly through Telegram, with a support account and a bot.
+      sources: [contacts]
 
 refs:
   home:
@@ -296,6 +332,12 @@ refs:
   ru-tin:
     url: https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/russia-tin.pdf
     title: OECD, Russian tax ID structure (foreign companies start 9909)
+  site-privacy:
+    url: https://nordic-devs.com/blog/en-privacy/
+    title: Privacy on this website (1 December 2026)
+  payment-help:
+    url: https://nordic-devs.com/en/help/payment/
+    title: After payment and renewal
   rdap:
     url: https://rdap.verisign.com/com/v1/domain/nordic-devs.com
     title: nordic-devs.com registration record (RDAP)
