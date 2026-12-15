@@ -16,11 +16,9 @@ export const flagFile = (code: string) =>
 
 export function stats() {
   const { categories, providers } = data();
-  const criteria = categories.flatMap((category) => category.criteria);
   return {
     providers: providers.length,
-    criteria: criteria.length,
-    extras: criteria.filter((criterion) => criterion.extra).length,
+    criteria: categories.flatMap((category) => category.criteria).length,
     sources: providers.reduce((total, provider) => total + Object.keys(provider.refs).length, 0),
     updated: providers.reduce((latest, { checked }) => (checked > latest ? checked : latest), '')
   };

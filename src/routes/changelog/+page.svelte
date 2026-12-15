@@ -2,15 +2,18 @@
   import type { Snapshot } from '@sveltejs/kit';
   import Changes from '#lib/components/Changes.svelte';
   import Seo from '#lib/components/Seo.svelte';
-  import { site } from '#lib/site.ts';
 
   let { data } = $props();
-  const { entries, total, labels, topics } = $derived(data);
+  const { entries, labels, topics } = $derived(data);
+
+  const perPage = 100;
 
   let q = $state('');
   let topic = $state('');
+  let page = $state(1);
+  let section: HTMLElement;
 
-  const shown = $derived.by(() => {
+  const matching = $derived.by(() => {
     const name = q.trim().toLowerCase();
     return entries.flatMap((entry) => {
       if (!entry.name.toLowerCase().includes(name)) return [];
@@ -21,11 +24,20 @@
     });
   });
 
-  const clear = () => ((q = ''), (topic = ''));
+  const pages = $derived(Math.ceil(matching.length / perPage));
+  const start = $derived((page - 1) * perPage);
+  const shown = $derived(matching.slice(start, start + perPage));
 
-  export const snapshot: Snapshot<{ q: string; topic: string }> = {
-    capture: () => ({ q, topic }),
-    restore: (saved) => ({ q, topic } = saved)
+  const turn = (to: number) => {
+    page = to;
+    section.scrollIntoView();
+  };
+
+  const clear = () => ((q = ''), (topic = ''), (page = 1));
+
+  export const snapshot: Snapshot<{ q: string; topic: string; page: number }> = {
+    capture: () => ({ q, topic, page }),
+    restore: (saved) => ({ q, topic, page } = saved)
   };
 </script>
 
@@ -47,10 +59,12 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="changes">
+<section class="section" aria-labelledby="changes" bind:this={section}>
   <div class="lead">
     <h2 id="changes">All changes</h2>
-    <p role="status">{shown.length} of {entries.length} shown</p>
+    <p role="status">
+      {#if shown.length}{start + 1} to {start + shown.length} of {matching.length}{:else}None{/if}
+    </p>
     <search class="filters">
       <label>
         <span>Provider</span>
@@ -60,12 +74,13 @@
           autocomplete="off"
           spellcheck="false"
           bind:value={q}
+          oninput={() => (page = 1)}
         />
       </label>
       <label>
         <span>Changed</span>
         <span class="select">
-          <select bind:value={topic}>
+          <select bind:value={topic} onchange={() => (page = 1)}>
             <option value="">Anything</option>
             <option value="added">New providers</option>
             {#each topics as { id, label } (id)}
@@ -86,18 +101,25 @@
         <button type="button" onclick={clear}>Clear filters</button>
       </p>
     {/if}
-    {#if total > entries.length}
-      <p class="more">
-        That's the latest {entries.length}. Each provider's page has its whole history, and all {total}
-        are in
-        <a
-          href="{site.repo}/blob/main/.github/changelog.json"
-          target="_blank"
-          rel="noopener external"
-        >
-          the changelog file
-        </a>.
-      </p>
+    {#if pages > 1}
+      <nav class="pages" aria-label="Pages">
+        <button type="button" disabled={page === 1} onclick={() => turn(page - 1)}>Newer</button>
+        <label>
+          Page
+          <span class="select">
+            <select value={page} onchange={(event) => turn(Number(event.currentTarget.value))}>
+              {#each { length: pages }, index (index)}
+                <option value={index + 1}>{index + 1}</option>
+              {/each}
+            </select>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" /></svg>
+          </span>
+          of {pages}
+        </label>
+        <button type="button" disabled={page === pages} onclick={() => turn(page + 1)}>
+          Older
+        </button>
+      </nav>
     {/if}
   </div>
 </section>
@@ -142,6 +164,44 @@
     }
   }
 
+  .pages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+
+    & label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    & button,
+    & select {
+      padding: var(--space-1) var(--space-2);
+      border: var(--rule-thin) solid var(--rule);
+      border-radius: 0;
+      background: var(--surface);
+    }
+
+    & button {
+      cursor: pointer;
+
+      &:hover {
+        background: var(--surface-hover);
+      }
+
+      &:disabled {
+        border-color: var(--rule-faint);
+        background: none;
+        color: var(--text-muted);
+        cursor: default;
+      }
+    }
+  }
+
   .select {
     position: relative;
     display: flex;
@@ -172,8 +232,7 @@
     gap: var(--space-4);
   }
 
-  .empty,
-  .more {
+  .empty {
     font-size: var(--text-sm);
     color: var(--text-muted);
   }

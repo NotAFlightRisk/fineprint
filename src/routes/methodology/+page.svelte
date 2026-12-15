@@ -3,14 +3,12 @@
   import RelatedApps from '#lib/components/RelatedApps.svelte';
   import Seo from '#lib/components/Seo.svelte';
   import { evidences } from '#lib/data/types.ts';
-  import { minComplete } from '#lib/filters.ts';
   import { evidenceMeanings, evidenceNames, gradeNames } from '#lib/marks.ts';
   import { site } from '#lib/site.ts';
   import { describeRule } from '#lib/summary.ts';
 
   let { data } = $props();
-  const { categories, stats } = $derived(data);
-  const core = $derived(stats.criteria - stats.extras);
+  const { categories, criteria } = $derived(data);
 
   const grades = [
     ['good', 'Meets or beats best practice.'],
@@ -37,7 +35,7 @@
 
 <Seo
   title="How VPNs are graded: every criterion and rule"
-  description="How fineprint grades VPN providers on {stats.criteria} privacy criteria: the rule behind every grade, what counts as evidence, and where the data comes from."
+  description="How fineprint grades VPN providers on {criteria} privacy criteria: the rule behind every grade, what counts as evidence, and where the data comes from."
   path="/methodology"
   crumb="How grading works"
 />
@@ -46,19 +44,9 @@
   <h1>How grading works</h1>
   <div class="prose">
     <p>
-      Every provider is measured on the same {core} criteria. Each value comes with a source, and the
-      grade comes from the rules below, not from anyone's opinion of the brand. Where a rule would mislead
-      for one provider, the grade can be overridden, but only with a note saying why.
-    </p>
-    <p>
-      Fewer red flags can just mean fewer facts, so the homepage hides providers until at least
-      {minComplete}% of those that need looking up are known. They're one filter away, and still in
-      search and on their own pages.
-    </p>
-    <p>
-      There are {stats.extras} extras on top, tagged below. They're details only some providers publish,
-      like who owns them or where their servers are, so they only show up once someone's found them and
-      never count against anyone.
+      Every provider is measured on the same {criteria} criteria. Each value comes with a source, and
+      the grade comes from the rules below, not from anyone's opinion of the brand. Where a rule would
+      mislead for one provider, the grade can be overridden, but only with a note saying why.
     </p>
     <p>
       Nobody pays to be listed, there are no affiliate links, and the data lives in
@@ -119,7 +107,6 @@
         <div class="criterion" id={criterion.id}>
           <h3>
             {criterion.label} <code>{criterion.id}</code>
-            {#if criterion.extra}<span class="tag">Extra</span>{/if}
           </h3>
           <p>
             {criterion.description}
