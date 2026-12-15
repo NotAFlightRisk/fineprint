@@ -28,6 +28,9 @@ criteria:
       value: null
       note: Whether Ghost Path, Inc. has ever changed hands isn't published.
       sources: [terms]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -62,6 +65,10 @@ criteria:
       value: []
       sources: [policy]
     policy: https://ghostpath.com/privacy
+    shared:
+      value: partners
+      note: Besides payment processors and email marketing tools, its site uses Google Analytics, which it says gets no personal details.
+      sources: [policy]
 
   transparency:
     audits:
@@ -77,6 +84,10 @@ criteria:
       value: false
       sources: [contact]
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt on ghostpath.com, and its contact page only lists general support.
+      sources: [contact]
 
   account:
     email:
@@ -129,6 +140,10 @@ criteria:
       value: 42
       note: The same page's headline claims 52 countries.
       sources: [servers]
+    server_countries:
+      value: [AU, AT, BE, BR, CA, CL, CZ, DK, EE, FR, DE, GR, HK, HU, IS, IN, ID, IE, IL, IT, JP, LU, MY, MD, NL, NO, PA, PL, PT, RO, RU, RS, SG, SI, ES, SE, CH, TH, TR, UA, GB, US]
+      note: Its Isle of Man server is listed under the United Kingdom.
+      sources: [servers]
 
   features:
     connections:
@@ -151,6 +166,9 @@ criteria:
     blocking:
       value: []
       sources: [home]
+    data_cap:
+      value: unlimited
+      sources: [faq]
 
   clients:
     platforms:
@@ -172,6 +190,10 @@ criteria:
     fdroid:
       value: false
       sources: [faq]
+    manual_config:
+      value: [openvpn]
+      note: Each server has OpenVPN and Viscosity config files to download.
+      sources: [servers]
 
   pricing:
     monthly:
@@ -194,6 +216,12 @@ criteria:
       value: 30
       note: For your first payment only, and once per customer.
       sources: [terms, pricing]
+    refund_terms:
+      value: [once_only]
+      sources: [terms]
+    cancel:
+      value: self
+      sources: [faq, terms]
 
   ethics:
     misleading_claims:
@@ -208,6 +236,10 @@ criteria:
     activism: false
 
   other:
+    support:
+      value: [email, tickets]
+      note: Tickets go through the contact form, and there's also a phone line for leaving a message.
+      sources: [contact, account-problems]
     concerns:
       value:
         - title: Every IPsec user shares one secret
@@ -294,6 +326,9 @@ refs:
   dd-wrt:
     url: https://intercom.help/ghostpath/en/articles/1552068-setting-up-ghost-path-vpn-with-dd-wrt
     title: Setting Up Ghost Path VPN With DD-WRT
+  account-problems:
+    url: https://intercom.help/ghostpath/en/articles/1449619-most-common-account-problems
+    title: Most Common Account Problems
   ip-lax1:
     url: https://bgp.he.net/ip/172.245.220.35
     title: lax1.gpvpn.com (172.245.220.35), announced by HostPapa (Hurricane Electric BGP Toolkit)
