@@ -46,6 +46,9 @@ criteria:
         Confirmed's sale to Appex was announced in February 2023. The App Store seller changed from Confirmed, Inc. to
         Celestian between 4 May and 15 June 2025, so that date is approximate.
       sources: [appex-blog, app-store-2025-05, app-store-2025-06]
+    funding:
+      value: [subscriptions]
+      sources: [app-store]
 
   jurisdiction:
     hq:
@@ -98,6 +101,12 @@ criteria:
     policy:
       value: https://lockdownprivacy.com/privacy
       sources: [privacy]
+    shared:
+      value: partners
+      note: >-
+        Confirmed's 2023 policy says nothing goes to advertisers, but Celestian's app policy collects advertising IDs
+        and its App Store label says identifiers are used to track you.
+      sources: [app-store, celestian-privacy, confirmed-privacy]
 
   transparency:
     audits:
@@ -140,6 +149,10 @@ criteria:
       sources: [home, celestian-legal]
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: Neither Lockdown nor Celestian has a disclosure policy or security.txt, so security bugs go to its general support address.
+      sources: [faq, celestian-legal]
 
   account:
     email:
@@ -153,6 +166,10 @@ criteria:
       value: [app_store]
       note: Only sold through in-app purchases on the App Store.
       sources: [secure-tunnel, subscription-code]
+    deletion:
+      value: on_request
+      note: The app's delete button just drafts an email asking support to delete the account.
+      sources: [delete-code, celestian-privacy]
 
   security:
     protocols:
@@ -195,6 +212,9 @@ criteria:
       value: 12
       note: 13 regions, with two in the US.
       sources: [secure-tunnel, regions-code]
+    server_countries:
+      value: [AU, BR, CA, DE, FR, GB, IE, IN, JP, KR, SG, US]
+      sources: [secure-tunnel, regions-code]
 
   features:
     connections:
@@ -222,6 +242,10 @@ criteria:
       value: [ads, trackers, malware]
       note: An on-device firewall. The advanced ad and malware lists need a subscription.
       sources: [firewall-page, paywall-code]
+    data_cap:
+      value: unlimited
+      note: It keeps a 30-day running total of your data so it can throttle very heavy users, with no figure given.
+      sources: [confirmed-privacy]
 
   clients:
     platforms:
@@ -248,6 +272,14 @@ criteria:
       note: There's no Android app.
       sources: [home]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-09-08
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -274,6 +306,14 @@ criteria:
       value: null
       note: It's only sold through the App Store, so refunds follow Apple's process.
       sources: [apple-refund]
+    trial_days:
+      value: null
+      note: The website promises a week, but the app's published code gives some App Store plans three days.
+      sources: [subscription-code, secure-tunnel]
+    cancel:
+      value: self
+      note: Through your Apple account, as it's only sold on the App Store.
+      sources: [apple-cancel, app-store]
 
   ethics:
     misleading_claims:
@@ -295,6 +335,11 @@ criteria:
         Confirmed created Openly Operated and published tracking research up to 2021. There's been nothing since the
         2023 sale.
       sources: [blog, att-study]
+
+  other:
+    support:
+      value: [email]
+      sources: [faq]
 
 refs:
   home:
@@ -414,3 +459,9 @@ refs:
   aws-ranges:
     url: https://ip-ranges.amazonaws.com/ip-ranges.json
     title: AWS IP address ranges
+  delete-code:
+    url: https://github.com/confirmedcode/Lockdown-iOS/blob/main/LockdowniOS/DeleteMyAccountViewController.swift
+    title: Lockdown iOS, delete account screen (emails a deletion request)
+  apple-cancel:
+    url: https://support.apple.com/en-us/118428
+    title: Cancel a subscription from Apple
