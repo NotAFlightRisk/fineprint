@@ -33,6 +33,9 @@ criteria:
     acquisitions:
       value: []
       sources: [terms]
+    funding:
+      value: [subscriptions]
+      sources: [purchase]
 
   jurisdiction:
     hq:
@@ -73,6 +76,10 @@ criteria:
     proven:
       value: []
     policy: https://www.maxivpn.com/legal/privacy.html
+    shared:
+      value: partners
+      note: The Android app carries AppsFlyer, and the policy says its cookies are used for advertising.
+      sources: [privacy, android-app]
 
   transparency:
     audits: []
@@ -86,6 +93,10 @@ criteria:
       sources: [terms]
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: There's no security.txt or vulnerability disclosure page on its site or VPNWholesaler's.
+      sources: [home, vw-home]
 
   account:
     email:
@@ -99,6 +110,13 @@ criteria:
       value: [card, paypal, app_store]
       note: App store covers Apple and Google Play subscriptions.
       sources: [purchase, terms, app-store, play]
+    retention:
+      value: no_limit
+      note: Personal data is kept until you ask for it to be deleted.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      sources: [privacy]
 
   security:
     protocols:
@@ -138,6 +156,10 @@ criteria:
       value: 49
       note: The location list on its homepage has 48.
       sources: [home]
+    server_countries:
+      value: [US, CA, MX, CO, BR, CL, AR, SA, AE, IL, ZA, GB, BE, FR, NL, IE, LU, DE, CH, DK, IT, CZ, 'NO', MD, AT, RS, ES, SE, PL, HU, LV, FI, BG, GR, RO, TR, RU, UA, IN, KR, CN, JP, HK, MY, TW, SG, AU, NZ]
+      note: The homepage claims 49 countries, but its list has 48.
+      sources: [home]
 
   features:
     connections:
@@ -161,6 +183,17 @@ criteria:
       value: [ads]
       note: An AdBlock switch in the apps, with no word on how it works.
       sources: [windows-app]
+    torrenting:
+      value: some
+      note: The homepage says it supports torrenting on designated P2P servers.
+      sources: [home, torrenting]
+    data_cap:
+      value: unlimited
+      note: A fair usage policy applies, with no figure given.
+      sources: [home, app-store]
+    streaming:
+      value: [netflix, prime_video, hulu, iplayer, disney_plus]
+      sources: [borderless, home]
 
   clients:
     platforms:
@@ -183,6 +216,23 @@ criteria:
       note: AppsFlyer, found by checking version 1.03-android against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2025-09-20
+          source: app-store
+        - platform: android
+          date: 2025-10-27
+          source: play
+        - platform: browser
+          date: 2023-05-23
+          source: chrome
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, fire_tv]
+      sources: [apps]
 
   pricing:
     monthly:
@@ -207,6 +257,14 @@ criteria:
       value: 30
       note: Its terms, last updated in 2020, say any refund is at its sole discretion.
       sources: [purchase, home, terms]
+    trial_days:
+      value: 3
+      note: In the iOS app. The terms also allow for an occasional 7-day trial.
+      sources: [app-store, terms]
+    cancel:
+      value: self
+      note: By sending a cancellation request from the account's My Services menu, at least 24 hours before renewal.
+      sources: [terms]
 
   ethics:
     misleading_claims:
@@ -245,6 +303,9 @@ refs:
   torrenting:
     url: https://www.maxivpn.com/what-is-a-vpn/features/torrenting.html
     title: Torrenting
+  borderless:
+    url: https://www.maxivpn.com/what-is-a-vpn/features/borderless-internet.html
+    title: Borderless Internet (supported streaming services)
   register:
     url: https://opencorporates.com/companies/us_nj/0450281069
     title: Webistics Holdings Ltd, New Jersey company 0450281069 (OpenCorporates)
