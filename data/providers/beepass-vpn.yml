@@ -37,6 +37,12 @@ criteria:
     acquisitions:
       value: []
       sources: [register, asl19-about]
+    funding:
+      value: [grants]
+      note: >-
+        Public funding, plus partnerships with civil society and media groups whose content opens on its
+        landing page, and ASL19's enterprise work.
+      sources: [play]
 
   jurisdiction:
     hq:
@@ -77,6 +83,10 @@ criteria:
       sources: [policy, filterwatch-2026]
     proven: []
     policy: https://beepassvpn.com/en/privacy-policy/
+    shared:
+      value: partners
+      note: Usage data and crash reports go to Google as its analytics provider, and the website runs Google Analytics.
+      sources: [policy]
 
   transparency:
     audits:
@@ -94,6 +104,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site or ASL19's, so security bugs go to its support address.
+      sources: [faq]
 
   account:
     email:
@@ -192,6 +206,17 @@ criteria:
     fdroid:
       value: false
       sources: [fdroid]
+    releases:
+      value:
+        - platform: android
+          date: 2026-09-21
+          source: play
+        - platform: ios
+          date: 2025-05-29
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -219,6 +244,10 @@ criteria:
       grade: na
       note: It's free.
       sources: [home]
+    free_data:
+      value: unlimited
+      note: There's no data limit, but speeds are throttled.
+      sources: [faq]
 
   ethics:
     misleading_claims:
@@ -244,6 +273,10 @@ criteria:
             warns you before you use it.
           severity: serious
           source: about-strings
+    support:
+      value: [email]
+      note: There's also a Telegram helpdesk bot.
+      sources: [faq]
 
 refs:
   home:
