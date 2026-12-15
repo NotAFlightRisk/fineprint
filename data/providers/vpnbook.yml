@@ -29,6 +29,9 @@ criteria:
     acquisitions:
       value: null
       note: Its ownership isn't published, so there's no way to tell whether it has changed hands.
+    funding:
+      value: [ads, donations]
+      sources: [contact, freevpn]
 
   jurisdiction:
     hq:
@@ -67,6 +70,10 @@ criteria:
       sources: [contact, features]
     proven: []
     policy: https://www.vpnbook.com/contact
+    shared:
+      value: partners
+      note: Playwire runs the ads on its website and may collect data from your visits.
+      sources: [contact]
 
   transparency:
     audits: []
@@ -80,6 +87,10 @@ criteria:
         which has never been confirmed. Its policy said in June 2013 that it logged no user activity, and by
         February 2014 that it keeps your IP address and connection times.
       sources: [anon-2013, policy-2013, policy-2014]
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [contact]
 
   account:
     email:
@@ -123,6 +134,9 @@ criteria:
     countries:
       value: 6
       sources: [freevpn, features]
+    server_countries:
+      value: [CA, FR, DE, PL, GB, US]
+      sources: [freevpn]
 
   features:
     connections:
@@ -141,6 +155,10 @@ criteria:
       note: There are no VPNBook apps, so it's down to the client you use.
       sources: [howto]
     blocking: []
+    torrenting:
+      value: all
+      note: Its protocol table marks P2P as limited over Outline.
+      sources: [contact, freevpn, features]
 
   clients:
     platforms:
@@ -165,6 +183,9 @@ criteria:
       note: There's no Android app.
       sources: [howto]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [freevpn, wireguard]
 
   pricing:
     monthly:
@@ -188,6 +209,9 @@ criteria:
       value: null
       grade: na
       note: It's free.
+    free_data:
+      value: unlimited
+      sources: [features]
 
   ethics:
     misleading_claims:
@@ -212,6 +236,9 @@ criteria:
             real VPNBook server, so anyone who can intercept your connection can pose as one and see your traffic.
           severity: serious
           source: ovpn-config
+    support:
+      value: [email]
+      sources: [contact]
 
 refs:
   home:
