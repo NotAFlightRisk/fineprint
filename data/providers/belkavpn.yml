@@ -28,6 +28,9 @@ criteria:
       sources: [home]
     sister_brands: []
     acquisitions: []
+    funding:
+      value: [subscriptions]
+      sources: [order]
 
   jurisdiction:
     hq:
@@ -66,6 +69,10 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://belkavpn.com/privacy-policy
+    shared:
+      value: partners
+      note: Its policy uses Google Analytics and affiliate cookies on the website.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -73,6 +80,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
 
   account:
     email:
@@ -88,6 +99,10 @@ criteria:
         The order page takes cards through Stripe. The policy also mentions PayPal, Google Pay and cryptocurrency
         without naming which coins.
       sources: [order, policy, app-store]
+    deletion:
+      value: on_request
+      note: Its Play listing says you can ask for your data to be deleted.
+      sources: [play]
 
   security:
     protocols:
@@ -120,16 +135,17 @@ criteria:
       sources: [servers, app-store]
     countries:
       value: 64
-      note: The site says 65, but its list names 64 once Singapore's double entry is dropped.
+      note: The site says 65, but its list names 64.
+      sources: [servers]
+    server_countries:
+      value: [AL, AT, BE, BA, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IS, IE, IT, LV, LU, MD, NL, MK, NO, PL, PT, RO, RU, RS, SK, SI, ES, SE, CH, TR, UA, GB, AR, BR, CA, CL, CO, CR, MX, PY, US, IL, NG, ZA, AE, AU, HK, IN, ID, JP, KZ, MY, NZ, PH, SG, KR, TW, TH, VN]
       sources: [servers]
 
   features:
     connections:
-      value: 5
-      note: >-
-        The plans say up to 5 devices, the terms allow six connections including proxies, and the homepage says
-        unlimited.
-      sources: [home, terms]
+      value: 6
+      note: The terms allow six at once, counting proxies, while the plans say up to 10 devices and the App Store says 5.
+      sources: [terms, order, app-store]
     multihop: false
     obfuscation:
       value: null
@@ -143,6 +159,28 @@ criteria:
       sources: [order]
     blocking:
       value: [ads, malware]
+      sources: [home]
+    torrenting:
+      value: all
+      note: Its terms ban digital piracy.
+      sources: [servers, terms]
+    data_cap:
+      value: unlimited
+      note: The terms let it close accounts that push more than 15 MB/s for over an hour.
+      sources: [order, terms]
+    streaming:
+      value: [netflix, iplayer, disney_plus, prime_video, max, hulu]
+      note: Its list of 100+ services still includes Google Stadia.
+      sources: [streaming]
+    censorship:
+      value: [CN]
+      note: Through a separate Android app for China, offered as an APK.
+      sources: [china]
+    smart_dns:
+      value: true
+      sources: [playstation, roku]
+    auto_connect:
+      value: true
       sources: [home]
 
   clients:
@@ -168,6 +206,26 @@ criteria:
         tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [ios-wireguard, ios-openvpn]
+    releases:
+      value:
+        - platform: android
+          date: 2026-11-06
+          source: play
+        - platform: ios
+          date: 2026-11-23
+          source: app-store
+        - platform: browser
+          date: 2025-07-15
+          source: chrome
+    store_label:
+      value: not_collected
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv, fire_tv]
+      sources: [android-tv-setup, apple-tv-setup, firestick]
 
   pricing:
     monthly:
@@ -194,6 +252,18 @@ criteria:
       value: 30
       note: Not for App Store, prepaid card or gift card payments, and they want to troubleshoot first.
       sources: [refund, terms]
+    refund_terms:
+      value: [app_store_excluded]
+      note: Accounts closed for heavy use, like more than 15 MB/s for over an hour, lose it too.
+      sources: [refund]
+    trial_days:
+      value: null
+      note: The homepage and App Store say 7 days free, the Play listing says both 7 and 3, and the order page offers none.
+      sources: [home, app-store, play, order]
+    cancel:
+      value: self
+      note: From your profile on the website or through the app stores.
+      sources: [refund]
 
   ethics:
     misleading_claims:
@@ -206,6 +276,11 @@ criteria:
       sources: [policy]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [home, refund]
 
 refs:
   home:
@@ -253,6 +328,33 @@ refs:
   desktop-wireguard:
     url: https://docs.belkavpn.com/desktop-wireguard-setup
     title: Install the BelkaVPN WireGuard app (PC/Mac)
+  streaming:
+    url: https://belkavpn.com/streaming-services
+    title: SmartDNS for 100+ Streaming Services
+  china:
+    url: https://belkavpn.com/android-china-application
+    title: BelkaVPN for Android in China
+  firestick:
+    url: https://belkavpn.com/firestick-extension
+    title: BelkaVPN for FireStick
+  playstation:
+    url: https://belkavpn.com/belka-vpn-for-playstation
+    title: BelkaVPN for PlayStation
+  roku:
+    url: https://belkavpn.com/vpn-for-roku
+    title: BelkaVPN for Roku
+  apple-tv-setup:
+    url: https://docs.belkavpn.com/apple-tv-setup
+    title: Install BelkaVPN on Apple TV
+  android-tv-setup:
+    url: https://docs.belkavpn.com/android-tv-setup
+    title: Install BelkaVPN on Android TV
+  ios-wireguard:
+    url: https://docs.belkavpn.com/ios-wireguard-manual
+    title: Manual WireGuard setup on iOS
+  ios-openvpn:
+    url: https://docs.belkavpn.com/ios-openvpn-manual
+    title: Manual OpenVPN setup on iOS
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
