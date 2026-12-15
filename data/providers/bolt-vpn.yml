@@ -29,6 +29,9 @@ criteria:
       sources: [sister-play, sister-policy]
     acquisitions:
       value: []
+    funding:
+      value: [subscriptions, ads]
+      sources: [pricing, play, ios-policy]
 
   jurisdiction:
     hq:
@@ -72,6 +75,10 @@ criteria:
     policy:
       value: https://boltvpn.org/privacypolicy
       sources: [policy]
+    shared:
+      value: partners
+      note: The website's policy names only Stripe, but the iOS policy says the app shows personalised AdMob ads using your advertising ID.
+      sources: [policy, ios-policy]
 
   transparency:
     audits:
@@ -87,6 +94,10 @@ criteria:
       sources: [home]
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: Neither boltvpn.org nor Galixo's sites have a security.txt or say how to report a security bug.
+      sources: [home, contact, galixo-net]
 
   account:
     email:
@@ -102,6 +113,9 @@ criteria:
         The site advertises "anonymous payments", but only takes Visa, Mastercard, Google Pay and PayPal through
         Stripe.
       sources: [home, policy]
+    deletion:
+      value: self
+      sources: [policy]
 
   security:
     protocols:
@@ -160,6 +174,16 @@ criteria:
       value: null
       note: The site promises ad, tracker and malware blocking, but neither app listing mentions it.
       sources: [pricing, play, app-store]
+    torrenting:
+      value: all
+      note: Its download page pitches it for torrents, and nothing limits that to certain servers.
+      sources: [download]
+    data_cap:
+      value: unlimited
+      sources: [features, home]
+    streaming:
+      value: [netflix, hulu, disney_plus, iplayer, prime_video, max]
+      sources: [download, countries]
 
   clients:
     platforms:
@@ -187,6 +211,20 @@ criteria:
         package name the list doesn't catch yet.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-14
+          source: play
+        - platform: ios
+          date: 2026-10-29
+          source: app-store
+        - platform: browser
+          date: 2026-12-07
+          source: chrome
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -209,6 +247,13 @@ criteria:
       value: null
       note: Neither the site nor its terms mention refunds.
       sources: [terms, pricing]
+    trial_days:
+      value: 3
+      note: On the iOS app's plans. The website also advertises a seven-day free trial.
+      sources: [ios-terms, pricing]
+    cancel:
+      value: self
+      sources: [home, ios-terms]
 
   ethics:
     misleading_claims:
@@ -225,6 +270,12 @@ criteria:
     activism:
       value: false
       sources: [home]
+
+  other:
+    support:
+      value: [email]
+      note: Its pages also promise a 24/7 live chat, but the website doesn't load one.
+      sources: [contact, countries]
 
 refs:
   home:
