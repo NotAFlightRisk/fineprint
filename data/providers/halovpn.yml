@@ -36,6 +36,9 @@ criteria:
     acquisitions:
       value: []
       sources: [app-store-2020, play-2022, app-store-eu]
+    funding:
+      value: [subscriptions, ads]
+      sources: [features, policy]
 
   jurisdiction:
     hq:
@@ -73,6 +76,10 @@ criteria:
       sources: [play, policy, app-store]
     proven: []
     policy: https://myhalo.online/policy
+    shared:
+      value: partners
+      note: Ad and analytics SDKs in the free app get device identifiers, though it says it doesn't sell personal data.
+      sources: [policy, app-store]
 
   transparency:
     audits: []
@@ -80,6 +87,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site, so bugs go to its general support address.
+      sources: [contact]
 
   account:
     email:
@@ -91,6 +102,14 @@ criteria:
       value: [app_store, bitcoin]
       note: Website plans are paid in Bitcoin, though the policy still says all payments go through Apple or Google.
       sources: [pricing, billing-catalog, policy]
+    retention:
+      value: set_period
+      note: Account data goes within 30 days of deleting the account, but records the law requires, like financial transactions, stay.
+      sources: [policy]
+    deletion:
+      value: self
+      note: From the account settings in the app.
+      sources: [policy, guide-delete]
 
   security:
     protocols:
@@ -127,8 +146,11 @@ criteria:
       note: It doesn't publish a server count.
       sources: [servers, features]
     countries:
-      value: 30
-      note: In 65 cities, most of them for paid users only.
+      value: 34
+      note: In 69 cities, most of them for paid users only.
+      sources: [servers]
+    server_countries:
+      value: [AR, AM, AU, AZ, BR, BG, CA, CL, FR, DE, HK, HU, IN, ID, IE, IL, IT, JP, KZ, LU, MY, MX, NL, PL, RO, SG, ZA, KR, ES, SE, TR, UA, GB, US]
       sources: [servers]
 
   features:
@@ -149,6 +171,10 @@ criteria:
       note: By app, on Android only.
       sources: [split-tunnel, features]
     blocking: []
+    data_cap:
+      value: unlimited
+      note: The terms let it suspend anyone using far more bandwidth than average for long stretches.
+      sources: [terms]
 
   clients:
     platforms:
@@ -177,6 +203,17 @@ criteria:
         tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-09
+          source: app-store
+        - platform: android
+          date: 2026-12-12
+          source: play
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -204,6 +241,18 @@ criteria:
         The terms leave refunds to Apple and Google and say it processes none itself. They don't cover the
         Bitcoin plans sold on its website.
       sources: [terms, guide-refund]
+    trial_days:
+      value: 7
+      note: For new subscribers on the App Store.
+      sources: [app-store]
+    cancel:
+      value: self
+      note: App store plans cancel in the store, and website plans don't renew by themselves.
+      sources: [guide-cancel, pricing]
+    free_data:
+      value: unlimited
+      note: The free version has ads and fewer locations, and Pro says it unlocks full speed.
+      sources: [app-store, features]
 
   ethics:
     misleading_claims:
@@ -216,16 +265,21 @@ criteria:
     review_sites: false
     activism: false
 
+  other:
+    support:
+      value: [email]
+      sources: [contact]
+
 refs:
   home:
     url: https://myhalo.online/
     title: HaloVPN homepage
   policy:
     url: https://myhalo.online/policy
-    title: Privacy Policy (last updated 14 October 2026)
+    title: Privacy Policy (last updated 1 January 2026)
   terms:
     url: https://myhalo.online/terms
-    title: Terms of Service (last updated 14 October 2026)
+    title: Terms of Service (last updated 1 January 2026)
   no-logs:
     url: https://myhalo.online/no-log-vpn
     title: VPN activity logs and privacy information
@@ -256,6 +310,15 @@ refs:
   guide-refund:
     url: https://myhalo.online/guides/request-refund
     title: Request a refund for an app store purchase
+  guide-delete:
+    url: https://myhalo.online/guides/delete-account
+    title: Delete a HaloVPN account
+  guide-cancel:
+    url: https://myhalo.online/guides/cancel-subscription
+    title: Cancel HaloVPN subscription renewal
+  contact:
+    url: https://myhalo.online/contact
+    title: Contact HaloVPN
   play:
     url: https://play.google.com/store/apps/details?id=com.thehot.halovpnpro
     title: 'HaloVPN Pro: Fast VPN Proxy on Google Play'
