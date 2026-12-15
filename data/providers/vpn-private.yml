@@ -30,6 +30,9 @@ criteria:
       sources: [play-developer]
     acquisitions:
       value: []
+    funding:
+      value: [subscriptions, ads]
+      sources: [play]
 
   jurisdiction:
     hq:
@@ -65,6 +68,12 @@ criteria:
     proven:
       value: []
     policy: https://vpn-private.net/privacy
+    shared:
+      value: partners
+      note: >-
+        The policy says it shares nothing with AdMob itself, but AdMob may collect your advertising ID in the free
+        app, and the app may use Firebase and Google Analytics.
+      sources: [policy]
 
   transparency:
     audits:
@@ -80,6 +89,9 @@ criteria:
       sources: [vdp]
     incidents:
       value: []
+    disclosure:
+      value: true
+      sources: [vdp]
 
   account:
     email:
@@ -125,6 +137,9 @@ criteria:
     countries:
       value: 21
       sources: [locations]
+    server_countries:
+      value: [CA, US, ZA, BG, IT, LV, NL, CH, CZ, DE, LT, RO, UA, FR, IE, LU, SE, GB, HK, RU, SG]
+      sources: [locations]
 
   features:
     connections:
@@ -141,6 +156,13 @@ criteria:
       sources: [aptoide]
     blocking:
       value: null
+    torrenting:
+      value: all
+      note: Its homepage pitches it for torrenting, and nothing limits that to certain servers.
+      sources: [home]
+    data_cap:
+      value: unlimited
+      sources: [home]
 
   clients:
     platforms:
@@ -163,6 +185,11 @@ criteria:
         signed with the certificate its site lists, against Exodus Privacy's tracker list.
       sources: [aptoide, assetlinks, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2024-02-29
+          source: play
 
   pricing:
     monthly:
@@ -179,6 +206,13 @@ criteria:
       value: 2
       note: You have 48 hours to ask by email, and nothing after a free trial.
       sources: [refund]
+    cancel:
+      value: self
+      note: You cancel in Google Play, which bills the subscription.
+      sources: [refund]
+    free_data:
+      value: unlimited
+      sources: [home]
 
   ethics:
     misleading_claims:
@@ -192,6 +226,11 @@ criteria:
       value: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [policy]
 
 refs:
   home:
