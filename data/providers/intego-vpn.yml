@@ -38,6 +38,9 @@ criteria:
           source: kape-acquisition
       note: Kape bought Neutral Holdings Ltd, trading as Intego, from Bessemer Venture Partners for $16 million.
       sources: [kape-acquisition]
+    funding:
+      value: [subscriptions]
+      sources: [plans]
 
   jurisdiction:
     hq:
@@ -78,6 +81,10 @@ criteria:
       note: No audit of the VPN has been published, and no court case or seizure has tested it in public.
       sources: [compliance]
     policy: https://www.intego.com/privacy-policy
+    shared:
+      value: partners
+      note: The apps send usage data to Mixpanel, which is on by default outside the EEA and UK.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -98,6 +105,9 @@ criteria:
         The CVEs filed against Intego in 2026 are in its backup and log reporter tools and its Windows
         antivirus, not the VPN.
       sources: [cve-2026-26224, cve-2026-26225, cve-2026-107707]
+    disclosure:
+      value: true
+      sources: [kape-vdp]
 
   account:
     email:
@@ -111,6 +121,10 @@ criteria:
       value: [card]
       note: Card payments go through Stripe, and the help centre doesn't list any other way to pay.
       sources: [purchase]
+    deletion:
+      value: on_request
+      note: By emailing its data protection officer or filling in a web form.
+      sources: [gdpr-deletion]
 
   security:
     protocols:
@@ -179,6 +193,10 @@ criteria:
       value: [ads, trackers, malware]
       note: Advanced Protection switches in the Mac app's VPN settings. The iPhone guide doesn't mention them.
       sources: [vpn-settings, ios-guide]
+    censorship:
+      value: []
+      note: Its help says the VPN may not work in China, and US export rules keep it out of Iran, Cuba and North Korea.
+      sources: [where-vpn]
 
   clients:
     platforms:
@@ -198,6 +216,14 @@ criteria:
       note: There's no Android app.
       sources: [android]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-10-08
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -226,6 +252,21 @@ criteria:
       value: 30
       note: Purchases through a third party may have different terms.
       sources: [refund, tos, pricing]
+    refund_terms:
+      value: []
+      note: Renewals are covered too.
+      sources: [refund-policy, trial]
+    trial_days:
+      value: 0
+      sources: [trial]
+    cancel:
+      value: self
+      note: By turning off auto-renewal in My Account.
+      sources: [cancel]
+    bundle:
+      value: [antivirus]
+      note: The VPN only comes in the Complete plan, alongside the Mac antivirus, firewall and cleaner.
+      sources: [plans]
 
   ethics:
     misleading_claims:
@@ -243,6 +284,12 @@ criteria:
       note: Its owner, Kape, also owns VPN review sites such as vpnMentor and Safety Detectives, which disclose it.
       sources: [kape-brands, vpnmentor, safety-detectives]
     activism: false
+
+  other:
+    support:
+      value: [live_chat, tickets]
+      note: Chat runs around the clock, and there's no phone support any more.
+      sources: [contact-support]
 
 refs:
   vpn:
@@ -347,3 +394,21 @@ refs:
   safety-detectives:
     url: https://www.safetydetectives.com/
     title: Safety Detectives homepage
+  gdpr-deletion:
+    url: https://integosupport.zendesk.com/hc/en-us/articles/43251034693659-GDPR-Account-Deletion-and-Data-Access-Requests-for-Intego-ONE-and-Intego-X9
+    title: GDPR account deletion and data access requests for Intego ONE and Intego X9
+  refund-policy:
+    url: https://integosupport.zendesk.com/hc/en-us/articles/43252789741339-About-Intego-s-Refund-Policy
+    title: About Intego's refund policy
+  trial:
+    url: https://integosupport.zendesk.com/hc/en-us/articles/58514381028379-Is-there-a-free-version-or-trial-of-Intego-Software
+    title: Is there a free version or trial of Intego software?
+  cancel:
+    url: https://integosupport.zendesk.com/hc/en-us/articles/45067374707227-How-to-cancel-your-Intego-ONE-Subscription-and-manage-auto-renewal
+    title: How to cancel your Intego ONE subscription and manage auto-renewal
+  contact-support:
+    url: https://integosupport.zendesk.com/hc/en-us/articles/53751861638683-How-do-I-contact-Intego-Support-for-Intego-ONE-or-Intego-X9
+    title: How do I contact Intego Support for Intego ONE or Intego X9?
+  where-vpn:
+    url: https://integosupport.zendesk.com/hc/en-us/articles/40945649455259-Where-Can-I-Use-Intego-s-VPN
+    title: Where can I use Intego's VPN?
