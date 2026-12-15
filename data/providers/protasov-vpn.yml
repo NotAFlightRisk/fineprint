@@ -30,6 +30,9 @@ criteria:
       sources: [play, delete-account]
     sister_brands: []
     acquisitions: []
+    funding:
+      value: [subscriptions]
+      sources: [home]
 
   jurisdiction:
     hq:
@@ -64,6 +67,9 @@ criteria:
       sources: [policy-ios]
     proven: []
     policy: https://protasovvpn.ru/privacy/privacy.html
+    shared:
+      value: service_providers
+      sources: [policy-ios, policy]
 
   transparency:
     audits: []
@@ -71,6 +77,9 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
 
   account:
     email:
@@ -82,6 +91,9 @@ criteria:
       value: [card, bank]
       note: Premium is paid on the website through YooKassa, by card or Russia's SBP.
       sources: [premium, policy-ios]
+    deletion:
+      value: self
+      sources: [delete-account, policy]
 
   security:
     protocols:
@@ -142,6 +154,12 @@ criteria:
       value: [ads, trackers]
       note: Ad blocking is on by default. Tracker blocking comes with an "extreme" mode that's off by default.
       sources: [home, telegram, releases]
+    data_cap:
+      value: unlimited
+      sources: [home]
+    custom_dns:
+      value: true
+      sources: [home]
 
   clients:
     platforms:
@@ -165,15 +183,35 @@ criteria:
       note: Version 0.6.9 from its GitHub releases, the one Google Play lists, checked against Exodus Privacy's tracker list.
       sources: [release-0-6-9, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-30
+          source: app-store
+        - platform: android
+          date: 2026-11-28
+          source: play
+        - platform: windows
+          date: 2026-11-28
+          source: release-0-6-9
+        - platform: linux_gui
+          date: 2026-11-25
+          source: release-0-6-8-linux
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      sources: [home]
 
   pricing:
     monthly:
-      value: { amount: 99, currency: RUB }
+      value: { amount: 218, currency: RUB }
       note: For 30 days.
       sources: [home]
     best:
-      value: { amount: 83.25, currency: RUB }
-      note: 999 roubles for 365 days.
+      value: { amount: 185.33, currency: RUB }
+      note: 2,224 roubles for 365 days.
       sources: [home]
     best_term:
       value: 12
@@ -189,6 +227,9 @@ criteria:
     refund_days:
       value: null
       note: It publishes no terms or refund policy.
+    free_data:
+      value: unlimited
+      sources: [home]
 
   ethics:
     misleading_claims:
@@ -198,6 +239,12 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email, live_chat]
+      note: The chat is in the app, and it also answers on Telegram.
+      sources: [delete-account, policy, home]
 
 refs:
   home:
@@ -233,6 +280,9 @@ refs:
   release-0-6-9:
     url: https://github.com/protasovvpn/ProtasovVPN/releases/tag/ProtasovVPN_0_6_9
     title: ProtasovVPN 0.6.9 for Android, Windows
+  release-0-6-8-linux:
+    url: https://github.com/protasovvpn/ProtasovVPN/releases/tag/ProtasovVPN_0_6_8_Linux
+    title: ProtasovVPN 0.6.8 for Linux
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
