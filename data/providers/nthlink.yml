@@ -26,6 +26,10 @@ criteria:
       sources: [faq]
     sister_brands: []
     acquisitions: []
+    funding:
+      value: [grants]
+      note: It's free, backed by sponsors including the Open Technology Fund and Google's Jigsaw.
+      sources: [faq]
 
   jurisdiction:
     hq:
@@ -60,6 +64,10 @@ criteria:
       sources: [faq]
     proven: []
     policy: https://nthlink.com/policies/
+    shared:
+      value: partners
+      note: The policy says nothing is shared, but the Android app on Google Play sends Firebase Analytics to Google.
+      sources: [policies, play]
 
   transparency:
     audits:
@@ -78,6 +86,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
+      sources: [policies]
 
   account:
     email:
@@ -154,6 +166,23 @@ criteria:
       note: Firebase Analytics, found by checking version 7.3.3 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-10
+          source: app-store
+        - platform: macos
+          date: 2026-12-10
+          source: mac-app-store
+        - platform: android
+          date: 2026-12-09
+          source: play
+        - platform: windows
+          date: 2026-09-17
+          source: windows-releases
+    store_label:
+      value: not_linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -196,6 +225,11 @@ criteria:
       note: Built to get people past censorship, starting with human rights lawyers.
       sources: [faq]
 
+  other:
+    support:
+      value: [email]
+      sources: [faq]
+
 refs:
   home:
     url: https://nthlink.com/
@@ -221,6 +255,12 @@ refs:
   github-android:
     url: https://github.com/nthlink/nthlink-os-android
     title: nthlink-os-android on GitHub
+  mac-app-store:
+    url: https://apps.apple.com/us/app/nthlink/id1536318872
+    title: nthLink on the Mac App Store (US)
+  windows-releases:
+    url: https://www.downloadnth.com/win64.html
+    title: nthLink for Microsoft Windows (64-bit) releases
   audit-2019:
     url: https://web.archive.org/web/20220926135138/https://www.nthlink.com/file/2019-nthLink-Security-Audit.pdf
     title: Cure53, Pentest-Report nthLink VPN Apps 06.-07.2019 (Wayback Machine)
