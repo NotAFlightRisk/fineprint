@@ -27,6 +27,9 @@ criteria:
       value: []
     acquisitions:
       value: []
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -66,6 +69,10 @@ criteria:
     proven:
       value: []
     policy: https://millenvpn.jp/privacy-policy/
+    shared:
+      value: partners
+      note: Its own policy defers to AzPocket's, which names Google Analytics on its websites.
+      sources: [privacy, az-privacy]
 
   transparency:
     audits:
@@ -91,6 +98,9 @@ criteria:
       value: [card, paypal, bank]
       note: PayPal and bank transfer only in yen.
       sources: [commerce]
+    two_factor:
+      value: true
+      sources: [two-factor]
 
   security:
     protocols:
@@ -159,6 +169,21 @@ criteria:
       value: [ads, trackers, malware]
       note: Threat Protection in the Windows app, which reached iOS in August 2026.
       sources: [windows-guide, app-store]
+    torrenting:
+      value: all
+      sources: [pricing]
+    dedicated_ip:
+      value: true
+      note: A dedicated fixed IP needs the separate Dedicated Server plan, and the included Native service has shared fixed IPs.
+      sources: [pricing, features]
+    data_cap:
+      value: unlimited
+      note: Under a fair use policy that gives no figure.
+      sources: [pricing, features]
+    censorship:
+      value: [CN]
+      note: Through the included Native OpenConnect service, which it says is built for connecting from China.
+      sources: [services]
 
   clients:
     platforms:
@@ -182,6 +207,26 @@ criteria:
       sources: [play, exodus-signatures]
     fdroid:
       value: false
+      sources: [apps]
+    releases:
+      value:
+        - platform: windows
+          date: 2024-12-12
+          source: windows-notes
+        - platform: macos
+          date: 2026-04-15
+          source: macos-notes
+        - platform: android
+          date: 2026-09-08
+          source: play
+        - platform: ios
+          date: 2026-09-17
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, fire_tv]
       sources: [apps]
 
   pricing:
@@ -208,6 +253,17 @@ criteria:
       value: 30
       note: Only on the 1-year and 2-year plans. The 7, 15 and 30-day passes can't be refunded.
       sources: [commerce, pricing]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      note: Only for plans bought on its website, and only on the first payment, not renewals.
+      sources: [refund]
+    cancel:
+      value: self
+      sources: [cancel-help]
+    bundle:
+      value: [storage]
+      note: A promo code for a free year of 500 GB on pCloud.
+      sources: [pricing]
 
   ethics:
     misleading_claims:
@@ -224,6 +280,11 @@ criteria:
     activism:
       value: false
       sources: [features]
+
+  other:
+    support:
+      value: [tickets]
+      sources: [contact]
 
 refs:
   home:
@@ -283,6 +344,27 @@ refs:
   zd-10k-2025:
     url: https://www.sec.gov/Archives/edgar/data/1084048/000108404826000005/zd-20251231.htm
     title: Ziff Davis, annual report on Form 10-K for 2025
+  az-privacy:
+    url: https://web.archive.org/web/20260904165621/https://www.azpocket.co.jp/privacy/
+    title: AzPocket privacy policy (archived September 2026)
+  two-factor:
+    url: https://web.archive.org/web/20250926114345/https://support.millenvpn.jp/1832
+    title: Setting up two-step verification for My Page (archived September 2025)
+  refund:
+    url: https://web.archive.org/web/20260509233128/https://support.millenvpn.jp/30
+    title: About the 30-day money-back guarantee (archived May 2026)
+  cancel-help:
+    url: https://web.archive.org/web/20260717113035/https://support.millenvpn.jp/130
+    title: How to cancel (archived July 2026)
+  windows-notes:
+    url: https://web.archive.org/web/20260717111500/https://support.millenvpn.jp/102
+    title: Windows app release notes (archived July 2026)
+  macos-notes:
+    url: https://web.archive.org/web/20260509221908/https://support.millenvpn.jp/123
+    title: macOS app release notes (archived May 2026)
+  contact:
+    url: https://accounts.millenvpn.jp/submitticket.php
+    title: New support enquiry
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
