@@ -33,6 +33,9 @@ criteria:
       value: null
       note: Google Play named the developer as iSpire in 2016 and as iElement B.V. by 2019. Whether that was a sale isn't public.
       sources: [play-2016, play-2019]
+    funding:
+      value: [subscriptions, ads]
+      sources: [pricing, terms]
 
   jurisdiction:
     hq:
@@ -66,6 +69,10 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://www.bvpn.com/en/privacypolicy/
+    shared:
+      value: partners
+      note: The policy uses third parties for app analytics and for ads and marketing, and the iOS app's label lists data used for third-party advertising.
+      sources: [privacy, app-store]
 
   transparency:
     audits: []
@@ -80,6 +87,10 @@ criteria:
         a working exploit in 2021. No response or fix from the company is on record, so it's graded ok
         rather than good.
       sources: [cve-2021-43457, exploit]
+    disclosure:
+      value: false
+      note: There's no security.txt or published way to report security bugs.
+      sources: [home]
 
   account:
     email:
@@ -94,6 +105,9 @@ criteria:
       value: [card, paypal, bitcoin, app_store, gift_card]
       note: Also Alipay, WebMoney and other local methods. Vouchers and premium tokens are sold through resellers.
       sources: [play, faq-bitcoin, faq-vouchers, news-tokens, affiliates]
+    deletion:
+      value: on_request
+      sources: [privacy]
 
   security:
     protocols:
@@ -149,6 +163,17 @@ criteria:
       note: By app, on Android.
       sources: [play, apk]
     blocking: []
+    data_cap:
+      value: unlimited
+      note: The terms let it restrict anyone whose use it judges unreasonable, with no figure given.
+      sources: [pricing, terms]
+    streaming:
+      value: [netflix, iplayer, hulu]
+      sources: [home, play]
+    censorship:
+      value: [CN, IR, RU]
+      note: It has pages for Iran and Russia saying it really works there, and calls itself the only VPN working in China.
+      sources: [works-iran, works-russia, affiliates]
 
   clients:
     platforms:
@@ -172,6 +197,20 @@ criteria:
         checking version 3.1.18 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-11-02
+          source: play
+        - platform: ios
+          date: 2024-03-02
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      sources: [play, faq-tv-box]
 
   pricing:
     monthly:
@@ -197,6 +236,10 @@ criteria:
         Purchases aren't refundable once you've used any data. It may give a pro-rata refund, at its
         discretion, for time the service didn't work.
       sources: [terms, news-refunds]
+    trial_days:
+      value: 30
+      note: Only for subscriptions through Google Play or the App Store.
+      sources: [play, app-store]
 
   ethics:
     misleading_claims:
@@ -211,6 +254,11 @@ criteria:
       sources: [affiliates]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [terms, play]
 
 refs:
   home:
@@ -243,6 +291,15 @@ refs:
   faq-vouchers:
     url: https://www.bvpn.com/en/faq/11/
     title: How to Purchase b.VPN Account Using b.VPN Vouchers
+  faq-tv-box:
+    url: https://www.bvpn.com/en/faq/1041/
+    title: How to Setup VPN on a TV Box
+  works-iran:
+    url: https://www.bvpn.com/en/vpn_works_in_Iran/
+    title: bVPN, VPN that really works in Iran
+  works-russia:
+    url: https://www.bvpn.com/en/vpn_works_in_Russia/
+    title: bVPN, VPN that really works in Russia
   discount:
     url: https://www.bvpn.com/en/discount/
     title: b.VPN Discount
