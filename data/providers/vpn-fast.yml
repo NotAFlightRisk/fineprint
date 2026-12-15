@@ -25,6 +25,9 @@ criteria:
       sources: [terms]
     sister_brands: []
     acquisitions: []
+    funding:
+      value: [subscriptions, ads]
+      sources: [pricing, privacy]
 
   jurisdiction:
     hq:
@@ -63,6 +66,10 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://vpnproxymaster.app/privacy-policy/
+    shared:
+      value: partners
+      note: Ad networks in the apps get your advertising ID, IP address and device details.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -73,6 +80,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt, and neither the site nor its help centre says how to report a security bug.
+      sources: [home, help]
 
   account:
     email:
@@ -84,6 +95,14 @@ criteria:
       value: [card, app_store]
       note: The website takes payment through Razorpay, an Indian processor.
       sources: [checkout, app-store]
+    retention:
+      value: no_limit
+      note: The policy reserves the right to keep your information indefinitely for legal claims, audits and fraud prevention.
+      sources: [privacy]
+    deletion:
+      value: self
+      note: From the app's settings, or by email.
+      sources: [delete-account]
 
   security:
     protocols:
@@ -121,6 +140,9 @@ criteria:
       value: 105
       note: That's the places on its own server list, against the "190+ countries" it advertises.
       sources: [servers]
+    server_countries:
+      value: [AL, AD, AM, AT, BE, BA, BG, HR, CY, CZ, DK, EE, FI, FR, GE, DE, GR, HU, IS, IE, IM, IT, JE, LV, LI, LT, LU, MT, MD, MC, ME, NL, MK, NO, PL, PT, RO, RS, SK, SI, ES, SE, CH, TR, UA, GB, AR, BS, BM, BO, BR, CA, KY, CL, CO, CR, CU, DO, EC, GT, HN, JM, MX, PA, PE, PR, TT, US, UY, VE, AU, BD, BT, BN, KH, GU, HK, IN, ID, JP, KZ, LA, MO, MY, MN, NP, NZ, PH, SG, KR, LK, TW, TH, UZ, VN, DZ, EG, GH, IL, BH, BF, KE, LB, MA, ZA]
+      sources: [servers]
 
   features:
     connections:
@@ -139,6 +161,10 @@ criteria:
       value: [malware]
       note: Sold as Threat Protection.
       sources: [home]
+    data_cap:
+      value: unlimited
+      note: On Premium. The cheaper Basic plan doesn't include unlimited data, and doesn't say what its cap is.
+      sources: [pricing]
 
   clients:
     platforms:
@@ -155,6 +181,24 @@ criteria:
         Store label lists the same. It doesn't mention a way to turn this off.
       sources: [privacy, app-store]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-12
+          source: app-store
+        - platform: browser
+          date: 2026-11-24
+          source: cws
+        - platform: windows
+          date: 2026-07-27
+          source: ms-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+    tv:
+      value: [fire_tv]
+      note: The site also advertises a Google TV app, but its Google Play listing has gone.
+      sources: [fire-tv, amazon]
 
   pricing:
     monthly:
@@ -177,6 +221,10 @@ criteria:
       value: 0
       note: The terms make subscriptions non-refundable, apart from a 14-day window for EU and UK residents.
       sources: [terms, pricing]
+    bundle:
+      value: [identity_monitoring]
+      note: Dark web monitoring, which alerts you when your email turns up in leaked data.
+      sources: [pricing, dark-web]
 
   ethics:
     misleading_claims:
@@ -190,10 +238,30 @@ criteria:
     review_sites: false
     activism: false
 
+  other:
+    support:
+      value: [live_chat, email, tickets]
+      sources: [home, tickets]
+
 refs:
   home:
     url: https://vpnproxymaster.app/
     title: VPN Fast homepage
+  delete-account:
+    url: https://vpnproxymaster.app/delete-account/
+    title: VPNFast Delete Account
+  dark-web:
+    url: https://vpnproxymaster.app/dark-web-monitoring/
+    title: VPNFast Dark Web Monitoring
+  fire-tv:
+    url: https://vpnproxymaster.app/vpn-for-amazon-fire-tv-stick/
+    title: VPNFast for Fire TV Stick
+  help:
+    url: https://support.vpnproxymaster.app/support/home
+    title: VPNFast Help &amp; FAQs
+  tickets:
+    url: https://support.vpnproxymaster.app/support/tickets/new
+    title: Submit a ticket, VPNFast Help &amp; FAQs
   privacy:
     url: https://vpnproxymaster.app/privacy-policy/
     title: VPNFast Privacy Policy
