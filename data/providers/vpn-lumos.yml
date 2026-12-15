@@ -9,16 +9,16 @@ criteria:
       value: https://lumos.mobi
       sources: [home]
     legal_entity:
-      value: Lumos LLC
+      value: Mode Mobile, LLC
       note: >-
-        The Minsk company that signs its terms and iOS privacy policy, though the App Store now names LemonRocks,
-        an Istanbul company, as the iOS seller. The Android app is published by Midpoint Security FZCO in Dubai,
-        and its privacy policy names both Lumos and Midpoint.
-      sources: [eula, policy-ios, app-store-ie, play, policy-android]
+        The Chicago company that has owned and run the service since November 2026, according to its terms. Its
+        affiliate Lemonrocks, in Istanbul, publishes both apps and controls your data. Before that it was Lumos
+        LLC in Minsk, with Midpoint Security FZCO in Dubai publishing the Android app.
+      sources: [terms-mode, policy-mode, play, app-store-ie, eula, policy-android]
     owner:
-      value: null
-      note: Nobody behind Lumos or Midpoint Security is named, and their shared policy calls them affiliates.
-      sources: [policy-android]
+      value: Mode Mobile
+      note: Mode Mobile, Inc. bought the Lumos VPN business on 6 November 2026, and Lumos is part of its family of apps.
+      sources: [policy-mode, terms-mode]
     founded:
       value: 2018
       note: The iOS app was released in May 2018, then sold as Secure Net.
@@ -28,48 +28,62 @@ criteria:
       note: Neither company's website names anyone running it.
       sources: [home, midpoint]
     sister_brands:
-      value: [Toggle VPN]
-      sources: [hh]
-    acquisitions:
       value: null
-      note: >-
-        Lumos sold the iOS app from at least 2022 to September 2026. By December it was LemonRocks, with nothing
-        announced and the listing still linking Lumos's terms, so it isn't clear whether the app was sold.
-      sources: [app-store-2022, app-store-2026-09, app-store]
+      note: It shared a Minsk developer with Toggle VPN before Mode Mobile bought it, and it isn't clear whether it still does.
+      sources: [hh, policy-mode]
+    acquisitions:
+      value:
+        - date: 2026-11-06
+          acquirer: Mode Mobile
+          source: policy-mode
+      note: Lumos LLC was still the iOS seller from at least 2022 until September 2026.
+      sources: [policy-mode, app-store-2022, app-store-2026-09]
+    funding:
+      value: [subscriptions]
+      sources: [terms-mode]
 
   jurisdiction:
     hq:
-      value: BY
-      sources: [eula]
+      value: US
+      note: Mode Mobile is in Chicago. Lumos LLC, which ran it until November 2026, is in Minsk.
+      sources: [terms-mode, eula]
     entities:
-      value: [BY, AE, TR]
-      sources: [eula, play, app-store-ie]
+      value: [US, TR]
+      sources: [terms-mode, policy-mode]
 
   logging:
     traffic:
-      value: null
-      note: >-
-        Neither policy mentions VPN traffic. The Android app's policy, written for all its apps, lists "URLs you
-        have visited" among what it collects, without excluding the VPN.
-      sources: [policy-ios, policy-android]
+      value: none
+      evidence: claimed
+      sources: [policy-mode]
     dns:
-      value: null
-      note: Neither policy mentions DNS requests.
-      sources: [policy-ios, policy-android]
+      value: none
+      evidence: claimed
+      note: Failed lookups go in a local error log with the domain name, but no user or device identifier.
+      sources: [policy-mode]
     timestamps:
-      value: null
-      note: Neither policy mentions connection times.
-      sources: [policy-ios, policy-android]
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        OpenVPN servers log when you connect and disconnect, rotated by size rather than after a set time, and
+        both apps send connection events with your user ID to Amplitude and Firebase.
+      sources: [policy-mode]
     bandwidth:
-      value: null
-      note: Neither policy mentions how much data you use.
-      sources: [policy-ios, policy-android]
+      value: temporary
+      evidence: claimed
+      note: WireGuard servers keep per-user data counters in memory until they restart, which can outlast your session.
+      sources: [policy-mode]
     source_ip:
-      value: null
-      note: Both policies list your IP address among what they collect, without saying for how long or excluding the VPN.
-      sources: [policy-ios, policy-android]
+      value: 'yes'
+      evidence: claimed
+      note: OpenVPN servers log your IP address with each connection, and the iOS app sends it to Amplitude and Firebase.
+      sources: [policy-mode]
     proven: []
-    policy: https://lumos.mobi/policy/index.html
+    policy: https://lemonrocks.it.com/lumos-privacy
+    shared:
+      value: partners
+      note: It says its ad and attribution SDKs may count as targeted advertising or a sale of your data under US state privacy laws.
+      sources: [policy-mode]
 
   transparency:
     audits: []
@@ -77,6 +91,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its sites.
+      sources: [home]
 
   account:
     email:
@@ -89,6 +107,14 @@ criteria:
     payment:
       value: [app_store]
       sources: [app-store, play]
+    retention:
+      value: set_period
+      note: Account data goes when you delete the account, but transaction records are kept up to seven years for tax.
+      sources: [policy-mode]
+    deletion:
+      value: self
+      note: In the app's account settings, or by asking.
+      sources: [policy-mode]
 
   security:
     protocols:
@@ -103,16 +129,20 @@ criteria:
       value: null
       note: It doesn't mention a kill switch.
     dns:
-      value: null
-      note: It doesn't say whose DNS servers the apps use.
+      value: third_party
+      evidence: claimed
+      note: Its servers forward lookups to Google Public DNS and Cloudflare.
+      sources: [policy-mode]
 
   infra:
     ram_only:
       value: null
       note: It doesn't say how its servers are run.
     hosting:
-      value: null
-      note: It doesn't say whether it owns its servers.
+      value: rented
+      evidence: claimed
+      note: Its servers are hosted by third-party infrastructure providers.
+      sources: [policy-mode]
     virtual_locations:
       value: null
       note: It doesn't say whether any locations are virtual.
@@ -141,6 +171,9 @@ criteria:
       value: null
       note: Neither app listing mentions blocking ads, trackers or malware.
       sources: [app-store, play]
+    streaming:
+      value: [netflix, disney_plus, hulu, max, prime_video]
+      sources: [app-store]
 
   clients:
     platforms:
@@ -158,6 +191,17 @@ criteria:
       note: Version 1.69.5 from October 2025. The app's on 1.71.7 now.
       sources: [exodus, play]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-09
+          source: app-store
+        - platform: android
+          date: 2026-12-08
+          source: play
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -182,17 +226,30 @@ criteria:
       value: 0
       note: The terms say there are no refunds once a subscription's been charged, so it's down to Apple or Google.
       sources: [eula]
+    trial_days:
+      value: 3
+      note: On the monthly plan in the iOS app.
+      sources: [app-store]
+    cancel:
+      value: self
+      note: In the App Store or Google Play.
+      sources: [terms-mode]
 
   ethics:
     misleading_claims:
       value: true
       note: >-
-        Its website says "We do not store user information", while its policies collect your IP address and
-        device identifiers and keep personal data for a year after you leave.
-      sources: [home, policy-ios, policy-android]
+        Its website says "We do not store user information", while its policy has the OpenVPN servers log your IP
+        address and connection times.
+      sources: [home, policy-mode]
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [app-store]
 
 refs:
   app-store-2022:
@@ -210,6 +267,12 @@ refs:
   eula:
     url: https://lumos.mobi/eula/termsofuse.html
     title: Lumos LLC End-User License Agreement
+  policy-mode:
+    url: https://lemonrocks.it.com/lumos-privacy
+    title: Lumos VPN Privacy Policy, Mode Mobile and Lemonrocks (effective 1 December 2026)
+  terms-mode:
+    url: https://lemonrocks.it.com/lumos-terms
+    title: Lumos VPN Terms of Service, Mode Mobile
   policy-ios:
     url: https://lumos.mobi/policy/onionvpn-policy.html
     title: Lumos LLC privacy policy and data usage (linked from the iOS app)
