@@ -41,6 +41,9 @@ criteria:
         In 2014 and 2015 the site said it was owned and operated by Websecure Ltd of London, and by January 2020
         it named Edelino Commerce Inc. Whether that was a sale isn't published.
       sources: [wayback-2015, wayback-2020]
+    funding:
+      value: [subscriptions]
+      sources: [order]
 
   jurisdiction:
     hq:
@@ -82,6 +85,10 @@ criteria:
       sources: [privacy-policy, faq]
     proven: []
     policy: https://easy-hide-ip.com/privacy_policy
+    shared:
+      value: partners
+      note: Its site runs Google Analytics and advertising cookies that can target ads at you on other sites.
+      sources: [privacy-policy, terms]
 
   transparency:
     audits: []
@@ -104,6 +111,10 @@ criteria:
           handled: well
           source: cert-komodia
       sources: [cert-komodia]
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [help]
 
   account:
     email:
@@ -163,6 +174,9 @@ criteria:
         Its server list covers 29 countries. The home page says more than 26, the order page over 32, and the
         Windows page lists 24, some of them missing from the server list.
       sources: [server-status, home, order, windows-vpn]
+    server_countries:
+      value: [AU, BR, CA, CR, CZ, DK, FI, FR, DE, HK, IE, IL, IT, JP, KR, LU, MY, NL, NZ, NO, PL, SG, ES, SE, CH, TR, UA, GB, US]
+      sources: [network]
 
   features:
     connections:
@@ -186,6 +200,9 @@ criteria:
     blocking:
       value: []
       sources: [home]
+    data_cap:
+      value: unlimited
+      sources: [home, windows-vpn]
 
   clients:
     platforms:
@@ -210,6 +227,9 @@ criteria:
     fdroid:
       value: false
       sources: [help]
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [wireguard-android, android-openvpn]
 
   pricing:
     monthly:
@@ -233,6 +253,14 @@ criteria:
       value: 7
       note: The terms only promise a refund if the service didn't meet "reasonable expectations".
       sources: [terms]
+    refund_terms:
+      value: [once_only]
+      note: Its help centre says the guarantee only covers your first purchase.
+      sources: [refund-help]
+    cancel:
+      value: self
+      note: By cancelling the recurring payment in PayPal.
+      sources: [cancel-help]
 
   ethics:
     misleading_claims:
@@ -259,6 +287,9 @@ criteria:
             to keep running even when Easy Hide IP isn't.
           severity: minor
           source: redirector-help
+    support:
+      value: [live_chat, tickets]
+      sources: [home, faq]
 
 refs:
   home:
@@ -333,6 +364,12 @@ refs:
   mac-help:
     url: https://help.easy-hide-ip.com/support/solutions/articles/5000701507-is-there-a-apple-mac-version-of-easy-hide-ip-
     title: Is there an Apple Mac version of Easy-Hide-IP?
+  refund-help:
+    url: https://help.easy-hide-ip.com/support/solutions/articles/5000701532-what-is-your-refund-policy-
+    title: What is your refund policy?
+  cancel-help:
+    url: https://help.easy-hide-ip.com/support/solutions/articles/5000701529-how-do-i-cancel-my-subscription-
+    title: How do I cancel my subscription?
   payment-help:
     url: https://help.easy-hide-ip.com/support/solutions/articles/5000701530-what-are-my-payment-options-
     title: What are my payment options?
