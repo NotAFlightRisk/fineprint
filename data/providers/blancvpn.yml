@@ -31,6 +31,9 @@ criteria:
       value: []
       note: Yadda OÜ was registered in March 2022, the year the service took the BlancVPN name.
       sources: [register, about]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -70,6 +73,10 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://blancvpn.com/doc/privacy-policy
+    shared:
+      value: partners
+      note: Its processors include PostHog for analytics, Klaviyo for marketing email and Tolt for affiliate tracking, and it says it doesn't sell data.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -80,6 +87,9 @@ criteria:
       note: Up to $50,000 for critical bugs, reported by email.
       sources: [bug-bounty]
     incidents: []
+    disclosure:
+      value: true
+      sources: [bug-bounty]
 
   account:
     email:
@@ -91,6 +101,13 @@ criteria:
       value: [card, app_store, bitcoin, other_crypto]
       note: Cards include Apple Pay and Google Pay. Crypto payments can't be refunded.
       sources: [help, play, terms]
+    retention:
+      value: set_period
+      note: Account details are kept for three years after your subscription ends, and billing records for seven years.
+      sources: [policy]
+    deletion:
+      value: self
+      sources: [terms]
 
   security:
     protocols:
@@ -130,6 +147,9 @@ criteria:
       value: 45
       note: Across 50 locations, Russia and Hong Kong included.
       sources: [locations]
+    server_countries:
+      value: [AR, AU, AT, BE, BR, BG, CA, CO, HR, CZ, DK, FI, FR, DE, GR, HK, HU, IE, IL, IT, JP, KZ, LT, MY, MX, NL, NG, NO, PE, PL, PT, RO, RU, SG, SK, ZA, KR, ES, SE, CH, TR, AE, UA, GB, US]
+      sources: [locations]
 
   features:
     connections:
@@ -152,6 +172,10 @@ criteria:
       note: Its guide sets it up in third-party clients on Windows, iOS and Keenetic routers.
       sources: [split]
     blocking: []
+    data_cap:
+      value: unlimited
+      note: Its fair use terms let it act on heavy daily bandwidth use, without giving a figure.
+      sources: [home, terms]
 
   clients:
     platforms:
@@ -171,6 +195,24 @@ criteria:
         turn either off.
       sources: [policy, play]
     fdroid: false
+    manual_config:
+      value: [wireguard]
+      note: OpenVPN configs too, until it drops OpenVPN on 24 December 2026.
+      sources: [wireguard-windows, router]
+    releases:
+      value:
+        - platform: browser
+          date: 2026-12-14
+          source: chrome-web-store
+        - platform: ios
+          date: 2026-12-08
+          source: app-store
+        - platform: android
+          date: 2026-12-04
+          source: play
+    store_label:
+      value: linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -192,6 +234,12 @@ criteria:
       value: 30
       note: First purchase only and twice at most, with no refunds on crypto, prepaid card or gift card payments. App store purchases follow the store's rules.
       sources: [terms]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      sources: [terms]
+    cancel:
+      value: self
+      sources: [unsubscribe, terms]
 
   ethics:
     misleading_claims:
@@ -209,6 +257,11 @@ criteria:
       value: true
       note: It gives monthly to open source projects, including Xray-core and Tor's Snowflake bridges.
       sources: [open-source]
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [policy, play]
 
 refs:
   home:
@@ -274,3 +327,15 @@ refs:
   partner:
     url: https://blancvpn.com/partner
     title: Join BlancVPN Partner Program
+  wireguard-windows:
+    url: https://blancvpn.com/help/how-to-set-up-wireguard-on-windows
+    title: How to install VPN on Windows
+  router:
+    url: https://blancvpn.com/help/how-to-set-up-vpn-on-router
+    title: How to install a VPN on a router
+  unsubscribe:
+    url: https://blancvpn.com/help/How-to-unsubscribe
+    title: How to Cancel BlancVPN Subscription
+  chrome-web-store:
+    url: https://chromewebstore.google.com/detail/fbnnaeejnbpbbkmnieomfamekibceoob
+    title: BlancVPN, Fast and Secure Proxy on the Chrome Web Store
