@@ -25,6 +25,9 @@ criteria:
       value: [Star VPN]
       note: Its checkout script says it shares Star VPN's backend, PayPal account and billing plans.
       sources: [order-js, developer-apps]
+    funding:
+      value: [subscriptions]
+      sources: [home]
 
   jurisdiction:
     hq:
@@ -65,6 +68,10 @@ criteria:
     proven:
       value: []
     policy: https://vpnprime.net/privacy.html
+    shared:
+      value: partners
+      note: Its site and apps use Google Analytics and Firebase Analytics, and it may log your device's advertising ID for marketing.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -80,6 +87,10 @@ criteria:
       sources: [home]
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
 
   account:
     email:
@@ -93,6 +104,9 @@ criteria:
       value: [card, paypal, app_store]
       note: The website's checkout is PayPal's, which also takes cards.
       sources: [order, app-store, play]
+    deletion:
+      value: on_request
+      sources: [privacy]
 
   security:
     protocols:
@@ -145,6 +159,9 @@ criteria:
       value: [trackers, malware]
       note: Malicious sites and trackers, going by its site and Play listing.
       sources: [home, play]
+    data_cap:
+      value: unlimited
+      sources: [home]
 
   clients:
     platforms:
@@ -154,11 +171,9 @@ criteria:
       value: none
       note: The apps' source code isn't published.
     telemetry:
-      value: null
-      note: >-
-        The App Store label lists analytics on your device ID and usage, and the policy says device identifiers may
-        be used for marketing. Nothing says whether it can be turned off.
-      sources: [app-store, privacy]
+      value: opt_out
+      note: Crash reports and in-app usage events, both on until you turn them off in the app's settings.
+      sources: [privacy]
     trackers:
       value: 2
       evidence: tested
@@ -167,6 +182,20 @@ criteria:
         against Exodus Privacy's tracker list.
       sources: [apk, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-04
+          source: app-store
+        - platform: android
+          date: 2026-11-03
+          source: play
+        - platform: macos
+          date: 2026-11-02
+          source: mac-app
+    store_label:
+      value: not_linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -190,6 +219,10 @@ criteria:
       value: 30
       note: For website purchases. App Store and Google Play purchases follow their own refund rules.
       sources: [terms, order]
+    refund_terms:
+      value: [app_store_excluded]
+      note: It also refunds you twice at most.
+      sources: [terms]
 
   ethics:
     misleading_claims:
@@ -208,6 +241,11 @@ criteria:
     activism:
       value: false
       sources: [home]
+
+  other:
+    support:
+      value: [email, tickets]
+      sources: [contact]
 
 refs:
   home:
@@ -228,6 +266,9 @@ refs:
   download:
     url: https://vpnprime.net/download.html
     title: Download VPN Prime
+  contact:
+    url: https://vpnprime.net/contact.html
+    title: Contact VPN Prime
   app-store:
     url: https://apps.apple.com/us/app/vpn-prime-super-master-proxy/id1248773446
     title: VPN Prime - Super Master Proxy on the App Store (description, in-app purchases and privacy label)
