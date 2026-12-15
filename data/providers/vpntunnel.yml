@@ -38,6 +38,9 @@ criteria:
         It started as a Swedish service and now runs under Seychelles law, with a Nevada company in the footer.
         Whether it was ever sold isn't published.
       sources: [wayback-2009-12, terms, home]
+    funding:
+      value: [subscriptions]
+      sources: [order]
 
   jurisdiction:
     hq:
@@ -80,6 +83,10 @@ criteria:
       value: []
       sources: [canary]
     policy: https://vpntunnel.com/privacy-policy/
+    shared:
+      value: partners
+      note: Its site runs Google Analytics and advertising cookies that can target ads at you on other sites.
+      sources: [privacy-policy, terms]
 
   transparency:
     audits:
@@ -96,6 +103,10 @@ criteria:
       value: false
       sources: [help]
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [help]
 
   account:
     email:
@@ -175,6 +186,13 @@ criteria:
     blocking:
       value: []
       sources: [services]
+    torrenting:
+      value: some
+      note: It says P2P is enabled in "many locations" without saying which, and its terms ban sharing copyrighted files.
+      sources: [services, terms]
+    data_cap:
+      value: unlimited
+      sources: [home]
 
   clients:
     platforms:
@@ -197,6 +215,14 @@ criteria:
       note: Its Android app is no longer on Google Play, and Android now uses manual OpenVPN setups.
       sources: [android-openvpn]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [wireguard-help, android-openvpn]
+    releases:
+      value:
+        - platform: ios
+          date: 2019-02-22
+          source: app-store
 
   pricing:
     monthly:
@@ -224,6 +250,14 @@ criteria:
       value: 7
       note: A full refund if you ask within 7 days of ordering. After that it's at its discretion.
       sources: [terms, home]
+    trial_days:
+      value: 1
+      note: It needs PayPal, and turns into a paid plan unless you cancel.
+      sources: [trial-order]
+    cancel:
+      value: self
+      note: From your account, PayPal or the App Store, as its checkout says, though the terms still say to ask support.
+      sources: [cancel-help, trial-order]
 
   ethics:
     misleading_claims:
@@ -240,6 +274,11 @@ criteria:
       note: No sign it owns any, but who owns Edelino Commerce isn't published.
     activism: false
 
+  other:
+    support:
+      value: [live_chat, tickets]
+      sources: [home, help]
+
 refs:
   home:
     url: https://vpntunnel.com/
@@ -248,8 +287,11 @@ refs:
     url: https://vpntunnel.com/en/order/purchase
     title: Order page
   trial-order:
-    url: https://vpntunnel.com/en/order/purchase/plan?plan=m24d_trial
+    url: https://vpntunnel.com/en/order/purchase/plan?plan=m24d2_trial
     title: Free trial order page
+  cancel-help:
+    url: https://help.vpntunnel.com/support/solutions/articles/5000613632-how-do-i-cancel-my-vpntunnel-subscription-
+    title: How do I cancel my VPNTunnel subscription?
   terms:
     url: https://vpntunnel.com/terms-of-use/
     title: Terms of Use
