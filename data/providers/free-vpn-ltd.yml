@@ -35,6 +35,9 @@ criteria:
     acquisitions:
       value: []
       sources: [register-psc, register-2021]
+    funding:
+      value: [subscriptions, ads]
+      sources: [privacy, app-store]
 
   jurisdiction:
     hq:
@@ -72,6 +75,10 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://freevpnapp.co.uk/privacy/
+    shared:
+      value: partners
+      note: The policy says advertisers in the app can collect your advertising ID, IMEI, MAC address and carrier themselves.
+      sources: [privacy, app-store]
 
   transparency:
     audits: []
@@ -79,6 +86,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt and no page on reporting security bugs.
+      sources: [home]
 
   account:
     email:
@@ -125,6 +136,10 @@ criteria:
     port_forwarding: false
     split_tunnel: false
     blocking: []
+    data_cap:
+      value: 250
+      note: Past 250GB in a month it can limit your bandwidth rather than cut you off.
+      sources: [terms]
 
   clients:
     platforms:
@@ -145,6 +160,14 @@ criteria:
       note: There's no Android app.
       sources: [developer]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-01
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -167,6 +190,10 @@ criteria:
       value: null
       note: The terms say no refunds are given, but the app is only sold through the App Store, so refunds are up to Apple.
       sources: [terms]
+    cancel:
+      value: self
+      note: In the App Store's subscription settings.
+      sources: [app-store]
 
   ethics:
     misleading_claims:
@@ -178,6 +205,11 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [home, terms]
 
 refs:
   home:
