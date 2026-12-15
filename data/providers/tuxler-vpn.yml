@@ -25,6 +25,10 @@ criteria:
       value: []
       note: The same company has run it since at least 2021, though who owns that company isn't public.
       sources: [about, eula-2021]
+    funding:
+      value: [subscriptions]
+      note: The free version is paid for with your connection, which it can resell to business customers.
+      sources: [pricing, faq]
 
   jurisdiction:
     hq:
@@ -53,6 +57,10 @@ criteria:
       sources: [privacy-policy, faq]
     proven: []
     policy: https://www.tuxlervpn.com/privacy-policy/
+    shared:
+      value: partners
+      note: The policy says it shares browsing and device data from its cookies and tracking pixels with advertising companies.
+      sources: [privacy-policy]
 
   transparency:
     audits: []
@@ -60,6 +68,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy, so security bugs go to its support address.
+      sources: [contact]
 
   account:
     email:
@@ -70,6 +82,13 @@ criteria:
       value: [card, paypal, bitcoin, other_crypto]
       note: Card and PayPal go through PayPal, and crypto (Bitcoin, Ethereum, USDC) through CoinPayments.
       sources: [pricing]
+    retention:
+      value: no_limit
+      note: Account details stay until you ask for them to be deleted, and billing records are kept for 7 to 10 years.
+      sources: [privacy-policy]
+    deletion:
+      value: on_request
+      sources: [privacy-policy]
 
   security:
     protocols:
@@ -138,6 +157,11 @@ criteria:
       note: There's no Android app.
       sources: [faq]
     fdroid: false
+    releases:
+      value:
+        - platform: browser
+          date: 2025-10-13
+          source: chrome
 
   pricing:
     monthly:
@@ -159,6 +183,9 @@ criteria:
     refund_days:
       value: 30
       note: Renewals only within 7 days, and only if you've barely used it since.
+      sources: [refund-policy]
+    refund_terms:
+      value: [once_only]
       sources: [refund-policy]
 
   ethics:
@@ -184,6 +211,9 @@ criteria:
             says only Premium does.
           severity: serious
           source: eula
+    support:
+      value: [email]
+      sources: [contact]
 
 refs:
   eula-2021:
@@ -219,3 +249,6 @@ refs:
   firefox:
     url: https://addons.mozilla.org/en-US/firefox/addon/free-residential-tuxler-vpn/
     title: Free Residential VPN | Tuxler, Firefox Add-ons
+  contact:
+    url: https://www.tuxlervpn.com/contact/
+    title: Contact TuxlerVPN Support
