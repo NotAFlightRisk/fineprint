@@ -41,6 +41,9 @@ criteria:
       note: >-
         An asset-only purchase from Boost Network Pty Ltd through Flippa in May 2023.
       sources: [ars-2025, register-2025]
+    funding:
+      value: [subscriptions, ads]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -82,6 +85,10 @@ criteria:
       sources: [privacy-policy, no-logging, terms]
     proven: []
     policy: https://www.vpnsecure.me/privacy-policy
+    shared:
+      value: partners
+      note: Outside Europe its marketing tags are on by default, and they report purchases to Meta, Google Ads and OpenAI.
+      sources: [privacy-policy]
 
   transparency:
     audits: []
@@ -102,6 +109,10 @@ criteria:
           handled: poorly
           source: ars-2025
       sources: [ars-2025, register-2025, techspot-2025]
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
+      sources: [support]
 
   account:
     email:
@@ -117,6 +128,9 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto]
       note: Other crypto includes Ethereum, USDT and USDC, plus TON in its Telegram bot, which also takes Telegram Stars.
       sources: [pricing, terms]
+    deletion:
+      value: self
+      sources: [privacy-policy, terms]
 
   security:
     protocols:
@@ -135,6 +149,9 @@ criteria:
       evidence: claimed
       note: It says DNS lookups go through the tunnel and that it doesn't log them, without naming the resolvers.
       sources: [no-logging]
+    ipv6:
+      value: tunnelled
+      sources: [features]
 
   infra:
     ram_only:
@@ -153,6 +170,9 @@ criteria:
       sources: [locations]
     countries:
       value: 24
+      sources: [locations]
+    server_countries:
+      value: [AU, BR, CA, CZ, FR, DE, HK, IN, IE, IL, IT, JP, LT, MX, NL, PL, RO, SG, ES, SE, CH, UA, GB, US]
       sources: [locations]
 
   features:
@@ -176,6 +196,16 @@ criteria:
       value: [ads, trackers]
       note: Done by picking an ad-blocking server location.
       sources: [home, google-play]
+    torrenting:
+      value: all
+      sources: [locations]
+    dedicated_ip:
+      value: true
+      note: An add-on at $142 a year, with limited availability.
+      sources: [pricing]
+    data_cap:
+      value: unlimited
+      sources: [features]
 
   clients:
     platforms:
@@ -195,6 +225,32 @@ criteria:
         Firebase Analytics in the Play build.
       sources: [privacy-policy]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      note: Paid plans only.
+      sources: [features, pricing]
+    releases:
+      value:
+        - platform: windows
+          date: 2026-12-15
+          source: ms-store
+        - platform: ios
+          date: 2026-12-09
+          source: app-store
+        - platform: android
+          date: 2026-10-27
+          source: google-play
+    store_label:
+      value: tracking
+      sources: [app-store]
+    tv:
+      value: [apple_tv, android_tv, fire_tv]
+      note: The Fire TV app is a sideloaded APK.
+      sources: [tv]
+    verifiable:
+      value: [signed]
+      note: SHA-256 checksums for the Windows and Mac downloads, and signed Linux packages.
+      sources: [download-windows, download-macos, linux]
 
   pricing:
     monthly:
@@ -222,6 +278,21 @@ criteria:
       value: 30
       note: Website payments by card or PayPal only.
       sources: [pricing, terms]
+    refund_terms:
+      value: [app_store_excluded]
+      sources: [pricing]
+    trial_days:
+      value: 3
+      note: In the App Store and Google Play apps only, and 14 days on the yearly plan.
+      sources: [pricing]
+    cancel:
+      value: support
+      note: Card subscriptions are cancelled by emailing support, PayPal and app store ones in PayPal or the store.
+      sources: [terms, support]
+    free_data:
+      value: unlimited
+      note: It's time-limited instead, with 5 minutes to start and 5 more for each ad, up to 12 ads a day.
+      sources: [pricing]
 
   ethics:
     misleading_claims:
@@ -239,6 +310,11 @@ criteria:
       note: No sign it owns any, but who owns it isn't published.
     activism: false
 
+  other:
+    support:
+      value: [email, tickets]
+      sources: [support, support-centre]
+
 refs:
   home:
     url: https://www.vpnsecure.me/
@@ -248,7 +324,7 @@ refs:
     title: Terms of service (17 November 2026)
   privacy-policy:
     url: https://www.vpnsecure.me/privacy-policy
-    title: Privacy policy (10 November 2026)
+    title: Privacy policy (14 December 2026)
   no-logging:
     url: https://www.vpnsecure.me/no-logging
     title: No logging policy
@@ -273,6 +349,24 @@ refs:
   linux:
     url: https://www.vpnsecure.me/download/linux
     title: Download VPN for Linux
+  download-windows:
+    url: https://www.vpnsecure.me/download/windows
+    title: Download VPN for Windows
+  download-macos:
+    url: https://www.vpnsecure.me/download/macos
+    title: Download VPN for macOS
+  tv:
+    url: https://www.vpnsecure.me/tv
+    title: Apple TV and Android TV
+  support:
+    url: https://www.vpnsecure.me/support
+    title: Support and contact
+  support-centre:
+    url: https://support.vpnsecure.me/
+    title: VPNSecure Support Center
+  ms-store:
+    url: https://apps.microsoft.com/detail/9mz0q5jw4tjs
+    title: VPN Secure on the Microsoft Store
   affiliates:
     url: https://www.vpnsecure.me/become-an-affiliate
     title: Become an affiliate
