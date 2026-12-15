@@ -281,7 +281,7 @@ The aim of this project, is to provide an objective, unbiased, accurate comparis
 
 Credit to That One Privacy Guy, whose old VPN comparison chart provided the inspiration for this project.
 
-<p align="center"><img src="screenshot.png" alt="Five VPN providers compared as cards, each with a checklist of green, amber and red marks" width="800" /></p>
+<p align="center"><img src="screenshot.png" alt="Four VPN providers compared as cards, each with a checklist of green, amber and red marks" width="800" /></p>
 
 ---
 
