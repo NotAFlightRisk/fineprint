@@ -29,6 +29,10 @@ criteria:
     acquisitions:
       value: []
       sources: [register]
+    funding:
+      value: [subscriptions]
+      note: Access is prepaid, with optional monthly auto-renewal.
+      sources: [buy, autorenew]
 
   jurisdiction:
     hq:
@@ -62,6 +66,10 @@ criteria:
       sources: [privacy-policy]
     proven: []
     policy: https://global.monzoon.net/public/gdpr/en/
+    shared:
+      value: service_providers
+      note: Monzoon's policy covers all its services, and the Google Analytics and Ads it names are on its other websites, not SwissVPN's.
+      sources: [privacy-policy, home]
 
   transparency:
     audits: []
@@ -72,6 +80,9 @@ criteria:
       note: A security.txt gives a contact address, with no reward offered.
       sources: [security-txt]
     incidents: []
+    disclosure:
+      value: true
+      sources: [security-txt]
 
   account:
     email:
@@ -85,6 +96,13 @@ criteria:
       value: [card, paypal, bank]
       note: Bank is Swiss PostFinance. It also takes Twint, a Swiss mobile payment app.
       sources: [buy]
+    retention:
+      value: set_period
+      note: Monzoon generally keeps accounting records for ten years.
+      sources: [privacy-policy]
+    deletion:
+      value: on_request
+      sources: [privacy-policy]
 
   security:
     protocols:
@@ -105,6 +123,10 @@ criteria:
       value: null
       note: The configs use whatever DNS server SwissVPN hands out, and it doesn't say whose that is.
       sources: [ovpn-config, viscosity-config]
+    ipv6:
+      value: leaks
+      note: Only PPTP and L2TP carry IPv6, with Windows 7 the only client it knows works, and its help says that's what stops IPv6 slipping past the VPN.
+      sources: [help]
 
   infra:
     ram_only:
@@ -123,6 +145,9 @@ criteria:
       sources: [ovpn-config]
     countries:
       value: 1
+      sources: [about]
+    server_countries:
+      value: [CH]
       sources: [about]
 
   features:
@@ -152,6 +177,13 @@ criteria:
       value: []
       note: The paid firewall option blocks incoming connections, not ads or trackers.
       sources: [help]
+    dedicated_ip:
+      value: true
+      note: A static IP is an add-on from CHF 10 a month, for at least six months, and needs a signed contract.
+      sources: [static-ip]
+    data_cap:
+      value: unlimited
+      sources: [help]
 
   clients:
     platforms:
@@ -178,6 +210,9 @@ criteria:
     fdroid:
       value: false
       sources: [fdroid-search]
+    manual_config:
+      value: [openvpn]
+      sources: [ovpn-config, openvpn]
 
   pricing:
     monthly:
@@ -216,6 +251,12 @@ criteria:
     activism:
       value: false
       sources: [about]
+
+  other:
+    support:
+      value: [email]
+      note: Through a support form, answered by email.
+      sources: [help]
 
 refs:
   monzoon-about:
