@@ -28,6 +28,9 @@ criteria:
       note: The same Play account also publishes ProxyHop, a Telegram proxy finder, plus the WolleBuy and Hodler apps.
       sources: [play-developer]
     acquisitions: []
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -63,6 +66,10 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://files.downloadhiro.app/public/docs/privacy_policy.pdf
+    shared:
+      value: partners
+      note: The policy only mentions anonymised analytics and service providers, but the Android app carries over a dozen ad networks plus AppsFlyer and myTracker.
+      sources: [policy, apk]
 
   transparency:
     audits: []
@@ -76,6 +83,10 @@ criteria:
       value: false
       sources: [home]
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt on hirovpn.com, and its pages only offer general support.
+      sources: [home, faq]
 
   account:
     email:
@@ -88,6 +99,9 @@ criteria:
       value: [card, bank, app_store, other_crypto]
       note: Bank is Russia's SBP, SberPay and Tinkoff Pay. The site doesn't say which cryptocurrencies.
       sources: [pricing, terms]
+    deletion:
+      value: on_request
+      sources: [policy]
 
   security:
     protocols:
@@ -142,6 +156,14 @@ criteria:
     blocking:
       value: [ads]
       sources: [home, pricing]
+    torrenting:
+      value: all
+      note: Its store listings say P2P apps work, and no servers are singled out for them.
+      sources: [play, app-store]
+    data_cap:
+      value: unlimited
+      note: The App Store also sells Lite 50GB and Base 100GB plans.
+      sources: [pricing, app-store]
 
   clients:
     platforms:
@@ -165,6 +187,20 @@ criteria:
         also has AppMetrica 6, which that list misses.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-24
+          source: app-store
+        - platform: android
+          date: 2026-11-24
+          source: play
+    store_label:
+      value: not_collected
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv]
+      sources: [home, faq]
 
   pricing:
     monthly:
@@ -190,6 +226,19 @@ criteria:
       value: 30
       note: First purchases only, not crypto or gift card payments, and app store purchases go through the store.
       sources: [terms]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      sources: [terms]
+    trial_days:
+      value: 7
+      note: The FAQ still mentions a two-week trial.
+      sources: [play, app-store, home, faq]
+    cancel:
+      value: self
+      sources: [terms]
+    free_data:
+      value: 3
+      sources: [play, app-store]
 
   ethics:
     misleading_claims:
@@ -205,6 +254,12 @@ criteria:
       note: No sign it owns any, but who owns Wolle Development isn't published, and the app gives a free day for a review on Trustpilot or Yandex Maps.
       sources: [play, apk]
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      note: The chat is in the app, and there's a Telegram support bot too.
+      sources: [home, faq]
 
 refs:
   home:
