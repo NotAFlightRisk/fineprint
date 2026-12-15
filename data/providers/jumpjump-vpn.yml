@@ -32,6 +32,10 @@ criteria:
         called FKey. The same developer published biubiuVPN before JumpJump.
       sources: [play-dev, app-store, apkmirror-2023]
     acquisitions: []
+    funding:
+      value: [subscriptions, ads]
+      note: The free version shows ads, which paid plans remove.
+      sources: [faq, app-store]
 
   jurisdiction:
     hq:
@@ -64,6 +68,10 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://jumpjump.io/#/privacyterms/index
+    shared:
+      value: partners
+      note: The policy doesn't name anyone, but its App Store label says identifiers are used to track you and for third-party advertising.
+      sources: [app-store, privacy]
 
   transparency:
     audits: []
@@ -71,6 +79,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site, so bugs go to its support address.
+      sources: [support]
 
   account:
     email:
@@ -82,6 +94,14 @@ criteria:
       value: [app_store]
       note: Its website checkout also has crypto, US Amazon gift cards and local payments aimed at Iran, India and Myanmar.
       sources: [app-store, pricing]
+    retention:
+      value: on_close
+      note: Deleting the account removes its login records and purchase history.
+      sources: [support]
+    deletion:
+      value: self
+      note: Through a form on its support page, which locks you out for seven days while it's done.
+      sources: [support]
 
   security:
     protocols:
@@ -125,6 +145,13 @@ criteria:
     port_forwarding: null
     split_tunnel: null
     blocking: null
+    data_cap:
+      value: unlimited
+      sources: [home]
+    streaming:
+      value: [netflix, prime_video, max, disney_plus]
+      note: Through streaming servers on paid plans only.
+      sources: [faq]
 
   clients:
     platforms:
@@ -146,6 +173,17 @@ criteria:
         free version. Its Play data safety form says it shares no data with third parties.
       sources: [exodus, play-data-safety, play]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-09
+          source: app-store
+        - platform: android
+          date: 2026-12-07
+          source: play
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -170,6 +208,10 @@ criteria:
       value: null
       note: The terms don't mention refunds. App store purchases follow the store's own rules.
       sources: [terms]
+    cancel:
+      value: self
+      note: In the App Store or Google Play.
+      sources: [app-store, play]
 
   ethics:
     misleading_claims:
@@ -179,6 +221,11 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [support, terms]
 
 refs:
   home:
@@ -196,6 +243,9 @@ refs:
   pricing:
     url: https://jumpjump.io/#/pricing/index
     title: Choose your JumpJumpVPN Plan
+  support:
+    url: https://jumpjump.io/#/support/index
+    title: JumpJumpVPN Knowledge Hub, with account deletion and the support address
   play:
     url: https://play.google.com/store/apps/details?id=app.jumpjumpvpn.jumpjumpvpn
     title: 'JumpJumpVPN: Fast & Secure on Google Play'
