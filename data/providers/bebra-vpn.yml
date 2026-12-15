@@ -28,6 +28,9 @@ criteria:
       note: KONDAKOV&GORIN LLC lists all three as its products, and also sells VanyaVPN's iPhone app.
       sources: [company, vanya-app-store]
     acquisitions: []
+    funding:
+      value: [subscriptions]
+      sources: [trial]
 
   jurisdiction:
     hq:
@@ -65,6 +68,10 @@ criteria:
       sources: [policy, play]
     proven: []
     policy: https://bebra.ai/app-privacy-policy
+    shared:
+      value: partners
+      note: Besides payment and email processors, its site runs Google Analytics and its apps report to Firebase and App Center, which it calls anonymous.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -75,6 +82,10 @@ criteria:
       note: Its company takes vulnerability reports by email but doesn't offer rewards.
       sources: [company]
     incidents: []
+    disclosure:
+      value: true
+      note: Its company takes vulnerability reports and publishes a security.txt, though bebra.ai itself has none.
+      sources: [company, company-security-txt]
 
   account:
     email:
@@ -86,6 +97,9 @@ criteria:
       value: [card, bank, app_store, other_crypto]
       note: Cards through Stripe or Russian Mir cards, bank is Russia's SBP and Tinkoff Pay, and crypto goes through Cryptomus without naming coins.
       sources: [buy, help]
+    deletion:
+      value: on_request
+      sources: [policy]
 
   security:
     protocols:
@@ -121,11 +135,15 @@ criteria:
       note: It doesn't say whether any locations are virtual, though its list includes Vatican City, Somalia and Yemen.
       sources: [locations]
     servers:
-      value: 35880
+      value: 35950
       note: Its company's site says over 35,000 servers in 174 countries.
       sources: [home, company]
     countries:
-      value: 187
+      value: 189
+      sources: [locations, home]
+    server_countries:
+      value: [AD, AE, AF, AL, AM, AO, AR, AT, AU, AW, AZ, BA, BB, BD, BE, BF, BG, BH, BJ, BM, BN, BO, BR, BS, BT, BW, BY, BZ, CA, CD, CG, CH, CI, CL, CM, CN, CO, CR, CU, CV, CW, CY, CZ, DE, DK, DO, DZ, EC, EE, EG, ER, ES, ET, FI, FJ, FR, GA, GB, GE, GF, GH, GL, GM, GN, GP, GQ, GR, GT, GU, GY, HK, HN, HR, HT, HU, ID, IE, IL, IM, IN, IQ, IR, IS, IT, JE, JM, JO, JP, KE, KG, KH, KM, KR, KW, KY, KZ, LA, LB, LC, LI, LK, LR, LT, LU, LV, LY, MA, MC, MD, ME, MG, MH, MK, MM, MN, MO, MQ, MR, MT, MU, MV, MW, MX, MY, MZ, NA, NC, NG, NI, NL, NO, NP, NZ, OM, PA, PE, PG, PH, PK, PL, PR, PS, PT, PY, QA, RE, RO, RS, RU, RW, SA, SC, SD, SE, SG, SI, SK, SL, SN, SO, SR, SS, SV, SY, TD, TG, TH, TJ, TM, TN, TR, TT, TW, TZ, UA, UG, US, UY, UZ, VA, VE, VG, VN, YE, YT, ZA, ZM, ZW]
+      note: Kosovo makes 189 but has no ISO code, and Russia has its own pages rather than a line in the list.
       sources: [locations]
 
   features:
@@ -147,6 +165,14 @@ criteria:
       note: By site, IP address or app, plus a mode that sends Russian sites around the VPN.
       sources: [home, play]
     blocking: []
+    data_cap:
+      value: unlimited
+      note: The terms let it impose usage limits to protect the service.
+      sources: [help, terms]
+    censorship:
+      value: [CN, RU, TM]
+      note: Its FAQ says it works in Russia and Turkmenistan, and it says it was designed for countries like Russia and China.
+      sources: [help, technologies]
 
   clients:
     platforms:
@@ -170,6 +196,25 @@ criteria:
       note: Version 1.21.1, checked against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      note: An OpenVPN file from the dashboard, meant for setting up routers by hand.
+      sources: [router]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-06
+          source: app-store
+        - platform: android
+          date: 2026-11-04
+          source: play
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      note: An APK you install yourself. Samsung and LG TVs need an Android TV box or a router.
+      sources: [android-tv]
 
   pricing:
     monthly:
@@ -195,6 +240,16 @@ criteria:
       value: 14
       note: Only if the account used under 1 GB in the last 30 days, and never for crypto. App store purchases follow the store's rules.
       sources: [refunds]
+    refund_terms:
+      value: [usage_limit, app_store_excluded]
+      sources: [refunds]
+    trial_days:
+      value: 3
+      note: Free only through the App Store when Apple offers it. The website's three days cost 10 roubles.
+      sources: [help, trial]
+    cancel:
+      value: self
+      sources: [help]
 
   ethics:
     misleading_claims:
@@ -219,6 +274,10 @@ criteria:
             people do sign into iCloud with them by mistake.
           severity: minor
           source: help
+    support:
+      value: [live_chat, email]
+      note: The chat is in the app, and it also answers on Telegram.
+      sources: [contacts, trial]
 
 refs:
   home:
@@ -278,6 +337,18 @@ refs:
   vanya-about:
     url: https://vanyavpn.com/about
     title: О компании, Дядя Ваня VPN
+  company-security-txt:
+    url: https://kondakovgorin.us/.well-known/security.txt
+    title: KONDAKOV&GORIN LLC security.txt
+  trial:
+    url: https://bebra.ai/trial
+    title: Bebra VPN trial period
+  contacts:
+    url: https://bebra.ai/contacts
+    title: Bebra VPN contacts
+  android-tv:
+    url: https://bebra.ai/vpn/android-tv
+    title: Bebra VPN on Android TV
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
