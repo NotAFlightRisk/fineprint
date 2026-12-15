@@ -32,6 +32,10 @@ criteria:
     acquisitions:
       value: []
       sources: [about]
+    funding:
+      value: [subscriptions, ads, grants]
+      note: The free apps show ads, and the grants on record are from the State Department and USAGM, the last in 2020.
+      sources: [app-store, npr, axios]
 
   jurisdiction:
     hq:
@@ -65,6 +69,10 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://ultrasurf.us/privacy/
+    shared:
+      value: partners
+      note: Only aggregate or de-identified statistics, which the policy lets it pass to business partners and other third parties.
+      sources: [policy]
 
   transparency:
     audits:
@@ -86,6 +94,9 @@ criteria:
       note: It takes reports by email under a disclosure policy, with no reward.
       sources: [vdp]
     incidents: []
+    disclosure:
+      value: true
+      sources: [vdp]
 
   account:
     email:
@@ -155,6 +166,13 @@ criteria:
       value: []
       note: The Chrome extension has an opt-in Safe Browsing check that sends page URLs to UltraReach.
       sources: [policy]
+    data_cap:
+      value: unlimited
+      sources: [play]
+    censorship:
+      value: [CN]
+      note: Its about page says it was built for mainland China and has kept working there through aggressive blocking.
+      sources: [about]
 
   clients:
     platforms:
@@ -174,6 +192,24 @@ criteria:
     fdroid:
       value: false
       sources: [fdroid]
+    releases:
+      value:
+        - platform: android
+          date: 2026-09-01
+          source: play
+        - platform: browser
+          date: 2026-04-22
+          source: chrome
+        - platform: ios
+          date: 2024-09-22
+          source: app-store
+    store_label:
+      value: not_collected
+      sources: [app-store]
+    verifiable:
+      value: [signed]
+      note: A SHA-256 checksum for the Windows client.
+      sources: [download]
 
   pricing:
     monthly:
@@ -198,6 +234,13 @@ criteria:
       value: null
       note: Subscriptions are bought through Apple and Google, so refunds follow their rules.
       sources: [app-store]
+    cancel:
+      value: self
+      note: Subscriptions are only sold in the apps, so they're cancelled through Apple or Google.
+      sources: [app-store, play]
+    free_data:
+      value: unlimited
+      sources: [play]
 
   ethics:
     misleading_claims:
@@ -212,6 +255,11 @@ criteria:
       value: true
       note: A free circumvention tool, first built for people in mainland China.
       sources: [about]
+
+  other:
+    support:
+      value: [email]
+      sources: [contact]
 
 refs:
   home:
@@ -268,3 +316,9 @@ refs:
   apk-2023:
     url: https://github.com/wujieliulan/download/blob/master/u.apk
     title: Ultrasurf for Android 3.0.6 (2023) on UltraReach's GitHub download mirror
+  chrome:
+    url: https://chromewebstore.google.com/detail/ultrasurf-security-privac/mjnbclmflcpookeapghfhapeffmpodij
+    title: UltraSurf Security, Privacy & Freedom VPN on the Chrome Web Store
+  contact:
+    url: https://ultrasurf.us/contact/
+    title: Contact Ultrasurf
