@@ -154,12 +154,15 @@ criteria:
       sources: [network]
     servers:
       value: 150
-      note: It says "150+ servers". Its server list shows 36 servers at 35 locations.
+      note: It says "150+ servers". Its server list shows 39 servers at 38 locations.
       sources: [order, network]
     countries:
-      value: 27
-      note: Its server list covers 27 countries, though the home and order pages say 32.
+      value: 29
+      note: Its server list covers 29 countries, though the home and order pages say 32.
       sources: [network, home]
+    server_countries:
+      value: [AU, BR, CA, CR, CZ, DK, FI, FR, DE, HK, IE, IL, IT, JP, KR, LU, MY, NL, NZ, NO, PL, SG, ES, SE, CH, TR, UA, GB, US]
+      sources: [network]
 
   features:
     connections:
