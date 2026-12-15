@@ -30,6 +30,9 @@ criteria:
       value: []
       note: It bought and merged My Private Network in 2019, but has never changed hands itself.
       sources: [story]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -66,6 +69,10 @@ criteria:
       sources: [terms]
     proven: []
     policy: https://www.le-vpn.com/vpn-terms-of-use/
+    shared:
+      value: partners
+      note: The policy only names payment processors, but the Android app includes Amplitude analytics and the Play listing says device IDs are shared.
+      sources: [terms, play]
 
   transparency:
     audits: []
@@ -77,6 +84,10 @@ criteria:
       sources: [terms]
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy, and the terms forbid security testing.
+      sources: [terms]
 
   account:
     email:
@@ -91,6 +102,17 @@ criteria:
       value: [card, app_store, bitcoin, other_crypto]
       note: Crypto payments, app store purchases and renewals can't be refunded.
       sources: [terms, pricing, appstore]
+    retention:
+      value: set_period
+      note: Up to five years after the account goes inactive, though deleting it clears everything but invoices.
+      sources: [terms, delete-account]
+    deletion:
+      value: self
+      sources: [delete-account]
+    two_factor:
+      value: true
+      note: An authenticator app or backup codes, added in November 2026.
+      sources: [update]
 
   security:
     protocols:
@@ -132,6 +154,9 @@ criteria:
     countries:
       value: 81
       sources: [servers]
+    server_countries:
+      value: [AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IS, IE, IM, IT, LV, LT, LU, MT, MD, NL, MK, NO, PL, PT, RO, RU, RS, SI, ES, SE, CH, UA, GB, CA, MX, US, CR, SV, GT, HN, NI, PA, AR, BR, CL, CO, PE, UY, VE, AZ, BH, IQ, IL, KW, LB, OM, SA, ZA, TR, AE, AU, KH, CN, GE, HK, IN, ID, JP, KZ, MY, NZ, PK, PH, SG, KR, TW, TH, VN]
+      sources: [servers]
 
   features:
     connections:
@@ -154,6 +179,23 @@ criteria:
     blocking:
       value: [ads, trackers, malware]
       sources: [threat-protection, linux, appstore]
+    torrenting:
+      value: some
+      note: The terms only allow P2P on servers it sets aside for it.
+      sources: [terms]
+    data_cap:
+      value: unlimited
+      sources: [pricing]
+    streaming:
+      value: [netflix, iplayer]
+      sources: [netflix-page, download-android]
+    censorship:
+      value: [CN, IR, RU]
+      note: It says its Stealth protocol works in all three.
+      sources: [stealth]
+    smart_dns:
+      value: true
+      sources: [terms, fire-tv]
 
   clients:
     platforms:
@@ -175,6 +217,30 @@ criteria:
     fdroid:
       value: false
       sources: [protocols]
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [protocols, router]
+    releases:
+      value:
+        - platform: windows
+          date: 2026-12-08
+          source: update
+        - platform: android
+          date: 2026-12-07
+          source: play
+        - platform: ios
+          date: 2026-12-08
+          source: appstore
+    store_label:
+      value: not_linked
+      sources: [appstore]
+    tv:
+      value: [android_tv, apple_tv, fire_tv]
+      sources: [download-android-tv, download-apple-tv, fire-tv-vega]
+    verifiable:
+      value: [signed]
+      note: Signed checksums for the Linux packages.
+      sources: [linux]
 
   pricing:
     monthly:
@@ -196,6 +262,20 @@ criteria:
       value: 30
       note: First purchases only, and not for crypto or app store payments.
       sources: [terms, pricing]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      sources: [terms]
+    trial_days:
+      value: 7
+      note: In the Android and iOS apps.
+      sources: [download-android, download-ios]
+    cancel:
+      value: self
+      sources: [windows, delete-account]
+    bundle:
+      value: [identity_monitoring]
+      note: A breach scanner checks up to five email addresses.
+      sources: [update, windows]
 
   ethics:
     misleading_claims:
@@ -214,6 +294,11 @@ criteria:
       evidence: claimed
       note: It says it backs Reporters Without Borders and the Open Rights Group, and gives free accounts to journalists.
       sources: [about]
+  other:
+    support:
+      value: [live_chat, tickets]
+      note: The chat is automated, and hands over to staff when it needs to.
+      sources: [contact]
 
 refs:
   post-quantum:
@@ -276,3 +361,33 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  delete-account:
+    url: https://www.le-vpn.com/delete-account/
+    title: Delete your Le VPN account
+  contact:
+    url: https://www.le-vpn.com/contact/
+    title: Contact us
+  update:
+    url: https://www.le-vpn.com/update/
+    title: Update Le VPN for Windows (release notes)
+  netflix-page:
+    url: https://www.le-vpn.com/vpn-for-netflix/
+    title: Unblock US Netflix with Le VPN
+  download-android:
+    url: https://www.le-vpn.com/download/android/
+    title: Download Le VPN app for Android
+  download-ios:
+    url: https://www.le-vpn.com/download/ios/
+    title: Download Le VPN app for iOS (iPhone and iPad)
+  download-android-tv:
+    url: https://www.le-vpn.com/download/android-tv/
+    title: Download Le VPN app for Android TV and Google TV
+  download-apple-tv:
+    url: https://www.le-vpn.com/download/apple-tv/
+    title: Download Le VPN app for Apple TV (tvOS)
+  fire-tv-vega:
+    url: https://www.le-vpn.com/le-vpn-fire-tv-app-vega-os/
+    title: Le VPN Launches Its Fire TV App for Vega OS
+  fire-tv:
+    url: https://www.le-vpn.com/vpn-for-fire-tv/
+    title: Le VPN for Fire TV
