@@ -31,6 +31,10 @@ criteria:
       value: []
     acquisitions:
       value: []
+    funding:
+      value: [subscriptions]
+      note: The free plan has no ads.
+      sources: [home, play-world]
 
   jurisdiction:
     hq:
@@ -69,6 +73,10 @@ criteria:
     proven:
       value: []
     policy: https://easylightvpn.com/en/legal/privacy-policy
+    shared:
+      value: partners
+      note: The policy only mentions service providers, but its Play form shares device IDs and diagnostics for analytics, and the app carries Firebase Analytics and AppMetrica.
+      sources: [policy, datasafety, play-world]
 
   transparency:
     audits:
@@ -89,6 +97,10 @@ criteria:
           handled: well
           source: outage-post
       sources: [outage-post, rkn-post, update-2-8-1195]
+    disclosure:
+      value: false
+      note: There's no security.txt, disclosure policy or security contact on its site.
+      sources: [home, policy]
 
   account:
     email:
@@ -104,6 +116,14 @@ criteria:
       value: [app_store, card]
       note: Google Play, or a card on its rouble plans, through payment services it doesn't name.
       sources: [home, home-ru, agreement]
+    retention:
+      value: no_limit
+      note: The Russian policy for rouble plans processes personal data with no time limit unless you withdraw consent. The English one says only as long as needed.
+      sources: [policy-ru, policy]
+    deletion:
+      value: on_request
+      note: By email.
+      sources: [policy, policy-ru]
 
   security:
     protocols:
@@ -149,6 +169,18 @@ criteria:
       sources: [exclusions-post, update-2-8-1195]
     blocking:
       value: []
+    torrenting:
+      value: banned
+      note: Spotting BitTorrent traffic blocks your IP address for 10 minutes.
+      sources: [terms, agreement, torrent-post]
+    data_cap:
+      value: unlimited
+      note: The terms let it act against excessive resource use, without a figure.
+      sources: [terms]
+    censorship:
+      value: [RU]
+      note: Its Telegram channel describes rebuilding its servers and workarounds to get past Russia's blocks.
+      sources: [outage-post, rkn-post]
 
   clients:
     platforms:
@@ -172,6 +204,14 @@ criteria:
         doesn't catch yet.
       sources: [play-world, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-12
+          source: play
+    tv:
+      value: [android_tv]
+      sources: [home, play-world]
 
   pricing:
     monthly:
@@ -194,6 +234,22 @@ criteria:
       value: 7
       note: Google Play purchases follow Google's own refund rules.
       sources: [refund-ru, refund]
+    refund_terms:
+      value: [usage_limit, app_store_excluded]
+      note: The Russian terms rule out a refund once you've partly used the plan.
+      sources: [refund-ru, refund]
+    trial_days:
+      value: 14
+      note: The trial doesn't renew into a paid plan.
+      sources: [home, home-ru]
+    cancel:
+      value: self
+      note: Rouble plans turn off auto-renewal in your account, and Google Play ones cancel in the store.
+      sources: [agreement, home]
+    free_data:
+      value: unlimited
+      note: At up to 3 Mbps, with no time limit.
+      sources: [play-world]
 
   ethics:
     misleading_claims:
@@ -206,6 +262,12 @@ criteria:
       value: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      note: Also through a Telegram support account.
+      sources: [home, torrent-post]
 
 refs:
   home:
