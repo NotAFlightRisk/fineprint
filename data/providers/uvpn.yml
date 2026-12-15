@@ -40,6 +40,9 @@ criteria:
         The Android listing moved from Brocode Limited to APPOLO ONE LTD in mid-2026, and the terms swapped Brocode
         for Media Edge LLC in late November, with no word on whether it changed hands.
       sources: [play-2026, terms-2026-11, policy]
+    funding:
+      value: [subscriptions]
+      sources: [terms]
 
   jurisdiction:
     hq:
@@ -78,6 +81,10 @@ criteria:
       sources: [terms, policy]
     proven: []
     policy: https://uvpn.me/privacy-policy/
+    shared:
+      value: partners
+      note: The policy names Google Analytics, Facebook Analytics and GoodData, and shares personal data with third parties to market its products.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -85,6 +92,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or vulnerability disclosure page on its site.
+      sources: [home, support]
 
   account:
     email:
@@ -99,6 +110,14 @@ criteria:
       value: [card, app_store]
       note: Card payments go through Paddle or FastSpring, and the mobile apps sell subscriptions in-app.
       sources: [terms, ios]
+    retention:
+      value: set_period
+      note: Account data goes three months after you cancel, but data it needs for legal or contract reasons is kept for at least seven years.
+      sources: [cancel-account, policy]
+    deletion:
+      value: self
+      note: With the Delete account button in the iOS and Android apps, or by asking support.
+      sources: [policy, delete-account]
 
   security:
     protocols:
@@ -120,8 +139,11 @@ criteria:
     virtual_locations: null
     servers: null
     countries:
-      value: 25
+      value: 24
       evidence: claimed
+      sources: [servers]
+    server_countries:
+      value: [GB, NO, DK, SE, UA, BG, RO, RS, HU, SK, PL, CZ, AT, IT, CH, ES, DE, FR, BE, NL, AU, SG, US, CA]
       sources: [servers]
 
   features:
@@ -137,6 +159,12 @@ criteria:
       evidence: claimed
       note: The Android listing promises blocking of ads, trackers and malicious content, without saying how.
       sources: [play]
+    data_cap:
+      value: unlimited
+      sources: [ios, play]
+    streaming:
+      value: [netflix, max, disney_plus, prime_video, hulu]
+      sources: [home]
 
   clients:
     platforms:
@@ -161,6 +189,20 @@ criteria:
         found by checking version 5.4.2 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2025-02-05
+          source: ios
+        - platform: android
+          date: 2025-11-21
+          source: play
+        - platform: browser
+          date: 2026-10-24
+          source: cws
+    store_label:
+      value: tracking
+      sources: [ios]
 
   pricing:
     monthly:
@@ -181,6 +223,17 @@ criteria:
       value: 30
       note: Annual plans get 30 days, six-month plans 14 and monthly plans 7.
       sources: [terms]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      note: Only the first payment is refunded, and App Store purchases go to Apple.
+      sources: [money-back, terms]
+    trial_days:
+      value: 3
+      note: That's the iOS app's trial, while the terms say it may offer seven days.
+      sources: [ios, terms]
+    cancel:
+      value: self
+      sources: [cancel-subscription]
 
   ethics:
     misleading_claims:
@@ -202,8 +255,29 @@ criteria:
             server under a device ID, unless you turn off technical data in its settings.
           severity: serious
           source: crx
+    support:
+      value: [live_chat, tickets, email]
+      sources: [home, support]
 
 refs:
+  home:
+    url: https://uvpn.me/
+    title: uVPN homepage
+  support:
+    url: https://uvpn.me/support/
+    title: uVPN support centre
+  cancel-account:
+    url: https://uvpn.me/support/faq/general-info/cancel-my-account/
+    title: How can I cancel my account?
+  delete-account:
+    url: https://uvpn.me/support/faq/general-info/delete-my-account/
+    title: How to delete my account?
+  cancel-subscription:
+    url: https://uvpn.me/support/subscription/billing/cancel-my-subscription/
+    title: How to cancel my subscription?
+  money-back:
+    url: https://uvpn.me/support/payments/billing/how-money-back-works/
+    title: How money-back works?
   terms:
     url: https://uvpn.me/terms-conditions/
     title: uVPN Terms and Conditions
