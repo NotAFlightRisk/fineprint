@@ -31,6 +31,9 @@ criteria:
       value: null
       note: It relaunched in 2026 with new plans and a new account portal, without saying whether it changed hands.
       sources: [about, terms-2024]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -66,6 +69,10 @@ criteria:
       value: []
       sources: [no-logs]
     policy: https://www.limevpn.com/privacy-policy
+    shared:
+      value: partners
+      note: The policy says its analytics identify nobody and get no personal data, but its website loads Google Analytics and PostHog.
+      sources: [privacy, home]
 
   transparency:
     audits:
@@ -92,6 +99,10 @@ criteria:
           handled: poorly
           source: hibp
       sources: [hibp, breach-post]
+    disclosure:
+      value: false
+      note: There's no security.txt, and its site has no disclosure policy.
+      sources: [security]
 
   account:
     email:
@@ -105,6 +116,13 @@ criteria:
       value: [card, paypal]
       note: Paddle takes cards, PayPal, Apple Pay and Google Pay. The pricing page also lists Bitcoin and Ethereum, which the checkout doesn't offer.
       sources: [checkout, faq, pricing]
+    retention:
+      value: set_period
+      note: Payment records are kept for seven years for tax, and account details for seven days after you delete the account.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      sources: [about, privacy]
 
   security:
     protocols:
@@ -122,6 +140,9 @@ criteria:
       value: first_party
       evidence: claimed
       sources: [no-logs]
+    ipv6:
+      value: blocked
+      sources: [security]
 
   infra:
     ram_only:
@@ -143,6 +164,9 @@ criteria:
       value: 13
       note: Its other pages claim 30+ countries.
       sources: [locations, faq]
+    server_countries:
+      value: [US, CA, GB, DE, NL, FR, CH, SE, JP, SG, AU, HK, IN]
+      sources: [locations]
 
   features:
     connections:
@@ -165,6 +189,14 @@ criteria:
     blocking:
       value: []
       sources: [security]
+    dedicated_ip:
+      value: true
+      note: Comes with the Plus plan.
+      sources: [pricing]
+    data_cap:
+      value: unlimited
+      note: The terms ban excessive use that degrades service for others, with no figure given.
+      sources: [faq, terms]
 
   clients:
     platforms:
@@ -186,6 +218,9 @@ criteria:
     fdroid:
       value: false
       sources: [download-android]
+    manual_config:
+      value: [wireguard]
+      sources: [download, download-windows]
 
   pricing:
     monthly:
@@ -210,6 +245,17 @@ criteria:
       value: 7
       note: Core only, and only under 10 GB used; Plus isn't refundable. The no-logs page advertises a 30-day guarantee.
       sources: [refund, terms, no-logs]
+    refund_terms:
+      value: [usage_limit, once_only]
+      note: Only under 10 GB used, and only the first request tied to your email, payment method or device.
+      sources: [refund]
+    trial_days:
+      value: null
+      note: The refund policy and FAQ say there's no free trial, while the pricing page offers one.
+      sources: [refund, faq, pricing]
+    cancel:
+      value: self
+      sources: [terms, pricing]
 
   ethics:
     misleading_claims:
@@ -228,6 +274,11 @@ criteria:
     activism:
       value: false
       sources: [about]
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [terms, refund]
 
 refs:
   home:
