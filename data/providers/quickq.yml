@@ -31,6 +31,9 @@ criteria:
       value: null
       note: No sale is on record, but nothing public says who has owned it since 2015.
       sources: [app-store]
+    funding:
+      value: [subscriptions]
+      sources: [app-store]
 
   jurisdiction:
     hq:
@@ -65,6 +68,10 @@ criteria:
       sources: [privacy, terms]
     proven: []
     policy: https://quickq.io/privacy
+    shared:
+      value: partners
+      note: The terms rule out passing on personal details but allow third-party ad services, and the Android app carries Flurry analytics.
+      sources: [terms, exodus]
 
   transparency:
     audits: []
@@ -72,6 +79,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no disclosure policy, and its security.txt addresses just serve the homepage.
+      sources: [home]
 
   account:
     email:
@@ -155,6 +166,20 @@ criteria:
       note: Flurry, in version 1449.
       sources: [exodus]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-09-02
+          source: play
+        - platform: ios
+          date: 2026-02-04
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    tv:
+      value: [apple_tv]
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -204,6 +229,10 @@ criteria:
           summary: The Android app routes BitTorrent traffic outside the VPN, so torrent peers see your real IP address.
           severity: serious
           source: apk
+    support:
+      value: [live_chat, email]
+      note: Chat support runs 18 hours a day, seven days a week.
+      sources: [play, home]
 
 refs:
   home:
