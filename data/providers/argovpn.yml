@@ -69,6 +69,10 @@ criteria:
       note: The 2023 audit included privacy tests of the servers as well as the app.
       sources: [audit-2023]
     policy: https://argovpn.com/en/privacy
+    shared:
+      value: service_providers
+      note: It says it shares no user data with anyone, and runs on Amazon and Cloudflare.
+      sources: [policy-sharing, policy-storage]
 
   transparency:
     audits:
@@ -86,6 +90,9 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: true
+      sources: [security-txt]
 
   account:
     email:
@@ -150,6 +157,10 @@ criteria:
       value: [malware]
       note: A firewall with a community phishing and malware list, plus Cloudflare's family and malware filters.
       sources: [home-features]
+    censorship:
+      value: [IR]
+      note: Its site says it's built around how Iran's filtering works.
+      sources: [home]
 
   clients:
     platforms:
@@ -173,6 +184,19 @@ criteria:
         list.
       sources: [play, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: []
+      note: The terms don't allow connecting to its servers other than the ways the app provides.
+      sources: [policy-terms]
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-03
+          source: play
+    verifiable:
+      value: [signed]
+      note: It publishes the SHA-256 fingerprint of its APK signing certificate to check downloads against.
+      sources: [faq]
 
   pricing:
     monthly:
@@ -199,6 +223,9 @@ criteria:
       grade: na
       note: It's free.
       sources: [policy-terms]
+    free_data:
+      value: unlimited
+      sources: [faq]
 
   ethics:
     misleading_claims:
@@ -211,6 +238,12 @@ criteria:
       value: true
       note: Filtershekanha exists to get Iranians past internet censorship, and gives its apps away.
       sources: [about]
+
+  other:
+    support:
+      value: [email]
+      note: Also on Telegram.
+      sources: [faq]
 
 refs:
   home:
@@ -228,6 +261,12 @@ refs:
   policy-terms:
     url: https://argovpn.com/en/privacy#terms
     title: ArgoVPN Terms of Use of the App
+  policy-sharing:
+    url: https://argovpn.com/en/privacy#sharing
+    title: ArgoVPN Privacy Policy, Information Sharing
+  security-txt:
+    url: https://argovpn.com/.well-known/security.txt
+    title: ArgoVPN security.txt
   policy-storage:
     url: https://argovpn.com/en/privacy#storage
     title: ArgoVPN Privacy Policy, Location of Collected Information
