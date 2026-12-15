@@ -34,6 +34,9 @@ criteria:
     acquisitions:
       value: []
       sources: [lookup, app-store-2021]
+    funding:
+      value: [subscriptions, ads]
+      sources: [terms]
 
   jurisdiction:
     hq:
@@ -72,6 +75,10 @@ criteria:
     policy:
       value: https://dreamdownloader.net/api/vpn/privacy.php
       sources: [policy]
+    shared:
+      value: partners
+      note: The app sends usage and device data to Firebase Analytics and AdMob, though the policy says no VPN data goes to either.
+      sources: [policy, terms]
 
   transparency:
     audits:
@@ -87,6 +94,10 @@ criteria:
       sources: [home]
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy, so security bugs go to its general support address.
+      sources: [contact]
 
   account:
     email:
@@ -142,6 +153,12 @@ criteria:
       value: null
     blocking:
       value: null
+    data_cap:
+      value: unlimited
+      sources: [app-store]
+    streaming:
+      value: [netflix, disney_plus, prime_video, max, hulu]
+      sources: [app-store]
 
   clients:
     platforms:
@@ -163,6 +180,14 @@ criteria:
       note: There's no Android app.
       sources: [home, developer-apps]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-08-27
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -187,6 +212,10 @@ criteria:
       value: null
       note: It's only sold through the App Store, so refunds follow Apple's process.
       sources: [terms, apple-refund]
+    cancel:
+      value: self
+      note: In the App Store's subscription settings.
+      sources: [terms]
 
   ethics:
     misleading_claims:
@@ -204,6 +233,11 @@ criteria:
     activism:
       value: false
       sources: [home]
+
+  other:
+    support:
+      value: [email]
+      sources: [contact, policy]
 
 refs:
   home:
