@@ -30,6 +30,10 @@ criteria:
       sources: [home]
     sister_brands: []
     acquisitions: []
+    funding:
+      value: [subscriptions, ads]
+      note: Ads only show on the free plan, in its Android app.
+      sources: [pricing, privacy]
 
   jurisdiction:
     hq:
@@ -67,6 +71,10 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://amnis.speedtestrun.surf/privacy/
+    shared:
+      value: partners
+      note: Yandex Mobile Ads gets your IP address and advertising ID when the Android app shows ads on the free plan.
+      sources: [privacy]
 
   transparency:
     audits: []
@@ -74,6 +82,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: Its security.txt paths just serve the home page, and there's no disclosure policy.
+      sources: [home]
 
   account:
     email:
@@ -87,6 +99,14 @@ criteria:
         Bank is Russia's SBP by QR code and crypto goes through Platega, without naming coins. Telegram Stars work
         in the bot too.
       sources: [terms, pricing]
+    retention:
+      value: set_period
+      note: Payment records are de-identified and kept until 1 January of the sixth year after you paid.
+      sources: [privacy]
+    deletion:
+      value: self
+      note: From the account page, though a linked Telegram account, its subscription and bot history stay.
+      sources: [privacy, terms]
 
   security:
     protocols:
@@ -193,6 +213,10 @@ criteria:
       value: null
       note: You can ask until the paid period ends, and it decides taking into account the access you've already had.
       sources: [terms]
+    trial_days:
+      value: 7
+      note: Once per user, or 14 days with an invitation.
+      sources: [terms]
 
   ethics:
     misleading_claims:
@@ -207,6 +231,12 @@ criteria:
       sources: [terms]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [tickets]
+      note: Through a Telegram help bot, which passes requests to its Pyrus support system.
+      sources: [home, privacy]
 
 refs:
   home:
