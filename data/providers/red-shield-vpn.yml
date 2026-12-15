@@ -30,6 +30,9 @@ criteria:
     acquisitions:
       value: []
       sources: [launch]
+    funding:
+      value: [subscriptions]
+      sources: [about]
 
   jurisdiction:
     hq:
@@ -68,6 +71,10 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://redshieldvpn.com/en/pp
+    shared:
+      value: partners
+      note: Affiliate cookies on its website let partners measure and personalise their ads.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -89,6 +96,9 @@ criteria:
           handled: well
           source: app-store-removal
       sources: [app-store-removal]
+    disclosure:
+      value: true
+      sources: [bug-bounty]
 
   account:
     email:
@@ -102,6 +112,9 @@ criteria:
       value: [card, app_store, bitcoin, other_crypto]
       note: Other crypto is DASH. Telegram Stars are also accepted.
       sources: [about, auto-renewal, refunds]
+    deletion:
+      value: self
+      sources: [faq, policy]
 
   security:
     protocols:
@@ -116,6 +129,9 @@ criteria:
     dns:
       value: first_party
       sources: [dns-leak]
+    ipv6:
+      value: blocked
+      sources: [ipv6-leak]
 
   infra:
     ram_only:
@@ -135,6 +151,9 @@ criteria:
     countries:
       value: 36
       note: 37 locations, two of them in the US. Seven "Safe" locations, such as Russia and Belarus, are reached through Double VPN.
+      sources: [home]
+    server_countries:
+      value: [AM, AR, AT, BY, BR, CA, CY, CZ, FI, FR, GE, DE, HK, HU, IL, IT, JP, KZ, KG, LV, LT, NL, PL, PT, RU, RS, SG, ES, SE, CH, TH, TR, AE, GB, US, UZ]
       sources: [home]
 
   features:
@@ -160,6 +179,25 @@ criteria:
     blocking:
       value: [ads, trackers, malware]
       sources: [news-59]
+    torrenting:
+      value: banned
+      note: It restricts P2P traffic, and bans sharing anything without the copyright holder's consent.
+      sources: [faq, terms]
+    dedicated_ip:
+      value: false
+      sources: [faq]
+    data_cap:
+      value: 1000
+      note: 1 TB a month for the whole account, across all its devices.
+      sources: [terms]
+    streaming:
+      value: []
+      note: It says it does nothing to get round streaming services' VPN blocks.
+      sources: [faq]
+    censorship:
+      value: [RU]
+      note: Its FAQ says it works from Russia most of the time, and from only some of the other countries that block VPNs.
+      sources: [faq]
 
   clients:
     platforms:
@@ -179,6 +217,26 @@ criteria:
       note: Crashlytics, found by checking version 5.0.9 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [faq]
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-11
+          source: play
+        - platform: ios
+          date: 2026-12-10
+          source: app-store
+        - platform: browser
+          date: 2026-10-06
+          source: chrome-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv]
+      sources: [faq, android-tv]
 
   pricing:
     monthly:
@@ -201,6 +259,12 @@ criteria:
       value: 14
       note: Only for card payments on an account that never managed to connect, and refunds "may be rejected without any explanation".
       sources: [refunds]
+    refund_terms:
+      value: [usage_limit, app_store_excluded, once_only]
+      sources: [refunds]
+    cancel:
+      value: self
+      sources: [auto-renewal, faq]
 
   ethics:
     misleading_claims:
@@ -215,6 +279,11 @@ criteria:
       value: false
       note: It campaigned against Apple pulling its own app in Russia, but doesn't fund privacy causes.
       sources: [app-store-removal]
+
+  other:
+    support:
+      value: [email]
+      sources: [refunds, bug-bounty]
 
 refs:
   fl-register:
@@ -259,6 +328,12 @@ refs:
   play:
     url: https://play.google.com/store/apps/details?id=com.redshieldvpn.app
     title: Red Shield VPN on Google Play
+  app-store:
+    url: https://apps.apple.com/us/app/red-shield-vpn/id1476245357
+    title: Red Shield VPN on the App Store
+  chrome-store:
+    url: https://chromewebstore.google.com/detail/red-shield-vpn/fmhbdohlogekfmknbhfpbeiphcldcfji
+    title: Red Shield VPN on the Chrome Web Store
   play-data-safety:
     url: https://play.google.com/store/apps/datasafety?id=com.redshieldvpn.app
     title: Red Shield VPN data safety on Google Play
@@ -271,6 +346,9 @@ refs:
   vless:
     url: https://redshieldvpn.com/en/news/81
     title: VLESS (XTLS) configurator in the Personal Area
+  ipv6-leak:
+    url: https://redshieldvpn.com/en/help/features/ipv6leak
+    title: IPv6 leak protection
   dns-leak:
     url: https://redshieldvpn.com/en/help/features/dnsleak
     title: DNS leak protection
