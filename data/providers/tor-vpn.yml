@@ -28,6 +28,9 @@ criteria:
       value: []
       sources: [download]
     acquisitions: []
+    funding:
+      value: [grants, donations]
+      sources: [who-funds]
 
   jurisdiction:
     hq:
@@ -70,6 +73,10 @@ criteria:
       note: Its audit covered the app, not the relays.
       sources: [audit-2025]
     policy: https://www.torproject.org/about/privacy_policy/
+    shared:
+      value: service_providers
+      note: The policy says it shares no user data with anyone, though Google's own terms apply if you install it from Play.
+      sources: [policy]
 
   transparency:
     audits:
@@ -96,6 +103,10 @@ criteria:
           handled: well
           source: relay-incident-2026
       sources: [relay-incident-2026]
+    disclosure:
+      value: true
+      note: Its security.txt gives a security email address and a PGP key.
+      sources: [security-txt]
 
   account:
     email:
@@ -176,6 +187,14 @@ criteria:
       note: By app. Tor Browser and Orbot are left out by default.
       sources: [config-apps]
     blocking: []
+    dedicated_ip:
+      value: false
+      note: Exits are shared volunteer relays, picked at random for each app unless you choose a country.
+      sources: [exit-location]
+    custom_dns:
+      value: false
+      note: Lookups always go through the exit relay, and setting Android's Private DNS bypasses Tor.
+      sources: [troubleshooting]
 
   clients:
     platforms:
@@ -197,6 +216,15 @@ criteria:
       sources: [play, exodus-signatures]
     fdroid:
       value: true
+      sources: [fdroid]
+    releases:
+      value:
+        - platform: android
+          date: 2026-11-04
+          source: play
+    verifiable:
+      value: [reproducible]
+      note: F-Droid rebuilds it from source and only ships the developer's signed APK when the two match.
       sources: [fdroid]
 
   pricing:
@@ -254,6 +282,14 @@ criteria:
             it can't tell who sent it.
           severity: serious
           source: tor-vs-proxies
+    onion:
+      value: vczcbkhpkhcywcyuyd7rfhu4bebsyscp2qoeyyvjva3km5py5rpisdid.onion
+      note: The onion address of download.torproject.org.
+      sources: [onion-services]
+    support:
+      value: [email, forum]
+      note: It also answers on Telegram, WhatsApp and Signal, Monday to Thursday.
+      sources: [feedback]
 
 refs:
   download:
@@ -349,3 +385,12 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  security-txt:
+    url: https://www.torproject.org/.well-known/security.txt
+    title: The Tor Project's security.txt
+  onion-services:
+    url: https://onion.torproject.org/
+    title: onion.torproject.org, the Tor Project's onion services
+  feedback:
+    url: https://support.torproject.org/tor-vpn/encountering-issues/feedback-and-support/
+    title: Tor VPN feedback and support
