@@ -40,6 +40,9 @@ criteria:
     acquisitions:
       value: []
       sources: [app-store-lookup, companies-house]
+    funding:
+      value: [ads]
+      sources: [play]
 
   jurisdiction:
     hq:
@@ -77,6 +80,10 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://api.wirevpn.app/files/privacy_policy.html
+    shared:
+      value: partners
+      note: The policy says nothing is shared, but the Android app bundles AdMob and AppsFlyer, and its Play listing says it shares device IDs.
+      sources: [privacy, apk, play]
 
   transparency:
     audits: []
@@ -93,6 +100,9 @@ criteria:
             the files Infoblox examined aren't official WireVPN software.
           handled: poorly
           source: infoblox
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
 
   account:
     email:
@@ -104,6 +114,10 @@ criteria:
       value: []
       note: Neither app sells anything, though the policy says a premium subscription would go through Apple or Google.
       sources: [app-store, privacy]
+    deletion:
+      value: none
+      note: Its Play listing says data can't be deleted.
+      sources: [play]
 
   security:
     protocols:
@@ -184,6 +198,17 @@ criteria:
       note: AdMob, AppsFlyer and Crashlytics, found by checking version 3.6.0 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-30
+          source: app-store
+        - platform: android
+          date: 2026-07-25
+          source: play
+    store_label:
+      value: not_linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -209,6 +234,9 @@ criteria:
       grade: na
       note: It's free, though the user agreement says nothing sold is refunded.
       sources: [play, user-agreement]
+    free_data:
+      value: unlimited
+      sources: [home]
 
   ethics:
     misleading_claims:
@@ -232,6 +260,9 @@ criteria:
           for the authorities.
         severity: minor
         source: user-agreement
+    support:
+      value: [email]
+      sources: [privacy]
 
 refs:
   home:
