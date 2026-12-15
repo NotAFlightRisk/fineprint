@@ -34,6 +34,9 @@ criteria:
     acquisitions:
       value: []
       sources: [about]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -66,6 +69,10 @@ criteria:
       sources: [privacy, logs-2013]
     proven: []
     policy: https://seed4.me/pages/privacy-policy
+    shared:
+      value: partners
+      note: Its site runs Google Analytics, and the Android app carries Firebase Analytics and the Facebook SDK.
+      sources: [privacy, apk]
 
   transparency:
     audits: []
@@ -73,6 +80,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
+      sources: [support]
 
   account:
     email:
@@ -87,6 +98,9 @@ criteria:
       value: [card, paypal, bitcoin, other_crypto, gift_card, app_store]
       note: Bitcoin and Ether go through support for a payment link. The FAQ also lists WebMoney, Perfect Money, Yandex Money, QIWI and WeChat, which the checkout doesn't offer.
       sources: [pricing, app-store, faq]
+    deletion:
+      value: on_request
+      sources: [privacy]
 
   security:
     protocols:
@@ -125,6 +139,9 @@ criteria:
       value: 45
       note: Plus a cluster optimised for China.
       sources: [locations]
+    server_countries:
+      value: [AR, AU, AT, BY, BE, BR, BG, CA, CY, CZ, EE, FI, FR, DE, GR, HK, HU, IN, ID, IL, IT, JP, KZ, KR, LV, LT, LU, MD, NL, NO, PL, PT, RO, RU, SG, ZA, ES, SE, CH, TW, TR, AE, GB, US, UA]
+      sources: [locations]
 
   features:
     connections:
@@ -146,6 +163,18 @@ criteria:
     blocking:
       value: []
       sources: [home]
+    dedicated_ip:
+      value: false
+      note: Addresses rotate, though support says it'll see what it can do if you really need a static one.
+      sources: [faq]
+    data_cap:
+      value: unlimited
+      note: The terms let it impose usage limits at its discretion.
+      sources: [app-store, play, terms]
+    censorship:
+      value: [CN]
+      note: Its locations page lists a server cluster optimised for users in China.
+      sources: [locations, app-store]
 
   clients:
     platforms:
@@ -161,6 +190,20 @@ criteria:
       sources: [apk, play-datasafety, app-store]
     fdroid:
       value: false
+      sources: [download]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-10-21
+          source: app-store
+        - platform: android
+          date: 2026-10-27
+          source: play
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, fire_tv]
       sources: [download]
 
   pricing:
@@ -185,6 +228,10 @@ criteria:
       value: null
       note: It promises a 100% money-back guarantee with no time limit stated. The terms only refund credit you haven't yet used to extend your access.
       sources: [pricing, faq, terms]
+    trial_days:
+      value: 7
+      note: In the apps.
+      sources: [faq]
 
   ethics:
     misleading_claims:
@@ -199,6 +246,11 @@ criteria:
       value: false
       note: It offers free VPN to bloggers, politicians and journalists who ask.
       sources: [press]
+
+  other:
+    support:
+      value: [email, tickets]
+      sources: [support]
 
 refs:
   home:
@@ -225,6 +277,9 @@ refs:
   download:
     url: https://seed4.me/pages/download
     title: Download Seed4.Me VPN
+  support:
+    url: https://seed4.me/pages/support
+    title: Seed4.Me Help Center
   press:
     url: https://seed4.me/pages/press
     title: Press area
