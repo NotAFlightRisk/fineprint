@@ -37,6 +37,9 @@ criteria:
         Only the year is known. Strong Technology, LLC joined J2 Global's subsidiaries during 2019,
         and J2 renamed itself Ziff Davis in 2021.
       sources: [zd-subsidiaries-2019, zd-10k-2025]
+    funding:
+      value: [subscriptions]
+      sources: [plans]
 
   jurisdiction:
     hq:
@@ -70,6 +73,10 @@ criteria:
       sources: [logs-faq]
     proven: []
     policy: https://strongvpn.com/privacy-policy/
+    shared:
+      value: partners
+      note: Its site runs Google, Bing, Facebook and Twitter tags, and the policy says it may sell or share your data for targeted ads.
+      sources: [privacy-policy]
 
   transparency:
     audits: []
@@ -84,6 +91,9 @@ criteria:
       note: Reports go through Ziff Davis's disclosure programme on Bugcrowd, which pays no rewards.
       sources: [vdp, bugcrowd]
     incidents: []
+    disclosure:
+      value: true
+      sources: [vdp, bugcrowd]
 
   account:
     email:
@@ -97,6 +107,9 @@ criteria:
       value: [card, paypal, app_store]
       note: Also Alipay. There's no crypto or cash option.
       sources: [payment-methods]
+    deletion:
+      value: on_request
+      sources: [delete-account]
 
   security:
     protocols:
@@ -115,6 +128,10 @@ criteria:
     dns:
       value: first_party
       sources: [dns-leaks]
+    ipv6:
+      value: leaks
+      note: Its help says the service only carries IPv4, so IPv6 traffic goes around the tunnel, though the macOS app has a setting to stop that.
+      sources: [ipv6, macos-features]
 
   infra:
     ram_only:
@@ -160,6 +177,24 @@ criteria:
     blocking:
       value: []
       sources: [home]
+    torrenting:
+      value: all
+      sources: [port-forwarding]
+    dedicated_ip:
+      value: false
+      sources: [port-forwarding]
+    censorship:
+      value: [CN]
+      note: Its help suggests OpenVPN over TCP with Scramble from China, and says its San Francisco servers are reported to get through.
+      sources: [china]
+    smart_dns:
+      value: true
+      note: StrongDNS comes with every plan.
+      sources: [plans, strongdns]
+    auto_connect:
+      value: true
+      note: The iOS app's On Demand setting connects on any network you haven't marked as trusted.
+      sources: [ios-on-demand]
 
   clients:
     platforms:
@@ -185,6 +220,23 @@ criteria:
         tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [wireguard-faq, openvpn-files]
+    releases:
+      value:
+        - platform: android
+          date: 2026-10-08
+          source: play
+        - platform: ios
+          date: 2026-06-08
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, fire_tv]
+      sources: [android-tv, fire-tv]
 
   pricing:
     monthly:
@@ -208,6 +260,16 @@ criteria:
       value: 30
       note: On annual plans only.
       sources: [guarantee, tos]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      note: Only a plan's first payment, not renewals, and App Store purchases go through Apple.
+      sources: [cancel, tos]
+    trial_days:
+      value: 0
+      sources: [free-trial]
+    cancel:
+      value: self
+      sources: [cancel]
 
   ethics:
     misleading_claims:
@@ -227,6 +289,11 @@ criteria:
         StrongVPN review discloses the link.
       sources: [zd-10k-2025, pcmag-review]
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [contact]
 
 refs:
   home:
@@ -334,3 +401,45 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  app-store:
+    url: https://apps.apple.com/us/app/strongvpn-the-strongest-vpn/id842525940
+    title: StrongVPN on the App Store
+  delete-account:
+    url: https://support.strongvpn.com/hc/en-us/articles/24054796676123-How-do-I-delete-my-StrongVPN-account
+    title: StrongVPN help, how do I delete my StrongVPN account?
+  cancel:
+    url: https://support.strongvpn.com/hc/en-us/articles/115003235814-How-to-Cancel-My-Subscription
+    title: StrongVPN help, how to cancel my subscription
+  free-trial:
+    url: https://support.strongvpn.com/hc/en-us/articles/115003025093-Do-You-Have-a-Free-Trial
+    title: StrongVPN help, do you have a free trial?
+  ipv6:
+    url: https://support.strongvpn.com/hc/en-us/articles/360040342513-IPv6
+    title: StrongVPN help, IPv6
+  macos-features:
+    url: https://support.strongvpn.com/hc/en-us/articles/360016819694-StrongVPN-macOS-App-Feature-Map-Description
+    title: StrongVPN help, macOS app feature map
+  ios-on-demand:
+    url: https://support.strongvpn.com/hc/en-us/articles/360010961474-StrongVPN-iOS-App-On-Demand-Feature
+    title: StrongVPN help, iOS app On Demand feature
+  contact:
+    url: https://support.strongvpn.com/hc/en-us/articles/48580524976923-How-Can-I-Contact-StrongVPN-Customer-Support
+    title: StrongVPN help, how can I contact customer support?
+  strongdns:
+    url: https://support.strongvpn.com/hc/en-us/articles/360047001993-What-is-StrongDNS
+    title: StrongVPN help, what is StrongDNS?
+  china:
+    url: https://support.strongvpn.com/hc/en-us/articles/360008667913-What-is-the-best-VPN-configuration-for-China
+    title: StrongVPN help, what is the best VPN configuration for China?
+  wireguard-faq:
+    url: https://support.strongvpn.com/hc/en-us/articles/360035488393-WireGuard-FAQ
+    title: StrongVPN help, WireGuard FAQ
+  openvpn-files:
+    url: https://support.strongvpn.com/hc/en-us/articles/360003525693-How-to-Get-OpenVPN-Credentials-Files-or-Router-Installer-Scripts
+    title: StrongVPN help, how to get OpenVPN credentials, files or router installer scripts
+  android-tv:
+    url: https://support.strongvpn.com/hc/en-us/articles/360036379474-Android-TV-App-Setup-Guide
+    title: StrongVPN help, Android TV app setup guide
+  fire-tv:
+    url: https://support.strongvpn.com/hc/en-us/articles/360006517634-Amazon-Fire-TV-Stick-App-Installation
+    title: StrongVPN help, Amazon Fire TV and Fire Stick app installation
