@@ -7,8 +7,11 @@ criteria:
   identity:
     website: https://vp.net
     legal_entity:
-      value: VP.NET LLC
-      sources: [tos, wy-register]
+      value: VP.net AG
+      note: >-
+        The December 2026 terms and privacy policy moved the service to this Swiss company, formerly TRISON
+        Holding AG. The iOS app is still sold by VP.NET LLC, the Wyoming company that launched it.
+      sources: [tos, privacy-policy, zefix, wy-register, app-store]
     owner:
       value: TCP IP Inc
       note: >-
@@ -30,14 +33,18 @@ criteria:
       note: Dissent is its own censorship-resistant VPN, which a VP.NET subscription unlocks.
       sources: [dissent, download]
     acquisitions: []
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
-      value: US
-      sources: [about, tos, wy-register]
+      value: CH
+      note: Zug, Switzerland, since the December 2026 terms. Its FAQ still says it's based in the US.
+      sources: [tos, privacy-policy, zefix, faq]
     entities:
-      value: [US]
-      sources: [tos, wy-register]
+      value: [CH, US]
+      sources: [zefix, wy-register]
 
   logging:
     traffic:
@@ -69,6 +76,10 @@ criteria:
         nobody outside the company has published a review of that code or setup.
       sources: [technical, enclave-source]
     policy: https://vp.net/l/en-US/privacy
+    shared:
+      value: partners
+      note: Only Google Analytics and ad measurement cookies on its website, if you accept them. It says it never sells data or shares it for advertising.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -87,6 +98,9 @@ criteria:
       note: Rewards depend on severity, with no amounts published.
       sources: [security]
     incidents: []
+    disclosure:
+      value: true
+      sources: [security-txt, security]
 
   account:
     email:
@@ -100,6 +114,13 @@ criteria:
       value: [card, app_store, bitcoin, other_crypto]
       note: Crypto includes Ethereum, Litecoin and USDT. Apple Pay and Google Pay are also taken.
       sources: [faq, cli, tos]
+    retention:
+      value: set_period
+      note: Account data goes 30 days after you delete the account, but payment records stay for ten years under Swiss law.
+      sources: [privacy-policy]
+    deletion:
+      value: on_request
+      sources: [privacy-policy]
 
   security:
     protocols:
@@ -119,6 +140,10 @@ criteria:
         Its servers pass lookups over DNS over HTTPS to public resolvers such as Google, OpenDNS or
         Cloudflare, which see the server's address rather than yours.
       sources: [technical]
+    ipv6:
+      value: blocked
+      note: The desktop app blocks it by default.
+      sources: [desktop-daemon-settings]
 
   infra:
     ram_only:
@@ -163,6 +188,21 @@ criteria:
     blocking:
       value: []
       sources: [faq]
+    torrenting:
+      value: all
+      sources: [faq]
+    data_cap:
+      value: unlimited
+      note: The terms let it limit accounts whose bandwidth use is excessive.
+      sources: [faq, tos]
+    auto_connect:
+      value: true
+      note: Automation rules on desktop, and an untrusted Wi-Fi option on Android.
+      sources: [privacy-policy, desktop-settings]
+    custom_dns:
+      value: true
+      note: In the desktop app.
+      sources: [desktop-network]
 
   clients:
     platforms:
@@ -186,6 +226,21 @@ criteria:
     fdroid:
       value: false
       sources: [download]
+    manual_config:
+      value: []
+      note: The apps check the server's enclave before connecting, so there are no WireGuard configs for other apps or routers yet.
+      sources: [faq]
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-14
+          source: play-android
+        - platform: ios
+          date: 2025-11-29
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -205,11 +260,18 @@ criteria:
       value: false
       sources: [faq]
     refund_days:
-      value: 0
-      note: >-
-        Payments are non-refundable unless the law says otherwise. App store purchases go through
-        Apple's or Google's own refund process.
+      value: 30
+      note: Direct purchases only, once per user, and not for cash or bank transfer payments.
       sources: [tos]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      sources: [tos]
+    trial_days:
+      value: 0
+      sources: [faq]
+    cancel:
+      value: self
+      sources: [tos, faq]
 
   ethics:
     misleading_claims:
@@ -228,6 +290,11 @@ criteria:
     activism:
       value: false
       sources: [freedom]
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [faq]
 
 refs:
   home:
@@ -311,3 +378,18 @@ refs:
   per-app-source:
     url: https://github.com/vpdotnet/mobile-android/blob/main/features/settings/src/main/java/com/net/vp/settings/ui/screens/mobile/PerAppSettingsScreen.kt
     title: Per app settings screen in VP.NET's Android source
+  zefix:
+    url: https://www.zefix.ch/en/search/entity/list/firm/861982
+    title: VP.net AG (CHE-113.416.008), formerly TRISON Holding AG, on Zefix
+  security-txt:
+    url: https://vp.net/.well-known/security.txt
+    title: vp.net security.txt
+  app-store:
+    url: https://apps.apple.com/us/app/vp-net-vpn/id6744715152
+    title: VP.NET VPN on the App Store
+  desktop-network:
+    url: https://github.com/vpdotnet/vpnet-desktop/blob/main/client/res/components/settings/pages/network/NetworkPage.qml
+    title: VP.NET desktop client, network settings page
+  desktop-daemon-settings:
+    url: https://github.com/vpdotnet/vpnet-desktop/blob/main/common/src/settings/daemonsettings.h
+    title: VP.NET desktop client, default daemon settings
