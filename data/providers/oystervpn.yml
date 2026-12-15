@@ -31,6 +31,9 @@ criteria:
     acquisitions:
       value: []
       sources: [cro]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -74,6 +77,10 @@ criteria:
       sources: [privacy, no-logs-faq]
     proven: []
     policy: https://oystervpn.com/privacy-policy/
+    shared:
+      value: partners
+      note: Google Analytics tracks visits and conversions on its site and in its apps, and payments go through PayPal and Stripe.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -91,6 +98,10 @@ criteria:
       sources: [home]
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy, so security bugs go to ordinary support.
+      sources: [contact-faq]
 
   account:
     email:
@@ -103,6 +114,14 @@ criteria:
       value: [card, paypal, app_store]
       note: Its pricing page title mentions Bitcoin, but checkout offers only cards and PayPal.
       sources: [checkout, payment-faq, pricing, play]
+    retention:
+      value: set_period
+      note: Account, payment and support data go 30 days after your subscription ends.
+      sources: [privacy]
+    deletion:
+      value: null
+      note: The privacy policy says you can delete it from the app or your account, but the FAQ says to ask support, who'll check your identity.
+      sources: [privacy, faqs]
 
   security:
     protocols:
@@ -136,12 +155,15 @@ criteria:
       sources: [virtual-servers, servers]
     servers:
       value: null
-      note: Its plans list 413+ servers, while its server page counts 41.
+      note: Its plans list 409+ servers, while its server page counts 45.
       sources: [pricing, servers]
     countries:
-      value: 34
-      note: Its server page lists 39 countries but shows no servers in five of them. Its plans say 40+.
+      value: 36
+      note: Its server page lists 39 countries but shows no servers in three of them. Its plans say 40+.
       sources: [servers, pricing]
+    server_countries:
+      value: [AR, AU, AT, BR, BG, CA, CY, CZ, EG, FI, FR, DE, HK, IN, IE, IT, JP, KR, MY, MX, NL, PH, PL, PT, RU, SA, ZA, ES, SE, TW, TH, TR, AE, GB, US, VN]
+      sources: [servers]
 
   features:
     connections:
@@ -165,6 +187,21 @@ criteria:
     blocking:
       value: [ads, malware]
       sources: [ad-blocker, anti-malware]
+    torrenting:
+      value: all
+      note: Some servers are marked as optimised for P2P, but it isn't limited to them.
+      sources: [p2p-guide, faqs]
+    data_cap:
+      value: unlimited
+      note: Lifetime plans sold since June 2024 have a monthly fair-use limit, with no figure given.
+      sources: [pricing, terms]
+    streaming:
+      value: [netflix, iplayer, disney_plus, hulu, max, prime_video]
+      sources: [streaming, prime-video]
+    censorship:
+      value: [CN]
+      note: Its China page says it gets past the Great Firewall with obfuscated protocols.
+      sources: [china]
 
   clients:
     platforms:
@@ -190,6 +227,32 @@ criteria:
     fdroid:
       value: false
       sources: [download]
+    manual_config:
+      value: [openvpn]
+      sources: [linux, openvpn-windows]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-01
+          source: app-store
+        - platform: android
+          date: 2026-10-28
+          source: play
+        - platform: browser
+          date: 2026-10-20
+          source: chrome-ext
+        - platform: windows
+          date: 2026-08-19
+          source: windows-app
+        - platform: macos
+          date: 2026-08-04
+          source: mac-app
+    store_label:
+      value: not_collected
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv, fire_tv]
+      sources: [android-tv, apple-tv-app, fire-tv]
 
   pricing:
     monthly:
@@ -217,6 +280,16 @@ criteria:
       value: 30
       note: Not for purchases through app stores, or for renewals.
       sources: [refund, terms, faqs]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      note: Renewals aren't covered, only the first payment.
+      sources: [refund, faqs]
+    trial_days:
+      value: 0
+      sources: [free-trial-faq]
+    cancel:
+      value: self
+      sources: [cancel-faq]
 
   ethics:
     misleading_claims:
@@ -235,6 +308,11 @@ criteria:
     activism:
       value: false
       sources: [home]
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [contact-faq]
 
 refs:
   home:
@@ -351,6 +429,36 @@ refs:
   affiliates:
     url: https://oystervpn.com/affiliates/
     title: OysterVPN affiliate programme
+  contact-faq:
+    url: https://oystervpn.com/support/other-guides/contact-oystervpn-customer-support/
+    title: How to contact OysterVPN customer support?
+  cancel-faq:
+    url: https://oystervpn.com/support/billing/how-can-i-cancel-my-recurring-payment/
+    title: How can I cancel my recurring payment?
+  p2p-guide:
+    url: https://oystervpn.com/support/other-guides/use-p2p-torrents-with-oystervpn/
+    title: How to use P2P (torrents) with OysterVPN?
+  openvpn-windows:
+    url: https://oystervpn.com/support/manual-setup/set-up-openvpn-gui-app-on-windows/
+    title: How to set up OpenVPN on Windows
+  streaming:
+    url: https://oystervpn.com/streaming/
+    title: VPN for streaming
+  prime-video:
+    url: https://oystervpn.com/streaming/amazon-prime-vpn/
+    title: VPN for Amazon Prime Video
+  china:
+    url: https://oystervpn.com/servers/china-vpn/
+    title: VPN for China
+  apple-tv-app:
+    url: https://apps.apple.com/us/app/oystervpn-fast-secure/id6813086637
+    title: 'OysterVPN : Fast & Secure for Apple TV on the App Store'
+  fire-tv:
+    url: https://oystervpn.com/download/fire-tv-vpn/
+    title: OysterVPN for Fire TV
+  android-tv:
+    url: https://oystervpn.com/download/android-tv-vpn/
+    title: OysterVPN for Android TV
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
