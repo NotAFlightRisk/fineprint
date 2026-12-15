@@ -26,6 +26,9 @@ criteria:
     acquisitions:
       value: []
       sources: [about, leadership]
+    funding:
+      value: [subscriptions]
+      sources: [product]
 
   jurisdiction:
     hq:
@@ -70,6 +73,10 @@ criteria:
       value: []
       note: No audit of PC Matic VPN has been published.
     policy: https://www.pcmatic.com/privacy/
+    shared:
+      value: partners
+      note: With your consent, hashed emails and purchase details go to ad partners such as Google, Meta and The Trade Desk.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -85,6 +92,10 @@ criteria:
       note: Security reports go to an email address, with no reward on offer.
       sources: [privacy]
     incidents: []
+    disclosure:
+      value: true
+      note: Just an email address for security concerns, in the privacy policy.
+      sources: [privacy]
 
   account:
     email:
@@ -98,6 +109,13 @@ criteria:
       value: [card, paypal]
       note: Cards go through Stripe. The mobile apps don't sell subscriptions.
       sources: [cart, app-store, play]
+    retention:
+      value: set_period
+      note: Account details go within 90 days of closing the account, but support records stay for up to three years.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      sources: [privacy]
 
   security:
     protocols:
@@ -117,6 +135,9 @@ criteria:
       value: null
       note: It promises DNS leak protection but doesn't say whose DNS servers answer inside the tunnel.
       sources: [product, kb-windows]
+    ipv6:
+      value: blocked
+      sources: [product]
 
   infra:
     ram_only:
@@ -171,6 +192,17 @@ criteria:
       value: null
       note: The Windows app has a Threat Protection setting, but PC Matic doesn't say what it blocks.
       sources: [kb-windows, kb-stealth-disconnect]
+    torrenting:
+      value: all
+      note: Both plans protect torrent clients, and nothing limits it to certain servers.
+      sources: [product, kb-torrent]
+    data_cap:
+      value: unlimited
+      sources: [product]
+    auto_connect:
+      value: true
+      note: Its Auto VPN connects whenever you leave a trusted zone, like home, that you've marked on a map.
+      sources: [kb-servers, kb-trusted-zoning]
 
   clients:
     platforms:
@@ -194,6 +226,24 @@ criteria:
       note: Version 3.0.0.48, a release behind Google Play's 3.0.0.50, checked against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      note: Only on Stealth, as router configs made in the Windows app.
+      sources: [kb-router]
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-10
+          source: play
+        - platform: windows
+          date: 2026-09-15
+          source: kb-windows-notes
+        - platform: ios
+          date: 2023-07-18
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -217,6 +267,12 @@ criteria:
       value: 30
       note: First purchases only. Renewals and app store purchases aren't refunded.
       sources: [refund]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      sources: [refund]
+    cancel:
+      value: self
+      sources: [kb-cancel]
 
   ethics:
     misleading_claims:
@@ -233,6 +289,12 @@ criteria:
       note: Nothing ties PC Matic to one. Its network comes from WLVPN, part of Ziff Davis, which owns PCMag.
       sources: [wlvpn, zd-10k-2025]
     activism: false
+
+  other:
+    support:
+      value: [tickets]
+      note: Through a contact form, plus phone support on Stealth.
+      sources: [kb-home, product]
 
 refs:
   product:
@@ -304,6 +366,24 @@ refs:
   kb-stealth-disconnect:
     url: https://knowledgebase.pcmatic.com/article/527-stealth-vpn-disconnect-internet
     title: Stealth VPN disconnects the internet
+  kb-home:
+    url: https://knowledgebase.pcmatic.com/
+    title: PC Matic Home Support knowledge base
+  kb-cancel:
+    url: https://knowledgebase.pcmatic.com/article/432-cancel-account
+    title: Canceling your subscription
+  kb-servers:
+    url: https://knowledgebase.pcmatic.com/article/521-vpn-servers
+    title: VPN servers (Auto VPN and fallback)
+  kb-trusted-zoning:
+    url: https://knowledgebase.pcmatic.com/article/519-how-to-use-trusted-zoning
+    title: How to use Trusted Zoning
+  kb-torrent:
+    url: https://knowledgebase.pcmatic.com/article/522-torrent-binding
+    title: Torrent binding (selective VPN protection)
+  kb-windows-notes:
+    url: https://knowledgebase.pcmatic.com/article/297-windows-release-notes
+    title: PC Matic Windows release notes
   play:
     url: https://play.google.com/store/apps/details?id=com.pcmatic.vpn
     title: PC Matic VPN on Google Play
