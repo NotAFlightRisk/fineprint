@@ -33,6 +33,9 @@ criteria:
       value: []
       note: The service moved from Netsec Interactive Solutions to Cryptolayer, a newer company run from the same Sibiu address.
       sources: [contact, nsis]
+    funding:
+      value: [subscriptions]
+      sources: [plans]
 
   jurisdiction:
     hq:
@@ -72,6 +75,9 @@ criteria:
     policy:
       value: https://vpn.ac/privacy-policy
       sources: [privacy]
+    shared:
+      value: service_providers
+      sources: [privacy]
 
   transparency:
     audits:
@@ -93,6 +99,10 @@ criteria:
     incidents:
       value: []
       sources: [announcements]
+    disclosure:
+      value: false
+      note: Its security.txt addresses just serve the homepage, and there's no disclosure policy.
+      sources: [home]
 
   account:
     email:
@@ -113,9 +123,9 @@ criteria:
     protocols:
       value: [wireguard, openvpn, ikev2, other]
       note: >-
-        Other is L2TP/IPsec and the TLS-based SecureProxy browser extension. The Windows and Android apps use
-        OpenVPN, so WireGuard and IKEv2 there need third-party apps or the OS's own settings.
-      sources: [faq, tutorials, windows-app]
+        Other is L2TP/IPsec and the TLS-based SecureProxy browser extension. Its own apps do OpenVPN and IKEv2,
+        so WireGuard needs a third-party app.
+      sources: [faq, tutorials, windows-app, changelog, app-store]
     post_quantum:
       value: none
       sources: [features]
@@ -148,6 +158,9 @@ criteria:
       value: 26
       note: Counts Hong Kong and Taiwan. The plans page still says 21.
       sources: [status, plans]
+    server_countries:
+      value: [AU, BE, BR, CA, CH, CZ, DE, DK, ES, FI, FR, HK, IT, JP, LT, MX, NL, NO, PL, PT, RO, SE, SG, TW, GB, US]
+      sources: [status]
 
   features:
     connections:
@@ -175,14 +188,29 @@ criteria:
       value: [ads, trackers, malware]
       note: Off by default, switched on as SecureDNS in the apps.
       sources: [dns-filtering, changelog]
+    torrenting:
+      value: some
+      note: The terms only allow P2P on the servers it permits, which its help lists as Toronto, Sweden, the Netherlands, Finland, Switzerland, France and Romania.
+      sources: [tos, p2p]
+    dedicated_ip:
+      value: false
+      sources: [faq]
+    data_cap:
+      value: unlimited
+      note: Bandwidth is under a fair use policy, with no figure given.
+      sources: [tos]
+    censorship:
+      value: [CN]
+      note: Its FAQ says it works in China in most cases.
+      sources: [faq, android-app]
 
   clients:
     platforms:
       value: [windows, macos, linux_gui, ios, android, browser]
       note: >-
-        The Linux app is for 64-bit Debian-based distros. The browser extension is SecureProxy, a TLS proxy
+        The Linux app comes as .deb and .rpm packages. The browser extension is SecureProxy, a TLS proxy
         rather than a VPN. Routers get setup guides, not an app.
-      sources: [tutorials, linux-app, secureproxy]
+      sources: [tutorials, linux-app, secureproxy, changelog]
     open_source:
       value: none
       note: The apps build on OpenVPN and OpenVPN for Android, but VPN.ac's own code isn't published.
@@ -200,6 +228,39 @@ criteria:
       value: false
       note: The APK is offered on VPN.ac's own site.
       sources: [tutorials]
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [wireguard-windows, openvpn-gui]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-10
+          source: app-store
+        - platform: android
+          date: 2026-12-08
+          source: play
+        - platform: windows
+          date: 2026-12-11
+          source: changelog
+        - platform: macos
+          date: 2026-12-11
+          source: changelog
+        - platform: linux_gui
+          date: 2026-12-11
+          source: changelog
+        - platform: browser
+          date: 2026-12-11
+          source: changelog
+    store_label:
+      value: not_collected
+      sources: [app-store]
+    tv:
+      value: [android_tv, fire_tv, apple_tv]
+      sources: [play, tv-app, app-store]
+    verifiable:
+      value: [signed]
+      note: SHA-256 checksums for every download.
+      sources: [checksums]
 
   pricing:
     monthly:
@@ -223,6 +284,13 @@ criteria:
       value: 7
       note: Within seven days of activation or last payment, once only, and support may ask to fix the problem first.
       sources: [tos]
+    refund_terms:
+      value: [once_only]
+      sources: [tos]
+    trial_days:
+      value: 0
+      note: The one-week trial costs 2 USD.
+      sources: [faq]
 
   ethics:
     misleading_claims:
@@ -239,6 +307,11 @@ criteria:
     activism:
       value: false
       sources: [about]
+
+  other:
+    support:
+      value: [tickets, email]
+      sources: [support]
 
 refs:
   home:
@@ -331,3 +404,24 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  app-store:
+    url: https://apps.apple.com/us/app/vpn-ac-premium-vpn/id1162124975
+    title: VPN.AC - Premium VPN on the App Store
+  checksums:
+    url: https://vpn.ac/checksums.txt
+    title: VPN.ac app checksums
+  p2p:
+    url: https://vpn.ac/knowledgebase/80/What-are-the-P2P-optimized-locations.html
+    title: What are the P2P optimized locations
+  wireguard-windows:
+    url: https://vpn.ac/knowledgebase/130/WireGuard-on-Windows.html
+    title: WireGuard on Windows
+  openvpn-gui:
+    url: https://vpn.ac/knowledgebase/17/OpenVPN-GUI-on-Windows-.html
+    title: OpenVPN GUI on Windows
+  tv-app:
+    url: https://vpn.ac/knowledgebase/113/VPNAC-client-app-for-Fire-TV-Stick-or-other-Android-TV-devices.html
+    title: VPN.AC client app for Android TV / Fire TV Stick devices
+  support:
+    url: https://vpn.ac/support
+    title: Support
