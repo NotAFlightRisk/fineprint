@@ -71,6 +71,10 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://finalvpn.app/privacy.html
+    shared:
+      value: partners
+      note: The Android app carries Firebase Analytics, though its Play form says it shares no data.
+      sources: [play, play-data-safety]
 
   transparency:
     audits: []
@@ -144,6 +148,9 @@ criteria:
       value: []
       note: The website says it helps you avoid phishing, scams and malware, but the apps list no blocking feature.
       sources: [home, play]
+    data_cap:
+      value: unlimited
+      sources: [app-store, play]
 
   clients:
     platforms:
@@ -167,6 +174,20 @@ criteria:
         Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-13
+          source: play
+        - platform: ios
+          date: 2026-12-14
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv]
+      sources: [play, app-store]
 
   pricing:
     monthly:
@@ -186,6 +207,10 @@ criteria:
     refund_days:
       value: null
       note: It's only sold through the app stores, so refunds follow Google's and Apple's processes.
+    cancel:
+      value: self
+      note: In Google Play or your Apple account, as it's only sold in the apps.
+      sources: [play, app-store]
 
   ethics:
     misleading_claims:
@@ -197,6 +222,12 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      note: A Gmail address on its Play listing, plus help inside the apps.
+      sources: [play]
 
 refs:
   privacy-blocked:
