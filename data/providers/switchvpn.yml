@@ -31,6 +31,9 @@ criteria:
       value: null
       note: CS Systems, Inc. has been named in its terms since 2016, but whether the service has ever changed hands isn't published.
       sources: [terms-2016]
+    funding:
+      value: [subscriptions]
+      sources: [order]
 
   jurisdiction:
     hq:
@@ -63,6 +66,10 @@ criteria:
       sources: [gdpr, trial]
     proven: []
     policy: https://switchvpn.net/privacy-policy
+    shared:
+      value: partners
+      note: Its website sends Google Analytics the pages you visit and your rough location, which the policy says isn't tied to VPN use.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -82,6 +89,10 @@ criteria:
           handled: poorly
           source: cve-2018-18860
       sources: [cve-2018-18860]
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
+      sources: [home]
 
   account:
     email:
@@ -95,6 +106,9 @@ criteria:
       value: [card, paypal, bitcoin]
       note: Its terms also list Alipay, and the checkout's cryptocurrency option goes through Plisio without saying which coins.
       sources: [terms, payment-help, checkout]
+    deletion:
+      value: on_request
+      sources: [policy]
 
   security:
     protocols:
@@ -158,6 +172,20 @@ criteria:
     blocking:
       value: []
       sources: [features]
+    torrenting:
+      value: all
+      sources: [home, bittorrent]
+    dedicated_ip:
+      value: false
+      note: Everyone on a server shares its IP address.
+      sources: [dedicated-ip]
+    data_cap:
+      value: unlimited
+      sources: [order]
+    censorship:
+      value: [CN]
+      note: Its order page says it was built for users in China.
+      sources: [order, trial]
 
   clients:
     platforms:
@@ -181,6 +209,17 @@ criteria:
     fdroid:
       value: false
       sources: [android]
+    manual_config:
+      value: [openvpn]
+      sources: [ovpn-configs, mac-tunnelblick]
+    releases:
+      value:
+        - platform: android
+          date: 2021-01-10
+          source: play
+        - platform: ios
+          date: 2018-10-03
+          source: app-store
 
   pricing:
     monthly:
@@ -203,6 +242,17 @@ criteria:
     refund_days:
       value: 30
       sources: [terms, refund]
+    refund_terms:
+      value: [once_only]
+      note: Only within 30 days of your first order, so renewals aren't covered.
+      sources: [terms, order]
+    trial_days:
+      value: 0
+      note: The three-day trial costs $1, though an old help article still calls it free.
+      sources: [trial, free-trial-help]
+    cancel:
+      value: self
+      sources: [cancel]
 
   ethics:
     misleading_claims:
@@ -217,6 +267,11 @@ criteria:
       value: false
       sources: [home]
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [order]
 
 refs:
   home:
@@ -270,6 +325,15 @@ refs:
   refund:
     url: https://help.switchvpn.net/en/articles/3126088-how-can-i-get-a-refund
     title: How can I get a refund?
+  cancel:
+    url: https://help.switchvpn.net/en/articles/2335533-how-do-i-cancel-switchvpn-subscription
+    title: How do I cancel my SwitchVPN subscription?
+  dedicated-ip:
+    url: https://help.switchvpn.net/en/articles/380035-do-you-offer-static-dedicated-ip-vpn
+    title: Do you offer static or dedicated IP VPN?
+  free-trial-help:
+    url: https://help.switchvpn.net/en/articles/380041-do-you-offer-free-vpn-trial
+    title: Do you offer a free VPN trial?
   port-forwarding:
     url: https://help.switchvpn.net/en/articles/2083151-how-do-i-enable-vpn-port-forwarding
     title: How do I enable VPN port forwarding?
