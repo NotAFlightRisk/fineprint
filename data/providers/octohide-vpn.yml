@@ -24,6 +24,9 @@ criteria:
       sources: [why-octohide, contacts]
     sister_brands: []
     acquisitions: []
+    funding:
+      value: [subscriptions, ads]
+      sources: [ad-funded]
 
   jurisdiction:
     hq:
@@ -63,6 +66,10 @@ criteria:
       note: Its only audits are checks of the Android app, which don't cover the servers or the no-logs policy.
       sources: [masa-2025]
     policy: https://octohide.com/privacy-policy
+    shared:
+      value: partners
+      note: Free users' ads go through AdMob and IronSource to networks like Meta Audience Network, and Singular tracks installs for ad attribution.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -92,6 +99,10 @@ criteria:
       note: It doesn't mention a bug bounty or a way to report security flaws.
       sources: [contacts]
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [contacts]
 
   account:
     email:
@@ -108,6 +119,13 @@ criteria:
       value: [card, app_store, other_crypto]
       note: Also Alipay and WeChat Pay in the web shop, which doesn't say which cryptocurrencies it takes.
       sources: [shop, buy-tokens]
+    retention:
+      value: on_close
+      note: Payment records are kept for as long as they're needed for accounting and disputes.
+      sources: [privacy-policy]
+    deletion:
+      value: self
+      sources: [privacy-policy]
 
   security:
     protocols:
@@ -147,6 +165,9 @@ criteria:
       value: 47
       note: Its marketing says 60+ locations. The server list has 66 cities and regions in 47 countries, one of them labelled a test region.
       sources: [servers]
+    server_countries:
+      value: [AR, BR, CA, CO, US, AT, BE, BG, HR, CZ, EE, FI, FR, DE, HU, IE, IT, LV, LT, LU, MD, NL, NO, PL, PT, RO, RU, RS, SK, ES, SE, CH, UA, GB, GE, HK, IN, IL, JP, KZ, MY, SG, TH, TR, VN, AU, ZA]
+      sources: [servers]
 
   features:
     connections:
@@ -167,6 +188,17 @@ criteria:
       value: [ads, trackers]
       note: By switching the app's DNS to AdGuard DNS.
       sources: [adguard-dns]
+    torrenting:
+      value: some
+      note: Only on the servers marked for P2P in the app.
+      sources: [why-octohide]
+    data_cap:
+      value: unlimited
+      sources: [faq-general, servers]
+    censorship:
+      value: [CN]
+      note: Its FAQ says it can work in China over VLESS, though results vary.
+      sources: [faq-general]
 
   clients:
     platforms:
@@ -194,6 +226,24 @@ criteria:
         Yandex and myTarget. The 2.259 APK on its own site has 14 when checked against the same list.
       sources: [exodus, apk, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [wireguard]
+      note: Exported from the app, with a VIP subscription.
+      sources: [wireguard-export]
+    releases:
+      value:
+        - platform: android
+          date: 2026-11-24
+          source: play-listing
+        - platform: ios
+          date: 2026-12-04
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      sources: [play-listing, ad-funded]
 
   pricing:
     monthly:
@@ -221,6 +271,18 @@ criteria:
       value: 0
       note: All sales are final unless the law says otherwise. App store purchases follow the store's own rules.
       sources: [terms]
+    trial_days:
+      value: 14
+      note: On the VIP subscription bought in the app.
+      sources: [why-octohide]
+    cancel:
+      value: self
+      note: Subscriptions are only sold in the app stores and cancelled there, and web shop tokens don't renew.
+      sources: [terms, buy-tokens]
+    free_data:
+      value: unlimited
+      note: Each ad you watch unlocks 24 hours.
+      sources: [why-octohide]
 
   ethics:
     misleading_claims:
@@ -232,6 +294,11 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [home, privacy-policy]
 
 refs:
   home:
@@ -288,6 +355,15 @@ refs:
   protocols:
     url: https://octohide.com/support/blog/What-VPN-Protocol-Should-I-Use-in-2025-WireGuard-VPN-over-HTTPS-or-VLESS
     title: 'What VPN protocol should I use? WireGuard, VPN-over-HTTPS or VLESS'
+  faq-general:
+    url: https://octohide.com/support/general-introduction
+    title: Octohide VPN FAQ, general and introduction
+  wireguard-export:
+    url: https://octohide.com/support/android-tutorials/how-to-export-and-use-wireguard-configuration-file
+    title: How to export and use a WireGuard configuration file (PC, router)
+  ad-funded:
+    url: https://octohide.com/blog/Free-VPN-Doesn-t-Mean-Untrustworthy-How-Ad-Funded-VPNs-Work
+    title: "Free VPN doesn't mean untrustworthy: how ad-funded VPNs work"
   adguard-dns:
     url: https://octohide.com/support/blog/How-to-Configure-AdGuard-DNS-in-Octohide-VPN-for-Instant-Ad-Free-Protection
     title: How to configure AdGuard DNS in Octohide VPN
