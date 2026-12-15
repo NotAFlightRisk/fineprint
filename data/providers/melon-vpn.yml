@@ -40,6 +40,10 @@ criteria:
         2022. Lanpiper has since been struck off, and the Android app still uses a lanpiper.net backup
         server. Whether the change was a sale isn't public.
       sources: [app-store-2020, app-store-2022, register-lanpiper, apk]
+    funding:
+      value: [subscriptions, ads]
+      note: Ads pay for the free Android app.
+      sources: [pricing, safety]
 
   jurisdiction:
     hq:
@@ -77,6 +81,10 @@ criteria:
       sources: [privacy, app-store]
     proven: []
     policy: https://vpnmelon.com/privacy_policy
+    shared:
+      value: partners
+      note: The policy says it only shares data when the law requires it or you agree, but the Android app shows AdMob ads and carries Firebase Analytics.
+      sources: [privacy, apk, safety]
 
   transparency:
     audits: []
@@ -91,6 +99,10 @@ criteria:
         code and shared across a family of apps, which they warned lets an eavesdropper decrypt traffic. No
         response or fix from the company is on record, so it's graded ok rather than good.
       sources: [hidden-links-2025]
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy, and support is a single email address.
+      sources: [safety, fact-check]
 
   account:
     email:
@@ -165,6 +177,10 @@ criteria:
       note: By app.
       sources: [faq, play]
     blocking: []
+    data_cap:
+      value: unlimited
+      note: The fair use rules let it suspend anyone who keeps using excessive bandwidth, without giving a figure.
+      sources: [terms, pricing]
 
   clients:
     platforms:
@@ -189,6 +205,17 @@ criteria:
         against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-14
+          source: play
+        - platform: ios
+          date: 2026-11-12
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -214,6 +241,10 @@ criteria:
       value: null
       note: Payments go through Apple and Google, so refunds follow their rules.
       sources: [pricing]
+    cancel:
+      value: self
+      note: In the App Store or Google Play.
+      sources: [pricing, faq]
 
   ethics:
     misleading_claims:
@@ -225,6 +256,11 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [faq, fact-check]
 
 refs:
   home:
@@ -251,6 +287,9 @@ refs:
   pricing:
     url: https://vpnmelon.com/pricing
     title: Melon VPN pricing
+  fact-check:
+    url: https://vpnmelon.com/melon-vpn-fact-check
+    title: Corrections to third-party claims about Melon VPN
   download:
     url: https://vpnmelon.com/download
     title: Download Melon VPN
