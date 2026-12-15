@@ -29,6 +29,9 @@ criteria:
       value: null
       note: No sale is on record. Its 2018 site named an Australian company, GALNT Event Management Pty Ltd, and the Canadian company's controlling shareholder dates from June 2021.
       sources: [site-2018, register]
+    funding:
+      value: [subscriptions]
+      sources: [app-store]
 
   jurisdiction:
     hq:
@@ -61,6 +64,10 @@ criteria:
       sources: [billing-notice, terms, user-terms]
     proven: []
     policy: https://letsvpn.world/privacy
+    shared:
+      value: partners
+      note: The policy says nothing is shared with third parties, but its June 2026 Android app (2.17.4) ships AppsFlyer and Firebase Analytics.
+      sources: [privacy, play]
 
   transparency:
     audits:
@@ -84,6 +91,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
+      sources: [home]
 
   account:
     email:
@@ -95,6 +106,10 @@ criteria:
       value: [card, app_store]
       note: Also Alipay, WeChat Pay and UnionPay.
       sources: [help-payments]
+    deletion:
+      value: self
+      note: Only once every other device has been signed out of the account.
+      sources: [help-delete]
 
   security:
     protocols:
@@ -148,6 +163,9 @@ criteria:
       note: Its default smart mode decides by its own rules which traffic goes through the VPN. It doesn't say whether you can pick apps yourself.
       sources: [help-modes]
     blocking: []
+    data_cap:
+      value: unlimited
+      sources: [play]
 
   clients:
     platforms:
@@ -163,6 +181,20 @@ criteria:
       note: The privacy policy says crash and interaction data only leave the device if you upload them, but both app stores list analytics and diagnostics collection, and its 2024 Android app shipped Firebase Analytics, Crashlytics, Umeng and AppsFlyer. Nothing says whether you can turn it off.
       sources: [privacy, user-terms, play-data-safety, app-store, apk-2024]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-06-02
+          source: play
+        - platform: ios
+          date: 2026-06-04
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      sources: [help-download]
 
   pricing:
     monthly:
@@ -187,6 +219,10 @@ criteria:
       value: null
       note: The terms only say it won't accept "unreasonable" refunds, with no set window. It refunded paid time after leaving mainland China in 2026.
       sources: [user-terms, billing-notice]
+    trial_days:
+      value: null
+      note: The homepage offers 72 hours free and the Play listing one hour, and Windows gets none.
+      sources: [home, play, help-windows-trial]
 
   ethics:
     misleading_claims:
@@ -199,6 +235,11 @@ criteria:
       sources: [promoters]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [home, help-payment-guide]
 
 refs:
   home:
@@ -279,3 +320,12 @@ refs:
   promoters:
     url: https://letsvpn.world/promoters
     title: 推广赚现金 (promoter programme)
+  help-delete:
+    url: https://intercom.help/letsvpn-world/en/articles/9188431-how-to-delete-account-in-letsvpn
+    title: How to delete account in LetsVPN?
+  help-windows-trial:
+    url: https://intercom.help/letsvpn-world/en/articles/7063129-what-if-i-can-t-get-free-trials-on-windows
+    title: What if I can't get free trials on Windows?
+  help-payment-guide:
+    url: https://intercom.help/letsvpn-world/en/articles/18699739
+    title: 官网付款指南 (paying on the website, and contacting support)
