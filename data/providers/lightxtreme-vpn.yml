@@ -11,10 +11,7 @@ criteria:
       sources: [home, site-2024]
     legal_entity:
       value: RayaAustin LLC
-      note: >-
-        The terms, privacy policy and Google Play name an Anchorage, Alaska company, while the policy says the
-        business is registered in Seychelles and the terms are under Seychelles law. Play also gives a Singapore
-        phone number.
+      note: The terms, privacy policy and Google Play name an Anchorage, Alaska company, and Play also gives a Singapore phone number.
       sources: [terms, privacy, play]
     owner:
       value: null
@@ -32,16 +29,17 @@ criteria:
       value: []
       note: The 2026 rename from LightningX VPN kept the same company.
       sources: [ios-2025, privacy]
+    funding:
+      value: [subscriptions]
+      sources: [play]
 
   jurisdiction:
     hq:
       value: US
       evidence: claimed
-      note: The company's address is in Alaska, though its privacy policy claims a Seychelles registration.
       sources: [terms, play]
     entities:
       value: [US]
-      note: No Seychelles company is named anywhere.
       sources: [privacy]
 
   logging:
@@ -68,6 +66,10 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://lightxtremevpn.com/privacyPolicy
+    shared:
+      value: partners
+      note: The policy names Google Analytics and says user data is analysed with third-party tools, and the Android app carries Facebook's SDK.
+      sources: [privacy, apk]
 
   transparency:
     audits:
@@ -77,6 +79,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
+      sources: [home]
 
   account:
     email:
@@ -88,6 +94,10 @@ criteria:
       value: [card, paypal, app_store, other_crypto]
       note: Other crypto is USDT. Alipay, WeChat Pay and UnionPay are taken too, and its FAQ also lists Bitcoin.
       sources: [pricing, faq, play]
+    deletion:
+      value: self
+      note: From the Android or iOS app only.
+      sources: [faq]
 
   security:
     protocols:
@@ -149,14 +159,27 @@ criteria:
       value: [ads]
       note: The Android app has an ad blocking switch using a public blocklist.
       sources: [apk]
+    torrenting:
+      value: all
+      note: Its apps have a BT Proxy Download setting to send torrent traffic through the VPN, which the help centre suggests turning on.
+      sources: [faq]
+    dedicated_ip:
+      value: true
+      note: Dedicated and static IPs are arranged through support, with no published price.
+      sources: [home]
+    data_cap:
+      value: unlimited
+      note: The terms let it slow down users who download heavily for long periods.
+      sources: [faq, terms]
+    streaming:
+      value: [netflix, disney_plus, prime_video, hulu]
+      sources: [faq]
 
   clients:
     platforms:
-      value: [windows, macos, linux_gui, android, browser]
-      note: >-
-        Android covers TVs too. The iOS and Apple TV app was pulled from the App Store in September 2026 and
-        hasn't come back, though the site still links to it.
-      sources: [download, ios-pulled, ios-2025]
+      value: [windows, macos, linux_gui, ios, android, browser]
+      note: Android covers TVs too. The iOS and Apple TV app was pulled from the App Store in September 2026 and came back in December.
+      sources: [download, ios-pulled, app-store]
     open_source:
       value: none
       note: The terms forbid reverse engineering the apps.
@@ -175,6 +198,20 @@ criteria:
         4.5.4 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-09
+          source: app-store
+        - platform: android
+          date: 2026-09-18
+          source: play
+    store_label:
+      value: tracking
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv]
+      sources: [download, app-store]
 
   pricing:
     monthly:
@@ -201,6 +238,10 @@ criteria:
         The site advertises a 30-day money-back guarantee, but the terms only refund Google Play and App Store
         subscribers, and say payments made directly can't be refunded.
       sources: [home, terms]
+    trial_days:
+      value: 7
+      note: Only on Google Play and App Store subscriptions. New installs also get 30 free minutes.
+      sources: [terms, faq]
 
   ethics:
     misleading_claims:
@@ -215,6 +256,11 @@ criteria:
       sources: [affiliate]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [play]
 
 refs:
   home:
@@ -259,3 +305,6 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  app-store:
+    url: https://apps.apple.com/us/app/lightxtreme-vpn-fast-unlimited/id6476379983
+    title: 'LightXtreme VPN: Fast Unlimited on the App Store'
