@@ -25,6 +25,10 @@ criteria:
       note: DNSFLEX, a Smart DNS service it calls its sister site, isn't a VPN.
       sources: [smart-dns]
     acquisitions: []
+    funding:
+      value: [subscriptions, ads]
+      note: The anonymous free tier shows ads and routes traffic its servers start through your connection.
+      sources: [free-vpn, free-terms]
 
   jurisdiction:
     hq:
@@ -62,6 +66,10 @@ criteria:
     policy:
       value: https://www.starvpn.com/privacy-policy
       sources: [policy]
+    shared:
+      value: partners
+      note: The terms promise not to sell or share your data, but its Play listing says device IDs are shared for analytics and advertising.
+      sources: [terms, play-data-safety]
 
   transparency:
     audits: []
@@ -69,6 +77,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy, so bugs go through its support tickets.
+      sources: [contact]
 
   account:
     email:
@@ -83,6 +95,9 @@ criteria:
       value: [card, paypal, bank, app_store, bitcoin]
       note: Card, PayPal, Google Pay and Apple Pay go through Paddle, and crypto through BitPay.
       sources: [faq]
+    deletion:
+      value: on_request
+      sources: [policy]
 
   security:
     protocols:
@@ -98,6 +113,11 @@ criteria:
       value: third_party
       note: Configs default to Google or Cloudflare DNS, and the app offers Cloudflare, AdGuard, OpenDNS and others.
       sources: [faq]
+    ipv6:
+      value: tunnelled
+      evidence: claimed
+      note: It says every plan gets an IPv6 residential address.
+      sources: [home]
 
   infra:
     ram_only: null
@@ -138,6 +158,22 @@ criteria:
       value: [ads, malware]
       note: Through a choice of filtering DNS servers, including parental control.
       sources: [play]
+    torrenting:
+      value: banned
+      note: Stopped because of DMCA notices.
+      sources: [faq]
+    dedicated_ip:
+      value: true
+      note: Static residential IPs leased from ISPs, on the business and premium plans.
+      sources: [home, faq]
+    data_cap:
+      value: null
+      note: Its fair use policy recommends at most 4TB a month on datacenter IPs and 100GB on home residential ones, and going over gets you an email first.
+      sources: [faq]
+    smart_dns:
+      value: true
+      note: Included with every plan, the free ones too.
+      sources: [smart-dns]
 
   clients:
     platforms:
@@ -157,6 +193,20 @@ criteria:
         tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [home]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-17
+          source: app-store
+        - platform: android
+          date: 2026-12-04
+          source: play
+    store_label:
+      value: not_collected
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -183,6 +233,18 @@ criteria:
       value: 0
       note: Monthly plans aren't refunded, and residential IPs generally aren't either, except case by case.
       sources: [terms, faq]
+    trial_days:
+      value: 2
+      note: Only on request through a sales ticket after you register.
+      sources: [faq, residential]
+    cancel:
+      value: self
+      note: From the dashboard for card, PayPal and BitPay plans.
+      sources: [faq, terms]
+    free_data:
+      value: 100
+      note: On the anonymous tier, which shows ads and shares your connection, while the registered Free VPN+ gives 2GB a day.
+      sources: [free-vpn, free-terms]
 
   ethics:
     misleading_claims:
@@ -196,6 +258,12 @@ criteria:
       sources: [home]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [tickets, email]
+      note: Live chat is promised for enterprise customers only.
+      sources: [faq, contact]
 
 refs:
   pricing:
