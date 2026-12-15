@@ -29,6 +29,9 @@ criteria:
     acquisitions:
       value: []
       sources: [about]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -61,6 +64,10 @@ criteria:
       sources: [terms, features]
     proven: []
     policy: https://www.hideipvpn.com/privacy-policy/
+    shared:
+      value: service_providers
+      note: Payment details go to processors like PayPal and Stripe, and it says it won't share your details with partners.
+      sources: [privacy]
 
   transparency:
     audits: []
@@ -68,6 +75,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [support]
 
   account:
     email:
@@ -80,6 +91,10 @@ criteria:
     payment:
       value: [card, paypal, bitcoin, app_store]
       sources: [pricing, app-store]
+    retention:
+      value: set_period
+      note: Its privacy policy says anything it keeps is deleted after three months, though it may also keep details for as long as the law asks.
+      sources: [privacy]
 
   security:
     protocols:
@@ -114,6 +129,9 @@ criteria:
     countries:
       value: 12
       sources: [locations]
+    server_countries:
+      value: [US, CA, DE, GB, PL, NL, FR, LT, LU, RU, AU, SG]
+      sources: [locations]
 
   features:
     connections:
@@ -133,6 +151,21 @@ criteria:
     blocking:
       value: []
       sources: [software, windows-app]
+    torrenting:
+      value: some
+      note: Allowed on the Germany and Netherlands servers, but not on the US, UK, Canada, Poland, France or Singapore ones.
+      sources: [support, terms]
+    data_cap:
+      value: unlimited
+      sources: [pricing]
+    censorship:
+      value: [CN]
+      note: Its features page says it gives open access from places like China.
+      sources: [features]
+    smart_dns:
+      value: true
+      note: Included with the VPN plans.
+      sources: [pricing]
 
   clients:
     platforms:
@@ -153,6 +186,23 @@ criteria:
       sources: [play, exodus-signatures]
     fdroid:
       value: false
+      sources: [software]
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [tutorials, wireguard-windows]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-07-04
+          source: app-store
+        - platform: android
+          date: 2026-07-22
+          source: play
+    store_label:
+      value: not_collected
+      sources: [app-store]
+    tv:
+      value: [apple_tv, android_tv, fire_tv]
       sources: [software]
 
   pricing:
@@ -179,6 +229,17 @@ criteria:
       value: 30
       note: First orders only, for Windows, macOS and Linux users who can't connect. Not for speed, unblocking, renewals or app store purchases.
       sources: [terms]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      sources: [terms]
+    trial_days:
+      value: 3
+      note: Smart DNS gets seven days.
+      sources: [free-vpn]
+    cancel:
+      value: self
+      note: In the client area, though a PayPal subscription has to be cancelled at PayPal too.
+      sources: [support]
 
   ethics:
     misleading_claims:
@@ -193,6 +254,11 @@ criteria:
       sources: [support, free-vpn]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email, tickets]
+      sources: [support]
 
 refs:
   home:
@@ -228,6 +294,9 @@ refs:
   tutorials:
     url: https://www.hideipvpn.com/vpn-tutorials/
     title: VPN tutorials
+  wireguard-windows:
+    url: https://www.hideipvpn.com/setup/how-to-set-up-wireguard-vpn-on-windows/
+    title: How to set up WireGuard VPN on Windows
   locations:
     url: https://www.hideipvpn.com/vpn-servers-location/
     title: Servers locations
