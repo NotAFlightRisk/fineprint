@@ -39,6 +39,9 @@ criteria:
         The app launched in 2019, but Bucket List Labs was only registered in 2021, so it changed hands from an
         earlier developer on an unknown date. The company site offers to buy apps through escrow.
       sources: [app-store, datoscif, home]
+    funding:
+      value: [subscriptions]
+      sources: [app-store]
 
   jurisdiction:
     hq:
@@ -79,6 +82,10 @@ criteria:
       value: https://www.bucketlistlabs.com/PrivacyPolicy.html
       note: A policy for all of Bucket List Labs' apps, with no section on the VPN.
       sources: [privacy]
+    shared:
+      value: partners
+      note: The policy uses your advertising ID to target ads, and the App Store label declares data used to track you.
+      sources: [privacy, app-store]
 
   transparency:
     audits:
@@ -95,6 +102,10 @@ criteria:
       sources: [home]
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: No security.txt or disclosure policy on Bucket List Labs' site.
+      sources: [home]
 
   account:
     email:
@@ -109,6 +120,9 @@ criteria:
       value: [app_store]
       note: Only sold through in-app purchases on the App Store.
       sources: [app-store]
+    deletion:
+      value: on_request
+      sources: [privacy]
 
   security:
     protocols:
@@ -182,6 +196,14 @@ criteria:
       note: There's no Android app.
       sources: [developer-apps]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-08-19
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -206,6 +228,10 @@ criteria:
       value: null
       note: It's only sold through the App Store, so refunds follow Apple's process.
       sources: [apple-refund]
+    cancel:
+      value: self
+      note: Turning off auto-renewal in your Apple account settings.
+      sources: [app-store]
 
   ethics:
     misleading_claims:
