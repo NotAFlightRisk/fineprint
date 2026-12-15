@@ -38,6 +38,9 @@ criteria:
         No sale is on record. The Play developer name and support email haven't changed since 2015, while its
         address moved from Beijing to Singapore by 2018, then to the London company in 2025.
       sources: [play-2015, play-2018, play-2025-01, play-2025-08]
+    funding:
+      value: [subscriptions, ads]
+      sources: [play]
 
   jurisdiction:
     hq:
@@ -72,6 +75,10 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://www.supervpn.best/privacy.html
+    shared:
+      value: partners
+      note: The policy's service providers include analytics firms, and the free Android app shows ads.
+      sources: [privacy, play]
 
   transparency:
     audits: []
@@ -93,6 +100,10 @@ criteria:
         as this app's. The 2023 researcher traced his to Qingdao Leyou Hudong, which sold an iOS app of the same
         name.
       sources: [nakedsecurity-2020, play-2020, hibp-2021, cyberdaily-2023]
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
+      sources: [home]
 
   account:
     email:
@@ -107,6 +118,9 @@ criteria:
       value: [app_store]
       note: VIP is bought inside the Android app. The iOS app has nothing to buy.
       sources: [play, app-store]
+    deletion:
+      value: on_request
+      sources: [privacy]
 
   security:
     protocols:
@@ -160,6 +174,9 @@ criteria:
       note: On Android, where it's called Smart Proxy.
       sources: [faq]
     blocking: []
+    data_cap:
+      value: unlimited
+      sources: [faq]
 
   clients:
     platforms:
@@ -174,6 +191,17 @@ criteria:
         device IDs collected for analytics. Neither says whether you can opt out.
       sources: [privacy, play-data-safety]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-11-08
+          source: play
+        - platform: ios
+          date: 2026-11-07
+          source: app-store
+    store_label:
+      value: not_collected
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -196,6 +224,13 @@ criteria:
     refund_days:
       value: null
       note: It doesn't publish a refund policy.
+    cancel:
+      value: self
+      note: VIP is a Google Play subscription.
+      sources: [play]
+    free_data:
+      value: unlimited
+      sources: [home, play, app-store]
 
   ethics:
     misleading_claims:
@@ -205,6 +240,11 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [contact]
 
 refs:
   home:
@@ -216,6 +256,9 @@ refs:
   faq:
     url: https://supervpn.best/faq.html
     title: SuperVPN FAQ
+  contact:
+    url: https://supervpn.best/contact.html
+    title: SuperVPN contact
   play:
     url: https://play.google.com/store/apps/details?id=com.jrzheng.supervpnfree&hl=en
     title: SuperVPN - Fast VPN Proxy on Google Play
