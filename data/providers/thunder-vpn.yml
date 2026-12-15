@@ -42,6 +42,9 @@ criteria:
         Google Play named the developer Signal Lab, with an address in Alhambra, California, until 2024, when the
         same account became Secure Signal Inc in Delaware. Whether that was a sale isn't public.
       sources: [play-2018, play-2024-01, play-2024-05]
+    funding:
+      value: [subscriptions, ads]
+      sources: [play, home]
 
   jurisdiction:
     hq:
@@ -80,6 +83,10 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://www.securesignal.app/privacy-policy.html
+    shared:
+      value: partners
+      note: The policy names Google Firebase and collects your advertising ID, and the app carries Google's ad SDK.
+      sources: [privacy, play-data-safety, apk]
 
   transparency:
     audits: []
@@ -87,6 +94,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
+      sources: [home]
 
   account:
     email:
@@ -150,6 +161,9 @@ criteria:
       note: By app, on Android.
       sources: [play, apk]
     blocking: []
+    data_cap:
+      value: unlimited
+      sources: [home, play]
 
   clients:
     platforms:
@@ -175,6 +189,11 @@ criteria:
         AdMob and Firebase Analytics, found by checking version 5.4.8 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-10
+          source: play
 
   pricing:
     monthly:
@@ -198,6 +217,13 @@ criteria:
       value: null
       note: Subscriptions go through Google Play, so refunds follow Google's rules.
       sources: [play]
+    cancel:
+      value: self
+      note: VIP plans are Google Play subscriptions, cancelled in the Play Store.
+      sources: [apk]
+    free_data:
+      value: unlimited
+      sources: [home, play]
 
   ethics:
     misleading_claims:
@@ -210,6 +236,11 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [home]
 
 refs:
   home:
