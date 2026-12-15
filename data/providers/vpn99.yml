@@ -39,6 +39,9 @@ criteria:
         Its terms named 99TECH LP, an English partnership, until 2019, then Lillioz Software Ltd of
         Cyprus, and Shopcut since at least 2024. Whether any of these was a sale isn't public.
       sources: [terms-2018, terms-2021, terms]
+    funding:
+      value: [subscriptions]
+      sources: [pricing, home]
 
   jurisdiction:
     hq:
@@ -81,6 +84,12 @@ criteria:
     proven:
       value: []
     policy: https://vpn99.net/en/privacy-policy
+    shared:
+      value: partners
+      note: >-
+        The homepage says it shares nothing, but its site sets advertising cookies and the Android app
+        carries Firebase Analytics, AppsFlyer, Affise and Facebook's SDK.
+      sources: [home, policy, play]
 
   transparency:
     audits: []
@@ -94,6 +103,10 @@ criteria:
       sources: [terms]
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
 
   account:
     email:
@@ -108,6 +121,15 @@ criteria:
         Crypto includes Ether, Litecoin, Solana and stablecoins. The Russian site adds FreeKassa,
         a Russian payment service.
       sources: [pricing, ru-pricing, app-store]
+    retention:
+      value: null
+      note: >-
+        Its privacy policy keeps personal data until you ask for it to be deleted, while its data
+        retention policy keeps customer and payment data for five years.
+      sources: [policy, retention]
+    deletion:
+      value: on_request
+      sources: [policy]
 
   security:
     protocols:
@@ -147,9 +169,14 @@ criteria:
       note: Given as over 300.
       sources: [home, servers]
     countries:
-      value: 53
+      value: 54
       note: Its homepage says over 60.
       sources: [servers, home]
+    server_countries:
+      value: [AR, AU, AT, BE, BR, BG, CA, CL, CN, CO, CY, CZ, DK, EE, FI, FR, GE, DE, GR, HK, IE,
+        IL, IT, JP, KZ, LV, LT, LU, MY, MX, MD, NL, NZ, NG, NO, PH, PL, RO, RU, SA, RS, SG, ZA, KR,
+        ES, SE, CH, TW, TH, TR, US, GB, UA, AE]
+      sources: [servers]
 
   features:
     connections:
@@ -173,6 +200,18 @@ criteria:
       sources: [windows-app, play]
     blocking:
       value: []
+    data_cap:
+      value: unlimited
+      sources: [home, disney]
+    streaming:
+      value: [netflix, hulu, disney_plus, max, prime_video]
+      sources: [netflix, hulu, disney, hbo-max, amazon-prime]
+    censorship:
+      value: [CN, IR, RU, AE, SA]
+      note: >-
+        Its help centre has guides for getting past the firewalls in Russia, the UAE and Saudi
+        Arabia, and points users in China and Iran to its Stealth profiles.
+      sources: [xst, uae, saudi, config-generator]
 
   clients:
     platforms:
@@ -190,6 +229,27 @@ criteria:
         includes Firebase Analytics, AppsFlyer, Affise and Facebook's SDK. No setting turns it off.
       sources: [policy, play]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      note: Config files come from the profile generator in your account.
+      sources: [config-generator, wireguard-windows, openvpn-windows]
+    releases:
+      value:
+        - platform: android
+          date: 2026-11-15
+          source: play
+        - platform: ios
+          date: 2026-02-03
+          source: app-store
+        - platform: macos
+          date: 2026-02-03
+          source: app-store
+        - platform: browser
+          date: 2023-12-12
+          source: chrome
+    store_label:
+      value: linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -217,6 +277,10 @@ criteria:
         the site gives 7 days on monthly plans. The current terms say refunds are at its sole
         discretion.
       sources: [pricing, ru-terms, terms]
+    cancel:
+      value: self
+      note: From the My Services menu in your account, or by asking support.
+      sources: [terms]
 
   ethics:
     misleading_claims:
@@ -233,6 +297,11 @@ criteria:
       sources: [policy]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [xst]
 
 refs:
   home:
@@ -304,3 +373,36 @@ refs:
   vw-platforms:
     url: https://docs.vpnwholesaler.com/docs/Support%20Platforms
     title: VPNWholesaler, supported platforms and protocols
+  retention:
+    url: https://vpn99.net/en/data-retention-policy
+    title: VPN99 data retention policy
+  netflix:
+    url: https://vpn99.net/en/netflix
+    title: VPN99, VPN for Netflix
+  hulu:
+    url: https://vpn99.net/en/hulu
+    title: VPN99, VPN for Hulu
+  disney:
+    url: https://vpn99.net/en/disney
+    title: VPN99, VPN for Disney+
+  hbo-max:
+    url: https://vpn99.net/en/hbo-max
+    title: VPN99, VPN for HBO Max
+  amazon-prime:
+    url: https://vpn99.net/en/amazon-prime
+    title: VPN99, VPN for Amazon Prime
+  config-generator:
+    url: https://support.vpn99.net/article/43-vpn-config-generator
+    title: VPN99 help centre, VPN profile generator
+  wireguard-windows:
+    url: https://support.vpn99.net/article/19-wireguard-windows-set-up
+    title: VPN99 help centre, WireGuard on Windows
+  openvpn-windows:
+    url: https://support.vpn99.net/article/12-openvpn-windows-set-up
+    title: VPN99 help centre, OpenVPN on Windows
+  uae:
+    url: https://support.vpn99.net/article/34-united-arab-emirates-firewall-unblocking
+    title: VPN99 help centre, UAE firewall unblocking
+  saudi:
+    url: https://support.vpn99.net/article/35-saudi-arabia-firewall-unblocking
+    title: VPN99 help centre, Saudi Arabia firewall unblocking
