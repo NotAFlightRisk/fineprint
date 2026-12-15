@@ -32,6 +32,9 @@ criteria:
     acquisitions:
       value: []
       sources: [about]
+    funding:
+      value: [subscriptions]
+      sources: [free-key, what-is]
 
   jurisdiction:
     hq:
@@ -72,6 +75,10 @@ criteria:
     policy:
       value: https://sotavpn.com/en/privacy-policy
       sources: [privacy]
+    shared:
+      value: service_providers
+      note: The apps also send crash reports to Sentry, which the policy doesn't list.
+      sources: [privacy-recipients, apk]
 
   transparency:
     audits:
@@ -89,6 +96,10 @@ criteria:
     incidents:
       value: []
       sources: [telegram]
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
+      sources: [policies, contact]
 
   account:
     email:
@@ -106,6 +117,13 @@ criteria:
         Apple Pay, Google Pay, Russian bank cards and crypto too, without saying which coins. Crypto
         payments can't be refunded.
       sources: [payment-guide, terms]
+    retention:
+      value: set_period
+      note: An account is kept until you ask or it's been expired for 12 months, but payment records are kept ten years under Finnish accounting law.
+      sources: [privacy-retention]
+    deletion:
+      value: on_request
+      sources: [privacy-retention]
 
   security:
     protocols:
@@ -145,6 +163,9 @@ criteria:
     countries:
       value: 37
       sources: [offer, pricing]
+    server_countries:
+      value: [AR, AU, AT, BE, BR, BG, CA, HR, CZ, DK, FI, FR, DE, HK, IL, IT, JP, KZ, LV, LT, MX, NL, NG, NO, PL, RO, RU, SG, SK, KR, ES, SE, CH, TR, AE, GB, US]
+      sources: [offer]
 
   features:
     connections:
@@ -170,6 +191,13 @@ criteria:
       value: [ads, trackers, malware]
       note: By switching the app's DNS to AdGuard for ads and trackers, or Quad9 for malware.
       sources: [windows-dns]
+    data_cap:
+      value: unlimited
+      sources: [pricing, offer]
+    censorship:
+      value: [RU]
+      note: Its guide says it works in Russia and checks that every 5 minutes.
+      sources: [what-is]
 
   clients:
     platforms:
@@ -195,6 +223,33 @@ criteria:
     fdroid:
       value: false
       sources: [fdroid-search]
+    manual_config:
+      value: []
+      note: It only connects through its own app, with an access key.
+      sources: [router]
+    releases:
+      value:
+        - platform: windows
+          date: 2026-12-08
+          source: github-releases
+        - platform: linux_gui
+          date: 2026-12-08
+          source: github-releases
+        - platform: macos
+          date: 2026-12-08
+          source: app-store
+        - platform: ios
+          date: 2026-12-08
+          source: app-store
+        - platform: android
+          date: 2026-12-08
+          source: play
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv]
+      sources: [tv-guide]
 
   pricing:
     monthly:
@@ -218,6 +273,16 @@ criteria:
       value: 14
       note: The EU withdrawal right, refunded pro rata for the days you used, and never for crypto.
       sources: [terms]
+    refund_terms:
+      value: [app_store_excluded]
+      sources: [terms]
+    trial_days:
+      value: 0
+      note: The 7-day trial costs 1.49 EUR.
+      sources: [free-key, pricing]
+    cancel:
+      value: self
+      sources: [subscription, terms]
 
   ethics:
     misleading_claims:
@@ -233,6 +298,12 @@ criteria:
     activism:
       value: false
       sources: [about]
+
+  other:
+    support:
+      value: [email, tickets]
+      note: Also on Telegram, around the clock.
+      sources: [contact]
 
 refs:
   home:
@@ -331,3 +402,21 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  github-releases:
+    url: https://github.com/sotavpn/sotavpn-app/releases
+    title: Sota Connect releases on GitHub
+  what-is:
+    url: https://sotavpn.com/en/guides/what-is
+    title: 'What is Sota VPN: how it works, who makes it and what sets it apart'
+  free-key:
+    url: https://sotavpn.com/en/guides/free-key
+    title: 'Sota VPN for free: access key, promo code and the trial'
+  tv-guide:
+    url: https://sotavpn.com/en/guides/tv
+    title: 'Sota VPN on a TV: how to install it on Apple TV and Android TV'
+  router:
+    url: https://sotavpn.com/en/guides/router
+    title: 'Sota VPN on a router: can you install it and what to use instead'
+  subscription:
+    url: https://sotavpn.com/en/guides/subscription
+    title: 'Sota VPN subscription: plans, trial, renewal and cancellation'
