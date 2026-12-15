@@ -33,6 +33,10 @@ criteria:
         brands may run on the same network.
       sources: [play-dev, app-store-dev, noon-play, lobbymax, white-label]
     acquisitions: []
+    funding:
+      value: [subscriptions, ads]
+      note: The free plan shows ads.
+      sources: [pricing, apk]
 
   jurisdiction:
     hq:
@@ -72,6 +76,10 @@ criteria:
       sources: [privacy-policy]
     proven: []
     policy: https://symlexvpn.com/privacy-policy/
+    shared:
+      value: partners
+      note: Its website uses Google Analytics and Google Ads, and the Android app carries AppsFlyer, Facebook, Firebase Analytics and AdMob.
+      sources: [privacy-policy, apk]
 
   transparency:
     audits:
@@ -82,6 +90,9 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt on symlexvpn.com or kolpolok.com, and no disclosure policy.
 
   account:
     email:
@@ -94,6 +105,9 @@ criteria:
       value: [card, paypal, app_store]
       note: The Android app also takes payment through SSLCommerz, a Bangladeshi gateway.
       sources: [checkout, terms, apk]
+    deletion:
+      value: on_request
+      sources: [privacy-policy, snap]
 
   security:
     protocols:
@@ -132,10 +146,14 @@ criteria:
       note: It claims 1,000+ servers, while its server list shows 175.
       sources: [features, servers]
     countries:
-      value: 83
+      value: 77
       note: >-
-        It advertises 100+ locations. Its list names 80 countries, filing Toronto, Vancouver, Montreal and
+        It advertises 100+ locations. Its list names 74 countries, filing Toronto, Vancouver, Montreal and
         Quebec under the US, Dublin under the UK and Tirana under Spain.
+      sources: [servers]
+    server_countries:
+      value: [AL, AR, AU, AT, AZ, BH, BD, BE, BO, BR, BG, KH, CA, CL, CO, CR, CY, CZ, DK, EC, EG, EE, FI, FR, DE, GH, GR, GT, HK, HU, IN, ID, IQ, IE, IL, IT, JP, KZ, KE, KR, LT, LU, MY, MX, MD, MA, MM, NP, NL, NG, NO, OM, PK, PE, PH, PL, PT, PR, QA, RO, RU, SA, RS, SG, ZA, ES, SE, CH, TW, TH, TR, GB, UA, AE, US, UZ, VN]
+      note: Its Cyprus server is listed as Cyprus North.
       sources: [servers]
 
   features:
@@ -155,6 +173,10 @@ criteria:
       value: [ads]
       note: A DNS-based ad-free mode.
       sources: [features]
+    data_cap:
+      value: unlimited
+      note: It may get in touch if an account uses far more data than others.
+      sources: [pricing, privacy-policy]
 
   clients:
     platforms:
@@ -173,6 +195,26 @@ criteria:
         the iOS listing says usage data is used to track you.
       sources: [privacy-policy, apk, play-data-safety, app-store]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-13
+          source: play
+        - platform: ios
+          date: 2026-12-02
+          source: app-store
+        - platform: windows
+          date: 2026-12-13
+          source: ms-store
+        - platform: linux_gui
+          date: 2026-10-14
+          source: snap
+    store_label:
+      value: tracking
+      sources: [app-store]
+    tv:
+      value: [android_tv, fire_tv]
+      sources: [download]
 
   pricing:
     monthly:
@@ -199,6 +241,15 @@ criteria:
         First purchase on its own site, at the regular price. Lifetime and 10-year plans, renewals, and
         coupon, affiliate or promotional purchases can't be refunded.
       sources: [refund]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      sources: [refund]
+    trial_days:
+      value: 5
+      sources: [pricing, features]
+    cancel:
+      value: self
+      sources: [terms, refund]
 
   ethics:
     misleading_claims:
@@ -213,6 +264,11 @@ criteria:
       sources: [affiliate]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [contact, privacy-policy]
 
 refs:
   home:
@@ -254,6 +310,12 @@ refs:
   app-store-dev:
     url: https://apps.apple.com/us/developer/kolpolok-limited/id1303070471
     title: Kolpolok Limited apps on the App Store
+  ms-store:
+    url: https://apps.microsoft.com/detail/9p7g3sz5t1k3
+    title: Symlex VPN on the Microsoft Store
+  contact:
+    url: https://symlexvpn.com/contact-us/
+    title: Contact Symlex VPN
   snap:
     url: https://snapcraft.io/symlex-vpn
     title: Symlex VPN on the Snap Store
