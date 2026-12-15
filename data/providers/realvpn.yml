@@ -35,6 +35,9 @@ criteria:
         the day that company was registered in August 2023. No sale was announced, so it's unclear whether it
         changed hands.
       sources: [policy-2022, register-elestonia, register, policy]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -73,6 +76,10 @@ criteria:
       sources: [policy, logs-faq]
     proven: []
     policy: https://realvpn.io/privacy-policy
+    shared:
+      value: partners
+      note: The policy lets its service providers collect IP addresses for marketing attribution, and its website uses Google Analytics.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -80,6 +87,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
+      sources: [home]
 
   account:
     email:
@@ -93,6 +104,9 @@ criteria:
       value: [card, app_store, gift_card]
       note: Cards and wallets through Stripe. Codes bought from partner stores can be redeemed for a plan.
       sources: [payment-methods, redeem]
+    deletion:
+      value: self
+      sources: [account-delete]
 
   security:
     protocols:
@@ -156,6 +170,9 @@ criteria:
     port_forwarding: false
     split_tunnel: false
     blocking: []
+    data_cap:
+      value: unlimited
+      sources: [subscription, home]
 
   clients:
     platforms:
@@ -177,6 +194,24 @@ criteria:
       note: Crashlytics and Firebase Analytics, found by checking version 5.7 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      note: VLESS links and IKEv2 logins are offered too.
+      sources: [manual-config]
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-05
+          source: play
+        - platform: ios
+          date: 2026-11-08
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv]
+      sources: [install-android-tv, install-apple-tv]
 
   pricing:
     monthly:
@@ -204,6 +239,13 @@ criteria:
         All payments are non-refundable, though it may grant refunds case by case. The yearly plan has a 7-day free
         trial.
       sources: [terms, money-back, pricing]
+    trial_days:
+      value: 7
+      note: For new accounts, on the yearly plan.
+      sources: [home]
+    cancel:
+      value: self
+      sources: [cancel-recurring]
 
   ethics:
     misleading_claims:
@@ -215,6 +257,11 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [play]
 
 refs:
   home:
@@ -316,3 +363,15 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  account-delete:
+    url: https://realvpn.io/help/accountdelete
+    title: How can I delete my RealVPN account?
+  cancel-recurring:
+    url: https://realvpn.io/help/cancelrecurring
+    title: How to cancel a recurring payment
+  install-apple-tv:
+    url: https://realvpn.io/help/install-apple-tv
+    title: RealVPN on Apple TV
+  install-android-tv:
+    url: https://realvpn.io/help/install-android-tv
+    title: RealVPN on Android TV
