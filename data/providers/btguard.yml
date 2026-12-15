@@ -31,6 +31,9 @@ criteria:
       value: null
       note: Netcrawled LLC has been named in its terms since 2011, but whether it has ever changed hands isn't published.
       sources: [tos]
+    funding:
+      value: [subscriptions]
+      sources: [included]
 
   jurisdiction:
     hq:
@@ -67,6 +70,9 @@ criteria:
       value: []
       sources: [policy]
     policy: https://btguard.com/privacy
+    shared:
+      value: service_providers
+      sources: [policy]
 
   transparency:
     audits:
@@ -83,6 +89,10 @@ criteria:
       sources: [support]
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy, so security bugs go through the members' support centre.
+      sources: [support]
 
   account:
     email:
@@ -95,6 +105,9 @@ criteria:
       value: [card, paypal, bitcoin, other_crypto]
       note: Visa, Google Pay, PayPal, Bitcoin, Ether and USDT are listed; the checkout itself only shows once an account exists.
       sources: [home, network]
+    deletion:
+      value: on_request
+      sources: [policy]
 
   security:
     protocols:
@@ -132,6 +145,9 @@ criteria:
     countries:
       value: 27
       sources: [network]
+    server_countries:
+      value: [AU, BR, CA, FR, DE, HK, HU, IN, IT, JP, MY, MX, NL, NO, PL, RU, SG, ZA, KR, ES, SE, CH, TH, TR, AE, GB, US]
+      sources: [network]
 
   features:
     connections:
@@ -153,6 +169,16 @@ criteria:
     blocking:
       value: []
       sources: [included]
+    torrenting:
+      value: all
+      sources: [network]
+    data_cap:
+      value: unlimited
+      sources: [included, network]
+    auto_connect:
+      value: true
+      note: It connects whenever you open the app or switch Wi-Fi network, not only on untrusted ones.
+      sources: [android-app, windows-app]
 
   clients:
     platforms:
@@ -174,6 +200,23 @@ criteria:
     fdroid:
       value: false
       sources: [android-app]
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [wireguard-windows, openvpn-windows]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-10-29
+          source: appstore
+        - platform: android
+          date: 2026-10-26
+          source: play
+    store_label:
+      value: linked
+      sources: [appstore]
+    tv:
+      value: [android_tv]
+      sources: [androidtv-app, included]
 
   pricing:
     monthly:
@@ -198,6 +241,14 @@ criteria:
     refund_days:
       value: 30
       sources: [home, network]
+    cancel:
+      value: support
+      note: Only monthly plans renew. Card subscriptions are cancelled by asking support, PayPal ones in PayPal.
+      sources: [support]
+    bundle:
+      value: [email]
+      note: A bmail.pro inbox with unlimited aliases.
+      sources: [included]
 
   ethics:
     misleading_claims:
@@ -212,6 +263,11 @@ criteria:
       sources: [home]
     activism:
       value: false
+      sources: [support]
+
+  other:
+    support:
+      value: [tickets]
       sources: [support]
 
 refs:
@@ -278,3 +334,12 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  wireguard-windows:
+    url: https://btguard.com/install/view/wireguard-windows/
+    title: WireGuard VPN Setup on Windows
+  openvpn-windows:
+    url: https://btguard.com/install/view/openvpn-windows/
+    title: OpenVPN VPN Setup on Windows
+  androidtv-app:
+    url: https://btguard.com/install/view/btguardvpn-androidtv/
+    title: BTGuard VPN for Android TV
