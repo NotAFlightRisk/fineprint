@@ -31,6 +31,9 @@ criteria:
       value: []
       note: A 2022 post says it has never been sold and is still run by its original founder.
       sources: [bittorrent-post]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -69,6 +72,10 @@ criteria:
       note: No audit or raid has tested the policy. It says the 2022 copyright settlement didn't make it log.
       sources: [bittorrent-post]
     policy: https://torguard.net/privacy/
+    shared:
+      value: service_providers
+      note: Payments go through its merchant partners, and its website analytics is a Matomo install it hosts itself.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -115,12 +122,18 @@ criteria:
           source: breach-post
       note: The settlement and the breach are dated to the month, as no day was given.
       sources: [settlement, bittorrent-post, breach-post, blackmail-post, ceo-post]
+    disclosure:
+      value: true
+      sources: [bounty-2024]
 
   account:
     payment:
       value: [card, bitcoin, other_crypto, gift_card]
       note: Bitcoin and Litecoin go through its own BTCPay server, and gift cards through PayGarden. PayPal couldn't be confirmed.
       sources: [terms, btcpay, paygarden]
+    deletion:
+      value: on_request
+      sources: [privacy]
 
   security:
     protocols:
@@ -183,6 +196,24 @@ criteria:
       value: [ads, trackers, malware]
       note: An optional ad blocking DNS in the app.
       sources: [vpn-software]
+    dedicated_ip:
+      value: true
+      note: Dedicated, streaming and residential IPs cost extra, and the Pro plan includes one streaming IP.
+      sources: [dedicated-ip, pricing]
+    data_cap:
+      value: unlimited
+      sources: [pricing]
+    streaming:
+      value: [netflix, hulu, iplayer]
+      note: Only through its streaming IPs, which cost extra unless you're on Pro.
+      sources: [dedicated-ip, pricing]
+    censorship:
+      value: [CN, RU, AE]
+      note: Its Stealth VPN page says it can't be blocked even in China, Russia or the UAE.
+      sources: [stealth]
+    custom_dns:
+      value: true
+      sources: [vpn-software]
 
   clients:
     platforms:
@@ -200,6 +231,40 @@ criteria:
     fdroid:
       value: false
       sources: [fdroid]
+    manual_config:
+      value: [wireguard, openvpn]
+      note: Its config generator makes files for the standard apps and routers.
+      sources: [openvpn-ubuntu, pfsense-wireguard]
+    releases:
+      value:
+        - platform: windows
+          date: 2024-02-26
+          source: downloads
+        - platform: macos
+          date: 2024-02-26
+          source: downloads
+        - platform: linux_gui
+          date: 2024-02-26
+          source: downloads
+        - platform: ios
+          date: 2026-02-18
+          source: app-store
+        - platform: android
+          date: 2025-11-04
+          source: play
+        - platform: router
+          date: 2025-08-01
+          source: downloads
+        - platform: browser
+          date: 2024-08-21
+          source: downloads
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    verifiable:
+      value: [signed]
+      note: Checksums for the desktop apps.
+      sources: [downloads]
 
   pricing:
     monthly:
@@ -225,6 +290,16 @@ criteria:
       value: 7
       note: First-time customers only. Not for dedicated IPs, or crypto or gift card payments.
       sources: [terms]
+    refund_terms:
+      value: [once_only]
+      note: Dedicated IPs, crypto and gift card payments are excluded too.
+      sources: [terms]
+    trial_days:
+      value: 7
+      sources: [free-trial]
+    cancel:
+      value: self
+      sources: [terms]
 
   ethics:
     misleading_claims:
@@ -242,6 +317,11 @@ criteria:
     activism:
       value: false
       note: No funding or campaigning for privacy causes was found.
+
+  other:
+    support:
+      value: [live_chat, email, tickets]
+      sources: [privacy, play]
 
 refs:
   privacy:
@@ -322,6 +402,18 @@ refs:
   features-kb:
     url: https://torguard.net/support/categories/torguard-features.php
     title: TorGuard VPN features (support centre)
+  dedicated-ip:
+    url: https://web.archive.org/web/20260603225723/https://torguard.net/dedicated-ip-vpn/
+    title: Dedicated IP VPN (Wayback Machine, June 2026)
+  openvpn-ubuntu:
+    url: https://web.archive.org/web/20260714141743/https://torguard.net/support/articles/OS-and-Apps/openvpn-ubuntu-network-manager-setup.php
+    title: How to set up OpenVPN using Ubuntu Network Manager (Wayback Machine, July 2026)
+  pfsense-wireguard:
+    url: https://web.archive.org/web/20260301013520/https://torguard.net/article/271/pfsense-wireguard.html
+    title: How to set up the latest pfSense WireGuard client (Wayback Machine, March 2026)
+  play:
+    url: https://play.google.com/store/apps/details?id=net.torguard.openvpn.client
+    title: "Private & Secure VPN: TorGuard on Google Play"
   github:
     url: https://github.com/torguardvpn
     title: torguardvpn on GitHub
