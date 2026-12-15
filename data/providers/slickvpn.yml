@@ -32,6 +32,9 @@ criteria:
     acquisitions:
       value: null
       note: Who has owned it over the years isn't published.
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -68,6 +71,10 @@ criteria:
     proven:
       value: []
     policy: https://www.slickvpn.com/privacy-policy/
+    shared:
+      value: partners
+      note: Its website runs Google Analytics, but only once you opt in.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -94,6 +101,9 @@ criteria:
       value: [card, paypal, bitcoin]
       note: Bitcoin goes through BitPay. Its FAQ still offers cash, cheque or money order by invoice, but checkout doesn't.
       sources: [checkout, faq]
+    deletion:
+      value: on_request
+      sources: [privacy]
 
   security:
     protocols:
@@ -132,6 +142,9 @@ criteria:
       value: 4
       note: The US, UK, Netherlands and Singapore.
       sources: [locations]
+    server_countries:
+      value: [NL, SG, GB, US]
+      sources: [locations]
 
   features:
     connections:
@@ -153,6 +166,9 @@ criteria:
       sources: [mac-client-pkg, win-client]
     blocking:
       value: []
+    data_cap:
+      value: unlimited
+      sources: [pricing, faq]
 
   clients:
     platforms:
@@ -176,6 +192,9 @@ criteria:
       value: false
       note: There's no Android app.
       sources: [help]
+    manual_config:
+      value: [openvpn]
+      sources: [locations, help]
 
   pricing:
     monthly:
@@ -198,6 +217,13 @@ criteria:
     refund_days:
       value: 30
       sources: [refund]
+    refund_terms:
+      value: []
+      sources: [refund]
+    cancel:
+      value: self
+      note: Only through the cancellation page on its website, as the terms say email doesn't count.
+      sources: [terms]
 
   ethics:
     misleading_claims:
@@ -225,6 +251,9 @@ criteria:
           summary: Its Ubuntu 22.04 guide has you set OpenSSL's security level to 0 to connect, which lets the tunnel use weak, outdated TLS settings.
           severity: minor
           source: linux-2204
+    support:
+      value: [tickets, email]
+      sources: [contact, refund]
 
 refs:
   about:
@@ -263,6 +292,9 @@ refs:
   help:
     url: https://www.slickvpn.com/help-support/
     title: Help & Support
+  contact:
+    url: https://web.archive.org/web/20261001044600/https://www.slickvpn.com/contact-us/
+    title: Contact SlickVPN Support (archived October 2026)
   win-client:
     url: https://www.slickvpn.com/guides/win-client/
     title: SlickVPN Client User Guide (Windows)
