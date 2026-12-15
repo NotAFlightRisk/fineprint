@@ -78,6 +78,10 @@ criteria:
         though that code already logged destinations.
       sources: [audit-2023, lea-commit]
     policy: https://vpngen.org/IEDN_Privacy_Policy.pdf
+    shared:
+      value: partners
+      note: The policy says it shares nothing, but that data may be handed to Google Analytics for statistics.
+      sources: [policy]
 
   transparency:
     audits:
@@ -95,6 +99,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site or the institute's.
+      sources: [home, iedn-home]
 
   account:
     email:
@@ -109,6 +117,10 @@ criteria:
       value: []
       note: It's free.
       sources: [iedn-project]
+    deletion:
+      value: on_request
+      note: An erasure request by email, under GDPR.
+      sources: [policy]
 
   security:
     protocols:
@@ -125,6 +137,10 @@ criteria:
       value: third_party
       note: Each server runs a dnsmasq cache that forwards lookups to Cloudflare's 1.1.1.1.
       sources: [dnsmasq, wg-template]
+    ipv6:
+      value: tunnelled
+      note: Its WireGuard configs send all IPv6 through the tunnel, and the servers route it.
+      sources: [wg-config, wg-template]
 
   infra:
     ram_only:
@@ -174,6 +190,14 @@ criteria:
     blocking:
       value: []
       sources: [dnsmasq, wg-mng]
+    torrenting:
+      value: banned
+      note: Its server setup spots BitTorrent traffic and drops it.
+      sources: [wg-template]
+    censorship:
+      value: [RU]
+      note: Its site says it's built to slip past Roskomnadzor's blocking.
+      sources: [home]
 
   clients:
     platforms:
@@ -198,6 +222,10 @@ criteria:
       note: It has no Android app of its own.
       sources: [profile]
     fdroid: false
+    manual_config:
+      value: [wireguard]
+      note: Its Telegram bot hands out WireGuard configs, with AmneziaVPN and Outline keys as fallbacks.
+      sources: [bot-texts]
 
   pricing:
     monthly:
@@ -247,6 +275,10 @@ criteria:
             see that you use it. Friends you invite only get a config file.
           severity: minor
           source: bot-welcome
+    support:
+      value: [email]
+      note: Also a Telegram support chat, linked from its bot.
+      sources: [home, bot-texts]
 
 refs:
   home:
@@ -321,6 +353,9 @@ refs:
   last-visit:
     url: https://github.com/vpngen/keydesk/blob/main/keydesk/user.go
     title: Keydesk user list with last visit hour
+  wg-config:
+    url: https://github.com/vpngen/keydesk/blob/main/keydesk/gencfg-wg.go
+    title: Keydesk WireGuard client config generator
   dnsmasq:
     url: https://github.com/vpngen/endpoint-setup-files/blob/main/etc/systemd/system/dnsmasq-ns@.service
     title: VPN Generator per-brigade dnsmasq service
