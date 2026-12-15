@@ -33,6 +33,9 @@ criteria:
     acquisitions:
       value: []
       sources: [register]
+    funding:
+      value: [subscriptions, ads]
+      sources: [vpn-free, home]
 
   jurisdiction:
     hq:
@@ -73,6 +76,10 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://vpnhouse.net/legal/privacy-policy
+    shared:
+      value: partners
+      note: The policy names Google Analytics and Facebook Pixel, and lets ad networks in the free apps collect their own data.
+      sources: [policy]
 
   transparency:
     audits:
@@ -86,6 +93,10 @@ criteria:
       sources: [policy, policy-2023]
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy, just a line in the privacy policy asking you to email support if something seems insecure.
+      sources: [policy]
 
   account:
     email:
@@ -97,6 +108,10 @@ criteria:
       value: [card, app_store, other_crypto]
       note: Visa, Mastercard and Russia's Mir cards, plus USDT and other unnamed crypto.
       sources: [home, play, app-store]
+    deletion:
+      value: on_request
+      note: The policy says you can delete your account at any time, but only explains doing it by emailing support.
+      sources: [policy, play-data-safety]
 
   security:
     protocols:
@@ -151,6 +166,18 @@ criteria:
       note: In Russia, Russian sites skip the VPN automatically.
       sources: [home, android]
     blocking: []
+    dedicated_ip:
+      value: true
+      note: An add-on from $14.99 a month, or $11.99 for an IP from a small shared pool, arranged by request.
+      sources: [private-ip]
+    censorship:
+      value: [RU, CN, IR]
+      note: Its IPRose post says it gets through in Russia, China and Iran, and a whole page sells it for Russia.
+      sources: [iprose, russia]
+    auto_connect:
+      value: true
+      note: The iOS and Mac apps protect untrusted Wi-Fi, and the Windows app connects when you join an unknown network.
+      sources: [ios-page, mac-page, windows]
 
   clients:
     platforms:
@@ -174,6 +201,20 @@ criteria:
       note: Counted in version 2.4.14 from July 2025. Most are ad networks for the free plan.
       sources: [exodus]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-15
+          source: app-store
+        - platform: android
+          date: 2026-12-02
+          source: play
+        - platform: browser
+          date: 2026-05-09
+          source: chrome-extension
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -198,6 +239,10 @@ criteria:
       value: 0
       note: It doesn't give refunds as a rule, but says it reviews each request. App store purchases follow the store's rules.
       sources: [refund-policy]
+    cancel:
+      value: self
+      note: From the account page. App store subscriptions follow the store's rules.
+      sources: [refund-policy]
 
   ethics:
     misleading_claims:
@@ -212,6 +257,11 @@ criteria:
       sources: [referral-terms]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [policy]
 
 refs:
   home:
@@ -268,6 +318,18 @@ refs:
   exodus:
     url: https://web.archive.org/web/20251018175212/https://reports.exodus-privacy.eu.org/en/reports/com.vpnhouse/latest/
     title: Exodus Privacy report for com.vpnhouse 2.4.14 (archived October 2025)
+  vpn-free:
+    url: https://vpnhouse.net/vpn-free
+    title: VPNHouse Free Plan
+  private-ip:
+    url: https://vpnhouse.net/private-ip
+    title: VPNHouse Private IP, dedicated or from a limited pool
+  ios-page:
+    url: https://vpnhouse.net/vpn-for-ios
+    title: VPNHouse for iOS
+  mac-page:
+    url: https://vpnhouse.net/vpn-for-mac
+    title: VPNHouse for Mac
   windows:
     url: https://vpnhouse.net/vpn-for-windows
     title: VPNHouse for Windows
