@@ -23,6 +23,10 @@ criteria:
       note: Only its founder, Balthazar Robin, is named.
       sources: [policy, play]
     sister_brands: []
+    funding:
+      value: [subscriptions, ads, data]
+      note: The Android app shows ads, and the browser add-ons share anonymised browsing data with partners for money once you accept a pop-up.
+      sources: [pricing, policy, play]
 
   jurisdiction:
     hq:
@@ -56,6 +60,10 @@ criteria:
       sources: [policy, terms]
     proven: []
     policy: https://sandvpn.com/policy
+    shared:
+      value: sold
+      note: The browser add-ons pass the pages you visit, stripped of your identity, to partners such as Urban Cyber Security in exchange for money.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -63,6 +71,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
 
   account:
     email:
@@ -74,6 +86,12 @@ criteria:
       value: [card, paypal, app_store, bitcoin, monero, other_crypto]
       note: Eight cryptocurrencies, Monero and USDT among them, as one-off payments that don't renew.
       sources: [pricing, play]
+    two_factor:
+      value: true
+      sources: [linux]
+    deletion:
+      value: self
+      sources: [policy]
 
   security:
     protocols:
@@ -96,6 +114,9 @@ criteria:
     countries:
       value: 35
       sources: [locations]
+    server_countries:
+      value: [AT, BE, HR, EE, FI, FR, DE, IS, IE, IT, NL, PL, PT, RO, RU, ES, SE, CH, TR, GB, BR, CA, MX, US, AU, HK, IN, JP, NZ, SG, KR, TH, IL, ZA, AE]
+      sources: [locations]
 
   features:
     connections:
@@ -115,6 +136,17 @@ criteria:
       value: [trackers]
       note: Only the Chrome extension claims to block trackers. Its ad blocker, SandBlock, is a separate Firefox add-on.
       sources: [chrome, apps]
+    data_cap:
+      value: unlimited
+      sources: [apps]
+    censorship:
+      value: [RU]
+      note: It says Windows and Android users rely on its Xray transport in Russia.
+      sources: [linux-cli]
+    streaming:
+      value: [netflix]
+      note: Its FAQ says it often works, depending on the platform.
+      sources: [faq, netflix-guide]
 
   clients:
     platforms:
@@ -136,6 +168,22 @@ criteria:
         against Exodus Privacy's tracker list. Google Play is on 9.1 now.
       sources: [apk, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      note: Mainly for iPhone, iPad and Mac, which have no app.
+      sources: [pricing]
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-15
+          source: play
+        - platform: browser
+          date: 2026-12-15
+          source: chrome-web-store
+    verifiable:
+      value: [signed]
+      note: The Linux packages are signed with its GPG key.
+      sources: [linux]
 
   pricing:
     monthly:
@@ -157,6 +205,19 @@ criteria:
       value: 30
       note: Only on a first purchase of a plan longer than a month, paid by card or PayPal.
       sources: [terms]
+    refund_terms:
+      value: [once_only]
+      sources: [terms]
+    cancel:
+      value: self
+      sources: [faq, terms]
+    free_data:
+      value: unlimited
+      sources: [free]
+    bundle:
+      value: [password_manager]
+      note: SandPass, plus email aliases and disposable inboxes from Sand ID.
+      sources: [pricing]
 
   ethics:
     misleading_claims:
@@ -168,6 +229,12 @@ criteria:
       sources: [affiliates]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      note: Also on Telegram and Messenger.
+      sources: [faq]
 
 refs:
   policy:
@@ -209,6 +276,15 @@ refs:
   linux:
     url: https://sandvpn.com/apps/linux
     title: SandVPN for Linux
+  linux-cli:
+    url: https://sandvpn.com/blog/sandvpn-for-linux-cli-vpn-with-apt-install
+    title: "SandVPN Comes to Linux: a Real CLI VPN, Installed with apt"
+  netflix-guide:
+    url: https://sandvpn.com/blog/how-to-watch-netflix-with-vpn
+    title: "How to Watch Netflix With a VPN: Unblock US, UK, and Japanese Libraries"
+  chrome-web-store:
+    url: https://chromewebstore.google.com/detail/ngigoeagdgecjjbmielklflkmnlnddop
+    title: SandVPN on the Chrome Web Store
   kill-switch:
     url: https://sandvpn.com/features/kill-switch
     title: SandVPN kill switch
