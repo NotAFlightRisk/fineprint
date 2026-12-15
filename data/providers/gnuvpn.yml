@@ -35,6 +35,9 @@ criteria:
     acquisitions:
       value: []
       sources: [play-2024, play, app-store]
+    funding:
+      value: [subscriptions]
+      sources: [home]
 
   jurisdiction:
     hq:
@@ -75,6 +78,10 @@ criteria:
       sources: [privacy, play-data-safety]
     proven: []
     policy: https://gnuvpn.com/page/privacy-policy
+    shared:
+      value: partners
+      note: Its site runs Google Analytics and Google's ad remarketing, and the apps use ad IDs to track installs.
+      sources: [privacy, apk]
 
   transparency:
     audits:
@@ -90,6 +97,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site or its company's.
+      sources: [home, gnuapp]
 
   account:
     email:
@@ -103,6 +114,15 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto]
       note: Other crypto is USDT (TRC20), TRON and Litecoin.
       sources: [payment-methods, instructions]
+    retention:
+      value: on_close
+      evidence: claimed
+      note: Deleting the account wipes its email, password hash and subscription history, it says.
+      sources: [faq-delete]
+    deletion:
+      value: self
+      note: From the app, confirmed by an emailed link.
+      sources: [faq-delete]
 
   security:
     protocols:
@@ -159,12 +179,15 @@ criteria:
       note: By app, on Android.
       sources: [apk, play]
     blocking: []
+    data_cap:
+      value: unlimited
+      note: The privacy policy says it may total each account's data to ensure fair usage, without giving a limit.
+      sources: [faq-limits, privacy]
 
   clients:
     platforms:
       value: [windows, macos, linux_gui, ios, android]
-      note: The Ubuntu and Debian app hasn't been updated since July 2023.
-      sources: [downloads, github-linux]
+      sources: [downloads]
     open_source:
       value: none
       note: Its GitHub only hosts release builds, and the terms forbid reverse engineering the apps.
@@ -184,6 +207,24 @@ criteria:
         its GitHub releases (the version Google Play lists) against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: macos
+          date: 2026-11-09
+          source: github-macos
+        - platform: windows
+          date: 2026-10-23
+          source: github-windows
+        - platform: ios
+          date: 2026-10-03
+          source: app-store
+        - platform: android
+          date: 2026-09-29
+          source: play
+    store_label:
+      value: tracking
+      note: The label lists user content as data used to track you.
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -211,6 +252,16 @@ criteria:
       value: 14
       note: For a year or longer. A month gets 3 days and six months 7, once per account, and app store purchases go through the store.
       sources: [terms, faq-refund]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      sources: [terms, faq-refund]
+    trial_days:
+      value: 3
+      note: Only in the apps, through the app stores.
+      sources: [apk, faq-pay]
+    cancel:
+      value: self
+      sources: [terms]
 
   ethics:
     misleading_claims:
@@ -225,6 +276,11 @@ criteria:
       sources: [faq-referral]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [faq-support, privacy]
 
 refs:
   home:
@@ -260,6 +316,15 @@ refs:
   faq-mobile:
     url: https://gnuvpn.com/faq/how-to-set-up-gnuvpn-in-the-mobile-app
     title: How to set up GnuVPN in the mobile app?
+  faq-delete:
+    url: https://gnuvpn.com/faq/how-to-delete-your-account
+    title: How to delete your Account?
+  faq-limits:
+    url: https://gnuvpn.com/faq/what-are-the-limitations
+    title: What are the limitations?
+  faq-support:
+    url: https://gnuvpn.com/faq/i-have-more-questions-how-can-i-contact-customer-support
+    title: How can I contact customer support?
   gnuapp:
     url: https://gnuapp.com/en
     title: GNUAPP company site
@@ -293,9 +358,12 @@ refs:
   github-android:
     url: https://github.com/gnuvpn/gnuvpn/releases
     title: GnuVPN Android releases on GitHub (from November 2022)
-  github-linux:
-    url: https://github.com/gnuvpn/gnuvpnubuntu/releases
-    title: GnuVPN Ubuntu and Debian releases on GitHub
+  github-windows:
+    url: https://github.com/gnuvpn/gnudesktop/releases/tag/v2.0.0.65
+    title: GnuVPN for Windows 2.0.0.65 on GitHub
+  github-macos:
+    url: https://github.com/gnuvpn/gnuvpnmacos/releases/tag/v2.0.0.81
+    title: GnuVPN for macOS 2.0.0.81 on GitHub
   ada:
     url: https://cert.appdefensealliance.org/certifications/10073
     title: App Defense Alliance, GnuVPN MASA record (Leviathan Security, issued 11 February 2026)
