@@ -35,6 +35,9 @@ criteria:
         runs under the terms of WiseAir Limited, and no shared owner is on record.
       sources: [android, play-iflip, iflip-terms]
     acquisitions: []
+    funding:
+      value: [subscriptions]
+      sources: [purchase]
 
   jurisdiction:
     hq:
@@ -68,6 +71,10 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://www.itopvpn.com/privacy
+    shared:
+      value: partners
+      note: Google Analytics on the site, Firebase Analytics in the iOS app and Microsoft App Center on Windows.
+      sources: [privacy]
 
   transparency:
     audits: []
@@ -87,6 +94,10 @@ criteria:
         Researchers also published a named pipe token theft bug and an updater flaw in 2022, and a DLL
         hijacking bug in version 16.0 in 2025, with no response from iTop on record.
       sources: [cve-2022-24141, cve-2022-24140, cve-2024-53588]
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy, just a line in the privacy policy asking you to get in touch about vulnerabilities.
+      sources: [privacy]
 
   account:
     email:
@@ -101,6 +112,10 @@ criteria:
       value: [card, app_store]
       note: Web orders go through a third-party reseller, and the site doesn't list which other methods it takes.
       sources: [privacy, refund]
+    deletion:
+      value: self
+      note: From the iOS app. Otherwise the privacy policy says to contact support.
+      sources: [manual-ios, privacy]
 
   security:
     protocols:
@@ -138,6 +153,9 @@ criteria:
       value: 59
       note: Countries on its full server list. Its pages say 100+ locations.
       sources: [servers]
+    server_countries:
+      value: [AR, BR, CA, CL, CR, MX, PE, US, AT, BE, CZ, HR, DK, EE, FI, FR, DE, GR, HU, IS, IE, IT, LV, LT, LU, NL, NO, PL, PT, RO, RU, SK, SI, ES, SE, CH, TR, UA, GB, AU, BD, HK, IN, ID, IL, JP, KZ, MY, PH, SG, KR, TH, VN, EG, NG, MK, SA, ZA, AE]
+      sources: [servers]
 
   features:
     connections:
@@ -156,6 +174,22 @@ criteria:
     blocking:
       value: [ads, trackers, malware]
       sources: [purchase, windows]
+    dedicated_ip:
+      value: true
+      note: It costs extra, through the Advanced plan.
+      sources: [dedicated-ip, manual-windows]
+    data_cap:
+      value: unlimited
+      note: The EULA bans using far more bandwidth than the average user for long stretches, without giving a figure.
+      sources: [purchase, eula]
+    streaming:
+      value: [netflix, prime_video, iplayer, disney_plus, hulu, max]
+      note: Through its streaming servers and the apps' Quick Access shortcuts.
+      sources: [servers, manual-windows, manual-mac, purchase]
+    auto_connect:
+      value: true
+      note: On iOS, for Wi-Fi networks you add from its Wi-Fi security check.
+      sources: [manual-ios]
 
   clients:
     platforms:
@@ -180,6 +214,18 @@ criteria:
         list.
       sources: [play-iflip, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-04
+          source: play-iflip
+        - platform: ios
+          date: 2026-11-27
+          source: app-store
+      note: The Android app is iFlip VPN, which its Android page links to.
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -204,6 +250,21 @@ criteria:
       value: 30
       note: 30 days for subscriptions and 60 for one-off purchases. App Store purchases are refunded through Apple.
       sources: [refund]
+    refund_terms:
+      value: [app_store_excluded]
+      sources: [refund]
+    trial_days:
+      value: 3
+      note: Only in the iOS app.
+      sources: [manual-ios]
+    cancel:
+      value: support
+      note: Website subscriptions are cancelled by contacting support. App Store ones cancel in the store.
+      sources: [purchase, refund]
+    bundle:
+      value: [password_manager, identity_monitoring]
+      note: iTop Password Manager and Dark Web Monitor come with the paid plans.
+      sources: [purchase]
 
   ethics:
     misleading_claims:
@@ -230,6 +291,9 @@ criteria:
           severity: minor
           source: iflip-terms
       sources: [android, play-iflip, iflip-privacy]
+    support:
+      value: [tickets, email]
+      sources: [support, manual-windows, terms]
 
 refs:
   home:
@@ -289,6 +353,21 @@ refs:
   servers:
     url: https://www.itopvpn.com/vpn-servers
     title: iTop VPN server list
+  dedicated-ip:
+    url: https://www.itopvpn.com/dedicated-ip
+    title: iTop VPN Dedicated IP
+  manual-windows:
+    url: https://www.itopvpn.com/user-manual/itop-vpn-for-windows/
+    title: iTop VPN for Windows user manual
+  manual-mac:
+    url: https://www.itopvpn.com/user-manual/itop-vpn-for-mac/
+    title: iTop VPN for Mac user manual
+  manual-ios:
+    url: https://www.itopvpn.com/user-manual/itop-vpn-for-ios/
+    title: iTop VPN for iOS user manual
+  support:
+    url: https://www.itopvpn.com/support
+    title: iTop online feedback
   free-vpn:
     url: https://www.itopvpn.com/free-vpn
     title: iTop VPN Free Download
