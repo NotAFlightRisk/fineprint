@@ -32,6 +32,9 @@ criteria:
       sources: [team, crafter-team]
     sister_brands: []
     acquisitions: []
+    funding:
+      value: [subscriptions, ads]
+      sources: [pricing, terms]
 
   jurisdiction:
     hq:
@@ -67,6 +70,10 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://curevpn.com/privacy-polic/
+    shared:
+      value: partners
+      note: Its policy lists Firebase and OneSignal among its providers, and the terms let the free app show personalised AdMob ads.
+      sources: [policy, terms]
 
   transparency:
     audits: []
@@ -74,6 +81,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt and no page on reporting security bugs.
+      sources: [home, contact]
 
   account:
     email:
@@ -85,6 +96,9 @@ criteria:
       value: [card, app_store]
       note: The policy also names PayPal, Stripe and Paddle as processors, but the checkout only offers cards.
       sources: [checkout, policy]
+    deletion:
+      value: on_request
+      sources: [policy]
 
   security:
     protocols:
@@ -144,6 +158,12 @@ criteria:
       value: [ads]
       note: The Android app has an ad blocker setting.
       sources: [play]
+    data_cap:
+      value: unlimited
+      sources: [pricing]
+    streaming:
+      value: [netflix, hulu, disney_plus, prime_video]
+      sources: [play]
 
   clients:
     platforms:
@@ -165,6 +185,11 @@ criteria:
       note: AdMob and OneSignal, found by checking version 1.0.9 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-08-09
+          source: play
 
   pricing:
     monthly:
@@ -192,6 +217,17 @@ criteria:
       value: 7
       note: The pricing page shows a "30-day money-back guarantee", but the terms give seven days.
       sources: [terms, pricing]
+    refund_terms:
+      value: [once_only]
+      note: Only for new subscribers.
+      sources: [terms]
+    trial_days:
+      value: 3
+      sources: [pricing, download, terms]
+    cancel:
+      value: self
+      note: Plans don't renew automatically.
+      sources: [terms]
 
   ethics:
     misleading_claims:
@@ -203,6 +239,11 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [play, terms, contact]
 
 refs:
   home:
@@ -226,6 +267,9 @@ refs:
   about:
     url: https://curevpn.com/about-us/
     title: About CureVPN
+  contact:
+    url: https://curevpn.com/contact-us/
+    title: Contact CureVPN
   team:
     url: https://curevpn.com/our-team/
     title: Meet the Team Behind Cure VPN
