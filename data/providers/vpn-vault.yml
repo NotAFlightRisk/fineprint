@@ -36,6 +36,9 @@ criteria:
         VPN Vault's privacy notice has been on a Tempest address since at least April 2025, but whether Tempest
         ever bought Appsverse, or when, isn't public.
       sources: [play-2025, register, meteor-about]
+    funding:
+      value: [subscriptions, ads]
+      sources: [pricing, privacy]
 
   jurisdiction:
     hq:
@@ -72,6 +75,10 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://vpn.appsverse.com/privacy/
+    shared:
+      value: partners
+      note: The notice says it shares nothing, but also that Google collects your advertising ID for ads in the free version.
+      sources: [privacy, play-data-safety]
 
   transparency:
     audits: []
@@ -79,6 +86,9 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
 
   account:
     email:
@@ -88,6 +98,9 @@ criteria:
     payment:
       value: [app_store, card]
       sources: [privacy, terms, app-store]
+    deletion:
+      value: on_request
+      sources: [privacy]
 
   security:
     protocols:
@@ -146,6 +159,9 @@ criteria:
       value: [malware]
       note: Sold as blocking known phishing and hacked sites, without saying how.
       sources: [features]
+    data_cap:
+      value: unlimited
+      sources: [features]
 
   clients:
     platforms:
@@ -160,6 +176,20 @@ criteria:
         to track you, without saying whether you can turn it off.
       sources: [play-data-safety, app-store]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-10
+          source: play
+        - platform: ios
+          date: 2024-08-15
+          source: app-store
+        - platform: macos
+          date: 2019-06-04
+          source: mac-app
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -184,6 +214,10 @@ criteria:
       value: 0
       note: The terms say subscriptions are non-refundable. App store purchases follow the store's own refund rules.
       sources: [terms]
+    trial_days:
+      value: 3
+      note: Only through the iOS and Android apps.
+      sources: [pricing]
 
   ethics:
     misleading_claims:
@@ -199,6 +233,11 @@ criteria:
       sources: [influencers]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email, tickets]
+      sources: [features, privacy]
 
 refs:
   home:
