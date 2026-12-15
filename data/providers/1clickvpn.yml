@@ -34,6 +34,10 @@ criteria:
         extension points you to AltaVPN's Telegram bot instead, without saying who runs it.
       sources: [uvpn-terms, uvpn-play, com-play, koi-2025, crx]
     acquisitions: []
+    funding:
+      value: [subscriptions]
+      note: Nothing says how the free plan is paid for.
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -77,6 +81,10 @@ criteria:
       sources: [policy, terms]
     proven: []
     policy: https://1clickvpn.net/privacy
+    shared:
+      value: partners
+      note: The policy says the URLs you visit, with times, rough location and inferred age and gender, go to analytics partners once anonymised.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -84,6 +92,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt, and its site has no disclosure policy.
+      sources: [home]
 
   account:
     email:
@@ -149,6 +161,12 @@ criteria:
       evidence: claimed
       note: The extension's built-in ad blocker, with no detail on how it works.
       sources: [cws, pricing]
+    data_cap:
+      value: unlimited
+      sources: [cws]
+    streaming:
+      value: [netflix]
+      sources: [netflix]
 
   clients:
     platforms:
@@ -174,6 +192,11 @@ criteria:
       note: There's no Android app.
       sources: [android]
     fdroid: false
+    releases:
+      value:
+        - platform: browser
+          date: 2026-10-21
+          source: cws
 
   pricing:
     monthly:
@@ -198,6 +221,16 @@ criteria:
       value: 2
       note: Refunds are only within 48 hours of the first purchase.
       sources: [terms]
+    refund_terms:
+      value: [once_only]
+      sources: [terms]
+    cancel:
+      value: self
+      note: Through the link in the purchase email, or by emailing support.
+      sources: [terms]
+    free_data:
+      value: unlimited
+      sources: [cws, pricing]
 
   ethics:
     misleading_claims:
@@ -220,6 +253,9 @@ criteria:
             own server under an install ID, whether or not the VPN is connected.
           severity: serious
           source: crx
+    support:
+      value: [email]
+      sources: [terms, contact]
 
 refs:
   uvpn-terms:
@@ -288,3 +324,12 @@ refs:
   koi-2025:
     url: https://web.archive.org/web/20251230235210/https://www.koi.ai/blog/urban-vpn-browser-extension-ai-conversations-data-collection
     title: Koi Security, 8 million users' AI conversations sold for profit by "privacy" extensions (December 15, 2025)
+  home:
+    url: https://1clickvpn.net/
+    title: 1clickVPN homepage
+  netflix:
+    url: https://1clickvpn.net/vpn-for-netflix
+    title: 1clickVPN for Netflix
+  contact:
+    url: https://1clickvpn.net/contact
+    title: Contact 1clickVPN
