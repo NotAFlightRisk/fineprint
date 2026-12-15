@@ -38,6 +38,9 @@ criteria:
         In 2017 the site named Frootynet AB of Stockholm, and from 2019 Edelino Commerce Inc. in the Seychelles.
         Whether that was a sale isn't published.
       sources: [legal-2017, legal-2019]
+    funding:
+      value: [subscriptions]
+      sources: [home]
 
   jurisdiction:
     hq:
@@ -75,6 +78,10 @@ criteria:
       value: []
       sources: [canary]
     policy: https://frootvpn.com/privacy-policy
+    shared:
+      value: partners
+      note: The policy only mentions payment processors, but the website loads Google Analytics, Google's ad tags, the Facebook pixel, AdRoll and Hotjar.
+      sources: [privacy-policy, home]
 
   transparency:
     audits:
@@ -93,6 +100,9 @@ criteria:
       value: false
       sources: [help-centre]
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt on frootvpn.com and no disclosure policy.
 
   account:
     email:
@@ -168,6 +178,12 @@ criteria:
     blocking:
       value: []
       sources: [features]
+    torrenting:
+      value: all
+      sources: [p2p]
+    data_cap:
+      value: unlimited
+      sources: [unlimited-bandwidth]
 
   clients:
     platforms:
@@ -191,6 +207,9 @@ criteria:
     fdroid:
       value: false
       sources: [help-centre]
+    manual_config:
+      value: [openvpn]
+      sources: [android-openvpn]
 
   pricing:
     monthly:
@@ -214,6 +233,9 @@ criteria:
       value: 30
       note: The terms only promise a refund if the service didn't meet "reasonable expectations".
       sources: [terms, home]
+    cancel:
+      value: self
+      sources: [cancel-stripe, cancel-paypal]
 
   ethics:
     misleading_claims:
@@ -242,6 +264,9 @@ criteria:
             so a later order can be credited to the affiliate.
           severity: minor
           source: affiliate
+    support:
+      value: [live_chat, email, tickets]
+      sources: [home, help-centre]
 
 refs:
   home:
@@ -280,6 +305,12 @@ refs:
   kill-switch:
     url: https://frootvpn.com/features/kill-switch
     title: Kill switch
+  p2p:
+    url: https://frootvpn.com/features/p2p-torrent
+    title: Torrent and P2P allowed
+  unlimited-bandwidth:
+    url: https://frootvpn.com/features/unlimited-bandwidth
+    title: Unlimited bandwidth
   servers:
     url: https://frootvpn.com/servers
     title: Server locations
@@ -307,6 +338,12 @@ refs:
   android-openvpn:
     url: https://help.frootvpn.com/support/solutions/articles/5000727602-frootvpn-openvpn-installation-guide-for-android
     title: OpenVPN installation guide for Android
+  cancel-stripe:
+    url: https://help.frootvpn.com/support/solutions/articles/5000741417-how-to-cancel-your-recurring-stripe-subscription
+    title: How to cancel your recurring Stripe subscription
+  cancel-paypal:
+    url: https://help.frootvpn.com/support/solutions/articles/5000729031-how-to-cancel-your-paypal-recurring-subscription
+    title: How to cancel your PayPal recurring subscription
   port-fail:
     url: https://help.frootvpn.com/support/solutions/articles/5000728198-is-frootvpn-affected-by-the-port-fail-security-vulnerability-
     title: Is FrootVPN affected by the Port Fail security vulnerability?
