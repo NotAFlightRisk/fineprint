@@ -77,6 +77,10 @@ criteria:
       sources: [no-logs, privacy]
     proven: []
     policy: https://vmpvpn.com/en/privacy-policy
+    shared:
+      value: partners
+      note: The policy only names payment processors, but the Android app carries Firebase Analytics and Facebook's SDK.
+      sources: [privacy, apk]
 
   transparency:
     audits:
@@ -89,6 +93,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
+      sources: [home]
 
   account:
     email:
@@ -167,6 +175,10 @@ criteria:
       evidence: claimed
       note: Paid plans only.
       sources: [pricing, faq]
+    data_cap:
+      value: unlimited
+      note: The terms let it limit or suspend accounts that use more than average.
+      sources: [pricing, terms]
 
   clients:
     platforms:
@@ -183,8 +195,8 @@ criteria:
       value: null
       note: >-
         The Android app has a "Share anonymous usage data" switch and carries Firebase Analytics, Crashlytics and
-        Facebook's SDK. Its App Store label says usage data may be used to track you, while the policy only
-        mentions basic connection diagnostics.
+        Facebook's SDK. Its App Store label lists usage data and diagnostics, not linked to you, while the policy
+        only mentions basic connection diagnostics.
       sources: [apk, app-store, play-data-safety, privacy]
     trackers:
       value: 2
@@ -194,6 +206,20 @@ criteria:
         list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-10
+          source: app-store
+        - platform: android
+          date: 2026-12-14
+          source: play
+        - platform: browser
+          date: 2026-12-14
+          source: chrome
+    store_label:
+      value: not_linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -219,6 +245,12 @@ criteria:
       value: 30
       note: First purchase only, on the website. App store purchases are refunded by the store.
       sources: [money-back]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      sources: [money-back]
+    cancel:
+      value: self
+      sources: [faq]
 
   ethics:
     misleading_claims:
@@ -233,6 +265,12 @@ criteria:
       sources: [affiliate]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      note: Messages sent from inside the app are answered within a day too.
+      sources: [pricing, contact, app-store]
 
 refs:
   home:
@@ -280,6 +318,9 @@ refs:
   money-back:
     url: https://vmpvpn.com/en/money-back-guarantee
     title: Money Back Guarantee
+  contact:
+    url: https://vmpvpn.com/en/contact-us
+    title: Contact Us
   affiliate:
     url: https://vmpvpn.com/en/affiliate
     title: VMP VPN affiliate program
