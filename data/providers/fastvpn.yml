@@ -35,6 +35,9 @@ criteria:
       value: null
       note: CVC's 2025 deal for a majority of Namecheap would be the only one. The 2021 change from Namecheap VPN to FastVPN was a rename.
       sources: [cvc-cyprus, press-2021]
+    funding:
+      value: [subscriptions]
+      sources: [fastvpn-site]
 
   jurisdiction:
     hq:
@@ -71,6 +74,10 @@ criteria:
       value: []
       note: No audit of the no-logs claim has been published.
     policy: https://www.namecheap.com/legal/apps/vpn-privacy-policy/
+    shared:
+      value: service_providers
+      note: Your user ID goes to the upstream network provider, and analytics and crash data to unnamed third-party processors.
+      sources: [privacy, tos]
 
   transparency:
     audits:
@@ -89,6 +96,9 @@ criteria:
       sources: [dpa]
     incidents:
       value: []
+    disclosure:
+      value: true
+      sources: [dpa]
 
   account:
     email:
@@ -174,6 +184,17 @@ criteria:
       value: [ads, trackers, malware]
       note: Its Ad Blocker is in the Windows, macOS and iOS apps, and needs WireGuard on Apple devices.
       sources: [macos-setup, ios-setup, compare]
+    data_cap:
+      value: unlimited
+      note: The terms let it suspend anyone using well above the average user's bandwidth for long periods.
+      sources: [tos]
+    streaming:
+      value: [netflix, disney_plus, hulu]
+      sources: [fastvpn-site, smart-tv]
+    auto_connect:
+      value: true
+      note: Auto-Protect is off by default, and connects on any Wi-Fi you haven't marked as trusted.
+      sources: [privacy]
 
   clients:
     platforms:
@@ -191,6 +212,26 @@ criteria:
     fdroid:
       value: false
       sources: [tos, play]
+    manual_config:
+      value: [openvpn]
+      sources: [linux, ovpn-configs]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-09
+          source: app-store
+        - platform: android
+          date: 2026-12-04
+          source: play
+        - platform: macos
+          date: 2026-11-17
+          source: mac-app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, fire_tv, apple_tv]
+      sources: [smart-tv]
 
   pricing:
     monthly:
@@ -216,6 +257,13 @@ criteria:
       value: 30
       note: A one-time 30-day cancellation, with no refunds after that.
       sources: [tos, compare]
+    refund_terms:
+      value: [once_only]
+      sources: [tos]
+    trial_days:
+      value: 30
+      note: On the monthly plan.
+      sources: [fastvpn-site]
 
   ethics:
     misleading_claims:
@@ -237,6 +285,11 @@ criteria:
       value: true
       note: Namecheap lists the EFF and Fight for the Future as causes it supports.
       sources: [about]
+
+  other:
+    support:
+      value: [live_chat, tickets]
+      sources: [customer-service, privacy]
 
 refs:
   fastvpn-help:
@@ -338,3 +391,12 @@ refs:
   affiliates:
     url: https://www.namecheap.com/affiliates/
     title: Namecheap affiliate program
+  smart-tv:
+    url: https://fastvpn.com/smart-tv/
+    title: FastVPN for smart TVs
+  customer-service:
+    url: https://fastvpn.com/best-customer-service/
+    title: FastVPN 24/7 customer service
+  mac-app-store:
+    url: https://apps.apple.com/us/app/fastvpn-secure-and-private/id1419729466
+    title: FastVPN on the Mac App Store
