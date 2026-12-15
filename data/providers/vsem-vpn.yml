@@ -30,6 +30,9 @@ criteria:
         404800827) and lists a phone number in the same range, but nothing published names a shared owner.
       sources: [register, play, play-pipl]
     acquisitions: []
+    funding:
+      value: [subscriptions, ads]
+      sources: [apk]
 
   jurisdiction:
     hq:
@@ -66,6 +69,10 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://vsemnetwork.com/privacy.html
+    shared:
+      value: partners
+      note: The policy says nothing is shared for advertising, but the free app carries Yandex's and a dozen other ad SDKs.
+      sources: [policy, apk]
 
   transparency:
     audits: []
@@ -73,6 +80,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt, and the site has no page on reporting security bugs.
+      sources: [home]
 
   account:
     email:
@@ -85,6 +96,10 @@ criteria:
       value: null
       note: Paid plans are bought through a web page the app opens, and the methods aren't published.
       sources: [apk]
+    deletion:
+      value: on_request
+      note: By emailing the install ID shown in the app.
+      sources: [policy]
 
   security:
     protocols:
@@ -121,6 +136,9 @@ criteria:
       value: true
       sources: [home]
     blocking: null
+    streaming:
+      value: [netflix, disney_plus, max, prime_video]
+      sources: [play]
 
   clients:
     platforms:
@@ -146,6 +164,14 @@ criteria:
         the list doesn't catch yet.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-10-12
+          source: play
+    tv:
+      value: [android_tv]
+      sources: [play, tg-tv]
 
   pricing:
     monthly:
@@ -187,6 +213,10 @@ criteria:
             only on servers in Russia, though the company is Georgian.
           severity: minor
           source: policy
+    support:
+      value: [email]
+      note: Also on Telegram.
+      sources: [policy, terms]
 
 refs:
   home:
