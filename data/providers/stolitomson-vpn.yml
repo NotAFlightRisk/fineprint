@@ -37,6 +37,9 @@ criteria:
     acquisitions:
       value: []
       sources: [play-2022, register]
+    funding:
+      value: [ads, subscriptions]
+      sources: [play, app-store]
 
   jurisdiction:
     hq:
@@ -73,6 +76,10 @@ criteria:
       sources: [terms, policy]
     proven: []
     policy: https://docs.google.com/document/d/1iKq8rnj7IIDWW4m_DBjx5saAzsdmBtGvtVnwbc54IoM/edit
+    shared:
+      value: partners
+      note: The policy names AdMob, Firebase Analytics, AppMetrica, Yandex and myTarget.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -80,6 +87,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: No disclosure policy, and both security.txt paths just serve the home page.
+      sources: [home]
 
   account:
     email:
@@ -96,6 +107,10 @@ criteria:
       value: [app_store]
       note: Premium is an in-app subscription.
       sources: [app-store]
+    deletion:
+      value: none
+      note: Its Play data safety form says there's no way to ask for your data to be deleted.
+      sources: [play-data-safety]
 
   security:
     protocols:
@@ -143,6 +158,9 @@ criteria:
       value: null
       note: It doesn't say whether you can choose which apps use the VPN.
     blocking: []
+    data_cap:
+      value: unlimited
+      sources: [play]
 
   clients:
     platforms:
@@ -163,6 +181,17 @@ criteria:
         3.0.15 now, but no copy of it can be downloaded to count.
       sources: [exodus]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-14
+          source: app-store
+        - platform: android
+          date: 2026-11-06
+          source: play
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -187,6 +216,13 @@ criteria:
       value: 0
       note: The terms rule out refunds for unused time. App store purchases follow the store's own refund rules.
       sources: [terms]
+    cancel:
+      value: self
+      note: Through the app store, as premium is only sold in the apps.
+      sources: [app-store, terms]
+    free_data:
+      value: unlimited
+      sources: [play]
 
   ethics:
     misleading_claims:
@@ -198,6 +234,11 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [terms]
 
 refs:
   home:
