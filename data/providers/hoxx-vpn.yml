@@ -30,6 +30,10 @@ criteria:
         download service, and run near-identical FAQs.
       sources: [chrome, setupvpn-chrome, download, setupvpn-download, faq-abuse, setupvpn-faq]
     acquisitions: []
+    funding:
+      value: [subscriptions]
+      note: Premium is a one-off payment that doesn't renew, and the website also runs Google AdSense ads.
+      sources: [faq-general, faq-premium, policy]
 
   jurisdiction:
     hq:
@@ -71,6 +75,10 @@ criteria:
       sources: [eula, apk]
     proven: []
     policy: https://hoxx.com/privacy-policy/
+    shared:
+      value: partners
+      note: The privacy policy names Google Analytics, Google Ads conversion tracking and AdSense remarketing on its website, and says it doesn't sell your data.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -78,6 +86,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy, and the FAQ sends bug reports to ordinary support tickets.
+      sources: [faq-support]
 
   account:
     email:
@@ -94,6 +106,14 @@ criteria:
       value: [card, paypal, bitcoin, other_crypto]
       note: Premium is bought inside the apps. The site also lists Alipay, and Stripe and Paymentwall as processors.
       sources: [pricing, faq-premium]
+    retention:
+      value: no_limit
+      note: The privacy policy says your details may stay in its archives after you leave, with no time limit.
+      sources: [policy]
+    deletion:
+      value: self
+      note: You can close the account from the app, though the EULA says its logs stay on the servers afterwards.
+      sources: [faq-account, eula]
 
   security:
     protocols:
@@ -144,6 +164,9 @@ criteria:
       evidence: claimed
       note: Premium also claims to stop ad networks tracking you, without saying how.
       sources: [pricing, faq-general]
+    data_cap:
+      value: unlimited
+      sources: [faq-general, pricing]
 
   clients:
     platforms:
@@ -171,6 +194,23 @@ criteria:
         Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-11-26
+          source: play
+        - platform: ios
+          date: 2026-11-24
+          source: app-store
+        - platform: macos
+          date: 2026-11-12
+          source: mac-app-store
+        - platform: browser
+          date: 2025-01-22
+          source: edge
+    store_label:
+      value: linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -196,6 +236,10 @@ criteria:
     refund_days:
       value: 7
       sources: [refund]
+    refund_terms:
+      value: [once_only]
+      note: The EULA only covers the 7 days after your first payment, not orders of five or more accounts, and the FAQ rules out refunds for slow speeds.
+      sources: [refund, faq-premium]
 
   ethics:
     misleading_claims:
@@ -223,6 +267,9 @@ criteria:
             change at any time.
           severity: serious
           source: eula
+    support:
+      value: [tickets, email]
+      sources: [faq-support]
 
 refs:
   policy:
@@ -243,6 +290,9 @@ refs:
   faq-account:
     url: https://hoxx.com/support/#Account
     title: Hoxx FAQ, Account
+  faq-support:
+    url: https://hoxx.com/support/#Support
+    title: Hoxx FAQ, Support
   faq-premium:
     url: https://hoxx.com/support/#Premium-Account
     title: Hoxx FAQ, Premium Account
