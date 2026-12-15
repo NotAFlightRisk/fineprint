@@ -37,6 +37,10 @@ criteria:
       value: null
       note: Whether the move from GeWare Technology Limited to Geware Mobile Limited was a sale isn't public.
       sources: [play-2023, play-2025, ttp-2025]
+    funding:
+      value: [subscriptions, ads]
+      note: The free version shows AdMob ads, and Premium is an iOS subscription.
+      sources: [policy-ios, policy-android, itunes-lookup]
 
   jurisdiction:
     hq:
@@ -74,6 +78,10 @@ criteria:
       sources: [policy-ios, policy-android]
     proven: []
     policy: https://ostrichvpn.net/doc/osi/privacy-policy.html
+    shared:
+      value: partners
+      note: Google AdMob gets your advertising ID for ads in the free version, and GameAnalytics gets product analytics.
+      sources: [policy-android, policy-ios]
 
   transparency:
     audits: []
@@ -146,6 +154,10 @@ criteria:
       value: true
       note: By app, on Android.
       sources: [policy-android, play, apk]
+    data_cap:
+      value: unlimited
+      note: The terms set no cap but reserve a fair use limit, with no figure given.
+      sources: [terms-ios]
     blocking: []
 
   clients:
@@ -162,6 +174,17 @@ criteria:
         carries Firebase Analytics.
       sources: [policy-ios, policy-android, apk, play-data-safety]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-24
+          source: app-store
+        - platform: android
+          date: 2026-12-06
+          source: play
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -188,6 +211,17 @@ criteria:
       value: null
       note: Premium is only sold through the App Store, so refunds are Apple's call.
       sources: [app-store]
+    trial_days:
+      value: 3
+      note: For Premium in the iOS app, through the App Store.
+      sources: [itunes-lookup]
+    cancel:
+      value: self
+      sources: [itunes-lookup]
+    free_data:
+      value: unlimited
+      note: Free users get a daily time limit, which watching a short video extends.
+      sources: [play, itunes-lookup]
 
   ethics:
     misleading_claims:
@@ -201,6 +235,11 @@ criteria:
     review_sites: false
     activism: false
 
+  other:
+    support:
+      value: [email]
+      sources: [play]
+
 refs:
   home:
     url: https://ostrichvpn.net/
@@ -211,6 +250,9 @@ refs:
   policy-android:
     url: https://ostrichvpn.net/doc/osa/privacy-policy.html
     title: Ostrich VPN for Android Privacy Policy (last updated 26 September 2026)
+  terms-ios:
+    url: https://ostrichvpn.net/doc/osi/terms-of-use.html
+    title: Ostrich VPN Terms of Services (iOS)
   register:
     url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query%5B0%5D%5Bkey1%5D=Brn&query%5B0%5D%5Bkey2%5D=equal&query%5B0%5D%5Bkey3%5D=75993787
     title: Geware Mobile Limited (BRN 75993787), Hong Kong Companies Registry
