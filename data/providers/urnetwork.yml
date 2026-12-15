@@ -29,6 +29,10 @@ criteria:
     acquisitions:
       value: []
       sources: [sec-formd]
+    funding:
+      value: [subscriptions]
+      note: Members who share their connections are paid through the Bittensor subnet SN25.
+      sources: [faq-free, privacy]
 
   jurisdiction:
     hq:
@@ -60,44 +64,57 @@ criteria:
       value: 'yes'
       evidence: claimed
       note: >-
-        Transfer contracts, recording when each opened and closed and which member device carried it, are
-        kept for 7 days. Connection records with your approximate city go after 8 hours.
+        Transfer contracts, recording which member device carried your traffic, when and how many bytes, are
+        kept 91 days by default, and 300 days or more while a payment or dispute still needs them.
       sources: [retention, db-schema]
     bandwidth:
       value: 'yes'
       evidence: claimed
-      note: Byte counts per transfer contract are kept for 7 days.
+      note: Byte counts per transfer contract are kept 91 days by default, and 300 days or more while a payment or dispute still needs them.
       sources: [retention, db-schema]
     source_ip:
       value: temporary
       evidence: claimed
       note: >-
-        Connection records keep a keyed hash of your /29 address block, not the address, for 8 hours.
-        A hash of the block you signed up from stays in audit records for 180 days.
-      sources: [retention]
+        Since December 2026, connection records hold no address for a device that doesn't share its connection,
+        and a keyed hash of its address block sits only in short-lived records like abuse-limit counters, gone
+        within about two days of your last activity.
+      sources: [retention, logging-update]
     proven:
       value: []
       sources: [faq-audited]
     policy: https://ur.io/privacy
+    shared:
+      value: service_providers
+      note: If you share your connection, your device's id, how much data it carried and its payout wallet are published for the Bittensor validators that check payouts, and anyone can download them.
+      sources: [privacy, faq-pay]
 
   transparency:
     audits:
       value:
+        - date: 2026-11-20
+          auditor: Cure53
+          scope: apps
+          source: audit-cure53-2026
         - date: 2025-05-23
           auditor: Leviathan Security Group
           scope: apps
           source: audit-leviathan-2025
       evidence: verified
       note: >-
-        A MASA check of the Android app. BringYour also cites a 2025 pentest of its web app and API by an
-        unnamed firm, unpublished. Nothing independent has covered the protocol or servers.
-      sources: [faq-audited, threat-model]
+        Cure53 reviewed the code of the connect protocol, data plane, session encryption and peer identity in
+        November 2026 (calendar weeks 46 and 47), not the servers or the no-logs claim, and all nine findings
+        were fixed. Leviathan's is a MASA check of the Android app. BringYour also cites a 2025 pentest of its
+        web app and API by an unnamed firm, unpublished.
+      sources: [faq-audited, audit-page]
     report:
-      value: none
-      sources: [legal]
+      value: regular
+      note: The first edition, covering 2026 up to 10 December, counts no requests for user data, and it's due twice a year.
+      sources: [transparency, law-enforcement]
     canary:
       value: none
-      sources: [legal]
+      note: Its canary page is still waiting on its first signed statement.
+      sources: [canary]
     bug_bounty:
       value: false
       note: It has a disclosure policy with safe harbour, but doesn't pay.
@@ -106,6 +123,9 @@ criteria:
       value: []
       note: Its outage log covers several long platform outages in October 2026, but no breaches or leaks.
       sources: [outages]
+    disclosure:
+      value: true
+      sources: [vdp, security-txt]
 
   account:
     email:
@@ -119,6 +139,9 @@ criteria:
       value: [card, app_store, bitcoin, monero, other_crypto]
       note: Other crypto is USDC on Solana, shielded Zcash, ETH, SOL and TAO. Crypto buys a fixed term and doesn't renew.
       sources: [terms, faq-pay]
+    deletion:
+      value: self
+      sources: [privacy, faq-delete]
 
   security:
     protocols:
@@ -145,6 +168,9 @@ criteria:
         Cloudflare, Quad9 or DNS.SB over DNS over HTTPS, reached through the exit. A brief window at startup
         also sends lookups over your own connection.
       sources: [tm-dns, tour-android]
+    ipv6:
+      value: tunnelled
+      sources: [android-tunnel, ios-tunnel]
 
   infra:
     ram_only:
@@ -194,6 +220,16 @@ criteria:
       value: [ads, trackers, malware]
       note: Malware and botnet blocking is always on. The ad and tracker blocker ships off.
       sources: [products, tour-android]
+    torrenting:
+      value: banned
+      sources: [faq-torrent]
+    data_cap:
+      value: 10995
+      note: 10 TiB a month on UR Pro, with the free 30 GiB a day carrying on once that's used.
+      sources: [products]
+    custom_dns:
+      value: true
+      sources: [faq-dns]
 
   clients:
     platforms:
@@ -205,9 +241,12 @@ criteria:
       note: MPL-2.0 for the Android, Apple and extension apps and the core. The Windows and Linux app repos carry no licence.
       sources: [source-code, android-licence, windows-repo]
     telemetry:
-      value: null
-      note: The Android app has no third-party analytics or crash SDK, and the privacy policy doesn't say whether the apps send usage data.
-      sources: [privacy, android-build]
+      value: forced
+      note: >-
+        The Android and Apple apps send BringYour product events tied to your account, such as onboarding
+        steps, paywall views, purchases and your first connection, with no setting to stop them. There's no third-party
+        analytics or crash SDK.
+      sources: [privacy, sdk-events, android-events, apple-events, android-build]
     trackers:
       value: 0
       evidence: tested
@@ -216,6 +255,38 @@ criteria:
     fdroid:
       value: true
       sources: [fdroid]
+    manual_config:
+      value: [wireguard, openvpn]
+      note: UR Pro only. These profiles end on BringYour's servers, with no end-to-end seal to the exit.
+      sources: [products, faq-wireguard]
+    releases:
+      value:
+        - platform: windows
+          date: 2026-11-29
+          source: windows-release
+        - platform: macos
+          date: 2026-11-29
+          source: apple-release
+        - platform: linux_gui
+          date: 2026-11-29
+          source: linux-release
+        - platform: ios
+          date: 2026-11-30
+          source: appstore
+        - platform: android
+          date: 2026-11-29
+          source: play
+        - platform: browser
+          date: 2026-11-29
+          source: chrome-web-store
+    store_label:
+      value: not_collected
+      note: The label says nothing's collected, though the app sends product events tied to your account.
+      sources: [appstore, apple-events]
+    verifiable:
+      value: [reproducible, signed]
+      note: F-Droid rebuilds the Android app and only ships it when it matches the developer's signed APK, and each GitHub release carries signed SHA-256 checksums.
+      sources: [fdroid, fdroid-metadata, windows-release]
 
   pricing:
     monthly:
@@ -241,6 +312,13 @@ criteria:
       value: null
       note: The terms set no refund window. Crypto is refunded only where the law requires, and app store purchases follow the store's rules.
       sources: [terms]
+    trial_days:
+      value: 14
+      note: On the yearly plan, by card or through the app stores. The monthly plan and crypto have no trial.
+      sources: [products]
+    cancel:
+      value: self
+      sources: [manage-or-cancel]
 
   ethics:
     misleading_claims:
@@ -264,6 +342,9 @@ criteria:
             connection with your real IP.
           severity: serious
           source: ip-security
+    support:
+      value: [email]
+      sources: [support]
 
 refs:
   home:
@@ -271,7 +352,7 @@ refs:
     title: URnetwork, The Privacy Network
   privacy:
     url: https://ur.io/privacy
-    title: URnetwork privacy policy (October 21, 2026)
+    title: URnetwork privacy policy (December 12, 2026)
   terms:
     url: https://ur.io/terms
     title: URnetwork terms of service
@@ -290,9 +371,9 @@ refs:
   tm-dns:
     url: https://ur.io/docs/threat-model#32-dns
     title: URnetwork threat model, DNS
-  legal:
-    url: https://ur.io/docs/threat-model#10-legal-demands
-    title: URnetwork threat model, legal demands
+  law-enforcement:
+    url: https://ur.io/legal/law-enforcement
+    title: URnetwork law enforcement and legal requests
   ip-security:
     url: https://ur.io/docs/overview#safe-to-share-the-ipsecurity-layer
     title: 'How URnetwork works: the ip_security layer'
@@ -383,3 +464,69 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  faq-free:
+    url: https://ur.io/docs/faq#is-it-really-free
+    title: Is it really free? (FAQ)
+  faq-torrent:
+    url: https://ur.io/docs/faq#can-i-torrent-through-it
+    title: Can I torrent through it? (FAQ)
+  faq-delete:
+    url: https://ur.io/docs/faq#how-do-i-delete-my-account
+    title: How do I delete my account? (FAQ)
+  faq-dns:
+    url: https://ur.io/docs/faq#dns-provider-list
+    title: Which adblock providers can I pick? (FAQ)
+  security-txt:
+    url: https://ur.io/.well-known/security.txt
+    title: URnetwork security.txt
+  audit-page:
+    url: https://ur.io/audit
+    title: URnetwork completes first independent security audit with Cure53 (November 2026)
+  audit-cure53-2026:
+    url: https://ur.io/audits/cure53-urn-01-2026-11.pdf
+    title: Cure53, Pentest-Report URnetwork Cryptography & Protocols (November 2026)
+  transparency:
+    url: https://ur.io/legal/transparency
+    title: URnetwork transparency report (1 January to 10 December 2026)
+  canary:
+    url: https://ur.io/legal/canary
+    title: URnetwork warrant canary
+  logging-update:
+    url: https://ur.io/changelog/updates-to-logging
+    title: Updates to Logging (December 10, 2026)
+  manage-or-cancel:
+    url: https://ur.io/docs/manage-or-cancel
+    title: Manage your plan
+  support:
+    url: https://ur.io/support
+    title: URnetwork support
+  android-tunnel:
+    url: https://github.com/urnetwork/android/blob/main/app/app/src/main/java/com/bringyour/network/VpnTunnelBuilder.kt
+    title: URnetwork Android app, tunnel configuration (VpnTunnelBuilder.kt)
+  ios-tunnel:
+    url: https://github.com/urnetwork/apple/blob/main/app/extension/TunnelNetworkSettingsBuilder.swift
+    title: URnetwork Apple app, tunnel network settings (TunnelNetworkSettingsBuilder.swift)
+  sdk-events:
+    url: https://github.com/urnetwork/sdk/blob/main/client_events.go
+    title: URnetwork SDK, product events and their queue (client_events.go)
+  android-events:
+    url: https://github.com/urnetwork/android/blob/main/app/app/src/main/java/com/bringyour/network/analytics/ClientEvents.kt
+    title: URnetwork Android app, product events (ClientEvents.kt)
+  apple-events:
+    url: https://github.com/urnetwork/apple/blob/main/app/network/Shared/Services/ClientEvents.swift
+    title: URnetwork Apple app, product events (ClientEvents.swift)
+  windows-release:
+    url: https://github.com/urnetwork/windows/releases/tag/v2026.11.28-1111074470
+    title: URnetwork for Windows 2026.11.28 release, with signed SHA-256 checksums
+  apple-release:
+    url: https://github.com/urnetwork/apple/releases/tag/v2026.11.28-1111074470
+    title: URnetwork for macOS 2026.11.28 release
+  linux-release:
+    url: https://github.com/urnetwork/linux/releases/tag/v2026.11.28-1111074470
+    title: URnetwork for Linux 2026.11.28 release
+  chrome-web-store:
+    url: https://chromewebstore.google.com/detail/urnetwork/kpnklgbgjkihebbieiggfeokkddjbkfb
+    title: URnetwork on the Chrome Web Store
+  fdroid-metadata:
+    url: https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.bringyour.network.yml
+    title: F-Droid build metadata for URnetwork, with the developer's signing key
