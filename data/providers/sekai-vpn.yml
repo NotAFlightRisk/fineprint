@@ -31,6 +31,9 @@ criteria:
     acquisitions:
       value: []
       sources: [company]
+    funding:
+      value: [subscriptions]
+      sources: [price]
 
   jurisdiction:
     hq:
@@ -66,6 +69,10 @@ criteria:
       value: []
       sources: [privacy]
     policy: https://www.interlink.or.jp/company/privacy.html
+    shared:
+      value: partners
+      note: Your email address goes to Google, hashed, for its Enhanced Conversions ad measurement.
+      sources: [privacy]
 
   transparency:
     audits: []
@@ -75,6 +82,10 @@ criteria:
       value: false
       sources: [security-policy]
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy, and its security policy gives no way to report a bug.
+      sources: [security-policy]
 
   account:
     email:
@@ -130,6 +141,9 @@ criteria:
       value: 10
       note: Japan, the US, Germany, Taiwan, South Korea, France, the UK, Thailand, Indonesia and Vietnam.
       sources: [home]
+    server_countries:
+      value: [JP, US, DE, TW, KR, FR, GB, TH, ID, VN]
+      sources: [home]
 
   features:
     connections:
@@ -151,6 +165,13 @@ criteria:
       note: The Sekai Browser extension only tunnels Chrome or Edge, which is the nearest thing.
       sources: [windows-app, sekai-browser]
     blocking: []
+    dedicated_ip:
+      value: false
+      note: Sekai VPN only uses shared IPs. Interlink sells a fixed Japanese IP as a separate service, My IP.
+      sources: [home]
+    data_cap:
+      value: unlimited
+      sources: [home]
 
   clients:
     platforms:
@@ -178,6 +199,21 @@ criteria:
     fdroid:
       value: false
       sources: [android-tv]
+    manual_config:
+      value: [openvpn]
+      sources: [openvpn-list]
+    releases:
+      value:
+        - platform: ios
+          date: 2024-03-04
+          source: app-store
+    store_label:
+      value: not_collected
+      sources: [app-store]
+    tv:
+      value: [android_tv, fire_tv]
+      note: Fire TV models on Amazon's new Vega OS can't run it.
+      sources: [home, android-tv]
 
   pricing:
     monthly:
@@ -203,6 +239,9 @@ criteria:
         The member terms rule out refunds, but the trial page says card payers who cancel after the trial and say
         they're unhappy get that month's fee back.
       sources: [member-terms, cancel-faq, trial]
+    cancel:
+      value: self
+      sources: [cancel-faq, trial]
 
   ethics:
     misleading_claims:
