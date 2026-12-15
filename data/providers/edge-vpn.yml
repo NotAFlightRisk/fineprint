@@ -8,8 +8,8 @@ criteria:
     website: https://edgevpn.app
     legal_entity:
       value: Orifik LLC
-      note: The privacy policy doesn't name a company. Orifik LLC is the Google Play developer and the name in the site's footer.
-      sources: [play, home]
+      note: Neither the site nor the privacy policy names a company. Orifik LLC is the Google Play developer.
+      sources: [play, home, policy]
     owner:
       value: null
       note: It doesn't say who owns Orifik LLC.
@@ -28,6 +28,9 @@ criteria:
       value: []
       note: Orifik LLC has been the Google Play developer since at least November 2024.
       sources: [play-2024, play]
+    funding:
+      value: [subscriptions, ads]
+      sources: [terms, play]
 
   jurisdiction:
     hq:
@@ -40,9 +43,6 @@ criteria:
     traffic:
       value: none
       evidence: claimed
-      note: >-
-        The homepage FAQ answers "Does EdgeVPN keep logs of my online activity?" with an unrelated reply
-        that starts "Absolutely!".
       sources: [policy, home]
     dns:
       value: none
@@ -53,7 +53,7 @@ criteria:
       value: null
       note: >-
         The policy says it doesn't log when you connect or disconnect, but collects the time and country
-        of each connection attempt, which it calls anonymous, with no retention period.
+        of each connection attempt, with no set retention period.
       sources: [policy]
     bandwidth:
       value: none
@@ -65,7 +65,11 @@ criteria:
       evidence: claimed
       sources: [policy]
     proven: []
-    policy: https://edgevpn.app/privacy
+    policy: https://edgevpn.app/privacypolicy
+    shared:
+      value: partners
+      note: Its policy says analytics and ad providers may process your device and advertising IDs.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -73,6 +77,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt and no page on reporting security bugs.
+      sources: [home]
 
   account:
     email:
@@ -122,8 +130,8 @@ criteria:
   features:
     connections:
       value: null
-      note: The site promises "Multiple Device Connections" without a number.
-      sources: [home]
+      note: Neither the site nor the Play listing says how many devices can connect at once.
+      sources: [home, play]
     multihop: false
     obfuscation:
       value: [shadowsocks]
@@ -135,13 +143,16 @@ criteria:
       note: By app, on Android.
       sources: [apk]
     blocking: []
+    data_cap:
+      value: unlimited
+      sources: [play]
 
   clients:
     platforms:
       value: [android]
       note: >-
-        The site says it works on desktops too, but only links an Android app. An iOS app called EdgeVPN
-        comes from a different company, FastTec BV.
+        The site says an iOS app is in development. The iOS app called EdgeVPN on the App Store comes from
+        a different company, FastTec BV.
       sources: [home, play, fasttec-ios]
     open_source:
       value: none
@@ -163,6 +174,11 @@ criteria:
         AppMetrica 6, whose new package name the list doesn't catch yet.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-14
+          source: play
 
   pricing:
     monthly:
@@ -183,32 +199,42 @@ criteria:
     free_tier:
       value: true
       note: >-
-        Ad-supported. The site says the free plan is capped at 500 MB a month, while the Play listing calls
-        it unlimited and the app hands out extra free time for watching ads.
-      sources: [home, play, apk]
+        Ad-supported. The Play listing calls its data unlimited, while the app hands out extra free time for
+        watching ads.
+      sources: [terms, play, apk]
     refund_days:
       value: null
-      note: It publishes no refund policy or terms of service, and purchases go through Google Play.
-      sources: [home]
+      note: Its terms leave refunds to Google Play's rules.
+      sources: [terms]
+    cancel:
+      value: self
+      note: Through Google Play.
+      sources: [terms]
 
   ethics:
     misleading_claims:
       value: true
-      note: >-
-        The site promises "total anonymity" and "Military-Grade Encryption", and the Play data safety form
-        says the app collects no data while the policy lists crash reports and your advertising ID.
-      sources: [home, policy, play-data-safety]
+      note: The Play data safety form says the app collects no data, while the policy lists crash reports and your advertising ID.
+      sources: [policy, play-data-safety]
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [home]
 
 refs:
   home:
     url: https://edgevpn.app/
     title: Edge VPN homepage
   policy:
-    url: https://edgevpn.app/privacy
+    url: https://edgevpn.app/privacypolicy
     title: Edge VPN Privacy Policy (last updated 16 December 2025)
+  terms:
+    url: https://edgevpn.app/terms
+    title: Edge VPN Terms & Conditions
   play:
     url: https://play.google.com/store/apps/details?id=com.edgevpn.secure.proxy.unblock
     title: 'Edge VPN: Super Fast VPN Proxy on Google Play'
