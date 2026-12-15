@@ -33,6 +33,10 @@ criteria:
         developer on the App Store. Privacy Apps Latam Ltd. was the Play developer by January 2024 and sells
         the iOS app now, and whether that was a sale isn't public.
       sources: [play-2023, app-store-2022, play-2024, app-store]
+    funding:
+      value: [ads, subscriptions]
+      note: The only subscription removes the ads in the Android app.
+      sources: [privacy, play]
 
   jurisdiction:
     hq:
@@ -70,6 +74,10 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://vpn.lat/privacy-policy
+    shared:
+      value: partners
+      note: The policy names Firebase Analytics, Facebook and OneSignal among the third parties that may collect information that identifies you.
+      sources: [privacy]
 
   transparency:
     audits: []
@@ -77,6 +85,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or vulnerability disclosure page on its site.
+      sources: [home]
 
   account:
     email:
@@ -123,6 +135,9 @@ criteria:
     countries:
       value: 84
       sources: [servers]
+    server_countries:
+      value: [AR, BO, BR, CA, CL, CO, CR, EC, GT, MX, PA, PE, PR, US, UY, AL, AT, BY, BE, BA, BG, HR, CZ, DK, EE, FI, FR, DE, GR, HU, IS, IE, IT, LV, LI, LT, LU, MT, MD, NL, MK, NO, PL, PT, RO, RU, RS, SK, SI, ES, SE, CH, UA, GB, AM, AZ, KH, CY, GE, HK, ID, JP, KZ, LA, MY, PK, PH, SG, KR, TW, TH, UZ, VN, IL, SA, TR, AE, MA, NG, SC, ZA, TN, AU, NZ]
+      sources: [servers]
 
   features:
     connections:
@@ -160,6 +175,17 @@ criteria:
         Analytics, found by checking version 3.9.70 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-08
+          source: play
+        - platform: ios
+          date: 2026-11-11
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -186,6 +212,9 @@ criteria:
       grade: na
       note: The VPN is free. The ad-removal subscription is bought through Google Play.
       sources: [play]
+    free_data:
+      value: unlimited
+      sources: [home, app-store]
 
   ethics:
     misleading_claims:
@@ -197,6 +226,11 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [contact, privacy]
 
 refs:
   home:
@@ -211,6 +245,9 @@ refs:
   servers:
     url: https://vpn.lat/servers
     title: VPN.lat servers
+  contact:
+    url: https://vpn.lat/contact-us
+    title: Contact Us - VPN.lat
   what-is-a-vpn:
     url: https://vpn.lat/what-is-a-vpn
     title: What is a VPN? (VPN.lat)
