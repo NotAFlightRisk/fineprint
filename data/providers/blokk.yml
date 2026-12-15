@@ -41,6 +41,9 @@ criteria:
         Nothing was announced, but the Play developer changed from Revoke Limited to MyPA Limited between 20 April 2026
         and now. Whether that's a sale or a reshuffle isn't clear.
       sources: [play-2026-04, play, jfsc-mypa]
+    funding:
+      value: [subscriptions]
+      sources: [play]
 
   jurisdiction:
     hq:
@@ -83,6 +86,10 @@ criteria:
     policy:
       value: https://blokkapp.com/privacy-policy/
       sources: [privacy]
+    shared:
+      value: partners
+      note: Besides the app stores' payments, data goes to a provider that runs its usage statistics, and the Android app carries Firebase Analytics.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -113,6 +120,14 @@ criteria:
       value: [app_store]
       note: Subscriptions are bought in the app through Google Play or the App Store.
       sources: [privacy]
+    retention:
+      value: set_period
+      note: Transaction records are kept for 10 years as financial records.
+      sources: [privacy]
+    deletion:
+      value: null
+      note: The privacy policy says you can ask for deletion, but its Google Play data safety form says data can't be deleted.
+      sources: [privacy, play-datasafety]
 
   security:
     protocols:
@@ -204,6 +219,17 @@ criteria:
         list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-11
+          source: play
+        - platform: ios
+          date: 2026-11-20
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -228,6 +254,14 @@ criteria:
       value: null
       note: It's only sold through the app stores, so refunds follow Google's and Apple's processes.
       sources: [play-refund, apple-refund]
+    trial_days:
+      value: 7
+      note: On the MAX subscription, as its Google Play listing says.
+      sources: [play]
+    cancel:
+      value: self
+      note: Subscriptions are only sold in the apps, so they're cancelled through Apple or Google.
+      sources: [privacy, play]
 
   ethics:
     misleading_claims:
@@ -247,6 +281,11 @@ criteria:
       value: false
       note: Revoke's other app helps people send data requests, but neither it nor BLOKK funds or campaigns for causes.
       sources: [revoke-about, blog]
+
+  other:
+    support:
+      value: [email]
+      sources: [help]
 
 refs:
   home:
