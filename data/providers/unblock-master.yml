@@ -29,6 +29,9 @@ criteria:
     acquisitions:
       value: []
       sources: [yuix]
+    funding:
+      value: [subscriptions]
+      sources: [app-store, play]
 
   jurisdiction:
     hq:
@@ -69,6 +72,10 @@ criteria:
     policy:
       value: https://www.unblockmaster.com/en/privacy-policy/
       sources: [policy]
+    shared:
+      value: service_providers
+      note: It says it shares nothing, though it does ask Apple which Search Ads campaign brought an iPhone install.
+      sources: [policy, play]
 
   transparency:
     audits:
@@ -84,6 +91,10 @@ criteria:
       sources: [home, faq]
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: There's no security.txt or vulnerability disclosure page on its site.
+      sources: [home, faq]
 
   account:
     email:
@@ -131,6 +142,9 @@ criteria:
     countries:
       value: 13
       sources: [servers]
+    server_countries:
+      value: [US, CA, BR, LU, GB, DE, FI, TR, AE, AU, SG, HK, JP]
+      sources: [servers]
 
   features:
     connections:
@@ -151,6 +165,14 @@ criteria:
       value: [ads, trackers, malware]
       note: Malware and phishing blocking, plus optional ad and tracker blocking, added in November 2026.
       sources: [app-store]
+    data_cap:
+      value: unlimited
+      note: The plans are sold as unlimited, though the policy counts each month's traffic to apply plan limits it doesn't put a figure on.
+      sources: [app-store, policy]
+    censorship:
+      value: [CN, RU, IR, AE, TR]
+      note: The home page says customers use it daily in China, Russia, Iran, the UAE and Türkiye.
+      sources: [home]
 
   clients:
     platforms:
@@ -167,6 +189,17 @@ criteria:
         no stated way to turn it off. It doesn't use the advertising ID.
       sources: [policy]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-19
+          source: app-store
+        - platform: android
+          date: 2026-11-05
+          source: play
+    store_label:
+      value: linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -191,6 +224,14 @@ criteria:
       value: null
       note: It's only sold through the app stores, so refunds follow Apple's and Google's processes.
       sources: [apple-refund, play-refund]
+    trial_days:
+      value: 7
+      note: On the monthly and yearly plans.
+      sources: [home, app-store]
+    cancel:
+      value: self
+      note: From the App Store or Google Play subscription settings.
+      sources: [app-store, play]
 
   ethics:
     misleading_claims:
@@ -211,6 +252,11 @@ criteria:
     activism:
       value: false
       sources: [yuix]
+
+  other:
+    support:
+      value: [email]
+      sources: [play]
 
 refs:
   home:
