@@ -29,6 +29,10 @@ criteria:
         download service, and run near-identical FAQs.
       sources: [chrome, hoxx-chrome, download, hoxx-download, faq-abuse, hoxx-faq]
     acquisitions: []
+    funding:
+      value: [subscriptions]
+      note: Premium is a one-off payment that doesn't renew.
+      sources: [faq-premium]
 
   jurisdiction:
     hq:
@@ -67,6 +71,10 @@ criteria:
       sources: [eula]
     proven: []
     policy: https://setupvpn.com/privacy-policy/
+    shared:
+      value: service_providers
+      note: It says it doesn't share or sell your details, and payments go through processors like PayPal and Stripe.
+      sources: [policy, faq-account, faq-premium]
 
   transparency:
     audits: []
@@ -74,6 +82,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: Its security.txt addresses just serve the homepage, and there's no disclosure policy.
+      sources: [home]
 
   account:
     email:
@@ -89,6 +101,10 @@ criteria:
       value: [card, paypal, bitcoin]
       note: Premium is bought inside the apps. The FAQ also lists Alipay, and Stripe and Paymentwall as processors.
       sources: [faq-premium]
+    deletion:
+      value: self
+      note: You close it from the app, and it keeps some logs for a while afterwards in case of abuse reports.
+      sources: [faq-account]
 
   security:
     protocols:
@@ -134,6 +150,9 @@ criteria:
       evidence: claimed
       note: The FAQ also claims it stops ad networks tracking you, without saying how.
       sources: [faq-general]
+    data_cap:
+      value: unlimited
+      sources: [faq-general]
 
   clients:
     platforms:
@@ -165,6 +184,26 @@ criteria:
         Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: macos
+          date: 2026-11-28
+          source: mac-app-store
+        - platform: ios
+          date: 2026-11-26
+          source: app-store
+        - platform: android
+          date: 2026-11-26
+          source: play
+        - platform: browser
+          date: 2025-01-06
+          source: chrome
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: []
+      sources: [faq-general]
 
   pricing:
     monthly:
@@ -205,6 +244,11 @@ criteria:
     review_sites: false
     activism: false
 
+  other:
+    support:
+      value: [tickets, email]
+      sources: [faq-support]
+
 refs:
   home:
     url: https://setupvpn.com/
@@ -233,6 +277,9 @@ refs:
   faq-premium:
     url: https://setupvpn.com/faq/#Premium-Account
     title: SetupVPN FAQ, Premium Account
+  faq-support:
+    url: https://setupvpn.com/faq/#Support
+    title: SetupVPN FAQ, Support
   download:
     url: https://setupvpn.com/download/
     title: Download SetupVPN
