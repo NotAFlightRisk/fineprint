@@ -28,6 +28,9 @@ criteria:
     acquisitions:
       value: []
       sources: [our-story]
+    funding:
+      value: [subscriptions]
+      sources: [pricing, faq]
 
   jurisdiction:
     hq:
@@ -64,6 +67,10 @@ criteria:
       value: []
       sources: [policy]
     policy: https://www.personalvpn.com/privacy
+    shared:
+      value: partners
+      note: The policy names only payment, support and email services, but the Android app carries Firebase Analytics and the website loads Google's tags and Microsoft Clarity.
+      sources: [policy, play, home]
 
   transparency:
     audits:
@@ -80,6 +87,10 @@ criteria:
       sources: [legal]
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: There's no security.txt on personalvpn.com or witopia.com, and no disclosure policy on its legal page.
+      sources: [legal]
 
   account:
     email:
@@ -94,6 +105,9 @@ criteria:
       value: [card, paypal, app_store]
       note: Cards go through Stripe. The iOS app sells subscriptions in-app.
       sources: [policy, app-store]
+    deletion:
+      value: self
+      sources: [delete-account, policy]
 
   security:
     protocols:
@@ -127,6 +141,9 @@ criteria:
     countries:
       value: 38
       sources: [network]
+    server_countries:
+      value: [CA, MX, US, AT, BE, CZ, DK, FI, FR, DE, HU, IS, IE, IT, LV, LT, LU, NL, NO, PL, PT, RO, RU, ES, SE, CH, GB, HK, IN, JP, MY, SG, KR, TH, AU, NZ, IL, ZA]
+      sources: [network]
 
   features:
     connections:
@@ -148,6 +165,13 @@ criteria:
     blocking:
       value: []
       sources: [play]
+    data_cap:
+      value: unlimited
+      note: It says there are no transfer limits, but reserves the right to act on abusive use.
+      sources: [faq, why-best]
+    custom_dns:
+      value: true
+      sources: [why-best]
 
   clients:
     platforms:
@@ -167,6 +191,20 @@ criteria:
       note: Firebase Analytics and Sentry, found by checking version 2.6.3 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      sources: [openvpn-android]
+    releases:
+      value:
+        - platform: android
+          date: 2026-11-12
+          source: play
+        - platform: ios
+          date: 2026-10-14
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -189,6 +227,15 @@ criteria:
       value: 30
       note: The pricing page offers the guarantee on every VPN plan, but the older FAQ leaves the monthly plan out.
       sources: [pricing, faq]
+    refund_terms:
+      value: []
+      sources: [pricing, terms]
+    trial_days:
+      value: 0
+      sources: [faq]
+    cancel:
+      value: self
+      sources: [terms, support-topics]
 
   ethics:
     misleading_claims:
@@ -201,6 +248,11 @@ criteria:
       sources: [affiliates]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [faq, play]
 
 refs:
   sec-2021:
@@ -245,6 +297,15 @@ refs:
   support:
     url: https://www.personalvpn.com/support/
     title: Support
+  support-topics:
+    url: https://www.personalvpn.com/support/popular-vpn-support-topics-fixes/
+    title: Popular VPN support topics and fixes
+  delete-account:
+    url: https://www.personalvpn.com/support/how-to-delete-your-personalvpn-account-on-android
+    title: How to delete your personalVPN account
+  openvpn-android:
+    url: https://www.personalvpn.com/support/android/openvpn
+    title: personalVPN OpenVPN setup for Android
   pricing:
     url: https://www.witopia.com/pricing
     title: WiTopia products and services pricing
