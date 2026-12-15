@@ -25,6 +25,9 @@ criteria:
       sources: [about, cws]
     sister_brands: []
     acquisitions: []
+    funding:
+      value: [subscriptions]
+      sources: [cws]
 
   jurisdiction:
     hq:
@@ -63,6 +66,10 @@ criteria:
       sources: [policy, user-agreement]
     proven: []
     policy: https://dotvpn.com/en/legal/privacy-policy/
+    shared:
+      value: service_providers
+      note: The policy says it won't share your data without your permission, bar a Hong Kong court order.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -70,6 +77,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt and no disclosure policy.
+      sources: [about]
 
   account:
     email:
@@ -81,6 +92,13 @@ criteria:
       value: [card]
       note: The user agreement also mentions unnamed "online payment systems". Prices are only shown once you're signed in.
       sources: [user-agreement]
+    retention:
+      value: no_limit
+      note: Accounts stay in its database for good.
+      sources: [delete-account]
+    deletion:
+      value: none
+      sources: [delete-account]
 
   security:
     protocols:
@@ -108,10 +126,13 @@ criteria:
       note: The site says 700 servers and the Chrome listing says over 2,500.
       sources: [features, cws]
     countries:
-      value: 59
+      value: 65
       evidence: claimed
       note: The free plan gets 3 of them. The Chrome listing claims over 70 countries.
       sources: [crx, cws]
+    server_countries:
+      value: [CA, DE, FR, JP, NL, SG, ES, SE, CH, LT, GB, US, IN, BE, HK, AT, IL, PL, IT, SI, IS, IM, RO, DK, TR, IE, RU, ZA, NO, AU, MD, SK, UA, CZ, BG, FI, HU, PT, KZ, RS, GR, EE, BR, MX, LV, KR, NG, AE, TH, VN, MY, KH, PH, BD, OM, KW, SA, PK, BH, IQ, MM, NP, AR, CO, CL]
+      sources: [crx]
 
   features:
     connections:
@@ -135,12 +156,19 @@ criteria:
       evidence: claimed
       note: The extension's blocking switches are passed to its servers, which do the blocking.
       sources: [features, crx]
+    torrenting:
+      value: banned
+      note: Its help centre says it doesn't support torrents or P2P.
+      sources: [torrent-p2p]
+    data_cap:
+      value: unlimited
+      sources: [features]
 
   clients:
     platforms:
       value: [browser]
       note: >-
-        A proxy for the browser alone. The Chrome extension was updated in September 2026 and the Opera one
+        A proxy for the browser alone. The Chrome extension was updated in December 2026 and the Opera one
         last in May 2018. The site still links Firefox, Android and iOS apps that are no longer listed, and
         the Android app was last updated in June 2019.
       sources: [cws, opera, download-android, play-2023]
@@ -160,6 +188,11 @@ criteria:
       note: There's no Android app any more.
       sources: [download-android]
     fdroid: false
+    releases:
+      value:
+        - platform: browser
+          date: 2026-12-12
+          source: cws
 
   pricing:
     monthly:
@@ -179,6 +212,15 @@ criteria:
         Only if you've used under 10 GB, connected fewer than 100 times, and support has confirmed a technical
         problem it can't fix.
       sources: [refund]
+    refund_terms:
+      value: [usage_limit, app_store_excluded, once_only]
+      sources: [refund]
+    cancel:
+      value: self
+      sources: [premium-unsubscribe]
+    free_data:
+      value: unlimited
+      sources: [features, cws]
 
   ethics:
     misleading_claims:
@@ -191,6 +233,12 @@ criteria:
     affiliates: null
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email]
+      note: There's also a contact form on the site and in the extension.
+      sources: [contact]
 
 refs:
   about:
@@ -222,10 +270,22 @@ refs:
     title: 'DotVPN: Fast & Private VPN on the Chrome Web Store'
   crx:
     url: https://clients2.google.com/service/update2/crx?response=redirect&prodversion=140.0&acceptformat=crx2,crx3&x=id%3Dkpiecbcckbofpmkkkdibbllpinceiihk%26uc
-    title: DotVPN Chrome extension 2.8.13 (CRX package)
+    title: DotVPN Chrome extension 2.8.14 (CRX package)
   opera:
     url: https://addons.opera.com/en/extensions/details/dotvpn-free-and-secure-vpn-2/
     title: DotVPN on Opera add-ons
   play-2023:
     url: https://web.archive.org/web/20230228012434/https://play.google.com/store/apps/details?id=com.dotvpn.vpn
     title: DotVPN on Google Play (archived February 2023)
+  delete-account:
+    url: https://dotvpn.com/en/support/delete-account/
+    title: How can I delete my account? (DotVPN help centre)
+  torrent-p2p:
+    url: https://dotvpn.com/en/support/torrent-p2p/
+    title: Support for torrent / p2p (DotVPN help centre)
+  premium-unsubscribe:
+    url: https://dotvpn.com/en/support/premium-unsubscribe/
+    title: How to unsubscribe from the DotVPN service (DotVPN help centre)
+  contact:
+    url: https://dotvpn.com/en/contact/
+    title: Contact DotVPN
