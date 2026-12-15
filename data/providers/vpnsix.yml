@@ -27,6 +27,9 @@ criteria:
       value: []
       note: Intensive Apps has no other apps on the App Store.
       sources: [developer-apps]
+    funding:
+      value: [subscriptions, ads]
+      sources: [terms, app-store]
 
   jurisdiction:
     hq:
@@ -65,6 +68,10 @@ criteria:
     proven:
       value: []
     policy: https://ivpnsix.wunderbhr.com/privacy.html
+    shared:
+      value: partners
+      note: The policy names Google's AdMob for ads and Firebase for analytics, which may process advertising identifiers and usage data.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -80,6 +87,10 @@ criteria:
       sources: [home]
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
+      sources: [home]
 
   account:
     email:
@@ -131,6 +142,9 @@ criteria:
       value: null
     blocking:
       value: null
+    custom_dns:
+      value: true
+      sources: [home]
 
   clients:
     platforms:
@@ -152,6 +166,14 @@ criteria:
       note: There's no Android app.
       sources: [developer-apps]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-25
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -178,6 +200,10 @@ criteria:
         It's only sold through the App Store, so refunds follow Apple's process. Wunderbau hasn't declared itself a
         trader there, which Apple says means EU consumer rights don't cover your contract with it.
       sources: [apple-refund, app-store-at]
+    cancel:
+      value: self
+      note: Through your App Store subscription settings.
+      sources: [terms]
 
   ethics:
     misleading_claims:
@@ -192,6 +218,11 @@ criteria:
     activism:
       value: false
       sources: [home]
+
+  other:
+    support:
+      value: [email]
+      sources: [contact]
 
 refs:
   home:
@@ -218,6 +249,9 @@ refs:
   register:
     url: https://www.evi.gv.at/f/633806v
     title: Wunderbau Projektentwicklungs GmbH, FN 633806v, Austrian company register (EVI)
+  contact:
+    url: https://ivpnsix.wunderbhr.com/contact.html
+    title: Contact VPNSix
   apple-refund:
     url: https://support.apple.com/en-us/118223
     title: Request a refund for apps or content that you bought from Apple
