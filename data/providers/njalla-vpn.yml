@@ -31,6 +31,9 @@ criteria:
     acquisitions:
       value: []
       sources: [ipredator-move, about]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -70,6 +73,10 @@ criteria:
       value: https://njal.la/tos/
       note: There's no privacy policy, just a short section on your data in the terms.
       sources: [tos]
+    shared:
+      value: service_providers
+      note: The terms say it only collects your login details, and some payments go through a third-party payment service.
+      sources: [tos-data, tos-payments]
 
   transparency:
     audits:
@@ -87,6 +94,10 @@ criteria:
       value: []
       note: Njalla's legal fights have been over domains it holds for customers, not the VPN or customer data.
       sources: [another-win, eu-watchlist]
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy, so security bugs go to its contact form.
+      sources: [contact]
 
   account:
     email:
@@ -117,6 +128,10 @@ criteria:
       value: null
       note: Njalla runs its own public DNS resolvers but doesn't say which ones the VPN uses.
       sources: [ipredator-move]
+    ipv6:
+      value: tunnelled
+      note: Every VPN comes with an IPv6 address as well as an IPv4 one.
+      sources: [pricing]
 
   infra:
     ram_only:
@@ -181,6 +196,9 @@ criteria:
     fdroid:
       value: false
       sources: [fdroid-search]
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [pricing, thinkpenguin]
 
   pricing:
     monthly:
@@ -220,7 +238,18 @@ criteria:
       note: It fights legal cases over the domains it holds, such as a 2024 injunction against a journalism site, and campaigns publicly against copyright lobby watch lists.
       sources: [another-win, eu-watchlist, tf-2020]
 
+  other:
+    onion:
+      value: njallalafimoej5i4eg7vlnqjvmb6zhdh27qxcatdn647jtwwwui3nad.onion
+      sources: [home]
+    support:
+      value: [tickets]
+      sources: [contact, ipredator-move]
+
 refs:
+  home:
+    url: https://njal.la/
+    title: Njalla homepage
   vpn:
     url: https://njal.la/vpn/
     title: Njalla - VPN
