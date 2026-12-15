@@ -28,6 +28,9 @@ criteria:
     acquisitions:
       value: []
       sources: [play-2024]
+    funding:
+      value: [subscriptions, ads]
+      sources: [price, play]
 
   jurisdiction:
     hq:
@@ -67,6 +70,12 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://tiptop-vpn.com/terms/#privacy-policy
+    shared:
+      value: partners
+      note: >-
+        The policy only names payment and support providers, but Google Play says the app shares app interactions
+        for analytics, and the Android app carries ad networks.
+      sources: [policy, play-data-safety, exodus]
 
   transparency:
     audits: []
@@ -74,6 +83,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: Its security.txt paths serve a "page does not exist" page, and there's no disclosure policy.
+      sources: [home]
 
   account:
     email:
@@ -133,6 +146,13 @@ criteria:
       value: true
       sources: [play]
     blocking: []
+    torrenting:
+      value: all
+      note: Its FAQ allows torrents as long as they don't break its terms or the law where the server is.
+      sources: [support, locations]
+    data_cap:
+      value: unlimited
+      sources: [locations]
 
   clients:
     platforms:
@@ -151,6 +171,17 @@ criteria:
       note: Version 1.036 from December 2025, mostly ad networks. The app's on 1.058 now.
       sources: [exodus, play]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-11-27
+          source: play
+        - platform: ios
+          date: 2024-07-11
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -175,6 +206,14 @@ criteria:
       value: null
       note: The terms say fees aren't refundable except under a refund policy, which isn't published. There's a 7-day free trial when paying by card, Google Pay or Apple Pay.
       sources: [account-billing, price]
+    trial_days:
+      value: 7
+      note: For new customers paying by card, Google Pay or Apple Pay.
+      sources: [price, support]
+    cancel:
+      value: self
+      note: Card subscriptions cancel in your account on the site, and Google Pay or Apple Pay ones in those accounts.
+      sources: [support]
 
   ethics:
     misleading_claims:
@@ -186,6 +225,12 @@ criteria:
     affiliates: false
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [email, tickets]
+      note: Tickets go through the contact form in its help centre.
+      sources: [support]
 
 refs:
   home:
