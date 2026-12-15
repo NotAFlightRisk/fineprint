@@ -32,6 +32,9 @@ criteria:
     acquisitions:
       value: []
       sources: [lt-register]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -73,6 +76,10 @@ criteria:
       value: []
       sources: [features]
     policy: https://cometvpn.com/privacy/
+    shared:
+      value: partners
+      note: Its policy names Google Analytics, Microsoft Clarity and Google Ads cookies on the website.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -89,6 +96,10 @@ criteria:
       sources: [features]
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [about]
 
   account:
     email:
@@ -101,6 +112,12 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto]
       note: Crypto goes through CoinGate, and crypto payments can't be refunded.
       sources: [pricing, terms, app-store]
+    deletion:
+      value: on_request
+      sources: [privacy]
+    two_factor:
+      value: true
+      sources: [privacy]
 
   security:
     protocols:
@@ -146,9 +163,9 @@ criteria:
 
   features:
     connections:
-      value: unlimited
-      note: The privacy policy mentions per-device limits it doesn't spell out.
-      sources: [pricing, privacy]
+      value: 10
+      note: Support can raise it if you ask, and a Dedicated Residential IP works on one device at a time.
+      sources: [help-devices, pricing]
     multihop:
       value: false
       sources: [features]
@@ -165,6 +182,22 @@ criteria:
     blocking:
       value: []
       sources: [features]
+    torrenting:
+      value: all
+      note: Its guide only talks about legitimate P2P.
+      sources: [torrenting]
+    dedicated_ip:
+      value: true
+      note: A residential IP add-on from $2.79 a month, for one device at a time.
+      sources: [pricing, help-devices]
+    data_cap:
+      value: unlimited
+      note: The residential add-on is billed per GB.
+      sources: [help-plans]
+    streaming:
+      value: [netflix, iplayer, disney_plus, prime_video, max, hulu]
+      note: Several of its guides lean on the paid residential IPs.
+      sources: [netflix, iplayer, disney-plus, prime-video, hbo-max, hulu]
 
   clients:
     platforms:
@@ -190,6 +223,24 @@ criteria:
     fdroid:
       value: false
       sources: [fdroid]
+    manual_config:
+      value: [openvpn]
+      note: WireGuard files only come with the Dedicated Residential IP add-on.
+      sources: [help-start, help-router]
+    releases:
+      value:
+        - platform: android
+          date: 2026-10-15
+          source: play
+        - platform: ios
+          date: 2026-12-08
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv]
+      sources: [android-tv, apple-tv]
 
   pricing:
     monthly:
@@ -216,6 +267,17 @@ criteria:
       value: 30
       note: Only on the 1 and 2-year plans, not monthly plans or crypto payments.
       sources: [terms]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      note: The 30 days run once per account, from the first purchase.
+      sources: [terms]
+    trial_days:
+      value: 3
+      note: It takes payment details and turns into a paid plan unless you cancel.
+      sources: [help-trial, free-trial]
+    cancel:
+      value: self
+      sources: [help-cancel]
 
   ethics:
     misleading_claims:
@@ -234,6 +296,11 @@ criteria:
     activism:
       value: false
       sources: [features]
+
+  other:
+    support:
+      value: [email]
+      sources: [help, play]
 
 refs:
   terms:
@@ -311,6 +378,54 @@ refs:
   affiliate:
     url: https://cometvpn.com/affiliate/
     title: CometVPN affiliate program
+  help:
+    url: https://cometvpn.com/help/
+    title: CometVPN Help Center
+  help-trial:
+    url: https://cometvpn.com/help/plans-and-billing/is-there-a-free-trial/
+    title: Is there a free trial?
+  help-cancel:
+    url: https://cometvpn.com/help/plans-and-billing/cancelling-renewals-and-refunds/
+    title: Cancelling, renewals and refunds
+  help-plans:
+    url: https://cometvpn.com/help/plans-and-billing/which-plan-do-i-need/
+    title: Which plan do I need? Standard vs Dedicated IP vs Native Residential
+  help-devices:
+    url: https://cometvpn.com/help/getting-started/how-many-devices-at-the-same-time/
+    title: How many devices can I use at the same time?
+  help-start:
+    url: https://cometvpn.com/help/getting-started/getting-started-with-cometvpn/
+    title: Getting started with CometVPN
+  help-router:
+    url: https://cometvpn.com/help/getting-started/set-up-cometvpn-on-a-router/
+    title: Set up CometVPN on a router
+  torrenting:
+    url: https://cometvpn.com/use-cases/vpn-for-privacy-torrenting/
+    title: CometVPN for privacy and torrenting
+  apple-tv:
+    url: https://cometvpn.com/use-cases/vpn-for-devices-os/vpn-for-apple-tv/
+    title: CometVPN for Apple TV
+  android-tv:
+    url: https://cometvpn.com/use-cases/vpn-for-devices-os/vpn-for-android-tv/
+    title: CometVPN for Android TV
+  netflix:
+    url: https://cometvpn.com/use-cases/vpn-for-streaming/vpn-for-netflix/
+    title: CometVPN for Netflix
+  iplayer:
+    url: https://cometvpn.com/use-cases/vpn-for-streaming/vpn-for-bbc-iplayer/
+    title: CometVPN for BBC iPlayer
+  disney-plus:
+    url: https://cometvpn.com/use-cases/vpn-for-streaming/vpn-for-disney-plus/
+    title: CometVPN for Disney+
+  prime-video:
+    url: https://cometvpn.com/use-cases/vpn-for-streaming/vpn-for-amazon-prime/
+    title: CometVPN for Amazon Prime
+  hbo-max:
+    url: https://cometvpn.com/use-cases/vpn-for-streaming/vpn-for-hbo-max/
+    title: CometVPN for HBO Max
+  hulu:
+    url: https://cometvpn.com/use-cases/vpn-for-streaming/vpn-for-hulu/
+    title: CometVPN for Hulu
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
