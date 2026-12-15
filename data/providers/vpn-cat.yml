@@ -34,6 +34,9 @@ criteria:
         The app dates from 2016, its seller was incorporated in 2020 and the vpncat.net domain was registered
         afresh in 2024, but no earlier owner is on record.
       sources: [lookup, secp, rdap]
+    funding:
+      value: [ads, subscriptions]
+      sources: [home]
 
   jurisdiction:
     hq:
@@ -69,6 +72,10 @@ criteria:
       sources: [policy]
     proven: []
     policy: https://www.vpncat.net/privacy/com.vpn.cat.html
+    shared:
+      value: partners
+      note: Google gets advertising and analytics data, including your advertising ID on the free plan if you allow tracking.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -76,6 +83,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: No security.txt or disclosure policy.
+      sources: [home]
 
   account:
     email:
@@ -113,6 +124,9 @@ criteria:
       value: 16
       note: Twelve on the free servers, and four more for subscribers.
       sources: [home]
+    server_countries:
+      value: [US, JP, GB, DE, FR, NL, ES, SE, IT, AU, SG, CA, IN, PH, KR, ID]
+      sources: [home]
 
   features:
     connections:
@@ -144,6 +158,18 @@ criteria:
       note: There's no Android app.
       sources: [developer]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-06
+          source: app-store
+        - platform: macos
+          date: 2026-11-06
+          source: app-store
+      note: The Mac app is the same App Store listing as the iOS one.
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -164,6 +190,13 @@ criteria:
     refund_days:
       value: null
       note: It's only sold through the App Store, so refunds are up to Apple.
+      sources: [terms]
+    trial_days:
+      value: 7
+      note: On the yearly plan, through the App Store.
+      sources: [home]
+    cancel:
+      value: self
       sources: [terms]
 
   ethics:
@@ -186,6 +219,9 @@ criteria:
             and usage data as linked to you and used to track you across other companies' apps.
           severity: minor
           source: app-store
+    support:
+      value: [email]
+      sources: [policy]
 
 refs:
   home:
