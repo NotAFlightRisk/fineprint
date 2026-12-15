@@ -30,6 +30,10 @@ criteria:
       sources: [play-developer, begzar, unboundtech]
     acquisitions:
       value: []
+    funding:
+      value: [subscriptions, ads]
+      note: Premium is sold as one-off packs rather than a renewing plan, and the free tier shows ads.
+      sources: [market, policy]
 
   jurisdiction:
     hq:
@@ -67,6 +71,10 @@ criteria:
     policy:
       value: https://unboundtech.de/defyx/privacy-policy
       sources: [policy]
+    shared:
+      value: partners
+      note: Diagnostics go to Google's Firebase and Analytics, and the mobile apps show AdMob ads.
+      sources: [policy]
 
   transparency:
     audits:
@@ -79,6 +87,10 @@ criteria:
       value: false
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its sites or GitHub, so bugs go to its contact page.
+      sources: [contact]
 
   account:
     email:
@@ -92,6 +104,13 @@ criteria:
       value: [app_store, other_crypto]
       note: Crypto goes through its Telegram bot, without saying which coins.
       sources: [market, app-store]
+    retention:
+      value: set_period
+      note: Account data goes 90 days after you ask for deletion, though some purchase records can be kept longer.
+      sources: [policy]
+    deletion:
+      value: self
+      sources: [delete-account]
 
   security:
     protocols:
@@ -143,6 +162,10 @@ criteria:
       evidence: claimed
       note: Through Outline, Xray, Psiphon and its own closed core.
       sources: [github, dxcore]
+    data_cap:
+      value: 300
+      note: Every Premium pack allows 300 GB for each 30 days it lasts.
+      sources: [market]
 
   clients:
     platforms:
@@ -168,6 +191,29 @@ criteria:
         (November 2026) against Exodus Privacy's tracker list.
       sources: [github, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: windows
+          date: 2026-12-15
+          source: ms-store
+        - platform: android
+          date: 2026-12-14
+          source: play
+        - platform: ios
+          date: 2026-12-10
+          source: app-store
+        - platform: macos
+          date: 2026-12-10
+          source: app-store
+        - platform: linux_gui
+          date: 2026-12-10
+          source: release-5174
+    store_label:
+      value: tracking
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      sources: [download, play]
 
   pricing:
     monthly:
@@ -204,6 +250,12 @@ criteria:
     review_sites: false
     activism: false
 
+  other:
+    support:
+      value: [email]
+      note: Also GitHub issues for bugs and a Telegram community.
+      sources: [contact]
+
 refs:
   home:
     url: https://unboundtech.de/defyx
@@ -213,10 +265,10 @@ refs:
     title: Download Defyx
   policy:
     url: https://unboundtech.de/defyx/privacy-policy
-    title: Defyx privacy policy (July 2026)
+    title: Defyx privacy policy (December 2026)
   terms:
     url: https://unboundtech.de/defyx/terms-and-conditions
-    title: Defyx terms and conditions (July 2026)
+    title: Defyx terms and conditions (December 2026)
   impressum:
     url: https://unboundtech.de/impressum
     title: UnboundTech impressum (HRB 273739 B, Amtsgericht Charlottenburg)
@@ -256,3 +308,15 @@ refs:
   kill-switch-source:
     url: https://github.com/UnboundTechCo/defyxVPN/blob/v5.16.4/lib/modules/core/vpn.dart
     title: Defyx VPN's tunnel code, with the kill switch (v5.16.4)
+  delete-account:
+    url: https://unboundtech.de/defyx/delete-account
+    title: Delete your Defyx VPN account
+  contact:
+    url: https://unboundtech.de/defyx/contact
+    title: Defyx help and contact
+  ms-store:
+    url: https://apps.microsoft.com/detail/9n0qtbzz4kx4
+    title: Defyx VPN on the Microsoft Store
+  release-5174:
+    url: https://github.com/UnboundTechCo/defyxVPN/releases/tag/v5.17.4
+    title: Defyx 5.17.4 for Android, Windows and Linux, GitHub release
