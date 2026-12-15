@@ -30,6 +30,9 @@ criteria:
       value: null
       note: My Privacy Tools, Inc. has been named on the site since 2006, but whether it has ever changed hands isn't published.
       sources: [home-2007]
+    funding:
+      value: [subscriptions]
+      sources: [kb-free-premium]
 
   jurisdiction:
     hq:
@@ -69,6 +72,9 @@ criteria:
         record of which customer had them, beyond perhaps a short time.
       sources: [wilens-order]
     policy: https://www.hidemyip.com/privacy-policy
+    shared:
+      value: service_providers
+      sources: [privacy]
 
   transparency:
     audits: []
@@ -78,6 +84,10 @@ criteria:
       value: false
       sources: [contact]
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [contact]
 
   account:
     email:
@@ -91,6 +101,13 @@ criteria:
       value: [card, paypal, bitcoin, other_crypto, app_store]
       note: Litecoin is the other coin it names, and it also lists AliPay.
       sources: [checkout, kb-payment, kb-google-play]
+    retention:
+      value: no_limit
+      note: It may keep your details after you leave to settle disputes or meet legal needs, with no time limit given.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      sources: [kb-account-settings, privacy]
 
   security:
     protocols:
@@ -100,8 +117,8 @@ criteria:
     post_quantum: none
     kill_switch:
       value: app
-      note: The Android and iOS apps have one; the desktop apps aren't said to.
-      sources: [play, app-store]
+      note: Every app has one. On Android it's the system's Always-on VPN setting.
+      sources: [kb-app-features, play, app-store]
     dns:
       value: third_party
       note: Its Android app sends lookups to Cloudflare's 1.1.1.1, and to Google's 8.8.8.8 as well in Xray mode.
@@ -127,6 +144,9 @@ criteria:
     countries:
       value: 80
       sources: [locations]
+    server_countries:
+      value: [CA, CR, GT, MX, PA, PR, US, AR, BO, BR, CL, CO, EC, PE, AL, AT, BE, BG, CH, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU, IE, IS, IT, KZ, LT, LU, LV, MD, MK, NG, NL, NO, PL, PT, RO, RS, RU, SE, SI, SK, UA, AE, BD, CY, HK, ID, IL, IN, IQ, JP, KH, KR, MY, NP, OM, PH, PK, QA, SA, SG, TH, TR, TW, VN, EG, KE, MA, ZA, AU, NZ]
+      sources: [locations]
 
   features:
     connections:
@@ -149,6 +169,16 @@ criteria:
       value: null
       note: Its App Store listing says it blocks tracking, without saying how.
       sources: [app-store]
+    data_cap:
+      value: unlimited
+      sources: [play]
+    smart_dns:
+      value: true
+      sources: [dns-proxy, kb-free-premium]
+    custom_dns:
+      value: true
+      note: In the Windows and Mac apps.
+      sources: [kb-app-features]
 
   clients:
     platforms:
@@ -170,6 +200,28 @@ criteria:
     fdroid:
       value: false
       sources: [downloads]
+    manual_config:
+      value: [wireguard, openvpn]
+      note: Premium only.
+      sources: [kb-config-files]
+    releases:
+      value:
+        - platform: android
+          date: 2026-11-16
+          source: play
+        - platform: browser
+          date: 2026-11-11
+          source: chrome
+        - platform: ios
+          date: 2026-10-24
+          source: app-store
+    store_label:
+      value: not_collected
+      sources: [app-store]
+    tv:
+      value: [android_tv, fire_tv]
+      note: Fire TV needs the Android app sideloaded.
+      sources: [kb-android-tv]
 
   pricing:
     monthly:
@@ -193,6 +245,16 @@ criteria:
     refund_days:
       value: 30
       sources: [refund]
+    refund_terms:
+      value: [app_store_excluded]
+      note: Apple handles refunds for iPhone purchases, but Hide My IP refunds Google Play ones itself.
+      sources: [kb-refunds]
+    cancel:
+      value: self
+      sources: [kb-manage-subscription]
+    free_data:
+      value: unlimited
+      sources: [kb-free-premium]
 
   ethics:
     misleading_claims:
@@ -204,6 +266,11 @@ criteria:
       sources: [affiliates, kb-affiliate]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, tickets, email]
+      sources: [kb-refunds, refund, contact]
 
 refs:
   home:
@@ -272,6 +339,27 @@ refs:
   kb-affiliate:
     url: https://support.hidemyip.com/#how-can-i-refer-customer-to-hide-my-ip-and-receive-a-commission-1712035906
     title: How Can I Refer Customer to Hide My IP and Receive a Commission?
+  kb-app-features:
+    url: https://support.hidemyip.com/app-features
+    title: Which features does each Hide My IP app have?
+  kb-free-premium:
+    url: https://support.hidemyip.com/free-vs-premium
+    title: 'Free and Premium: what is included'
+  kb-android-tv:
+    url: https://support.hidemyip.com/android-tv
+    title: Install Hide My IP on Fire TV and Android TV
+  kb-config-files:
+    url: https://support.hidemyip.com/config-files
+    title: Set up WireGuard or OpenVPN with a config file
+  kb-refunds:
+    url: https://support.hidemyip.com/refunds
+    title: Refunds and the 30-day money-back guarantee
+  kb-manage-subscription:
+    url: https://support.hidemyip.com/manage-subscription
+    title: Change your card or cancel your subscription
+  kb-account-settings:
+    url: https://support.hidemyip.com/account-settings
+    title: Invoices, email address and password
   apk:
     url: https://www.hidemyip.com/hidemyip-vpn-android-apk
     title: Hide My IP Android app (direct download APK)
