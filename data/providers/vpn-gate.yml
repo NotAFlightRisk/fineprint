@@ -29,6 +29,10 @@ criteria:
       sources: [about-us, nsdi]
     sister_brands: []
     acquisitions: []
+    funding:
+      value: [donations]
+      note: Volunteers run the relays on their own computers for free, and the University of Tsukuba hosts the website as academic research.
+      sources: [faq, about-us]
 
   jurisdiction:
     hq:
@@ -89,6 +93,10 @@ criteria:
       note: SoftEther takes security reports through GitHub, with no reward.
       sources: [security-policy]
     incidents: []
+    disclosure:
+      value: true
+      note: Through the SoftEther VPN project's security policy on GitHub.
+      sources: [security-policy]
 
   account:
     email:
@@ -190,6 +198,9 @@ criteria:
       note: There's no Android app.
       sources: [download]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      sources: [openvpn-howto]
 
   pricing:
     monthly:
@@ -240,6 +251,9 @@ criteria:
             machine, and they can see whatever isn't encrypted.
           severity: serious
           source: warning
+    support:
+      value: [forum]
+      sources: [faq]
 
 refs:
   home:
@@ -293,3 +307,6 @@ refs:
   se-2023:
     url: https://www.softether.org/9-about/News/904-SEVPN202301
     title: 'SE202301: six SoftEther VPN vulnerabilities fixed with Cisco (June 2023)'
+  openvpn-howto:
+    url: https://www.vpngate.net/en/howto_openvpn.aspx
+    title: Connect to VPN Gate by Using OpenVPN Protocol
