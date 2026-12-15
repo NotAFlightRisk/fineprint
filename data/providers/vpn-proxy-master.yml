@@ -48,6 +48,9 @@ criteria:
         an unnamed "Project L" in Qihoo's annual report. It isn't known whether the 2025 move to Secureguard
         Group was a sale.
       sources: [ttp-2025, play-2025, play]
+    funding:
+      value: [subscriptions, ads]
+      sources: [pricing, play]
 
   jurisdiction:
     hq:
@@ -83,6 +86,10 @@ criteria:
       sources: [help-logs, privacy, hidden-links-2025]
     proven: []
     policy: https://vpnproxymaster.com/privacy-policy
+    shared:
+      value: partners
+      note: The policy names Adjust, AdMob, Liftoff, InMobi and Unity for advertising and attribution in the free version.
+      sources: [privacy]
 
   transparency:
     audits: []
@@ -97,6 +104,10 @@ criteria:
         and found the app sent location data its policy says it doesn't collect. No response or fix from the
         company is on record, so it's graded ok rather than good.
       sources: [hidden-links-2025]
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy, so security bugs go to its general support address.
+      sources: [contact]
 
   account:
     email:
@@ -108,6 +119,9 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto, gift_card]
       note: Also local e-wallets such as WebMoney, DANA and GCash through third-party processors.
       sources: [help-payments]
+    deletion:
+      value: on_request
+      sources: [privacy, help-delete]
 
   security:
     protocols:
@@ -136,9 +150,9 @@ criteria:
       note: It doesn't say whether it owns or rents its servers. 2025 research found it shares VPN servers with its sister brands.
       sources: [hidden-links-2025]
     virtual_locations:
-      value: null
-      note: It doesn't say whether any locations are virtual. Its help centre puts location mismatches down to geolocation databases.
-      sources: [servers, help-geolocation]
+      value: disclosed
+      note: The server list shows India as served via Singapore. It doesn't say whether any of its other locations are virtual.
+      sources: [servers]
     servers:
       value: 20000
       note: Its app store listings say 6,700.
@@ -146,6 +160,9 @@ criteria:
     countries:
       value: 52
       note: Counting Hong Kong and Taiwan. It advertises over 100 locations.
+      sources: [servers]
+    server_countries:
+      value: [AR, AU, AT, BE, BR, BG, CA, CL, CO, CZ, DK, FI, FR, DE, GR, HK, HU, IS, IN, ID, IE, IL, IT, JP, LV, MY, MX, NL, NZ, NO, PK, PH, PL, PT, RO, SA, RS, SG, ZA, KR, ES, SE, CH, TW, TH, TR, UA, AE, GB, US, VE, VN]
       sources: [servers]
 
   features:
@@ -167,12 +184,22 @@ criteria:
       note: Android only.
       sources: [help-features, help-subscription]
     blocking: []
+    data_cap:
+      value: unlimited
+      sources: [pricing, help-subscription]
+    streaming:
+      value: [netflix, hulu, iplayer, disney_plus, prime_video, max]
+      note: Premium plans only.
+      sources: [help-services, apple-tv, help-free-trial]
+    smart_dns:
+      value: true
+      sources: [help-smart-dns, apple-tv]
 
   clients:
     platforms:
       value: [windows, macos, ios, android, browser]
-      note: The browser extension is for Chrome. There are also apps for Fire TV, Apple TV and some smart TVs, and a separate Lite app for Android.
-      sources: [download, features, play-lite]
+      note: The browser extension is for Chrome. There's also a Fire TV app and a separate Lite app for Android, while Apple TV and other smart TVs only get Smart DNS.
+      sources: [download, features, play-lite, amazon-fire-tv, apple-tv, smart-tv]
     open_source:
       value: none
       note: The terms forbid reverse engineering the apps.
@@ -192,6 +219,27 @@ criteria:
         tracker list. It also carries AppMetrica 6, whose new package name the list doesn't catch yet.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-10
+          source: app-store-ios
+        - platform: android
+          date: 2026-12-08
+          source: play
+        - platform: macos
+          date: 2026-11-24
+          source: app-store-mac
+        - platform: browser
+          date: 2025-07-05
+          source: chrome-web-store
+    store_label:
+      value: not_linked
+      sources: [app-store-ios]
+    tv:
+      value: [fire_tv]
+      note: Apple TV and other smart TVs only get Smart DNS.
+      sources: [amazon-fire-tv, apple-tv, smart-tv]
 
   pricing:
     monthly:
@@ -216,6 +264,20 @@ criteria:
       value: 30
       note: Website purchases only, and first-time buyers only. App store purchases follow the store's own refund rules.
       sources: [terms, help-refund]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      sources: [terms, help-refund]
+    trial_days:
+      value: 7
+      note: Through Google Play, and usually 3 days on iOS. It varies by region and is once per account.
+      sources: [help-free-trial]
+    cancel:
+      value: support
+      note: Website subscriptions paid by card are cancelled by asking support on live chat. App store ones cancel in the store.
+      sources: [terms, help-unsubscribe]
+    free_data:
+      value: unlimited
+      sources: [play]
 
   ethics:
     misleading_claims:
@@ -229,6 +291,11 @@ criteria:
     review_sites: false
     activism: false
 
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [contact]
+
 refs:
   home:
     url: https://vpnproxymaster.com/
@@ -240,8 +307,8 @@ refs:
     url: https://vpnproxymaster.com/privacy-policy
     title: Privacy Policy (effective 30 April 2025)
   ios-terms:
-    url: https://vpnproxymaster.com/ios/terms_of_use.html
-    title: Terms of Service for the iOS app (effective 30 April 2025)
+    url: https://web.archive.org/web/20260911205341/https://vpnproxymaster.com/ios/terms_of_use.html
+    title: Terms of Service for the iOS app (effective 30 April 2025, archived September 2026)
   about:
     url: https://vpnproxymaster.com/aboutus
     title: About VPN Proxy Master
@@ -290,9 +357,6 @@ refs:
   help-devices:
     url: https://support.vpnproxymaster.com/hc/en-us/articles/900005340583-How-do-I-Manage-my-VPN-Proxy-Master-Devices
     title: How do I Manage my VPN Proxy Master Devices?
-  help-geolocation:
-    url: https://support.vpnproxymaster.com/hc/en-us/articles/48188850096537-Google-location-is-different-from-the-one-I-am-connected-to-on-VPN-Proxy-Master
-    title: Google location is different from the one I am connected to on VPN Proxy Master
   help-protocols:
     url: https://support.vpnproxymaster.com/hc/en-us/articles/900001917143-How-to-change-connection-mode-or-protocols
     title: How to change connection mode or protocols?
@@ -341,3 +405,30 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  contact:
+    url: https://vpnproxymaster.com/contact-us
+    title: Contact VPN Proxy Master
+  apple-tv:
+    url: https://vpnproxymaster.com/download/apple-tv
+    title: VPN for Apple TV
+  smart-tv:
+    url: https://vpnproxymaster.com/download/smart-tv
+    title: VPN for Smart TV
+  amazon-fire-tv:
+    url: https://www.amazon.com/Free-unblock-security-Proxy-Master/dp/B08FTCKHLV
+    title: VPN Proxy Master on the Amazon Appstore (Fire TV)
+  chrome-web-store:
+    url: https://chromewebstore.google.com/detail/vpn-proxy-master-change-i/lnfdmdhmfbimhhpaeocncdlhiodoblbd
+    title: 'VPN Proxy Master: Change IP for Chrome on the Chrome Web Store'
+  help-delete:
+    url: https://support.vpnproxymaster.com/hc/en-us/articles/25301300385689-How-to-delete-my-VPN-Proxy-Master-account
+    title: How to delete my VPN Proxy Master account?
+  help-unsubscribe:
+    url: https://support.vpnproxymaster.com/hc/en-us/articles/48316921017881-How-to-Unsubscribe-from-VPN-Proxy-Master
+    title: How to Unsubscribe from VPN Proxy Master
+  help-services:
+    url: https://support.vpnproxymaster.com/hc/en-us/articles/48349497989785--What-Services-Can-I-Access-with-VPN-Proxy-Master
+    title: What Services Can I Access with VPN Proxy Master?
+  help-smart-dns:
+    url: https://support.vpnproxymaster.com/hc/en-us/articles/4410773040025-What-is-Smart-DNS-iOS
+    title: What is Smart DNS (iOS)?
