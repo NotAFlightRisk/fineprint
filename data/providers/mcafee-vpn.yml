@@ -35,6 +35,9 @@ criteria:
       note: >-
         Earlier changes of hands at McAfee are left out, as the VPN's launch date isn't public.
       sources: [mcafee-private-2022]
+    funding:
+      value: [subscriptions]
+      sources: [vpn]
 
   jurisdiction:
     hq:
@@ -75,6 +78,10 @@ criteria:
       note: The VPN page says it's independently reviewed and audited, but no audit has been published.
       sources: [vpn]
     policy: https://www.mcafee.com/en-us/consumer-support/policy/legal.html
+    shared:
+      value: partners
+      note: It says it doesn't sell your data, but shares it with advertising partners like Meta for targeted ads.
+      sources: [privacy-notice]
 
   transparency:
     audits:
@@ -109,6 +116,9 @@ criteria:
           handled: well
           source: zdi-2023
       sources: [zdi-2023, bulletin-2024]
+    disclosure:
+      value: true
+      sources: [vdp]
 
   account:
     email:
@@ -124,6 +134,10 @@ criteria:
       value: [card, app_store]
       note: Its billing help only covers cards. The Android and iOS app also sell plans in-app.
       sources: [card-help, play]
+    deletion:
+      value: on_request
+      note: Closing the account goes through customer support, and other deletion requests through a form or email.
+      sources: [privacy-notice]
 
   security:
     protocols:
@@ -221,6 +235,17 @@ criteria:
         list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-11
+          source: app-store
+        - platform: android
+          date: 2026-12-10
+          source: play
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -247,6 +272,10 @@ criteria:
       value: 30
       note: Within 30 days of buying or 60 days of a renewal charge, but not on monthly plans.
       sources: [vpn]
+    bundle:
+      value: [antivirus, identity_monitoring]
+      note: McAfee Basic, the cheapest plan with the VPN, also has antivirus and basic identity monitoring.
+      sources: [play, vpn]
 
   ethics:
     misleading_claims:
@@ -304,6 +333,9 @@ refs:
   play:
     url: https://play.google.com/store/apps/details?id=com.wsandroid.suite
     title: 'McAfee: Stay Secure & Private on Google Play'
+  app-store:
+    url: https://apps.apple.com/us/app/mcafee-stay-secure-private/id724596345
+    title: 'McAfee: Stay Secure & Private on the App Store'
   github:
     url: https://github.com/mcafee
     title: McAfee on GitHub
