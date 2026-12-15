@@ -29,6 +29,9 @@ criteria:
     acquisitions:
       value: []
       sources: [kvk]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -64,6 +67,10 @@ criteria:
       sources: [privacy, logs-faq]
     proven: []
     policy: https://goosevpn.com/privacy-policy
+    shared:
+      value: partners
+      note: Its website sets Google Analytics cookies, plus Google and Facebook advertising cookies.
+      sources: [privacy]
 
   transparency:
     audits: []
@@ -75,6 +82,10 @@ criteria:
     bug_bounty: false
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: There's no security.txt, disclosure policy or bug bounty page.
+      sources: [home]
 
   account:
     email:
@@ -88,6 +99,10 @@ criteria:
       value: [card, paypal, bank, app_store]
       note: Bank is iDEAL, for the Netherlands. App store covers subscriptions through Apple and Google Play.
       sources: [payment-faq, signup, refund]
+    deletion:
+      value: on_request
+      note: Support deletes the account and its data when you ask by live chat or email.
+      sources: [personal-data-faq]
 
   security:
     protocols:
@@ -104,6 +119,10 @@ criteria:
     dns:
       value: null
       note: Goose doesn't say whose DNS servers answer lookups inside the tunnel.
+    ipv6:
+      value: leaks
+      note: Goose doesn't support IPv6 and says your own IPv6 address stays visible unless you turn it off.
+      sources: [ipv6-faq]
 
   infra:
     ram_only:
@@ -126,6 +145,9 @@ criteria:
       value: 22
       note: Brazil is also on the list, with no server. The homepage claims 30 countries.
       sources: [server-list, home]
+    server_countries:
+      value: [AU, AT, BE, BG, CA, CZ, DK, FR, DE, HU, IT, JP, NL, NO, PL, SG, ES, SE, CH, TR, GB, US]
+      sources: [server-list]
 
   features:
     connections:
@@ -142,11 +164,27 @@ criteria:
       value: []
       note: The paid Cyber Alarm add-on scans traffic for malware, ransomware and viruses and sends alerts.
       sources: [cyber-alarm]
+    torrenting:
+      value: some
+      note: Only on servers marked P2P, and torrenting on the others gets the account closed with no refund.
+      sources: [terms, torrents-faq, server-list]
+    data_cap:
+      value: unlimited
+      note: Its fair use policy lets Goose ask anyone using over 1% of the network's bandwidth to cut back or pay more.
+      sources: [terms, restrictions-faq]
+    streaming:
+      value: [netflix, disney_plus, hulu, max]
+      note: Through its US and UK streaming servers.
+      sources: [stream-faq]
+    auto_connect:
+      value: true
+      note: Autopilot connects on any network you haven't marked as trusted.
+      sources: [autopilot]
 
   clients:
     platforms:
       value: [windows, macos, ios, android]
-      note: Android TV uses the Android app. Linux and routers take manual OpenVPN, IKEv2 or L2TP setups. Neither mobile app has been updated since 2023.
+      note: Android TV uses the Android app. Linux and routers take manual OpenVPN, IKEv2 or L2TP setups. The iOS app hasn't been updated since 2023.
       sources: [home, linux, linux-ikev2, play, app-store]
     open_source: none
     telemetry:
@@ -154,6 +192,24 @@ criteria:
       note: The App Store listing declares usage and crash data for analytics, with no word on turning it off.
       sources: [play-data-safety, app-store]
     fdroid: false
+    manual_config:
+      value: [openvpn]
+      sources: [ovpn-faq]
+    releases:
+      value:
+        - platform: android
+          date: 2026-11-26
+          source: play
+        - platform: ios
+          date: 2023-06-08
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, fire_tv]
+      note: The Fire TV app has to be sideloaded.
+      sources: [android-tv-faq, fire-tv-faq]
 
   pricing:
     monthly:
@@ -176,6 +232,12 @@ criteria:
       value: 30
       note: Only on new accounts that have used less than 100 MB, and not on renewals.
       sources: [refund, money-back-faq]
+    refund_terms:
+      value: [usage_limit, app_store_excluded, once_only]
+      sources: [refund, money-back-faq]
+    cancel:
+      value: self
+      sources: [refund, cancel-faq]
 
   ethics:
     misleading_claims:
@@ -189,6 +251,11 @@ criteria:
       sources: [privacy]
     review_sites: false
     activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [money-back-faq, personal-data-faq]
 
 refs:
   home:
@@ -284,3 +351,24 @@ refs:
   app-store:
     url: https://apps.apple.com/us/app/goose-vpn/id1122473789
     title: GOOSE VPN on the App Store
+  stream-faq:
+    url: https://support.goosevpn.com/hc/en-us/articles/5243721349266-Can-I-stream-everything-in-all-countries-with-GOOSE-VPN
+    title: Can I stream everything in all countries with GOOSE VPN?
+  torrents-faq:
+    url: https://support.goosevpn.com/hc/en-us/articles/4419079652242-Is-it-allowed-to-download-torrents-with-GOOSE-VPN
+    title: Is it allowed to download torrents with GOOSE VPN?
+  restrictions-faq:
+    url: https://support.goosevpn.com/hc/en-us/articles/5243420207634-Are-there-any-restrictions-with-GOOSE-VPN
+    title: Are there any restrictions with GOOSE VPN?
+  ovpn-faq:
+    url: https://support.goosevpn.com/hc/en-us/articles/12627713242514-Where-can-I-find-and-download-ovpn-files-in-my-personal-portal
+    title: Where can I find and download .ovpn files in my personal portal?
+  cancel-faq:
+    url: https://support.goosevpn.com/hc/en-us/articles/4412318651410-I-want-to-cancel-GOOSE-VPN-how-do-I-do-that
+    title: I want to cancel GOOSE VPN, how do I do that?
+  android-tv-faq:
+    url: https://support.goosevpn.com/hc/en-us/articles/4414767774738-How-can-I-install-GOOSE-VPN-on-my-Android-TV-or-other-smart-TV
+    title: How can I install GOOSE VPN on my Android TV or other smart TV?
+  fire-tv-faq:
+    url: https://support.goosevpn.com/hc/en-us/articles/4415800134674-Can-I-install-GOOSE-VPN-on-my-Fire-stick
+    title: Can I install GOOSE VPN on my Fire stick?
