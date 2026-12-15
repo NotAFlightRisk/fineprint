@@ -11,9 +11,7 @@ criteria:
       sources: [app-store, play]
     legal_entity:
       value: MenaVPN Holding B.V.
-      note: >-
-        Registered in Rotterdam under KvK number 84161167. The privacy policy names no company, and still
-        has a template placeholder where its address should be.
+      note: Registered in Rotterdam under KvK number 84161167.
       sources: [terms, kvk, privacy]
     owner:
       value: null
@@ -36,6 +34,9 @@ criteria:
         The service moved from Adfirm B.V. to MenaVPN Holding B.V. in 2022. Who owns either isn't public, so
         whether that was a change of hands isn't known.
       sources: [terms-2021, terms-2022]
+    funding:
+      value: [subscriptions]
+      sources: [terms, buy]
 
   jurisdiction:
     hq:
@@ -68,6 +69,10 @@ criteria:
       sources: [privacy]
     proven: []
     policy: https://menavpn1.com/privacy-policy
+    shared:
+      value: partners
+      note: Its site runs Google Analytics, Microsoft Clarity and Meta's pixel, and the policy says it doesn't sell data.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -78,6 +83,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy on its site.
+      sources: [support]
 
   account:
     email:
@@ -89,6 +98,9 @@ criteria:
       value: [card, app_store]
       note: Cards go through Stripe on the website.
       sources: [terms]
+    deletion:
+      value: on_request
+      sources: [privacy]
 
   security:
     protocols:
@@ -125,12 +137,14 @@ criteria:
       value: 19
       note: The pricing page claims 90+ countries.
       sources: [servers, buy]
+    server_countries:
+      value: [CA, US, IN, PK, SG, BE, FI, FR, DE, IS, NL, PL, ES, GB, EG, QA, SA, OM, AE]
+      sources: [servers]
 
   features:
     connections:
-      value: 2
-      note: Up to 4 devices, one of each type, with 2 connected at once.
-      sources: [home]
+      value: 5
+      sources: [buy, home]
     multihop: false
     obfuscation:
       value: [shadowsocks, v2ray]
@@ -140,6 +154,16 @@ criteria:
       value: null
       note: It doesn't advertise split tunnelling.
     blocking: []
+    data_cap:
+      value: unlimited
+      sources: [buy]
+    streaming:
+      value: [netflix]
+      sources: [netflix]
+    censorship:
+      value: [AE]
+      note: Its UAE guide says the government blocks most VPNs, and that MenaVPN still gets through.
+      sources: [uae]
 
   clients:
     platforms:
@@ -164,6 +188,20 @@ criteria:
         Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-14
+          source: play
+        - platform: ios
+          date: 2026-11-27
+          source: app-store
+        - platform: browser
+          date: 2025-09-02
+          source: chrome
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -185,19 +223,21 @@ criteria:
       note: The apps are free to download but need a subscription after a short free trial.
       sources: [terms, home]
     refund_days:
-      value: 14
-      note: >-
-        Website purchases only, provided the service "hasn't been extensively used". The pricing page promises a
-        30-day money-back guarantee.
-      sources: [refund, terms, buy]
+      value: 30
+      note: Only for a first purchase on the website, not renewals or app store subscriptions.
+      sources: [refund, terms]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      sources: [refund, terms]
+    trial_days:
+      value: 7
+      sources: [terms, home]
 
   ethics:
     misleading_claims:
       value: true
-      note: >-
-        It promises "military-grade encryption", 90+ countries against the 19 it lists, and a 30-day money-back
-        guarantee its refund policy doesn't give.
-      sources: [buy, servers, refund]
+      note: It promises "military-grade encryption", and 90+ countries against the 19 it lists.
+      sources: [buy, servers]
     affiliates:
       value: true
       note: Through FlexOffers, with a 30-day cookie.
@@ -205,13 +245,19 @@ criteria:
     review_sites: false
     activism: false
 
+  other:
+    support:
+      value: [email]
+      note: Also by WhatsApp, a contact form on the site and messages from inside the app.
+      sources: [support, refund]
+
 refs:
   home:
     url: https://menavpn1.com/
     title: MenaVPN | #1 VPN in MENA
   terms:
     url: https://menavpn1.com/terms
-    title: Terms and Conditions of Mena VPN (updated 9 October 2025)
+    title: Terms and Conditions of Mena VPN (updated 10 December 2026)
   privacy:
     url: https://menavpn1.com/privacy-policy
     title: Privacy Policy of MenaVPN (updated 15 October 2025)
@@ -266,3 +312,9 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  netflix:
+    url: https://menavpn1.com/best-vpn-for-netflix
+    title: MenaVPN, best VPN for Netflix
+  uae:
+    url: https://menavpn1.com/uae
+    title: 'MenaVPN, VPN in Dubai: unblock WhatsApp, Tinder and Netflix'
