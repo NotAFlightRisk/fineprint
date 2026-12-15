@@ -35,6 +35,9 @@ criteria:
     acquisitions:
       value: []
       sources: [register-psc]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
 
   jurisdiction:
     hq:
@@ -76,6 +79,10 @@ criteria:
       value: []
       sources: [trust-center]
     policy: https://extremevpn.com/privacy-policy/
+    shared:
+      value: partners
+      note: The policy names Google Analytics, Firebase, Mixpanel and the Facebook pixel among its tools, and its cookies are used for advertising.
+      sources: [privacy]
 
   transparency:
     audits:
@@ -104,6 +111,10 @@ criteria:
       sources: [about]
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: There's no security.txt, and the researcher reward programme its About page mentions has no page saying how to report.
+      sources: [about]
 
   account:
     email:
@@ -116,6 +127,10 @@ criteria:
       value: [card, paypal, bitcoin, app_store]
       note: Crypto goes through CoinGate.
       sources: [pricing, tos, app-store, play]
+    deletion:
+      value: on_request
+      note: By email, which can take up to 30 days, and it keeps your email address unless you ask it not to.
+      sources: [privacy, delete-account]
 
   security:
     protocols:
@@ -135,6 +150,9 @@ criteria:
         It says it runs its own encrypted DNS on every server, on a page that also claims ExpressVPN's
         TrustedServer technology as its own.
       sources: [logs, dns-leak]
+    ipv6:
+      value: blocked
+      sources: [ipv6-leak]
 
   infra:
     ram_only:
@@ -158,6 +176,10 @@ criteria:
     countries:
       value: 78
       note: Listed as 78+, though the table on the same page names 68 countries.
+      sources: [servers]
+    server_countries:
+      value: [US, GB, AU, DE, CA, NL, HK, BE, SE, FR, SG, JP, IE, IT, IN, LU, DK, AT, NO, RO, PL, RU, CZ, FI, ES, UA, CH, LV, TR, LT, GR, EE, BG, SK, BR, NZ, ZA, HU, KR, NG, MD, TW, AL, VN, AF, DZ, AO, AR, AW, BS, BH, BD, BM, BB, BO, VG, BN, KY, CL, EG, MC, OM, PA, PH, PT, PR, AE, RS]
+      note: The 68 countries in its server table, against a headline of 78+.
       sources: [servers]
 
   features:
@@ -183,6 +205,21 @@ criteria:
       value: null
       note: It claims to block trackers, malware and ads, but doesn't describe any blocker in its apps.
       sources: [review, windows-settings]
+    torrenting:
+      value: some
+      note: The terms only allow file sharing on servers in listed countries, such as Germany, the Netherlands and Sweden.
+      sources: [tos, p2p]
+    dedicated_ip:
+      value: true
+      note: A paid add-on.
+      sources: [account-management]
+    data_cap:
+      value: unlimited
+      note: It monitors each user's total and may get in touch about unusual use.
+      sources: [privacy, unlimited]
+    streaming:
+      value: [netflix, hulu, prime_video, max, iplayer, disney_plus]
+      sources: [netflix, hulu, prime-video, hbo, iplayer, disney-plus]
 
   clients:
     platforms:
@@ -211,6 +248,27 @@ criteria:
     fdroid:
       value: false
       sources: [download]
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [wireguard-linux, openvpn-asus]
+    releases:
+      value:
+        - platform: android
+          date: 2026-09-02
+          source: play
+        - platform: ios
+          date: 2025-10-30
+          source: app-store
+        - platform: browser
+          date: 2024-12-17
+          source: chrome-store
+    store_label:
+      value: not_collected
+      sources: [app-store]
+    tv:
+      value: [android_tv, fire_tv]
+      note: The Fire TV app is sideloaded from an APK.
+      sources: [android-tv-settings, firestick-setup]
 
   pricing:
     monthly:
@@ -234,6 +292,16 @@ criteria:
       value: 30
       note: Not for App Store purchases, gift or prepaid cards, or plans bought through resellers.
       sources: [tos, pricing-faq]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      sources: [tos, money-back]
+    trial_days:
+      value: 7
+      note: Through the Android and iOS apps.
+      sources: [play, app-store]
+    cancel:
+      value: self
+      sources: [cancel]
 
   ethics:
     misleading_claims:
@@ -254,6 +322,11 @@ criteria:
         It says it funds privacy groups, but its About and Press pages give two different lists and no
         details.
       sources: [about, press]
+
+  other:
+    support:
+      value: [live_chat, email, tickets]
+      sources: [support-247, support-ticket]
 
 refs:
   home:
@@ -364,3 +437,60 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  delete-account:
+    url: https://extremevpn.com/support/subscription/how-to-delete-my-extremevpn-account/
+    title: How can I delete my ExtremeVPN account?
+  ipv6-leak:
+    url: https://extremevpn.com/features/ipv6-leak-protection/
+    title: IPv6 leak protection
+  p2p:
+    url: https://extremevpn.com/support/faqs/p2p-file-sharing/
+    title: P2P file sharing
+  account-management:
+    url: https://extremevpn.com/support/account-billing/account-2/account-management/
+    title: Account management
+  unlimited:
+    url: https://extremevpn.com/features/unlimited-bandwidth/
+    title: Unlimited bandwidth
+  netflix:
+    url: https://extremevpn.com/vpn-service/streaming-vpn/netflix/
+    title: Netflix VPN
+  hulu:
+    url: https://extremevpn.com/vpn-service/streaming-vpn/hulu/
+    title: Best VPN for Hulu
+  prime-video:
+    url: https://extremevpn.com/vpn-service/streaming-vpn/amazon-prime/
+    title: Amazon Prime VPN
+  hbo:
+    url: https://extremevpn.com/vpn-service/streaming-vpn/hbo/
+    title: HBO VPN
+  iplayer:
+    url: https://extremevpn.com/vpn-service/streaming-vpn/bbc-iplayer/
+    title: BBC iPlayer VPN
+  disney-plus:
+    url: https://extremevpn.com/vpn-service/streaming-vpn/disney-plus/
+    title: Disney Plus VPN
+  wireguard-linux:
+    url: https://extremevpn.com/support/setup-guides/linux/setup-wireguard-on-linux/
+    title: Set up WireGuard on Linux
+  openvpn-asus:
+    url: https://extremevpn.com/support/setup-guides/router/asus-router/openvpn-on-asus-router/
+    title: OpenVPN on an Asus router
+  android-tv-settings:
+    url: https://extremevpn.com/support/setup-guides/android-tv/general-settings-android-tv-app/
+    title: General settings in the Android TV app
+  firestick-setup:
+    url: https://extremevpn.com/support/setup-guides/firestick/setup-extremevpn-on-firestick/
+    title: Set up ExtremeVPN on Firestick
+  money-back:
+    url: https://extremevpn.com/support/subscription/how-does-the-30-day-money-back-guarantee-work/
+    title: How does the 30-day money-back guarantee work?
+  cancel:
+    url: https://extremevpn.com/support/account-billing/account-2/whats-the-cancellation-process/
+    title: What's the cancellation process?
+  support-247:
+    url: https://extremevpn.com/features/24-7-friendly-support/
+    title: 24/7 friendly support
+  support-ticket:
+    url: https://extremevpn.com/support/account-billing/account-2/how-to-create-a-support-ticket/
+    title: How to create a support ticket
