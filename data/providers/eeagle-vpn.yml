@@ -26,6 +26,9 @@ criteria:
       sources: [play-developer]
     acquisitions:
       value: []
+    funding:
+      value: [subscriptions, ads]
+      sources: [policy, app-store]
 
   jurisdiction:
     hq:
@@ -60,6 +63,10 @@ criteria:
     proven:
       value: []
     policy: https://eeaglevpn.com/privacy/
+    shared:
+      value: partners
+      note: Nine ad networks get free users' advertising IDs and device details, which the policy says may count as a sale under California law.
+      sources: [policy]
 
   transparency:
     audits:
@@ -71,6 +78,10 @@ criteria:
     bug_bounty: false
     incidents:
       value: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy, so security bugs go to its general contact address.
+      sources: [home]
 
   account:
     email:
@@ -87,6 +98,10 @@ criteria:
       value: [app_store]
       note: Premium is an in-app subscription through Google Play or the App Store.
       sources: [play, app-store]
+    deletion:
+      value: on_request
+      note: The policy only spells out a right to deletion for residents of some US states, by email.
+      sources: [policy]
 
   security:
     protocols:
@@ -119,6 +134,9 @@ criteria:
     countries:
       value: 23
       note: Counted from its list of 31 locations, with Hong Kong as its own.
+      sources: [locations]
+    server_countries:
+      value: [AE, AU, BH, BR, CA, CH, CN, DE, ES, FR, GB, HK, ID, IE, IL, IN, IT, JP, KR, SE, SG, US, ZA]
       sources: [locations]
 
   features:
@@ -162,6 +180,17 @@ criteria:
         the list doesn't cover.
       sources: [apkpure, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-10-13
+          source: play
+        - platform: ios
+          date: 2026-06-08
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -176,6 +205,10 @@ criteria:
       sources: [policy]
     refund_days:
       value: null
+    cancel:
+      value: self
+      note: Through the app store's subscription settings.
+      sources: [app-store]
 
   ethics:
     misleading_claims:
@@ -190,6 +223,9 @@ criteria:
     activism: false
 
   other:
+    support:
+      value: [email]
+      sources: [home]
     concerns:
       value:
         - title: Free version drops the VPN to load ads
