@@ -30,6 +30,9 @@ criteria:
     acquisitions:
       value: []
       sources: [register]
+    funding:
+      value: [ads]
+      sources: [privacy]
 
   jurisdiction:
     hq:
@@ -69,6 +72,10 @@ criteria:
       sources: [privacy, privacy-reports]
     proven: []
     policy: https://exirvpn.com/privacy/
+    shared:
+      value: partners
+      note: Google's ad services get your advertising ID, IP address and rough location, and Firebase gets app analytics and crash reports.
+      sources: [privacy-partners]
 
   transparency:
     audits: []
@@ -76,6 +83,10 @@ criteria:
     canary: none
     bug_bounty: false
     incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy, so security bugs go to its general support address.
+      sources: [home]
 
   account:
     email:
@@ -87,6 +98,13 @@ criteria:
       value: []
       note: It's free.
       sources: [play]
+    retention:
+      value: no_limit
+      note: Install-linked records, support tickets and the old optional accounts have no automatic expiry, so they stay until you ask for them to be deleted.
+      sources: [privacy-retention]
+    deletion:
+      value: on_request
+      sources: [deletion]
 
   security:
     protocols:
@@ -143,6 +161,9 @@ criteria:
       note: The Android app lets you pick which apps skip the VPN.
       sources: [home, apk]
     blocking: []
+    custom_dns:
+      value: true
+      sources: [home, apk]
 
   clients:
     platforms:
@@ -167,6 +188,11 @@ criteria:
         tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-11-15
+          source: play
 
   pricing:
     monthly:
@@ -196,6 +222,12 @@ criteria:
     review_sites: false
     activism: false
 
+  other:
+    support:
+      value: [email, tickets]
+      note: Tickets are raised from inside the app.
+      sources: [home, privacy]
+
 refs:
   home:
     url: https://exirvpn.com/
@@ -212,6 +244,9 @@ refs:
   privacy-partners:
     url: https://exirvpn.com/privacy/#partners
     title: Exir VPN Privacy Policy, service providers and data recipients
+  deletion:
+    url: https://exirvpn.com/privacy/account-deletion/
+    title: Request Exir VPN account or data deletion
   play:
     url: https://play.google.com/store/apps/details?id=com.exir.vpn
     title: 'Exir VPN: Smart Secure Proxy on Google Play'
