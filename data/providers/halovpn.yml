@@ -218,8 +218,8 @@ criteria:
   pricing:
     monthly:
       value: { amount: 8.88, currency: USD }
-      note: On the website. In the apps it's $9.99 a month, or $59.99 a year on Google Play and $58.99 on the App Store.
-      sources: [pricing, billing-catalog, play, app-store]
+      note: On the website. On the App Store it's $9.99 a month or $58.99 a year, while Google Play only shows its prices in the app.
+      sources: [pricing, billing-catalog, app-store, play]
     best:
       value: { amount: 4.07, currency: USD }
       note: $48.88 a year on the website.
@@ -258,9 +258,9 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        Both store listings promise "military-grade AES-256 encryption" and "no tracking", while its own App
+        Its App Store listing promises "military-grade AES-256 encryption" and "no tracking", while its own App
         Store label says identifiers are used to track you.
-      sources: [play, app-store]
+      sources: [app-store]
     affiliates: false
     review_sites: false
     activism: false
