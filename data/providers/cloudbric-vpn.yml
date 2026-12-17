@@ -102,9 +102,9 @@ criteria:
       value: []
       sources: [vpn-privacy]
     payment:
-      value: [app_store]
-      note: Staking more than 200,000 of Cloudbric's own CLBK crypto tokens also unlocks the paid plan.
-      sources: [paypal-faq, clbk]
+      value: [card, app_store]
+      note: Cards go through its web User Console, and staking more than 200,000 of Cloudbric's own CLBK crypto tokens also unlocks the paid plan.
+      sources: [promo, vpn-privacy, paypal-faq, clbk]
     retention:
       value: set_period
       note: Payment and contract records stay for five years under consumer protection law, and a scrambled copy of your email for a year.
@@ -158,6 +158,10 @@ criteria:
       value: null
     split_tunnel:
       value: null
+    blocking:
+      value: [ads]
+      note: Only on the paid Plus plan.
+      sources: [update-300]
     data_cap:
       value: unlimited
       sources: [speed-faq]
@@ -311,6 +315,9 @@ refs:
   trial-faq:
     url: https://cloudbricvpn.zendesk.com/hc/en-us/articles/35578411479565
     title: Does Cloudbric VPN Have a Free Trial?
+  update-300:
+    url: https://cloudbricvpn.zendesk.com/hc/en-us/articles/50775706274829
+    title: Meet the New Cloudbric VPN v3.0.0 (November 2026)
   promo:
     url: https://cloudbricvpn.zendesk.com/hc/en-us/articles/50697858935565
     title: Celebrate the Launch of Cloudbric VPN 3.0.0 with Up to 90 Days Free! (to 31 December 2026)
