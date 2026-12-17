@@ -147,7 +147,7 @@ criteria:
   clients:
     platforms:
       value: [windows, macos, ios, android]
-      sources: [home, releases]
+      sources: [home, play, app-store, mac-app-store, windows-releases]
     open_source:
       value: some
       note: >-
@@ -240,9 +240,6 @@ refs:
   policies:
     url: https://nthlink.com/policies/
     title: nthLink policies and privacy policy
-  releases:
-    url: https://nthlink.com/releases/
-    title: nthLink releases
   play:
     url: https://play.google.com/store/apps/details?id=com.nthlink.android.client
     title: nthLink on Google Play
