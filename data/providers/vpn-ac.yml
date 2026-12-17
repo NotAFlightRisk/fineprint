@@ -130,11 +130,11 @@ criteria:
       sources: [faq, tutorials, windows-app, changelog, app-store]
     post_quantum:
       value: none
-      sources: [features]
+      note: The 5.0 apps are ready for it, but it isn't switched on at the servers yet.
+      sources: [features, changelog]
     kill_switch:
       value: app
-      note: The Windows kill switch blocks everything but the VPN server until you turn it off, but doesn't survive a reboot.
-      sources: [kill-switch, linux-app]
+      sources: [changelog]
     dns:
       value: first_party
       note: Queries go through encrypted tunnels to its own resolvers, which it says don't log them.
@@ -184,8 +184,8 @@ criteria:
       sources: [faq]
     split_tunnel:
       value: true
-      note: Per app on Android.
-      sources: [android-app]
+      note: Per app on Android, Windows and macOS.
+      sources: [android-app, changelog]
     blocking:
       value: [ads, trackers, malware]
       note: Off by default, switched on as SecureDNS in the apps.
@@ -224,7 +224,7 @@ criteria:
     trackers:
       value: 0
       evidence: tested
-      note: Version 1.1.52, checked against Exodus Privacy's tracker list.
+      note: Version 5.0.0 from December 2026, checked against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid:
       value: false
@@ -382,9 +382,6 @@ refs:
   android-app:
     url: https://vpn.ac/knowledgebase/73/OpenVPN-on-Android-our-app.html
     title: OpenVPN on Android (our app)
-  kill-switch:
-    url: https://vpn.ac/knowledgebase/119/Windows-beta-client-new-kill-switch-implementation.html
-    title: Windows beta client (new kill switch implementation)
   v2ray:
     url: https://vpn.ac/knowledgebase/140/OpenVPN-obfuscation-proxy-support.html
     title: OpenVPN obfuscation proxy support
