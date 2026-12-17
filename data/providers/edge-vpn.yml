@@ -206,6 +206,10 @@ criteria:
       value: null
       note: Its terms leave refunds to Google Play's rules.
       sources: [terms]
+    trial_days:
+      value: 3
+      note: The Android app's paywall offers a 3-day free trial that then renews weekly unless you cancel in Google Play.
+      sources: [apk]
     cancel:
       value: self
       note: Through Google Play.
@@ -249,7 +253,7 @@ refs:
     title: Edge VPN on Google Play (archived November 2024)
   apk:
     url: https://apkpure.com/edge-vpn-super-fast-vpn-proxy/com.edgevpn.secure.proxy.unblock
-    title: Edge VPN for Android 1.7.6, whose APK carries ics-openvpn, shadowsocks-android, RevenueCat, Firebase, AppMetrica and ad SDKs
+    title: Edge VPN for Android 1.8.7, whose APK carries ics-openvpn, shadowsocks-android, RevenueCat, Firebase, AppMetrica and ad SDKs
   fasttec-ios:
     url: https://apps.apple.com/us/app/edgevpn-fast-vpn-proxy/id6448475881
     title: EdgeVPN - Fast VPN & Proxy by FastTec BV on the App Store (US)
