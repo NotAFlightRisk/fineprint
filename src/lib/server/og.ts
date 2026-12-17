@@ -152,7 +152,7 @@ function providerImage(summary: Summary, checked: string) {
         borderTop: `2px solid ${colour.faint}`,
         fontSize: 30
       },
-      summary.price ? `From ${summary.price}` : 'Price unknown',
+      summary.price ?? 'Price unknown',
       flagCount(summary, 30)
     )
   );

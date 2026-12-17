@@ -29,6 +29,13 @@
   crumb="API"
 />
 
+<noscript>
+  <p>
+    These docs need JavaScript, but the data doesn't: there's the
+    <a href="/api/openapi.json">OpenAPI spec</a>, <a href="/api/providers.json">every provider</a>
+    and <a href="/api/criteria.json">the criteria</a>.
+  </p>
+</noscript>
 <div class="reference" {@attach reference}></div>
 
 <style>

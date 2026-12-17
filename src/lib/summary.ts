@@ -130,7 +130,7 @@ export function completeness(provider: Provider, criteria: Map<string, Criterion
 
 // The gist of a provider: what its card, social image and llms.txt entry show
 export function summarise(provider: Provider, criteria: Map<string, Criterion>) {
-  const best = provider.criteria['pricing.best']?.value;
+  const best = provider.criteria['pricing.best']?.value as Price | null | undefined;
   const flags = redFlagsOf(provider, criteria);
   return {
     id: provider.id,
@@ -143,8 +143,10 @@ export function summarise(provider: Provider, criteria: Map<string, Criterion>) 
     flags: flags.map(({ label, value }) => `${label}: ${value}`),
     serious: flags.filter((flag) => flag.serious).length,
     complete: completeness(provider, criteria),
-    price: best ? formatValue(criteria.get('pricing.best')!, best) : undefined,
-    usd: best ? inUsd(best as Price) : undefined
+    price: best
+      ? `${best.amount ? 'From ' : ''}${formatValue(criteria.get('pricing.best')!, best)}`
+      : undefined,
+    usd: best ? inUsd(best) : undefined
   };
 }
 

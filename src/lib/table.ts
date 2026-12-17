@@ -41,13 +41,17 @@ export function compare(
   return direction * (typeof x === 'number' ? x - (y as number) : x.localeCompare(y as string));
 }
 
+// the site hides an extra that nobody's filled in, so its cell stays blank
+export const cellText = (column: Criterion, entry: Entry | undefined) =>
+  !entry && column.extra ? '' : showEntry(column, entry);
+
 const quote = (cell: string) => (/[",\n]/.test(cell) ? `"${cell.replaceAll('"', '""')}"` : cell);
 
 export function toCsv(providers: Provider[], columns: Criterion[]) {
   const header = ['Provider', ...columns.map((column) => column.label)];
   const rows = providers.map((provider) => [
     provider.name,
-    ...columns.map((column) => showEntry(column, provider.criteria[column.id]))
+    ...columns.map((column) => cellText(column, provider.criteria[column.id]))
   ]);
   return [header, ...rows].map((row) => row.map(quote).join(',')).join('\n');
 }

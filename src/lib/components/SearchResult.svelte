@@ -22,7 +22,7 @@
     </h3>
     <p class="meta"><Flag code={summary.hq} />{summary.where.join(' · ')}</p>
     <p class="meta">
-      <span>{summary.price ? `From ${summary.price}` : 'Price unknown'}</span>
+      <span>{summary.price ?? 'Price unknown'}</span>
       <RedFlags flags={summary.flags} serious={summary.serious} />
     </p>
   </header>
