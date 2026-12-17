@@ -137,8 +137,6 @@ criteria:
       note: It doesn't say whether it owns or rents its servers.
     virtual_locations:
       value: null
-      note: Its servers page has a tab for virtual servers, but doesn't say which locations are virtual.
-      sources: [servers]
     servers:
       value: null
       note: It claims both "hundreds" and "thousands" of servers without giving a number.
@@ -153,7 +151,6 @@ criteria:
   features:
     connections:
       value: 10
-      note: The checkout page says unlimited devices.
       sources: [pricing, faq, checkout]
     multihop:
       value: null
@@ -202,7 +199,7 @@ criteria:
       value: 2
       evidence: tested
       note: >-
-        Crashlytics and Firebase Analytics, found by checking version 4.32 against Exodus Privacy's tracker
+        Crashlytics and Firebase Analytics, found by checking version 4.34 against Exodus Privacy's tracker
         list.
       sources: [play, exodus-signatures]
     fdroid: false
