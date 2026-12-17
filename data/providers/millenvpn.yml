@@ -50,22 +50,22 @@ criteria:
       evidence: claimed
       sources: [privacy]
     timestamps:
-      value: none
-      evidence: claimed
-      note: That's for the MillenVPN apps. The MillenVPN Native service, included in every plan, keeps connection times.
-      sources: [privacy, services]
+      value: null
+      note: >-
+        Its VPN privacy page says the apps keep none, but AzPocket's policy, which that page defers to,
+        collects communication logs with times and IP addresses, and the included Native service keeps them.
+      sources: [privacy, az-privacy, services]
     bandwidth:
       value: aggregate
       evidence: claimed
       note: It keeps a monthly total of the data you transfer.
       sources: [privacy]
     source_ip:
-      value: none
-      evidence: claimed
+      value: null
       note: >-
-        That's for the MillenVPN apps, whose servers come from WLVPN, and the policy doesn't say what
-        WLVPN keeps. The included MillenVPN Native service keeps your IP address.
-      sources: [privacy, services, play]
+        Its VPN privacy page says the apps don't keep it, but AzPocket's policy, which that page defers to,
+        collects communication logs with times and IP addresses, and the included Native service keeps it.
+      sources: [privacy, az-privacy, services]
     proven:
       value: []
     policy: https://millenvpn.jp/privacy-policy/
