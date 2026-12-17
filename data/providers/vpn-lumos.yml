@@ -6,8 +6,8 @@ checked: 2026-12-02
 criteria:
   identity:
     website:
-      value: https://lumos.mobi
-      sources: [home]
+      value: https://vpnlumos.com
+      sources: [site, terms-mode]
     legal_entity:
       value: Mode Mobile, LLC
       note: >-
@@ -24,9 +24,9 @@ criteria:
       note: The iOS app was released in May 2018, then sold as Secure Net.
       sources: [app-store-lookup, our-apps]
     team:
-      value: anonymous
-      note: Neither company's website names anyone running it.
-      sources: [home, midpoint]
+      value: partial
+      note: Mode Mobile's team page names its CEO and CTO, though only by first name.
+      sources: [mode-team, site]
     sister_brands:
       value: null
       note: It shared a Minsk developer with Toggle VPN before Mode Mobile bought it, and it isn't clear whether it still does.
@@ -252,6 +252,12 @@ criteria:
       sources: [app-store]
 
 refs:
+  site:
+    url: https://vpnlumos.com/
+    title: VPN Lumos website
+  mode-team:
+    url: https://www.modemobile.com/team
+    title: Mode Mobile, the team
   app-store-2022:
     url: https://web.archive.org/web/20220823164846/https://apps.apple.com/us/app/securenet-vpn-virtual-shield/id1373844471
     title: 'SecureNet: VPN Virtual Shield on the App Store (August 2022, archived)'
@@ -261,9 +267,6 @@ refs:
   our-apps:
     url: https://lumos.mobi/our-apps.html
     title: Lumos, our apps
-  midpoint:
-    url: https://midpoint.software/
-    title: Midpoint Security homepage
   eula:
     url: https://lumos.mobi/eula/termsofuse.html
     title: Lumos LLC End-User License Agreement
