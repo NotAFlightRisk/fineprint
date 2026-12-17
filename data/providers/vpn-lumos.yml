@@ -151,9 +151,9 @@ criteria:
       evidence: claimed
       sources: [app-store]
     countries:
-      value: 45
-      evidence: claimed
-      sources: [app-store]
+      value: null
+      note: Its App Store listing says 45+ countries and its website 50+.
+      sources: [app-store, site]
 
   features:
     connections:
@@ -239,10 +239,12 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        Its website says "We do not store user information", while its policy has the OpenVPN servers log your IP
-        address and connection times.
-      sources: [home, policy-mode]
-    affiliates: false
+        Its website's search description promises "no logs to guarantee your online privacy", while its policy has
+        the OpenVPN servers log your IP address and connection times.
+      sources: [site, policy-mode]
+    affiliates:
+      value: true
+      sources: [affiliates]
     review_sites: false
     activism: false
 
@@ -255,6 +257,9 @@ refs:
   site:
     url: https://vpnlumos.com/
     title: VPN Lumos website
+  affiliates:
+    url: https://vpnlumos.com/affiliates
+    title: VPN Lumos affiliate program
   mode-team:
     url: https://www.modemobile.com/team
     title: Mode Mobile, the team
