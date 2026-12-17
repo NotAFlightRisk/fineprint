@@ -93,11 +93,9 @@ criteria:
       value: []
       sources: [policy]
     payment:
-      value: [card, bank, app_store]
-      note: >-
-        Its site lists cards and SBP, Russia's instant bank transfer system, and Google Play sells it in the app
-        too.
-      sources: [home, play]
+      value: [card, bank]
+      note: Its terms list cards and SBP, Russia's instant bank transfer system, inside the app, and Google Play lists no in-app purchases.
+      sources: [terms, home, play]
 
   security:
     protocols:
@@ -185,8 +183,7 @@ criteria:
   pricing:
     monthly:
       value: { amount: 300, currency: RUB }
-      note: Google Play lists in-app purchases from $3.99 to $23.99.
-      sources: [home, play]
+      sources: [home, terms]
     best:
       value: { amount: 207.5, currency: RUB }
       note: 2,490 roubles for a year.
