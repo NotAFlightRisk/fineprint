@@ -1,6 +1,19 @@
 import type { Criterion, Entry, Grade, Price, Provider, Value } from '#lib/data/types.ts';
 import { formatValue, inUsd, showEntry } from '#lib/format.ts';
 
+export type TableSort = { id: string; direction: 1 | -1 };
+
+export function visibleSort(
+  selected: TableSort,
+  fallback: string,
+  columns: Criterion[]
+): TableSort {
+  const visible = (id: string) =>
+    id === 'name' || id === 'flags' || columns.some((column) => column.id === id);
+  if (visible(selected.id)) return selected;
+  return { id: visible(fallback) ? fallback : 'flags', direction: 1 };
+}
+
 const rank: Record<string, number> = { good: 0, ok: 1, bad: 2, na: 3 };
 
 function measure(criterion: Criterion, value: Value): number | string {

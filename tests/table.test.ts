@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadCriteria } from '#lib/data/load.ts';
 import type { Entry } from '#lib/data/types.ts';
-import { compare, toCsv } from '#lib/table.ts';
+import { compare, toCsv, visibleSort } from '#lib/table.ts';
 
 const criteria = new Map(loadCriteria().flatMap((c) => c.criteria.map((x) => [x.id, x])));
 const entry = (value: Entry['value'], grade: Entry['grade']): Entry => ({
@@ -15,6 +15,26 @@ describe('table sorting', () => {
   const cheap = entry({ amount: 3, currency: 'USD' }, 'info');
   const dear = entry({ amount: 5, currency: 'EUR' }, 'info');
   const roubles = entry({ amount: 83.25, currency: 'RUB' }, 'info');
+
+  it('keeps the selected direction while the column is visible', () => {
+    for (const id of ['name', 'flags', best.id]) {
+      const selected = { id, direction: -1 } as const;
+      expect(visibleSort(selected, 'flags', [best])).toEqual(selected);
+    }
+  });
+
+  it('returns to the chosen order when an extra or category is hidden', () => {
+    const extra = { id: 'logging.shared', direction: -1 } as const;
+    expect(visibleSort(extra, best.id, [best])).toEqual({ id: best.id, direction: 1 });
+    expect(visibleSort(extra, 'name', [])).toEqual({ id: 'name', direction: 1 });
+  });
+
+  it('uses red flags when the chosen price order is also hidden', () => {
+    expect(visibleSort({ id: best.id, direction: 1 }, best.id, [])).toEqual({
+      id: 'flags',
+      direction: 1
+    });
+  });
 
   it('keeps unknowns at the bottom whichever way it sorts', () => {
     for (const direction of [1, -1] as const) {

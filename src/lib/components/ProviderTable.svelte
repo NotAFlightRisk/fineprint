@@ -7,7 +7,7 @@
   import { sortBy, type Sort } from '#lib/filters.ts';
   import { showEntry } from '#lib/format.ts';
   import { byId, type Summary } from '#lib/summary.ts';
-  import { compare, toCsv, download } from '#lib/table.ts';
+  import { compare, toCsv, download, visibleSort, type TableSort } from '#lib/table.ts';
   import { tip } from '#lib/tip.ts';
 
   let {
@@ -23,7 +23,7 @@
   const columnFor: Record<Sort, string> = { flags: 'flags', price: 'pricing.best', name: 'name' };
 
   // follows the chosen order until a header is clicked
-  let sort = $derived<{ id: string; direction: 1 | -1 }>({ id: columnFor[order], direction: 1 });
+  let selected = $derived<TableSort>({ id: columnFor[order], direction: 1 });
   let active = $state<string>();
   const hidden = new SvelteSet<string>();
   let extras = $state(false);
@@ -33,6 +33,7 @@
     category.criteria.filter((criterion) => extras || !criterion.extra);
   const columns = $derived(shown.flatMap(columnsOf));
 
+  const sort = $derived(visibleSort(selected, columnFor[order], columns));
   const rows = $derived.by(() => {
     const { id, direction } = sort;
     return summaries
@@ -45,7 +46,7 @@
   });
 
   const sortOn = (id: string) =>
-    (sort = { id, direction: sort.id === id ? (-sort.direction as 1 | -1) : 1 });
+    (selected = { id, direction: sort.id === id ? (-sort.direction as 1 | -1) : 1 });
   const ariaSort = (id: string) =>
     sort.id === id ? (sort.direction === 1 ? 'ascending' : 'descending') : undefined;
   const toggle = (set: SvelteSet<string>, id: string) =>
