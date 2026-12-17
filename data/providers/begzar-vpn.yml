@@ -179,9 +179,11 @@ criteria:
 
   clients:
     platforms:
-      value: [windows, macos, ios, android]
-      note: iOS and macOS only through Apple's TestFlight beta. Android TV too.
-      sources: [home, testflight, testflight-post]
+      value: [windows, macos, linux_gui, ios, android]
+      note: >-
+        iOS and macOS only through Apple's TestFlight beta, and the Linux app runs as a local proxy that it points
+        the desktop's proxy settings at. Android TV too.
+      sources: [home, testflight, testflight-post, release-822]
     open_source:
       value: some
       note: >-
@@ -207,8 +209,11 @@ criteria:
           date: 2026-12-13
           source: play
         - platform: windows
-          date: 2026-10-25
-          source: release-8
+          date: 2026-12-16
+          source: release-822
+        - platform: linux_gui
+          date: 2026-12-16
+          source: release-822
     tv:
       value: [android_tv]
       sources: [home, tos]
@@ -291,6 +296,9 @@ refs:
   release-8:
     url: https://github.com/Begzar/BegzarApp/releases/tag/v8.0.0
     title: Begzar 8.0.0 for Android and Windows, GitHub release
+  release-822:
+    url: https://github.com/Begzar/BegzarApp/releases/tag/v8.2.2
+    title: Begzar 8.2.2 for Android, Windows and Linux, GitHub release
   scratchpad:
     url: https://github.com/Begzar/BegzarApp/blob/main/document.md
     title: Begzar's Scratchpad guide, for chaining its servers with WARP, MASQUE and Psiphon
