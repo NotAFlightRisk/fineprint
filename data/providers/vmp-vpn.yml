@@ -248,6 +248,11 @@ criteria:
     refund_terms:
       value: [app_store_excluded, once_only]
       sources: [money-back]
+    trial_days:
+      value: 7
+      evidence: claimed
+      note: Through the app stores only. The website's plans don't come with a trial.
+      sources: [faq, app-store, terms, pricing]
     cancel:
       value: self
       sources: [faq]
@@ -284,7 +289,7 @@ refs:
     title: Privacy Policy (last updated 29 February 2024)
   terms:
     url: https://vmpvpn.com/en/terms-of-service
-    title: Terms of Service (last updated 28 June 2025)
+    title: Terms of Service (last updated 16 December 2026)
   terms-2022:
     url: https://web.archive.org/web/20220705115220/https://vpnmasterpro.com/tos/
     title: Terms of Service and privacy policy naming VPN VPN VPN Unlimited Proxy Master Inc (archived July 2022)
