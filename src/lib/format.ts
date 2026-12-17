@@ -67,7 +67,7 @@ export function formatValue(criterion: Criterion, value: Value | undefined): str
     case 'list':
       return list(value as string[]);
     case 'price':
-      return `${money(value as Price)}/mo`;
+      return (value as Price).amount ? `${money(value as Price)}/mo` : 'Free';
     case 'records': {
       const items = newestFirst(value as Item[]);
       if (!items.length) return 'None';

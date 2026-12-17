@@ -25,7 +25,7 @@
 
   <footer>
     <div class="facts">
-      <span>{price ? `From ${price}` : 'Price unknown'}</span>
+      <span>{price ?? 'Price unknown'}</span>
       <RedFlags {flags} {serious} />
     </div>
     <a class="more" href="/{id}">Full picture<span class="visually-hidden"> of {name}</span></a>

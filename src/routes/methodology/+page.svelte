@@ -27,7 +27,11 @@
       'Serious',
       "A bad grade that can expose you, or shows the provider can't be trusted. One turns the total red."
     ],
-    ['ok', 'Minor', 'Any other bad grade, like a missing safeguard or a price rise.']
+    [
+      'ok',
+      'Minor',
+      "Any other bad grade, like a missing safeguard or a price rise. The extra details that only some providers publish don't count."
+    ]
   ] as const;
 
   const levels = ['good', 'ok', 'bad'] as const;

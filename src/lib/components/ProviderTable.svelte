@@ -5,9 +5,8 @@
   import GradeMark from '#lib/components/GradeMark.svelte';
   import type { Category, Entry, Provider } from '#lib/data/types.ts';
   import { sortBy, type Sort } from '#lib/filters.ts';
-  import { showEntry } from '#lib/format.ts';
   import { byId, type Summary } from '#lib/summary.ts';
-  import { compare, toCsv, download, visibleSort, type TableSort } from '#lib/table.ts';
+  import { cellText, compare, toCsv, download, visibleSort, type TableSort } from '#lib/table.ts';
   import { tip } from '#lib/tip.ts';
 
   let {
@@ -112,6 +111,7 @@
   </div>
 </section>
 
+<a class="visually-hidden" href="#table-end">Skip past the table</a>
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div class="scroller" role="region" aria-label="Comparison table" tabindex="0">
   <table onpointerleave={() => (active = undefined)}>
@@ -174,7 +174,7 @@
           </td>
           {#each columns as column (column.id)}
             {@const entry = provider.criteria[column.id]}
-            {@const text = showEntry(column, entry)}
+            {@const text = cellText(column, entry)}
             {@const note = cellTip(entry, text)}
             {@const source =
               column.type === 'url' && typeof entry?.value === 'string'
@@ -213,6 +213,7 @@
     </tbody>
   </table>
 </div>
+<p class="visually-hidden" id="table-end">End of the table</p>
 
 <style>
   .tools {

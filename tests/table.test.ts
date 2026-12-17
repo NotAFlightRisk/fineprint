@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadCriteria } from '#lib/data/load.ts';
 import type { Entry } from '#lib/data/types.ts';
-import { compare, toCsv, visibleSort } from '#lib/table.ts';
+import { cellText, compare, toCsv, visibleSort } from '#lib/table.ts';
 
 const criteria = new Map(loadCriteria().flatMap((c) => c.criteria.map((x) => [x.id, x])));
 const entry = (value: Entry['value'], grade: Entry['grade']): Entry => ({
@@ -75,5 +75,10 @@ describe('csv export', () => {
     expect(toCsv([provider], [criteria.get('account.payment')!])).toBe(
       'Provider,Payment methods\n"Odd, ""Name""","Card, Cash by post"'
     );
+  });
+
+  it('leaves an extra blank when nobody has filled it in', () => {
+    expect(cellText(criteria.get('identity.owner')!, undefined)).toBe('');
+    expect(cellText(criteria.get('logging.dns')!, undefined)).toBe('Not checked');
   });
 });

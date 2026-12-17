@@ -28,7 +28,7 @@ export const GET = () => {
         i < summary.serious ? `${flag} (serious)` : flag
       );
       const flags = named.length ? ` Red flags: ${named.join('; ')}.` : '';
-      const price = summary.price ? ` From ${summary.price}.` : '';
+      const price = summary.price ? ` ${summary.price}.` : '';
       return link(provider.name, `/${provider.id}`, `${verdict(summary)}${flags}${price}`);
     }),
     '',

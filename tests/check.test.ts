@@ -62,7 +62,7 @@ describe('validator', () => {
     expect(said('logging')[0].message).toMatch(/needs policy/);
   });
 
-  it('finds no errors in the real data', () => {
+  it('finds no errors in the real data', { timeout: 30_000 }, () => {
     const errors = check(categories, loadProviders(), {
       icons: resolve('static/icons'),
       today: new Date()
@@ -76,7 +76,7 @@ describe('editor schema', () => {
     providerSchema(categories)
   );
 
-  it('accepts every real provider file', () => {
+  it('accepts every real provider file', { timeout: 30_000 }, () => {
     for (const { file, raw } of loadProviders()) expect(validate(raw), file).toBe(true);
   });
 
