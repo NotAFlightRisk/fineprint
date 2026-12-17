@@ -1,6 +1,9 @@
 {
-  "commit": "ec5eb09665bbf7b34583a7e450e337f8ca156af9",
+  "commit": "5cf7e6ad832d69fcc046e238a5e0775781c90173",
   "entries": [
+    {"date":"2026-12-17","commit":"5cf7e6a","pr":1195,"id":"final-vpn","name":"Final VPN","changes":[{"key":"pricing.free_tier","from":"No","to":"Yes"}]},
+    {"date":"2026-12-17","commit":"3fd2162","pr":1194,"id":"witopia","name":"WiTopia personalVPN","changes":[{"key":"features.port_forwarding","from":"Unknown","to":"No"}]},
+    {"date":"2026-12-17","commit":"06bdd69","pr":1193,"id":"vpn-ac","name":"VPN.ac","changes":[{"key":"security.post_quantum","grade":"bad"},{"key":"security.kill_switch","grade":"ok"},{"key":"features.split_tunnel"},{"key":"clients.trackers","grade":"good"}]},
     {"date":"2026-12-17","commit":"ec5eb09","pr":1192,"id":"hello-vpn","name":"Hello VPN","changes":[{"key":"security.protocols","added":["WireGuard","Other"],"grade":"good"},{"key":"security.post_quantum","from":"Not available","to":"On by default (claimed)","grade":"good"},{"key":"features.obfuscation","added":["V2Ray","Own method"],"grade":"good"}]},
     {"date":"2026-12-17","commit":"bc42c74","pr":1191,"id":"bolt-vpn","name":"Bolt VPN","changes":[{"key":"features.connections"}]},
     {"date":"2026-12-17","commit":"65e0d44","pr":1190,"id":"curevpn","name":"CureVPN","changes":[{"key":"logging.traffic","grade":"good"},{"key":"logging.dns","grade":"good"},{"key":"logging.timestamps"},{"key":"logging.bandwidth"},{"key":"logging.source_ip"},{"key":"logging.policy","from":"curevpn.com/privacy-polic","to":"curevpn.com/privacy-policy"},{"key":"logging.shared","grade":"bad"},{"key":"account.payment","grade":"bad"},{"key":"account.deletion","grade":"ok"},{"key":"clients.telemetry"}]},
