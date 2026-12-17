@@ -160,7 +160,9 @@ criteria:
       value: [proprietary]
       note: WiTopia calls its two Stealth modes Tor-based but doesn't say which method they use.
       sources: [why-best, play]
-    port_forwarding: null
+    port_forwarding:
+      value: false
+      sources: [support-topics]
     split_tunnel:
       value: true
       note: Only in the iOS app, for WireGuard, since version 2.6.0 in October 2026.
