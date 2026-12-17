@@ -125,8 +125,8 @@ criteria:
     ram_only: null
     hosting:
       value: rented
-      note: Servers run at DigitalOcean, GTHost and ACE, among others.
-      sources: [sg1, usa1, usa9]
+      note: Servers run at GTHost and ACE, among others.
+      sources: [usa1, usa9]
     virtual_locations: null
     servers:
       value: 183
@@ -269,9 +269,6 @@ refs:
   ovpn-config:
     url: https://www.vpnjantit.com/download-openvpn.php?server=sg1
     title: VPN Jantit OpenVPN configs for Singapore 1 (zip)
-  sg1:
-    url: https://www.vpnjantit.com/create-free-account?server=sg1&type=OpenVPN
-    title: VPN Jantit free OpenVPN, Singapore 1 (provider DigitalOcean)
   usa1:
     url: https://www.vpnjantit.com/create-free-account?server=usa1&type=SSH
     title: VPN Jantit free SSH, USA 1 in Miami (provider GTHost)
