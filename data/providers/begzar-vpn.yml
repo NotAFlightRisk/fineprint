@@ -115,8 +115,10 @@ criteria:
   security:
     protocols:
       value: [other]
-      note: It's built on Xray, and the app handles VLESS, VMess, Trojan and Shadowsocks.
-      sources: [home, release-8]
+      note: >-
+        It's built on Xray (VLESS, VMess, Trojan and Shadowsocks), and its Scratchpad chains can also route through
+        Cloudflare's WARP and MASQUE or Psiphon's network.
+      sources: [home, release-8, tos, play]
     post_quantum:
       value: null
     kill_switch:
@@ -152,8 +154,8 @@ criteria:
       value: false
     obfuscation:
       value: [v2ray]
-      note: Xray's VLESS with REALITY.
-      sources: [release-8]
+      note: Xray's VLESS with REALITY, and a Scratchpad chain can add a Psiphon hop.
+      sources: [release-8, play]
     port_forwarding:
       value: false
     split_tunnel:
