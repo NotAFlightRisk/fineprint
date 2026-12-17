@@ -222,8 +222,9 @@ criteria:
       note: >-
         The iPhone, iPad and Android apps send PostHog analytics and masked screen recordings, plus Meta ad
         measurement, until you turn off a switch in settings. The policy doesn't say whether that switch also stops
-        Firebase Analytics in the Play build.
-      sources: [privacy-policy]
+        Firebase Analytics in the Play build. The December 2026 Windows app adds usage statistics to measure its ads,
+        with its own off switch, though the policy says the Windows app has none of its analytics SDKs.
+      sources: [privacy-policy, ms-store]
     fdroid: false
     manual_config:
       value: [wireguard, openvpn]
