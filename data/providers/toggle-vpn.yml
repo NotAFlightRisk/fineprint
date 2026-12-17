@@ -133,8 +133,9 @@ criteria:
         switch does isn't described.
       sources: [android, windows]
     dns:
-      value: null
-      note: It doesn't say whose DNS servers the apps use.
+      value: first_party
+      evidence: claimed
+      sources: [home]
 
   infra:
     ram_only:
