@@ -181,7 +181,7 @@ criteria:
     countries:
       value: 85
       note: Counted from its location list. Aura says choosing a location isn't available on every plan.
-      sources: [locations, change-location]
+      sources: [locations]
     server_countries:
       value: [US, AR, BS, BZ, BR, CA, CL, CO, CR, EC, MX, PA, PE, UY, VE, AT, BY, BE, BA, BG, HR, CZ, DK, EE, FI, FR, DE, GR, HU, IS, IE, IM, IT, LV, LI, LT, LU, MT, MD, MC, ME, NL, 'NO', PL, PT, RO, RU, SK, ES, SE, CH, TR, UA, GB, AM, AZ, BD, BT, BN, KH, CN, GE, HK, IN, ID, IL, JP, KZ, KG, LA, MY, NP, PK, PH, SG, KR, TW, TH, AE, VN, DZ, EG, ZA, AU, NZ]
       note: Aura calls them all virtual locations, without saying where the servers sit.
@@ -346,9 +346,6 @@ refs:
   locations:
     url: https://help.aura.com/s/article/aura-vpn-virtual-locations
     title: Aura VPN virtual locations
-  change-location:
-    url: https://help.aura.com/s/article/change-vpn-location
-    title: Am I able to change my VPN location?
   what-is-vpn:
     url: https://help.aura.com/s/article/what-is-vpn
     title: What is a VPN? (Aura help)
