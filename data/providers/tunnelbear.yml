@@ -44,8 +44,10 @@ criteria:
       value: US
       note: >-
         TunnelBear LLC is a Delaware company owned by McAfee, though it's run from Toronto and its privacy
-        policy keeps your data in Canada under Canadian law.
-      sources: [privacy-policy, jurisdiction-post, mcafee-subsidiaries]
+        policy keeps your data in Canada under Canadian law. That includes C-22, the lawful access law
+        passed in December 2026, which could be used to make it keep metadata for up to six months once
+        that part's in force.
+      sources: [privacy-policy, jurisdiction-post, mcafee-subsidiaries, c22-bill, c22-text]
     entities:
       value: [US, CA]
       note: >-
@@ -433,6 +435,12 @@ refs:
   jurisdiction-post:
     url: https://www.tunnelbear.com/blog/debunking-the-myth-of-jurisdiction/
     title: Debunking the myth of jurisdiction (TunnelBear, 2025)
+  c22-bill:
+    url: https://www.parl.ca/legisinfo/en/bill/45-1/c-22
+    title: LEGISinfo - C-22, Lawful Access Act, 2026
+  c22-text:
+    url: https://www.parl.ca/DocumentViewer/en/45-1/bill/C-22/third-reading
+    title: Bill C-22 as passed by the House of Commons, 18 June 2026
   transparency-2018:
     url: https://www.tunnelbear.com/blog/tunnelbear-transparency-report/
     title: TunnelBear transparency report (2018)

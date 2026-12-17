@@ -36,10 +36,11 @@ criteria:
     hq:
       value: CA
       note: >-
-        Canada's lawful access bill C-22, through both houses and back with the Senate over final
-        amendments as of December 2026, could force metadata retention. Windscribe says it's
-        preparing to leave Canada if it has to.
-      sources: [terms, c22-letter, canary, c22-bill]
+        It announced on 16 December 2026, the day Canada's lawful access bill C-22 became law, that
+        it's moving its headquarters out of Canada, with no date or new country yet. The law could make
+        it keep metadata for up to six months, but that part isn't in force yet and would take an order
+        or new regulations.
+      sources: [terms, leaving-canada, c22-bill]
     entities:
       value: [CA]
       sources: [terms]
@@ -119,8 +120,9 @@ criteria:
       grade: ok
       note: >-
         The page's "valid as of" date comes from the reader's own device clock, so it shows today's
-        date whether or not anyone has renewed it. It isn't signed either.
-      sources: [canary]
+        date whether or not anyone has renewed it. It isn't signed either. A line saying it had never
+        been ordered to hand over user data it has was there on 7 October 2026 and gone by 15 December.
+      sources: [canary, canary-october, canary-december]
     bug_bounty:
       value: true
       note: Says it has paid between $100 and $5,000 per report.
@@ -414,9 +416,18 @@ refs:
   c22-bill:
     url: https://www.parl.ca/legisinfo/en/bill/45-1/c-22
     title: LEGISinfo - C-22, Lawful Access Act, 2026
+  leaving-canada:
+    url: https://windscribe.com/blog/windscribe-is-leaving-canada/
+    title: Windscribe is Leaving Canada
   canary:
     url: https://windscribe.com/canary
     title: Windscribe Warrant Canary
+  canary-october:
+    url: https://web.archive.org/web/20261007183146/https://windscribe.com/canary
+    title: Windscribe Warrant Canary (archived 7 October 2026)
+  canary-december:
+    url: https://web.archive.org/web/20261215163843/https://windscribe.com/canary
+    title: Windscribe Warrant Canary (archived 15 December 2026)
   transparency:
     url: https://windscribe.com/transparency
     title: Transparency Report
