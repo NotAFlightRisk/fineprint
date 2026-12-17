@@ -1,6 +1,11 @@
 {
-  "commit": "3e8983188536765a430b3d68cfaea0e60046fa11",
+  "commit": "7db8551ca5da5e1edf6de272d74fc3725a41e795",
   "entries": [
+    {"date":"2026-12-17","commit":"7db8551","pr":1187,"id":"vpnsecure","name":"VPNSecure","changes":[{"key":"clients.telemetry","grade":"bad"}]},
+    {"date":"2026-12-17","commit":"e90994f","pr":1186,"id":"vpn-jantit","name":"VPN Jantit","changes":[{"key":"logging.source_ip"}]},
+    {"date":"2026-12-17","commit":"96ee835","pr":1185,"id":"pandavpn","name":"PandaVPN","changes":[{"key":"ethics.misleading_claims","grade":"bad"}]},
+    {"date":"2026-12-17","commit":"68e9cdb","pr":1184,"id":"toggle-vpn","name":"Toggle VPN","changes":[{"key":"identity.owner"},{"key":"identity.sister_brands","removed":["VPN Lumos"]},{"key":"clients.open_source","grade":"bad"}]},
+    {"date":"2026-12-17","commit":"5bacc35","pr":1183,"id":"guru-vpn","name":"Guru VPN","changes":[{"key":"transparency.report","grade":"bad"},{"key":"transparency.canary","from":"No canary","to":"Unknown"}]},
     {"date":"2026-12-17","commit":"3e89831","pr":1182,"id":"millenvpn","name":"MillenVPN","changes":[{"key":"logging.timestamps","from":"Not logged (claimed)","to":"Unknown"},{"key":"logging.source_ip","from":"Not logged (claimed)","to":"Unknown"}]},
     {"date":"2026-12-16","commit":"8c686ab","pr":1162,"id":"bitdefender-vpn","name":"Bitdefender VPN","changes":[{"key":"identity.owner","from":"Florin and Măriuca Talpeș","to":"Bitdefender Holding BV"}]},
     {"date":"2026-12-16","commit":"8c686ab","pr":1162,"id":"blancvpn","name":"BlancVPN","changes":[{"key":"identity.owner","from":"Dmitrii Anisimov","to":"Doesn't apply"}]},
