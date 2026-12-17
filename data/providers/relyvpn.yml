@@ -197,6 +197,10 @@ criteria:
     store_label:
       value: not_linked
       sources: [app-store]
+    verifiable:
+      value: []
+      note: The SHA-256 its download page gives for the Android APK is for version 5.0.4, while the live file is 5.2.6 and doesn't match.
+      sources: [downloads, apk]
   pricing:
     monthly:
       value: { amount: 49, currency: CNY }
