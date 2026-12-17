@@ -125,13 +125,13 @@ criteria:
     hosting:
       value: null
       note: >-
-        Free servers sit on Linode, OVH and other hosts' addresses. Static residential IPs are leased from ISPs,
-        and rotating ones exit through people's home connections.
-      sources: [free-servers, residential, faq]
+        It says its servers are owned and colocated, but free ones sit on Linode, OVH and other hosts' addresses.
+        Static residential IPs are leased from ISPs, and rotating ones exit through people's home connections.
+      sources: [home, free-servers, residential, faq]
     virtual_locations: null
     servers:
       value: 1000
-      note: Advertised as over 1,000 servers and access points, with no list published.
+      note: Advertised as 1000+ servers, with no list published.
       sources: [home]
     countries:
       value: null
@@ -190,7 +190,7 @@ criteria:
       value: 3
       evidence: tested
       note: >-
-        AdMob, Crashlytics and Firebase Analytics, found by checking version 2.46 against Exodus Privacy's
+        AdMob, Crashlytics and Firebase Analytics, found by checking version 2.49 against Exodus Privacy's
         tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
