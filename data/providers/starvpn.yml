@@ -106,9 +106,10 @@ criteria:
       sources: [home, free-android]
     post_quantum: none
     kill_switch:
-      value: null
-      note: On Android it's Android's own Always-on VPN and block setting, which you turn on yourself, and how the Windows app's works isn't stated.
-      sources: [home, play]
+      value: app
+      evidence: claimed
+      note: The Android app has its own, plus a shortcut to Android's Always-on VPN and Block connections without VPN.
+      sources: [home, free-vpn, play]
     dns:
       value: third_party
       note: Configs default to Google or Cloudflare DNS, and the app offers Cloudflare, AdGuard, OpenDNS and others.
@@ -134,8 +135,8 @@ criteria:
       sources: [home]
     countries:
       value: null
-      note: Claims range from over 30 countries for datacenter IPs to over 60 for rotating residential ones.
-      sources: [faq, play]
+      note: It claims 110 countries, but its FAQ's own count is over 30 for datacenter IPs and over 50 for rotating residential ones.
+      sources: [home, faq]
 
   features:
     connections:
