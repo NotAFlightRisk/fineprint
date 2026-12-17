@@ -229,8 +229,10 @@ criteria:
   pricing:
     monthly:
       value: { amount: 15, currency: USD }
-      note: In the apps it's priced differently, $9.99 a month in the iOS terms and €22.99 on the Irish App Store.
-      sources: [pricing, ios-terms, app-store-eu]
+      note: >-
+        The iOS app charges $19.99 a month on the US App Store and €22.99 on the Irish one, though its iOS terms say
+        $9.99.
+      sources: [pricing, app-store, app-store-eu, ios-terms]
     best:
       value: { amount: 7.5, currency: USD }
       note: $90 a year on the website. The iOS app's yearly plan is $49.99.
@@ -317,7 +319,7 @@ refs:
     title: Bolt VPN data safety section on Google Play
   app-store:
     url: https://apps.apple.com/us/app/bolt-vpn-fast-and-secure-vpn/id6738089266
-    title: Bolt VPN on the App Store (description and privacy label)
+    title: Bolt VPN on the App Store (description, in-app prices and privacy label)
   app-store-eu:
     url: https://apps.apple.com/ie/app/bolt-vpn-fast-and-secure-vpn/id6738089266
     title: Bolt VPN on the Irish App Store (in-app prices and EU trader details)
