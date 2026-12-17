@@ -202,8 +202,8 @@ criteria:
   clients:
     platforms:
       value: [windows, macos, ios, android, browser]
-      note: Also Apple TV and Android TV apps, and Chrome and Firefox extensions.
-      sources: [download, play, app-store, firefox]
+      note: Also Apple TV and Android TV apps, and Chrome and Firefox extensions that only use its pay-per-GB Native Residential locations.
+      sources: [download, play, app-store, firefox, chrome, help-plans]
     open_source:
       value: none
       sources: [terms]
@@ -372,6 +372,9 @@ refs:
   firefox:
     url: https://addons.mozilla.org/en-US/firefox/addon/cometvpn/
     title: CometVPN for Firefox
+  chrome:
+    url: https://chromewebstore.google.com/detail/cometvpn-vpn-proxy-extens/eephcpcefkodcfhmfmpoaahejacbleio
+    title: CometVPN - VPN Proxy Extension (Chrome Web Store)
   fdroid:
     url: https://search.f-droid.org/?q=cometvpn&lang=en
     title: F-Droid search for CometVPN
