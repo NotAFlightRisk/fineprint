@@ -10,7 +10,8 @@ criteria:
       sources: [about]
     legal_entity:
       value: Private Network Labs LLC
-      sources: [policy, ny-register, play]
+      note: The terms give LogisticsExpress LLC, in Bishkek, Kyrgyzstan, as the company to contact instead.
+      sources: [policy, ny-register, play, terms]
     owner:
       value: null
       grade: na
@@ -43,9 +44,10 @@ criteria:
       note: A Florida LLC formed in 2020 and registered in New York since 2023, which Florida dissolved in September 2026 for a missed annual report. The terms also claim an EU legal framework and name Panamanian law.
       sources: [policy, ny-register, fl-register, terms]
     entities:
-      value: [US]
-      note: Its FAQ refers to "countries where our companies are registered", but names no others.
-      sources: [ny-register, faq]
+      value: [US, KG]
+      evidence: claimed
+      note: The Kyrgyz one is LogisticsExpress LLC, named with its registration numbers in the terms.
+      sources: [ny-register, terms]
 
   logging:
     traffic:
