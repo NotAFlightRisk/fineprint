@@ -205,8 +205,10 @@ criteria:
 
   pricing:
     monthly:
-      value: { amount: 11.99, currency: USD }
-      note: The plan the US App Store listing advertises, after a 3-day free trial.
+      value: null
+      note: >-
+        The US App Store listing advertises $11.99 a month after a 3-day free trial, but its in-app purchases list
+        monthly plans at $9.99, $10.99 and $19.99.
       sources: [app-store]
     best:
       value: { amount: 3.83, currency: USD }
