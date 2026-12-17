@@ -176,6 +176,10 @@ criteria:
       value: [netflix, disney_plus, hulu, max]
       note: Through its US and UK streaming servers.
       sources: [stream-faq]
+    censorship:
+      value: [AE]
+      note: Its Dutch help says the UAE blocks many VPNs, but that OpenVPN Connect often still gets through there.
+      sources: [dubai-faq]
     auto_connect:
       value: true
       note: Autopilot connects on any network you haven't marked as trusted.
@@ -351,6 +355,9 @@ refs:
   app-store:
     url: https://apps.apple.com/us/app/goose-vpn/id1122473789
     title: GOOSE VPN on the App Store
+  dubai-faq:
+    url: https://support.goosevpn.com/hc/nl/articles/5723964723346-Mijn-GOOSE-VPN-werkt-niet-in-Dubai-wat-nu
+    title: Mijn GOOSE VPN werkt niet in Dubai, wat nu? (Dutch help centre)
   stream-faq:
     url: https://support.goosevpn.com/hc/en-us/articles/5243721349266-Can-I-stream-everything-in-all-countries-with-GOOSE-VPN
     title: Can I stream everything in all countries with GOOSE VPN?
