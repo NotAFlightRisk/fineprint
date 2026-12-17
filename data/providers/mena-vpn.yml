@@ -105,8 +105,8 @@ criteria:
   security:
     protocols:
       value: [wireguard, openvpn, other]
-      note: The others are V2Ray, Shadowsocks and one it calls Network+.
-      sources: [support]
+      note: The others are V2Ray, Shadowsocks, one it calls Network+, and OpenConnect, which its Linux guide sets up by hand.
+      sources: [support, linux]
     post_quantum: none
     kill_switch:
       value: app
