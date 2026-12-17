@@ -173,9 +173,9 @@ criteria:
       sources: [stealth, linux]
     port_forwarding: null
     split_tunnel:
-      value: false
-      note: The new Windows app can allow local network connections, but there's no per-app split.
-      sources: [windows-v2]
+      value: true
+      note: By service, such as your bank, and on Android by app too.
+      sources: [split-tunnel, update]
     blocking:
       value: [ads, trackers, malware]
       sources: [threat-protection, linux, appstore]
@@ -391,3 +391,6 @@ refs:
   fire-tv:
     url: https://www.le-vpn.com/vpn-for-fire-tv/
     title: Le VPN for Fire TV
+  split-tunnel:
+    url: https://www.le-vpn.com/split-tunnel-vpn/
+    title: 'Split tunneling VPN: choose what goes through the VPN'
