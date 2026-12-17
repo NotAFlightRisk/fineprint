@@ -99,10 +99,16 @@ criteria:
 
   security:
     protocols:
-      value: [openvpn, ikev2]
-      note: The Play listing also names OpenConnect, but the Android app only bundles OpenVPN and strongSwan for IKEv2.
+      value: [wireguard, openvpn, ikev2, other]
+      note: >-
+        Other covers HelloWG (its own stealth protocol), VLESS with Reality and OpenConnect. Its site no longer
+        lists OpenVPN, but the Android app's protocol menu still has it.
+      sources: [home, play, apk]
+    post_quantum:
+      value: default
+      evidence: claimed
+      note: For WireGuard and HelloWG connections.
       sources: [play, apk]
-    post_quantum: none
     kill_switch:
       value: app
       note: A setting in the Android app.
@@ -140,7 +146,11 @@ criteria:
       value: 3
       sources: [terms]
     multihop: false
-    obfuscation: []
+    obfuscation:
+      value: [v2ray, proprietary]
+      evidence: claimed
+      note: VLESS with Reality, plus HelloWG, its own protocol built to hide from networks that block VPNs.
+      sources: [home]
     port_forwarding: false
     split_tunnel:
       value: false
