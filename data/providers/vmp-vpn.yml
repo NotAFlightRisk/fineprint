@@ -83,12 +83,7 @@ criteria:
       sources: [privacy, apk]
 
   transparency:
-    audits:
-      value: []
-      note: >-
-        It says its no-logs policy was reviewed by PwC in 2018 and 2020 and by Deloitte in 2022 and 2023, which is
-        NordVPN's own audit history. No report has been published.
-      sources: [no-logs, faq, nord-audits]
+    audits: []
     report: none
     canary: none
     bug_bounty: false
@@ -153,11 +148,8 @@ criteria:
       value: 10
       sources: [pricing, faq, checkout]
     multihop:
-      value: null
-      note: >-
-        Its site advertises Double-Hop servers, but its servers page shows the same cities under every server type
-        and neither app store listing mentions it.
-      sources: [no-logs, servers, app-store, play]
+      value: false
+      sources: [servers, app-store, play]
     obfuscation:
       value: [v2ray]
       note: V2Ray here is VMPGuard, sold as a stealth protocol, which runs on Xray-core.
@@ -186,8 +178,8 @@ criteria:
       sources: [download, download-linux, download-macos, app-store, chrome, firefox]
     open_source:
       value: none
-      note: Its Linux page calls the app "completely open source", but it publishes no source code and the terms forbid reverse engineering.
-      sources: [download-linux, terms]
+      note: It publishes no source code, and its terms forbid reverse engineering.
+      sources: [terms]
     telemetry:
       value: null
       note: >-
@@ -257,10 +249,8 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: >-
-        It claims PwC and Deloitte no-logs reviews that are NordVPN's, calls a closed Linux app "completely open
-        source", and promises "military-grade" encryption.
-      sources: [no-logs, nord-audits, download-linux, feature-vpn]
+      note: It promises "military-grade" encryption.
+      sources: [feature-vpn]
     affiliates:
       value: true
       note: 30 to 50% of the first payment.
@@ -377,9 +367,6 @@ refs:
   vpm-app-store:
     url: https://apps.apple.com/us/app/vpn-proxy-master-super-vpn/id1025707485
     title: VPN Proxy Master - Super VPN on the App Store, sold by All Connected Co., Ltd (US)
-  nord-audits:
-    url: https://nordsecurity.com/press-area/nordvpn-verifies-its-no-logs-assurance-assessment-for-the-fifth-time/
-    title: NordVPN verifies its no-logs assurance assessment for the fifth time (Nord Security)
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
