@@ -72,7 +72,7 @@ criteria:
         servers keep.
       sources: [privacy]
     proven: []
-    policy: https://finalvpn.app/privacy.html
+    policy: https://buy.tikotik.app/privacy.html
     shared:
       value: partners
       note: The Android app carries Firebase Analytics, though its Play form says it shares no data.
@@ -87,20 +87,22 @@ criteria:
 
   account:
     email:
-      value: none
+      value: optional
       evidence: claimed
-      note: The apps start on a free trial with one tap, and the App Store privacy label lists no contact details.
-      sources: [app-store]
+      note: Plans bought on the device's ID need no email, but email and three-device plans are tied to an address.
+      sources: [help, app-store]
     personal_data: []
     payment:
-      value: [app_store]
-      note: The website's own plan buttons lead to a dead page, so the apps' in-app purchases are the only way to pay.
-      sources: [app-store, play, home]
+      value: [app_store, card, other_crypto]
+      note: Its Persian web store takes rial payments through a bank card gateway, and crypto without naming coins.
+      sources: [app-store, play, store, help]
 
   security:
     protocols:
       value: [openvpn]
-      note: The Android app is built on the open source OpenVPN for Android client. The iOS app's protocol isn't stated.
+      note: >-
+        The Android app carries the OpenVPN for Android client and the sing-box engine, and which protocols sing-box or
+        the iOS app use isn't published.
       sources: [play]
     post_quantum:
       value: none
@@ -127,9 +129,8 @@ criteria:
       value: null
       note: It gives no server count.
     countries:
-      value: null
-      note: The website claims access to more than 20 locations, without listing them.
-      sources: [home]
+      value: 20
+      sources: [help]
 
   features:
     connections:
@@ -152,15 +153,14 @@ criteria:
       sources: [home, play]
     data_cap:
       value: unlimited
-      sources: [app-store, play]
+      note: Its Persian web store also sells one-month plans capped at 5, 10 or 20 GB.
+      sources: [app-store, play, help]
 
   clients:
     platforms:
-      value: [android, ios, macos]
-      note: >-
-        The iOS app also runs on Mac and Apple TV, and the Android app on Android TV. The website's Windows download
-        link is dead.
-      sources: [app-store, play, home]
+      value: [android, ios, macos, windows]
+      note: The Windows and Mac builds download from its Persian web store, and the iOS app runs on Macs too.
+      sources: [app-store, play, store]
     open_source: none
     telemetry:
       value: null
@@ -187,8 +187,9 @@ criteria:
       value: not_linked
       sources: [app-store]
     tv:
-      value: [android_tv, apple_tv]
-      sources: [play, app-store]
+      value: [android_tv]
+      note: The App Store blurb mentions Apple TV, but there's no tvOS version and the help page says Apple TV isn't supported.
+      sources: [play, app-store, help]
 
   pricing:
     monthly:
@@ -203,11 +204,12 @@ criteria:
     renewal_increase: 0
     free_tier:
       value: true
-      note: The apps have free servers, and some premium ones open up if you watch an ad.
-      sources: [app-store, play]
+      note: Without a plan you only get the Best location, and the speed drops after the first two hours.
+      sources: [app-store, play, help]
     refund_days:
-      value: null
-      note: It's only sold through the app stores, so refunds follow Google's and Apple's processes.
+      value: 0
+      note: Its help page says plans can't be refunded, which leaves app store purchases to Apple and Google.
+      sources: [help, store]
     cancel:
       value: self
       note: In Google Play or your Apple account, as it's only sold in the apps.
@@ -227,8 +229,8 @@ criteria:
   other:
     support:
       value: [email]
-      note: A Gmail address on its Play listing, plus help inside the apps.
-      sources: [play]
+      note: A Gmail address, plus Telegram and help inside the apps.
+      sources: [play, help]
 
 refs:
   privacy-blocked:
@@ -238,14 +240,20 @@ refs:
     url: https://finalvpn.app/
     title: FinalVPN - Fast & Secure VPN
   privacy:
-    url: https://finalvpn.app/privacy.html
-    title: Privacy Policy - FinalVPN
+    url: https://buy.tikotik.app/privacy.html
+    title: FinalVPN privacy policy (effective 29 October 2022)
   app-store:
     url: https://apps.apple.com/us/app/final-vpn-fast-secure-vpn/id6447474488
     title: FinalVPN on the App Store
   play:
     url: https://play.google.com/store/apps/details?id=com.metaphase.finalvpn
     title: Final VPN on Google Play
+  store:
+    url: https://buy.tikotik.app/
+    title: FinalVPN web store and downloads, in Persian
+  help:
+    url: https://buy.tikotik.app/help/
+    title: FinalVPN FAQ, in Persian
   play-data-safety:
     url: https://play.google.com/store/apps/datasafety?id=com.metaphase.finalvpn
     title: Final VPN data safety on Google Play
