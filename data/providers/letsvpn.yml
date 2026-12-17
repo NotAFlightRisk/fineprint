@@ -107,8 +107,8 @@ criteria:
     personal_data: []
     payment:
       value: [card, app_store]
-      note: Also Alipay, WeChat Pay and UnionPay.
-      sources: [help-payments]
+      note: Its own checkout takes UnionPay and international cards, with Alipay paused for now.
+      sources: [help-payment-guide, help-payments]
     deletion:
       value: self
       note: Only once every other device has been signed out of the account.
@@ -331,4 +331,4 @@ refs:
     title: What if I can't get free trials on Windows?
   help-payment-guide:
     url: https://intercom.help/letsvpn-world/en/articles/18699739
-    title: 官网付款指南 (paying on the website, and contacting support)
+    title: 官网付款指南：没有支付宝了怎么付款 (paying on the website without Alipay)
