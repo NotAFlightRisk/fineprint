@@ -67,9 +67,7 @@ criteria:
       sources: [premium-vs-free]
     source_ip:
       value: null
-      note: >-
-        The policy says it collects IP addresses and keeps them while you have an account, but not whether
-        that covers VPN connections.
+      note: The policy's list of connection logs leaves out your IP, but doesn't rule out the VPN servers keeping it.
       sources: [policy]
     proven: []
     policy: https://www.vpnjantit.com/privacy-policy
