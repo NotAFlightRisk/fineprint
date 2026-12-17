@@ -102,11 +102,14 @@ criteria:
       sources: [about]
     report:
       value: none
-      note: Its About page lists a transparency report and warrant canary among its policies, but neither is published.
-      sources: [about]
+      note: Its transparency report gives no request counts, marking every one "Not confirmed".
+      sources: [transparency]
     canary:
-      value: none
-      sources: [about]
+      value: null
+      note: >-
+        Its transparency report carries a canary dated 1 July 2026 with a yearly review, but calls it historical
+        and says the December 2026 revision doesn't renew it.
+      sources: [transparency]
     bug_bounty: false
     incidents: []
     disclosure:
@@ -319,6 +322,9 @@ refs:
   features:
     url: https://guruvpn.com/features
     title: Guru VPN features
+  transparency:
+    url: https://guruvpn.com/policy/transparency-report
+    title: Guru VPN Transparency Report and Warrant Canary (effective 7 December 2026)
   affiliate:
     url: https://guruvpn.com/affiliate
     title: Guru VPN Affiliate Program
