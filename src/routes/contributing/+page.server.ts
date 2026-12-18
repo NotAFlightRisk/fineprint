@@ -14,7 +14,9 @@ export const load = () => {
         checked,
         stale,
         unchecked: entered.filter((c) => !criteria[c.id]).length,
-        unknown: entered.filter((c) => criteria[c.id]?.value === null).length
+        unknown: entered.filter(
+          (c) => criteria[c.id]?.value === null && criteria[c.id].grade !== 'na'
+        ).length
       }))
       .sort((a, b) => a.checked.localeCompare(b.checked) || b.unchecked - a.unchecked)
   };
