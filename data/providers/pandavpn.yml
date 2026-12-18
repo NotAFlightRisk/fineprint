@@ -101,14 +101,14 @@ criteria:
 
   security:
     protocols:
-      value: [wireguard, openvpn, proprietary]
-      note: The default mode picks between WireGuard and its own PandaVPN protocol. The CLI docs don't recommend OpenVPN.
-      sources: [faq-privacy, faq-cli]
+      value: [wireguard, proprietary]
+      note: Automatic picks between WireGuard and its own PandaVPN protocol. The CLI docs mention OpenVPN but don't list it as a mode.
+      sources: [faq-app, faq-cli]
     post_quantum: none
     kill_switch:
       value: app
-      note: Off by default, in the desktop apps and CLI. On Windows it uses firewall filters that stay in place if the app crashes.
-      sources: [faq-cli, download-windows]
+      note: In the desktop, iOS and Android apps and the CLI, but not the TV apps. On Windows it uses firewall filters that stay in place if the app crashes.
+      sources: [faq-app, faq-cli, download-windows]
     dns:
       value: null
       note: It doesn't say whose resolvers answer lookups inside the tunnel.
@@ -141,7 +141,7 @@ criteria:
   features:
     connections:
       value: 10
-      note: Every plan on the pricing page allows 10, and you can pay extra for up to 30.
+      note: The 7-day plan allows 3 and the others 10, and you can pay to add 15 to 500 more.
       sources: [pricing, faq-billing]
     multihop: false
     obfuscation:
@@ -154,7 +154,7 @@ criteria:
       sources: [faq-app]
     split_tunnel:
       value: true
-      note: Per app on mobile and by rule on desktop. The CLI has a GFWList mode and Chinese DNS examples, though the terms say it isn't offered in mainland China.
+      note: By the region of the site or service rather than by app, only with its own protocol, and not in the TV apps. The CLI has a GFWList mode and Chinese DNS examples, though the terms say it isn't offered in mainland China.
       sources: [faq-app, faq-cli, terms]
     blocking:
       value: [ads]
@@ -225,7 +225,7 @@ criteria:
       value: { amount: 9.99, currency: USD }
       sources: [pricing]
     best:
-      value: { amount: 2.5, currency: USD }
+      value: { amount: 2.49, currency: USD }
       note: $59.99 for the first 24 months, for first-time buyers.
       sources: [pricing]
     best_term:
