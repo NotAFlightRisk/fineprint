@@ -2,7 +2,7 @@ import { countries, currencies } from '#lib/data/countries.ts';
 import { evidences, grades, type Category, type Criterion, type Field } from '#lib/data/types.ts';
 
 const text = { type: 'string', minLength: 1 };
-const date = { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' };
+const date = { type: 'string', pattern: '^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$' };
 const list = (items: object) => ({ type: 'array', items, uniqueItems: true });
 const options = (spec: { options?: Record<string, string> }) => ({
   enum: Object.keys(spec.options ?? {})

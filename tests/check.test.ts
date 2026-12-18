@@ -50,6 +50,12 @@ describe('validator', () => {
     expect(said('transparency.audits[1].date')[0].message).toMatch(/in the future/);
   });
 
+  it('says a date that cannot exist is not a date', () => {
+    expect(said('transparency.audits[2]')[0].message).toBe(
+      'date should be a date, like 2026-10-18'
+    );
+  });
+
   it('wants a source on every other red flag', () => {
     expect(said('other.concerns[0]')[0].message).toBe('is missing "source"');
   });
