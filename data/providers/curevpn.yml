@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: CureVPN
 icon: curevpn.png
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -93,8 +93,8 @@ criteria:
       sources: [signup, checkout, play]
     personal_data: []
     payment:
-      value: [card, app_store]
-      note: The policy also names PayPal, Stripe and Paddle as processors, but the checkout only offers cards.
+      value: [card, paypal, app_store]
+      note: The policy also names Stripe and Paddle as processors.
       sources: [checkout, policy]
     deletion:
       value: on_request
