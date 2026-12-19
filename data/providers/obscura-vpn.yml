@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Obscura VPN
 icon: obscura-vpn.svg
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -121,9 +121,10 @@ criteria:
       note: The apps run WireGuard inside QUIC to Obscura's relays. Plain WireGuard configs work too.
       sources: [bootstrapping-trust, wireguard-guide]
     post_quantum:
-      value: none
-      note: Mullvad's own app has post-quantum tunnels on the same exit servers, but Obscura's client doesn't use them.
-      sources: [source-code, mullvad-pq]
+      value: optional
+      evidence: claimed
+      note: Since version 1.189 the hop to Obscura's relay uses X25519 with ML-KEM-768 by default, but the tunnel through to Mullvad's exit only gets it with an experimental setting.
+      sources: [pq-blog, release-1-189]
     kill_switch:
       value: app
       note: >-
@@ -150,11 +151,12 @@ criteria:
       note: Every exit is a Mullvad server, linked to its entry on Mullvad's own server list.
       sources: [exits-api, mullvad-server-list]
     servers:
-      value: 486
+      value: 516
       note: Mullvad exit servers, reached through 47 of Obscura's own relays in 19 countries.
       sources: [exits-api, relays-api]
     countries:
-      value: 48
+      value: 49
+      note: The pricing page still says 48.
       sources: [exits-api, pricing]
 
   features:
@@ -200,8 +202,8 @@ criteria:
     trackers:
       value: 0
       evidence: tested
-      note: Version 1.187, checked against Exodus Privacy's tracker list.
-      sources: [play-listing, exodus-signatures]
+      note: Version 1.189, checked against Exodus Privacy's tracker list.
+      sources: [play-listing, release-1-189, exodus-signatures]
     fdroid:
       value: false
       note: The Android app is on Google Play and Obtainium.
@@ -212,10 +214,10 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-12-08
-          source: release-1-188
+          date: 2026-12-16
+          source: release-1-189
         - platform: ios
-          date: 2026-11-25
+          date: 2026-12-17
           source: app-store
     store_label:
       value: not_collected
@@ -273,7 +275,7 @@ refs:
     title: Obscura VPN
   legal:
     url: https://obscura.com/legal/
-    title: Obscura privacy policy and terms of service, last updated 2024-11-14
+    title: Obscura privacy policy (updated 2024-11-14) and terms of service (updated 2026-11-24)
   pricing:
     url: https://obscura.com/pricing/
     title: Pricing - Obscura VPN
@@ -379,18 +381,18 @@ refs:
   mullvad-port-forwarding:
     url: https://mullvad.net/en/blog/removing-the-support-for-forwarded-ports
     title: Mullvad removes support for forwarded ports
-  mullvad-pq:
-    url: https://mullvad.net/en/blog/quantum-resistant-tunnels-are-now-the-default-on-desktop
-    title: Mullvad quantum-resistant tunnels are now the default on desktop
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
   deleting-account:
     url: https://obscura.com/knowledge/deleting-account/
     title: How to delete an Obscura account
-  release-1-188:
-    url: https://github.com/Sovereign-Engineering/obscuravpn-client/releases/tag/v/1.188
-    title: Obscura v/1.188
+  release-1-189:
+    url: https://github.com/Sovereign-Engineering/obscuravpn-client/releases/tag/v/1.189
+    title: Obscura v/1.189
+  pq-blog:
+    url: https://obscura.com/blog/post-quantum-readiness-windows-performance/
+    title: 'Obscura v1.189: Post-Quantum Readiness + Windows Performance (2026-12-17)'
   app-store:
     url: https://apps.apple.com/us/app/obscura-vpn/id6746820048
     title: Obscura VPN on the App Store
