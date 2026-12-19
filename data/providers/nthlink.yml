@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: nthLink
 icon: nthlink.png
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -152,7 +152,7 @@ criteria:
       value: some
       note: >-
         The apps are on GitHub under the BSD licence, but only up to version 6.8 from December 2025. The Android
-        app on Google Play is 7.3.3 and has code that isn't in the repo, including Firebase Analytics.
+        app on Google Play is 7.4.1 and has code that isn't in the repo, including Firebase Analytics.
       sources: [github-android, play]
     telemetry:
       value: null
@@ -163,7 +163,7 @@ criteria:
     trackers:
       value: 1
       evidence: tested
-      note: Firebase Analytics, found by checking version 7.3.3 against Exodus Privacy's tracker list.
+      note: Firebase Analytics, found by checking version 7.4.1 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
     releases:
