@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Aura VPN
 icon: aura-vpn.png
-checked: 2026-12-03
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -229,8 +229,8 @@ criteria:
       value: 3
       evidence: tested
       note: >-
-        Crashlytics, Firebase Analytics and Sentry, found by checking version 26.48.0 of the Aura app, which
-        the VPN comes inside, against Exodus Privacy's tracker list.
+        Crashlytics, Firebase Analytics and Sentry, found by checking version 26.49.0 of the Aura app, which
+        the VPN comes inside, against Exodus Privacy's tracker list. Google Play has 26.50.1.
       sources: [play, exodus-signatures]
     fdroid: false
     manual_config:
@@ -240,7 +240,7 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-12-14
+          date: 2026-12-17
           source: ios-app
     store_label:
       value: tracking
