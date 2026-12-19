@@ -1,0 +1,272 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Troywell VPN
+icon: troywell-vpn.png
+checked: 2026-12-19
+
+criteria:
+  identity:
+    website: https://troywell.org
+    legal_entity:
+      value: S Group International Inc.
+      note: >-
+        A Delaware corporation at a registered agent's address in Lewes, per its abandoned 2022 US trademark
+        application. The Troywell site's footer says Troywell LLC instead.
+      sources: [policy, terms, uspto, cws-lite]
+    owner:
+      value: null
+      note: None of its sites, policies or store listings name anyone behind S Group International Inc.
+      sources: [uspto, policy]
+    founded:
+      value: 2021
+      note: Its trademark application claims first use in August 2021, and the extension had 100,000+ users by January 2022.
+      sources: [uspto, cws-2022]
+    team:
+      value: anonymous
+      sources: [policy, terms]
+    sister_brands:
+      value: []
+      note: Troywell VPN Lite and Troywell VPN Pro are cut-down and extended versions of the same extension.
+      sources: [cws-lite, cws-pro]
+    funding:
+      value: [ads]
+      note: It's paid for by commission from shops, through Troywell's cashback and affiliate business.
+      sources: [cws, terms]
+
+  jurisdiction:
+    hq:
+      value: US
+      sources: [uspto, policy, cws-lite]
+    entities:
+      value: [US]
+      sources: [uspto]
+
+  logging:
+    traffic:
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        Its VPN privacy policy collects the pages you visit with the time of each visit, your search results
+        and the ads you see, kept as long as it's "reasonably necessary".
+      sources: [vpn-policy, cws-privacy]
+    dns:
+      value: 'yes'
+      evidence: claimed
+      note: The policy doesn't mention DNS, but it collects every page you visit, domain included.
+      sources: [vpn-policy]
+    timestamps:
+      value: null
+      note: >-
+        The policy doesn't list connection times, but it keeps the time of every page you visit, and the
+        extension tells Troywell each time you connect or disconnect.
+      sources: [vpn-policy, crx]
+    bandwidth:
+      value: null
+      sources: [vpn-policy]
+    source_ip:
+      value: null
+      note: >-
+        The policy says IP addresses are trimmed down to country, city and postcode without saying when, and
+        the extension sends your real IP to Troywell each time you connect.
+      sources: [vpn-policy, crx]
+    proven: []
+    policy: https://troywell.org/privacy-policy
+    shared:
+      value: partners
+      note: >-
+        When its coupon tool pops up at a shop's checkout, the extension sends the shop, page address and
+        basket total to the affiliate network CityAds. The site's policy also uses your data for targeted ads.
+      sources: [crx, policy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+
+  account:
+    email:
+      value: none
+      note: The VPN needs no account. One is only needed to collect cashback.
+      sources: [vpn-policy, servers]
+    personal_data: []
+    payment:
+      value: []
+      note: It's free, with no paid plan.
+      sources: [servers]
+
+  security:
+    protocols:
+      value: [other]
+      note: >-
+        The extensions point Chrome at plain HTTP proxies, so the link to the proxy isn't encrypted. HTTPS
+        sites stay encrypted end to end, but plain HTTP pages don't.
+      sources: [crx]
+    post_quantum: none
+    kill_switch:
+      value: none
+      note: If the proxy can't be reached, Chrome falls back to a direct connection.
+      sources: [crx]
+    dns:
+      value: null
+      note: >-
+        The proxy servers resolve the sites you visit, but the extension's proxy script also looks up every
+        hostname with your own DNS resolver first, so your ISP sees them too.
+      sources: [crx]
+
+  infra:
+    ram_only: null
+    virtual_locations: null
+    hosting:
+      value: null
+      note: Besides its own proxy servers, it offers "Wi-Fi" and mobile proxies without saying whose connections they are.
+      sources: [vpn-home]
+    servers:
+      value: 378
+      note: Its server page also claims 15,000+ servers in every country.
+      sources: [servers]
+    countries:
+      value: 45
+      note: Its server page also claims 100+ countries.
+      sources: [servers]
+    server_countries:
+      value: [AL, AR, AU, BY, BE, BR, BG, CA, CL, CN, CO, CR, CY, CZ, DK, EG, EE, FI, FR, DE, GR, ID, IL, IT, JP, LV, LT, MX, MD, NL, NO, PE, PL, PT, RU, SG, ZA, ES, SE, CH, TR, UA, AE, GB, US]
+      sources: [servers]
+
+  features:
+    connections: null
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: Sites on your exclusion list skip the proxy.
+      sources: [cws]
+    blocking: []
+    censorship:
+      value: [RU]
+      note: Its old site said it gets past Roskomnadzor's blocking.
+      sources: [vpn-home]
+
+  clients:
+    platforms:
+      value: [browser]
+      note: >-
+        A proxy for Chrome alone, as three extensions (the main one, Lite and Pro). The Android and iOS apps
+        its old site listed as coming soon never appeared.
+      sources: [cws, cws-lite, cws-pro, vpn-home]
+    open_source: none
+    telemetry:
+      value: forced
+      note: >-
+        The extension pings Troywell every 12 hours with an install ID, OS, browser and language, and reports
+        each connect and disconnect, with no setting to stop either.
+      sources: [crx]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [vpn-home]
+    fdroid: false
+    releases:
+      value:
+        - platform: browser
+          date: 2026-04-08
+          source: cws
+
+  pricing:
+    monthly:
+      value: { amount: 0, currency: USD }
+      note: Free, with no paid plan.
+      sources: [servers]
+    best:
+      value: { amount: 0, currency: USD }
+      sources: [vpn-home]
+    best_term:
+      value: null
+      grade: na
+      note: It's free.
+      sources: [cws-lite]
+    renewal_increase:
+      value: 0
+      note: Nothing renews.
+      sources: [cws-pro]
+    free_tier:
+      value: true
+      sources: [cws]
+    refund_days:
+      value: null
+      grade: na
+      note: It's free.
+      sources: [servers]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        The listing promises "strong encryption on all traffic" for a plain HTTP proxy, and its old site said
+        "We don't store logs" while the policy collects the pages you visit.
+      sources: [cws, servers, vpn-policy]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    concerns:
+      value:
+        - title: Opens shops' affiliate links behind your back
+          summary: >-
+            Two days after install it quietly starts reopening shops Troywell picks through its own affiliate
+            links, in a minimised window, so it takes the commission. Its cashback activation also wipes the
+            shop's cookies and site data, so other referrers don't get the commission.
+          severity: minor
+          source: herman-2026
+        - title: Silently turns off other extensions
+          summary: >-
+            It disables every other extension that can set a proxy, plus any on a list Troywell can change
+            remotely, which its VPN policy says includes ad blockers.
+          severity: minor
+          source: herman-2026
+      note: Both are in version 5.0.5 of the Chrome extension, and Daniel Herman's July 2026 report found the same.
+      sources: [crx, herman-2026, vpn-policy]
+
+refs:
+  policy:
+    url: https://troywell.org/privacy-policy
+    title: Troywell privacy policy (S Group International Inc.)
+  terms:
+    url: https://troywell.org/terms-and-conditions
+    title: Troywell terms and conditions
+  vpn-policy:
+    url: https://web.archive.org/web/20260814093638/https://troywellvpn.com/privacy-policy/
+    title: Troywell VPN privacy policy (June 7, 2023), archived August 2026
+  vpn-home:
+    url: https://web.archive.org/web/20260814094932/https://troywellvpn.com/
+    title: Troywell VPN homepage, archived August 2026
+  servers:
+    url: https://web.archive.org/web/20260421192405/https://troywellvpn.com/servers/
+    title: Troywell VPN servers, archived April 2026
+  cws:
+    url: https://chromewebstore.google.com/detail/free-vpn-for-chrome-troyw/adlpodnneegcnbophopdmhedicjbcgco
+    title: Free VPN for Chrome - Troywell VPN on the Chrome Web Store
+  cws-privacy:
+    url: https://chromewebstore.google.com/detail/free-vpn-for-chrome-troyw/adlpodnneegcnbophopdmhedicjbcgco/privacy
+    title: Troywell VPN privacy practices on the Chrome Web Store
+  cws-lite:
+    url: https://chromewebstore.google.com/detail/troywell-vpn-lite-unlimit/honjoefhlidgdidlcdbipobjnoliiaid
+    title: Troywell VPN Lite on the Chrome Web Store
+  cws-pro:
+    url: https://chromewebstore.google.com/detail/troywell-vpn-pro-high-spe/ngkjielajlecigijlijjkhkhlhmmcgfh
+    title: Troywell VPN Pro on the Chrome Web Store
+  cws-2022:
+    url: https://web.archive.org/web/20220125093506/https://chrome.google.com/webstore/detail/free-vpn-for-chrome-troyw/adlpodnneegcnbophopdmhedicjbcgco
+    title: Troywell VPN on the Chrome Web Store, archived January 2022
+  crx:
+    url: https://clients2.google.com/service/update2/crx?response=redirect&prodversion=131.0&acceptformat=crx2,crx3&x=id%3Dadlpodnneegcnbophopdmhedicjbcgco%26uc
+    title: Troywell VPN Chrome extension 5.0.5 (CRX package)
+  uspto:
+    url: https://tsdr.uspto.gov/#caseNumber=97251231&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch
+    title: USPTO, T TROYWELL trademark application 97251231 (S Group International Inc.)
+  herman-2026:
+    url: https://www.hermandaniel.com/blog/20260705-40-chrome-extensions/
+    title: Daniel Herman, 40 Chrome extensions, 22M users, one undisclosed offense each (July 5, 2026)
