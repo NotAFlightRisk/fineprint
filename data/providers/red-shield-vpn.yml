@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Red Shield VPN
 icon: red-shield-vpn.png
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -10,8 +10,8 @@ criteria:
       sources: [about]
     legal_entity:
       value: Private Network Labs LLC
-      note: The terms give LogisticsExpress LLC, in Bishkek, Kyrgyzstan, as the company to contact instead.
-      sources: [policy, ny-register, play, terms]
+      note: Until mid-December 2026 its terms also gave LogisticsExpress LLC, in Bishkek, Kyrgyzstan, as a company to contact.
+      sources: [policy, ny-register, play, terms-2026-12]
     owner:
       value: null
       grade: na
@@ -46,8 +46,8 @@ criteria:
     entities:
       value: [US, KG]
       evidence: claimed
-      note: The Kyrgyz one is LogisticsExpress LLC, named with its registration numbers in the terms.
-      sources: [ny-register, terms]
+      note: The Kyrgyz one is LogisticsExpress LLC, which the terms named with its registration numbers until mid-December 2026.
+      sources: [ny-register, terms-2026-12, terms]
 
   logging:
     traffic:
@@ -219,7 +219,7 @@ criteria:
     trackers:
       value: 1
       evidence: tested
-      note: Crashlytics, found by checking version 5.0.9 against Exodus Privacy's tracker list.
+      note: Crashlytics, found by checking version 5.1.2 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
     manual_config:
@@ -309,6 +309,9 @@ refs:
   terms:
     url: https://redshieldvpn.com/en/tos
     title: Terms of Service
+  terms-2026-12:
+    url: https://web.archive.org/web/20261212025721/https://redshieldvpn.com/en/tos
+    title: Terms of Service (archived 12 December 2026)
   refunds:
     url: https://redshieldvpn.com/en/help/description/rp
     title: Refund Policy
