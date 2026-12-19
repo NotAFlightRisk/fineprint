@@ -1,0 +1,273 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: FreeVPN.One
+icon: freevpn-one.png
+checked: 2026-12-19
+
+criteria:
+  identity:
+    website: https://www.freevpn.one
+    legal_entity:
+      value: CMO Ltd.
+      evidence: claimed
+      note: >-
+        The terms and policy name it as the parent company without a registered number, address or
+        country. The Chrome listing's only contact is an email at phoenixsoftsol.com.
+      sources: [terms, policy, cws]
+    owner: null
+    founded:
+      value: 2020
+      note: The year it went on the Chrome Web Store.
+      sources: [infosec-2025, koi-2025]
+    team:
+      value: anonymous
+      sources: [cws, koi-2025]
+    sister_brands:
+      value: [IP Unblock]
+      note: Its Chrome listing gives the same developer email as IP Unblock's.
+      sources: [cws, cws-ipunblock]
+    funding:
+      value: [ads]
+      sources: [connect]
+
+  jurisdiction:
+    hq:
+      value: BZ
+      evidence: claimed
+      note: The terms are governed by Belize law, but don't say where CMO Ltd. is registered.
+      sources: [terms]
+    entities:
+      value: null
+      note: Where CMO Ltd. is registered isn't public.
+      sources: [terms]
+
+  logging:
+    traffic:
+      value: null
+      note: >-
+        The policy doesn't say whether the proxies log the sites you visit. The Chrome listing says it
+        handles your web history and website content.
+      sources: [policy, cws-privacy]
+    dns:
+      value: null
+      sources: [policy]
+    timestamps:
+      value: null
+      sources: [policy]
+    bandwidth:
+      value: null
+      sources: [policy]
+    source_ip:
+      value: null
+      note: >-
+        The policy says it never logs or stores your IP address, but lets its service providers collect it
+        for marketing attribution, and made the same promise in 2025 while the extension sent users' location
+        to its developer.
+      sources: [policy, policy-2025, koi-2025]
+    proven: []
+    policy: https://www.freevpn.one/privacy.html
+    shared:
+      value: partners
+      note: Service providers may collect IP addresses for marketing attribution, and the connect page shares data with 211 ad partners once you accept.
+      sources: [policy, connect]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents:
+      value:
+        - date: 2025-08-19
+          summary: >-
+            Koi Security found the extension had been silently screenshotting every page users opened since
+            version 3.1.3 in July 2025, uploading each one with its URL and a user ID to the developer's
+            aitd.one server, along with location and device details. The developer called it a threat scan,
+            admitted it was on for everyone by default, then stopped answering.
+          handled: poorly
+          source: koi-2025
+      note: >-
+        The policy at the time said screenshots could be kept and used to train its models. Version 3.2.2
+        (February 2026) has no screenshot code, and that part of the policy is gone.
+      sources: [koi-2025, infosec-2025, policy-2025, crx]
+
+  account:
+    email:
+      value: none
+      note: There's no account at all.
+      sources: [site]
+    personal_data:
+      value: []
+      sources: [policy]
+    payment:
+      value: []
+      note: It's free, with nothing to buy.
+      sources: [site]
+
+  security:
+    protocols:
+      value: [other]
+      note: >-
+        It sets Chrome to use plain HTTP proxies, so the link from your browser to the server isn't encrypted,
+        and your network can see the name of every site you visit and anything not on HTTPS.
+      sources: [servers, crx]
+    post_quantum: none
+    kill_switch: none
+    dns:
+      value: null
+      note: Chrome leaves lookups to the proxy server, and whose resolver that uses isn't said.
+      sources: [servers]
+
+  infra:
+    ram_only: null
+    hosting:
+      value: rented
+      note: All four servers are on Cloudfanatic's network, announced by tzulo (AS11878).
+      sources: [servers, bgp]
+    virtual_locations:
+      value: null
+      sources: [servers]
+    servers:
+      value: 4
+      note: >-
+        The site claims 10 free locations on three continents and its home page lists 17 countries, but the
+        server list only has four, all in the US. One is marked Premium.
+      sources: [servers, connect, site]
+    countries:
+      value: 1
+      sources: [servers, connect]
+    server_countries:
+      value: [US]
+      sources: [servers]
+
+  features:
+    connections:
+      value: unlimited
+      evidence: claimed
+      note: There's no account, so nothing limits how many browsers use it.
+      sources: [site]
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel:
+      value: false
+      sources: [crx]
+    blocking: []
+
+  clients:
+    platforms:
+      value: [browser]
+      note: Chrome only.
+      sources: [cws, site]
+    open_source: none
+    telemetry:
+      value: null
+      note: >-
+        Version 3.2.2 of the extension sends no usage data itself, but you pick servers on its website's
+        connect page, which runs Google Analytics and ads, and the Chrome listing says it handles your
+        location, web history and page content.
+      sources: [crx, connect, cws-privacy]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [cws]
+    fdroid: false
+    releases:
+      value:
+        - platform: browser
+          date: 2026-02-04
+          source: cws
+
+  pricing:
+    monthly:
+      value: { amount: 0, currency: USD }
+      note: Free and ad-supported, with no paid plan.
+      sources: [connect]
+    best: { amount: 0, currency: USD }
+    best_term:
+      value: null
+      grade: na
+      note: It's free.
+    renewal_increase:
+      value: 0
+      note: Nothing renews.
+    free_tier:
+      value: true
+      sources: [connect, site]
+    refund_days:
+      value: null
+      grade: na
+      note: It's free, though the terms carry a boilerplate 30-day refund clause.
+      sources: [terms]
+    free_data:
+      value: unlimited
+      evidence: claimed
+      sources: [cws]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        The site says it stops your network provider snooping on your traffic, but its proxies are
+        unencrypted, and it lists 17 countries while only serving the US.
+      sources: [site, servers]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    concerns:
+      value:
+        - title: Ad networks bypass the proxy
+          summary: >-
+            Requests to Google's ad servers, DoubleClick, Criteo, PubMatic, Rubicon, OpenX, Moat and other ad
+            and tracking networks skip the proxy, so they see your real IP address on every site while you're
+            connected.
+          severity: serious
+          source: crx
+      note: The bypass list in version 3.2.2's proxy settings, February 2026.
+      sources: [crx]
+    support:
+      value: [email]
+      sources: [site]
+
+refs:
+  site:
+    url: https://www.freevpn.one/
+    title: Free VPN - A Free VPN for Chrome
+  connect:
+    url: https://www.freevpn.one/connect/
+    title: Free VPN connection manager and FAQ
+  terms:
+    url: https://www.freevpn.one/terms.html
+    title: Free VPN Terms of Service
+  policy:
+    url: https://www.freevpn.one/privacy.html
+    title: Free VPN Privacy Policy
+  policy-2025:
+    url: https://web.archive.org/web/20250810140633/https://freevpn.one/privacy.html
+    title: Free VPN Privacy Policy (archived August 10, 2025)
+  cws:
+    url: https://chromewebstore.google.com/detail/free-vpn/jcbiifklmgnkppebelchllpdbnibihel
+    title: Free VPN on the Chrome Web Store
+  cws-ipunblock:
+    url: https://chromewebstore.google.com/detail/ip-unblock/lochiccbgeohimldjooaakjllnafhaid
+    title: IP Unblock on the Chrome Web Store
+  cws-privacy:
+    url: https://chromewebstore.google.com/detail/free-vpn/jcbiifklmgnkppebelchllpdbnibihel/privacy
+    title: Free VPN privacy practices on the Chrome Web Store
+  crx:
+    url: https://clients2.google.com/service/update2/crx?response=redirect&prodversion=131.0&acceptformat=crx2,crx3&x=id%3Djcbiifklmgnkppebelchllpdbnibihel%26uc
+    title: Free VPN Chrome extension 3.2.2 (CRX package)
+  servers:
+    url: https://drive.google.com/uc?export=view&id=10RKfD2ZTlajZ5VnULVzk1sxUl-Zn7i8N
+    title: Free VPN server list (the extension's servers.json)
+  bgp:
+    url: https://bgp.he.net/ip/107.152.44.104
+    title: Hurricane Electric BGP Toolkit, 107.152.44.104
+  koi-2025:
+    url: https://web.archive.org/web/20250819160810/https://www.koi.security/blog/spyvpn-the-vpn-that-secretly-captures-your-screen
+    title: "Koi Security, SpyVPN: the Google-featured VPN that secretly captures your screen (August 19, 2025)"
+  infosec-2025:
+    url: https://www.infosecurity-magazine.com/news/chrome-vpn-extension-spyware/
+    title: Infosecurity Magazine, Legitimate Chrome VPN extension turns to browser spyware (August 19, 2025)
