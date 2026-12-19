@@ -241,22 +241,16 @@ criteria:
       evidence: tested
       note: >-
         Adobe Experience Cloud, Crashlytics, Firebase Analytics and Singular, found by checking version
-        26.20.0.261030325 against Exodus Privacy's tracker list.
+        26.23.1.261209459 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
     releases:
       value:
-        - platform: windows
-          date: 2026-12-09
-          source: release-windows
-        - platform: macos
-          date: 2026-12-11
-          source: release-macos
         - platform: android
-          date: 2026-12-11
-          source: release-android
+          date: 2026-12-16
+          source: play
         - platform: ios
-          date: 2026-12-07
+          date: 2026-12-16
           source: app-store
     store_label:
       value: tracking
@@ -364,8 +358,8 @@ refs:
     url: https://support.norton.com/sp/en/us/home/current/solutions/v20260617235055760
     title: Learn more about Post-Quantum Encryption in Norton VPN
   ios-26-12:
-    url: https://community.norton.com/t/norton-vpn-standard-plus-ultimate-26-12-0-for-ios/526237
-    title: Norton VPN 26.12.0 for iOS release notes
+    url: https://web.archive.org/web/20260819153328/https://community.norton.com/t/norton-vpn-standard-plus-ultimate-26-12-0-for-ios/526238
+    title: Norton VPN 26.12.0 for iOS release notes (archived August 2026)
   kill-switch-help:
     url: https://support.norton.com/sp/en/us/home/current/solutions/v138204009
     title: Enable Kill Switch in Norton VPN
@@ -373,7 +367,7 @@ refs:
     url: https://support.norton.com/sp/en/us/home/current/solutions/v20250602120458412
     title: Configure Norton VPN protocols on your iOS device
   split-mac:
-    url: https://us.norton.com/blog/vpn/norton-vpn-split-tunneling-on-mac
+    url: https://us.norton.com/blog/product-updates/norton-vpn-split-tunneling-on-mac
     title: Norton VPN brings Split Tunneling to Mac (June 2026)
   locations:
     url: https://us.norton.com/feature/vpn-server-locations
@@ -453,15 +447,6 @@ refs:
   auto-connect:
     url: https://support.norton.com/sp/en/us/home/current/solutions/v131313563
     title: Learn more about Auto Connect in Norton VPN
-  release-windows:
-    url: https://community.norton.com/t/norton-vpn-standard-plus-ultimate-26-12-for-windows/543240
-    title: Norton VPN 26.12 for Windows release notes (9 December 2026)
-  release-macos:
-    url: https://community.norton.com/t/norton-vpn-standard-plus-ultimate-26-11-1-for-macos/543910
-    title: Norton VPN 26.11.1 for macOS release notes (11 December 2026)
-  release-android:
-    url: https://community.norton.com/t/norton-vpn-standard-plus-ultimate-v26-23-1-for-android/543949
-    title: Norton VPN 26.23.1 for Android release notes (11 December 2026)
   app-store:
     url: https://apps.apple.com/us/app/norton-vpn-fast-secure/id1095519285
     title: Norton VPN - Fast & Secure on the App Store
