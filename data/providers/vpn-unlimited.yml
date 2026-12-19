@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Unlimited
 icon: vpn-unlimited.svg
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -232,7 +232,7 @@ criteria:
       evidence: tested
       note: >-
         AppsFlyer, Crashlytics, Facebook Analytics, Facebook Login, Facebook Share and Firebase Analytics,
-        found by checking version 9.6.27 against Exodus Privacy's tracker list.
+        found by checking version 9.6.29 against Exodus Privacy's tracker list.
       sources: [play-android, exodus-signatures]
     fdroid:
       value: false
@@ -246,6 +246,9 @@ criteria:
         - platform: ios
           date: 2026-12-01
           source: app-store
+        - platform: android
+          date: 2026-12-08
+          source: play-android
     store_label:
       value: linked
       sources: [app-store]
