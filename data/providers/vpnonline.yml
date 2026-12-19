@@ -1,0 +1,242 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: VPNOnline
+icon: vpnonline.png
+checked: 2026-12-19
+
+criteria:
+  identity:
+    website: https://www.myvpnonline.com
+    legal_entity:
+      value: OffiDocs Group OÜ
+      note: >-
+        The terms name no company. The site credits Megadisk, whose pages give OffiDocs Group OÜ's
+        Estonian registry code, and OnWorks, another brand of the same company, calls VPNOnline its own.
+      sources: [about, megadisk-about, onworks-about, register]
+    founded:
+      value: null
+      note: The site's domain was registered in December 2023, but no launch date is given.
+      sources: [whois]
+    team:
+      value: anonymous
+      sources: [about, onworks-about]
+    sister_brands:
+      value: []
+      sources: [onworks-about]
+
+  jurisdiction:
+    hq:
+      value: EE
+      note: The terms are under Estonian law, though the Chrome Web Store listing gives a Madrid address.
+      sources: [terms, register]
+    entities:
+      value: [EE]
+      sources: [register, megadisk-about]
+
+  logging:
+    traffic:
+      value: null
+      note: >-
+        The policy says it collects no personal information but doesn't say what the proxies keep, and the
+        extension itself sends some of the URLs you visit to OnWorks (see Other red flags).
+      sources: [policy, crx]
+    dns:
+      value: null
+      note: The policy doesn't say what the proxy servers log.
+      sources: [policy]
+    timestamps:
+      value: null
+      note: The policy doesn't say what the proxy servers log.
+      sources: [policy]
+    bandwidth:
+      value: null
+      note: The policy doesn't say what the proxy servers log.
+      sources: [policy]
+    source_ip:
+      value: null
+      note: The policy doesn't say what the proxy servers log.
+      sources: [policy]
+    proven: []
+    policy: https://www.myvpnonline.com/privacy-policy/
+
+  transparency:
+    audits: []
+    report:
+      value: none
+      sources: [site]
+    canary:
+      value: none
+      sources: [site]
+    bug_bounty:
+      value: false
+      sources: [contact]
+    incidents: []
+
+  account:
+    email:
+      value: none
+      evidence: claimed
+      note: There's no signup at all.
+      sources: [policy]
+    personal_data:
+      value: []
+      sources: [policy]
+    payment:
+      value: []
+      note: It's free, with nothing to pay for.
+      sources: [site]
+
+  security:
+    protocols:
+      value: [other]
+      note: >-
+        The extension points Chrome at plain HTTP proxies, so the link to the proxy isn't encrypted. HTTPS
+        sites stay encrypted end to end, but plain HTTP pages don't.
+      sources: [crx]
+    post_quantum: none
+    kill_switch:
+      value: none
+      note: >-
+        Every five minutes it checks a file on onworks.net, and if that fails it switches the proxy off and
+        you browse directly (version 1.5.4).
+      sources: [crx]
+    dns:
+      value: null
+      note: Chrome hands site names to the proxy to look up, but nothing says who runs the proxy servers.
+      sources: [crx]
+
+  infra:
+    ram_only: null
+    virtual_locations: null
+    hosting:
+      value: null
+      note: OnWorks says its own site runs on Cloudflare and Hetzner, but nothing says where the proxies are.
+      sources: [onworks-about]
+
+  features:
+    connections:
+      value: unlimited
+      note: There's no account, so nothing ties installs together.
+      sources: [cws]
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel:
+      value: false
+      note: It only covers the browser, and only localhost skips the proxy.
+      sources: [crx]
+    blocking: []
+    data_cap:
+      value: unlimited
+      evidence: claimed
+      sources: [cws]
+
+  clients:
+    platforms:
+      value: [browser]
+      note: Extensions for Chrome and Edge only. The Chrome one hasn't been updated since June 2025.
+      sources: [site, cws, edge]
+    open_source: none
+    telemetry:
+      value: forced
+      note: >-
+        It sends visited URLs that match a list set by OnWorks to onworks.net with an ID kept per install,
+        and polls onworks.net every five minutes, with no setting to stop either (version 1.5.4).
+      sources: [crx, keywords]
+    fdroid: false
+    releases:
+      value:
+        - platform: browser
+          date: 2025-06-29
+          source: cws
+
+  pricing:
+    monthly:
+      value: { amount: 0, currency: USD }
+      note: Free, with no paid plan.
+      sources: [cws, site]
+    best: { amount: 0, currency: USD }
+    best_term:
+      value: null
+      grade: na
+      note: It's free.
+    renewal_increase:
+      value: 0
+      note: Nothing renews.
+    free_tier:
+      value: true
+      sources: [cws, site]
+    refund_days:
+      value: null
+      grade: na
+      note: Nothing to refund on a free service.
+    free_data:
+      value: unlimited
+      evidence: claimed
+      sources: [cws]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        The site says it encrypts your traffic and the policy says it uses no tracking, while the extension
+        uses plain HTTP proxies and sends some visited URLs to OnWorks with an ID.
+      sources: [site, policy, crx]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    concerns:
+      value:
+        - title: Sends some visited URLs to OnWorks
+          summary: >-
+            Whether or not the proxy is on, version 1.5.4 checks every page you open against a word list from
+            OnWorks and sends matching URLs to onworks.net with an ID kept per install. In November 2026 the
+            list held "exe", "msi", "tar", "iso" and "ama", so any Amazon page counts, and the reply can
+            send your tab to an OnWorks page.
+          severity: serious
+          source: crx
+    support:
+      value: [email]
+      sources: [contact]
+
+refs:
+  site:
+    url: https://www.myvpnonline.com/
+    title: VPNOnline home page
+  policy:
+    url: https://www.myvpnonline.com/privacy-policy/
+    title: VPNOnline privacy policy
+  terms:
+    url: https://www.myvpnonline.com/terms-of-service/
+    title: VPNOnline terms of service
+  about:
+    url: https://www.myvpnonline.com/about-us/
+    title: About VPNOnline
+  contact:
+    url: https://www.myvpnonline.com/contact-us/
+    title: Contact VPNOnline
+  megadisk-about:
+    url: https://www.megadisk.net/about-us/
+    title: About Megadisk (OffiDocs Group OU)
+  onworks-about:
+    url: https://www.onworks.net/aboutus.php
+    title: About OnWorks
+  register:
+    url: https://ariregister.rik.ee/eng/company/16097912/OffiDocs-Group-O%C3%9C
+    title: OffiDocs Group OÜ in the Estonian e-Business Register
+  whois:
+    url: https://rdap.verisign.com/com/v1/domain/myvpnonline.com
+    title: myvpnonline.com registration record (RDAP)
+  cws:
+    url: https://chromewebstore.google.com/detail/vpnonline-fast-vpn-for-ch/ojoiohfkfnfkdcmccickjhkmcdgeeifl
+    title: VPNOnline - Fast VPN for Chrome on the Chrome Web Store
+  edge:
+    url: https://microsoftedge.microsoft.com/addons/detail/vpnonline-fast-vpn-for-/ldkalimhfihlcflmchaehihjgkjlchpc
+    title: VPNOnline on Microsoft Edge Add-ons
+  crx:
+    url: https://clients2.google.com/service/update2/crx?response=redirect&prodversion=131.0&acceptformat=crx2,crx3&x=id%3Dojoiohfkfnfkdcmccickjhkmcdgeeifl%26uc
+    title: VPNOnline Chrome extension 1.5.4 (CRX package)
+  keywords:
+    url: https://web.archive.org/web/20261102190213/https://www.onworks.net/gtranslate/api/ft.php
+    title: The word list the extension matches URLs against (archived November 2026)
