@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: PrivateVPN
 icon: privatevpn.png
-checked: 2026-12-02
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -208,11 +208,9 @@ criteria:
       note: Neither the privacy policy nor the help centre says whether the apps send usage or crash data.
       sources: [privacy-policy, help-centre]
     trackers:
-      value: 2
+      value: 1
       evidence: tested
-      note: >-
-        Crashlytics and Firebase Analytics, found by checking version 4.5.0 against Exodus Privacy's tracker
-        list.
+      note: Crashlytics, found by checking version 4.6.0 against Exodus Privacy's tracker list. Version 4.5.0 also had Firebase Analytics.
       sources: [google-play, exodus-signatures]
     fdroid:
       value: false
