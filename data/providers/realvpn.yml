@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: RealVPN
 icon: realvpn.svg
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -194,7 +194,7 @@ criteria:
     trackers:
       value: 2
       evidence: tested
-      note: Crashlytics and Firebase Analytics, found by checking version 5.7 against Exodus Privacy's tracker list.
+      note: Crashlytics and Firebase Analytics, found by checking version 5.7 (Google Play is on 6.0) against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
     manual_config:
