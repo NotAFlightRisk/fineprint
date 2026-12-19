@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Psiphon
 icon: psiphon.png
-checked: 2026-12-08
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -294,9 +294,9 @@ criteria:
     open_source:
       value: some
       note: >-
-        The tunnel core and the Windows and Android apps are GPL-3.0, but the public iOS repository
-        stops at version 1.1.43 from June 2026, before the redesigned 2.5 app.
-      sources: [source-code, ios-repo, about]
+        The tunnel core and the Windows app are GPL-3.0, but the public Android and iOS repositories
+        stop before the redesigned 2.5 apps that shipped in October 2026.
+      sources: [source-code, android-repo, ios-repo, redesign]
     telemetry:
       value: forced
       evidence: claimed
@@ -309,6 +309,9 @@ criteria:
       sources: [fdroid]
     releases:
       value:
+        - platform: android
+          date: 2026-11-26
+          source: play
         - platform: ios
           date: 2026-12-02
           source: app-store
@@ -487,9 +490,15 @@ refs:
   source-code:
     url: https://github.com/Psiphon-Inc
     title: Psiphon Inc. on GitHub
+  android-repo:
+    url: https://github.com/Psiphon-Inc/psiphon-android
+    title: Psiphon-Inc/psiphon-android on GitHub
   ios-repo:
     url: https://github.com/Psiphon-Inc/psiphon-ios-vpn
     title: Psiphon-Inc/psiphon-ios-vpn on GitHub
+  redesign:
+    url: https://blog.psiphon.ca/en/2026/10/28/psiphon-redesign/
+    title: Introducing the Redesigned Psiphon for Android and iOS (Psiphon blog, October 28, 2026)
   tunnel-server:
     url: https://github.com/Psiphon-Labs/psiphon-tunnel-core/blob/master/psiphon/server/tunnelServer.go
     title: psiphon-tunnel-core, server/tunnelServer.go
@@ -511,6 +520,9 @@ refs:
   app-store:
     url: https://apps.apple.com/us/app/psiphon-vpn-secure-access/id1276263909
     title: 'Psiphon VPN: Secure Access on the US App Store'
+  play:
+    url: https://play.google.com/store/apps/details?id=com.psiphon3.subscription&hl=en
+    title: 'Psiphon VPN: Secure Access on Google Play'
   fdroid:
     url: https://search.f-droid.org/?q=psiphon&lang=en
     title: F-Droid search for psiphon
