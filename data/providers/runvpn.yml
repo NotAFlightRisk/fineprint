@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: RunVPN
 icon: runvpn.png
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -189,14 +189,14 @@ criteria:
       value: 3
       evidence: tested
       note: >-
-        Crashlytics, Firebase Analytics and Tenjin, found by checking version 3.0.1 against Exodus Privacy's
+        Crashlytics, Firebase Analytics and Tenjin, found by checking version 3.0.6 against Exodus Privacy's
         tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
     releases:
       value:
         - platform: android
-          date: 2026-12-14
+          date: 2026-12-16
           source: play
         - platform: browser
           date: 2026-12-15
