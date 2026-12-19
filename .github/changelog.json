@@ -1,6 +1,11 @@
 {
-  "commit": "c1b70763c67ad62a97639aa861f60e217484225a",
+  "commit": "747c1e7fe6602c0568235f616bf781ddd9e330e8",
   "entries": [
+    {"date":"2026-12-19","commit":"747c1e7","pr":1281,"id":"bitdefender-vpn","name":"Bitdefender VPN","checked":true},
+    {"date":"2026-12-19","commit":"5f50471","pr":1282,"id":"brave-vpn","name":"Brave VPN","checked":true,"changes":[{"key":"infra.servers"},{"key":"infra.countries","from":"43","to":"44"},{"key":"clients.trackers","from":"0","to":"0 (tested)","grade":"good"},{"key":"clients.releases","grade":"good"},{"key":"clients.verifiable","grade":"ok"}]},
+    {"date":"2026-12-19","commit":"1608d64","pr":1283,"id":"f-secure-vpn","name":"F-Secure VPN","checked":true,"changes":[{"key":"identity.owner"}]},
+    {"date":"2026-12-19","commit":"facbc64","pr":1284,"id":"hma","name":"HMA VPN","checked":true},
+    {"date":"2026-12-19","commit":"49c3ef0","pr":1285,"id":"malwarebytes-privacy-vpn","name":"Malwarebytes Privacy VPN","checked":true,"changes":[{"key":"infra.servers"}]},
     {"date":"2026-12-19","commit":"c1b7076","pr":1270,"id":"airvpn","name":"AirVPN","checked":true},
     {"date":"2026-12-19","commit":"bc75f0a","pr":1273,"id":"ivpn","name":"IVPN","checked":true,"changes":[{"key":"clients.trackers","grade":"good"},{"key":"clients.releases","from":"6 latest releases, latest Oct 2026","to":"6 latest releases, latest Dec 2026","grade":"good"}]},
     {"date":"2026-12-19","commit":"6070e95","pr":1274,"id":"privadovpn","name":"PrivadoVPN","checked":true,"changes":[{"key":"infra.servers"},{"key":"features.multihop","grade":"good"},{"key":"clients.trackers","from":"2","to":"2 (tested)","grade":"bad"},{"key":"pricing.best"},{"key":"pricing.best_term"},{"key":"pricing.renewal_increase","grade":"bad"}]},
