@@ -91,8 +91,8 @@ criteria:
     report: none
     canary: none
     bug_bounty:
-      value: true
-      note: The Tor Project's HackerOne bounty pays for bugs in Tor and Arti, which the app runs on. The app itself isn't listed in scope.
+      value: false
+      note: The Tor Project's HackerOne bounty only covers Tor and Tor Browser, so Tor VPN is out of scope.
       sources: [hackerone]
     incidents:
       value:
@@ -155,12 +155,12 @@ criteria:
       note: A relay's country comes from a GeoIP lookup of its address, not from what its operator says.
       sources: [onionoo-docs, exit-location]
     servers:
-      value: 9959
-      note: Running relays on 2026-12-08, 2,848 of them exits.
+      value: 9958
+      note: Running relays on 2026-12-19, 3,026 of them exits.
       sources: [onionoo]
     countries:
-      value: 76
-      note: Countries with a running relay on 2026-12-08. Exits were in 53 of them.
+      value: 77
+      note: Countries with a running relay on 2026-12-19. Exits were in 53 of them.
       sources: [onionoo]
 
   features:
