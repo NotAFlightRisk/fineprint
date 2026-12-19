@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Opera VPN Pro
 icon: opera-vpn-pro.png
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -220,17 +220,17 @@ criteria:
       evidence: tested
       note: >-
         VPN Pro lives in Opera for Android (com.opera.browser). AdMob, AppsFlyer, Firebase Analytics, IAB Open
-        Measurement, Leanplum, Mintegral, Pangle and Sentry, found by checking version 104.3.5262.91672 and its
+        Measurement, Leanplum, Mintegral, Pangle and Sentry, found by checking version 105.1.5290.92006 and its
         Pangle ads module against Exodus Privacy's tracker list.
       sources: [play-android, exodus-signatures]
     fdroid: false
     releases:
       value:
         - platform: windows
-          date: 2026-12-10
+          date: 2026-12-16
           source: desktop-release
         - platform: macos
-          date: 2026-12-10
+          date: 2026-12-16
           source: desktop-release
       note: For the Opera browser VPN Pro runs in on desktop.
 
@@ -384,5 +384,5 @@ refs:
     url: https://operavpnpro.freshdesk.com/support/tickets/new
     title: Opera VPN Pro help centre, submit a ticket
   desktop-release:
-    url: https://blogs.opera.com/desktop/2026/12/opera-142-0-6098-32-stable-update/
-    title: Opera 142.0.6098.32 stable update (December 2026)
+    url: https://blogs.opera.com/desktop/2026/12/opera-142-0-6098-45-stable-update/
+    title: Opera 142.0.6098.45 stable update (December 2026)
