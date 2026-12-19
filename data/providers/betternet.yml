@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Betternet
 icon: betternet.svg
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -242,7 +242,7 @@ criteria:
       evidence: tested
       note: >-
         Ad SDKs from AdMob, Facebook Ads, Fyber, IAB Open Measurement, InMobi, ironSource, Mintegral and Unity
-        Ads, plus AppsFlyer, Crashlytics, Firebase Analytics and Mixpanel, found by checking version 9.2.0
+        Ads, plus AppsFlyer, Crashlytics, Firebase Analytics and Mixpanel, found by checking version 9.3.0
         against Exodus Privacy's tracker list.
       sources: [play-android, exodus-signatures]
     fdroid: false
@@ -255,6 +255,9 @@ criteria:
         - platform: ios
           date: 2026-12-10
           source: ios-app
+        - platform: android
+          date: 2026-12-17
+          source: play-android
     store_label:
       value: tracking
       sources: [ios-app]
