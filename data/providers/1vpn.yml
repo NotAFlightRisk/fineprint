@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: 1VPN
 icon: 1vpn.png
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -143,11 +143,11 @@ criteria:
     virtual_locations: null
     servers: null
     countries:
-      value: 57
-      note: 71 cities in all, three of them free.
+      value: 60
+      note: 76 cities in all, three of them free.
       sources: [server-locations]
     server_countries:
-      value: [AR, BR, CA, CL, CO, MX, PE, US, AT, AZ, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, HU, IS, IE, IT, LV, LT, LU, MD, NL, MK, PL, RO, RU, RS, SI, ES, SE, CH, UA, GB, AU, HK, IN, ID, JP, KZ, MY, SG, KR, TH, IL, KE, NG, ZA, TZ, TR, AE]
+      value: [AR, BR, CA, CL, CO, MX, PE, US, AT, AZ, BE, BG, HR, CY, CZ, DK, EE, FI, FR, GE, DE, HU, IS, IE, IT, LV, LT, LU, MD, NL, MK, NO, PL, PT, RO, RU, RS, SI, ES, SE, CH, UA, GB, AU, HK, IN, ID, JP, KZ, MY, SG, KR, TH, IL, KE, NG, ZA, TZ, TR, AE]
       sources: [server-locations]
 
   features:
@@ -192,7 +192,7 @@ criteria:
       value: 1
       evidence: tested
       note: >-
-        AdMob, found by checking the 3.0.3 APK from its GitHub releases (the version Google Play lists)
+        AdMob, found by checking the 3.0.4 APK from its GitHub releases (the version Google Play lists)
         against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
