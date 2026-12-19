@@ -228,7 +228,7 @@ criteria:
       sources: [limits]
     dedicated_ip:
       value: true
-      note: A paid add-on, in five cities so far.
+      note: A paid add-on, in 15 cities so far.
       sources: [dedicated-ip]
     data_cap:
       value: unlimited
@@ -247,14 +247,14 @@ criteria:
     telemetry:
       value: null
       note: >-
-        Analytics and crash reports can be turned off in the Windows, macOS and iOS apps, and iOS asks
-        first. The guides don't say whether it's on by default elsewhere.
-      sources: [windows-guide, ios-guide, privacy-policy]
+        The iOS app asks before it sends crash reports and analytics. The other apps' guides don't say
+        whether they're on by default or can be turned off.
+      sources: [ios-guide, privacy-policy]
     trackers:
       value: 3
       evidence: tested
       note: >-
-        Adjust, Crashlytics and Firebase Analytics, found by checking version 4.1.26.0.374251-ipv-gm against
+        Adjust, Crashlytics and Firebase Analytics, found by checking version 4.1.28.1.382283-ipv-gm against
         Exodus Privacy's tracker list.
       sources: [play-android, exodus-signatures]
     fdroid: false
