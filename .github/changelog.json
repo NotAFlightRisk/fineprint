@@ -1,6 +1,9 @@
 {
-  "commit": "9023e49c1d9ba33fb912fa43a7b3e624a383b90d",
+  "commit": "c1b70763c67ad62a97639aa861f60e217484225a",
   "entries": [
+    {"date":"2026-12-19","commit":"c1b7076","pr":1270,"id":"airvpn","name":"AirVPN","checked":true},
+    {"date":"2026-12-19","commit":"bc75f0a","pr":1273,"id":"ivpn","name":"IVPN","checked":true,"changes":[{"key":"clients.trackers","grade":"good"},{"key":"clients.releases","from":"6 latest releases, latest Oct 2026","to":"6 latest releases, latest Dec 2026","grade":"good"}]},
+    {"date":"2026-12-19","commit":"6070e95","pr":1274,"id":"privadovpn","name":"PrivadoVPN","checked":true,"changes":[{"key":"infra.servers"},{"key":"features.multihop","grade":"good"},{"key":"clients.trackers","from":"2","to":"2 (tested)","grade":"bad"},{"key":"pricing.best"},{"key":"pricing.best_term"},{"key":"pricing.renewal_increase","grade":"bad"}]},
     {"date":"2026-12-19","commit":"9023e49","pr":1275,"id":"private-internet-access","name":"Private Internet Access","checked":true,"changes":[{"key":"infra.virtual_locations","grade":"ok"},{"key":"features.obfuscation","grade":"good"},{"key":"clients.trackers","grade":"good"},{"key":"clients.releases","grade":"good"}]},
     {"date":"2026-12-19","commit":"f92e8a4","pr":1276,"id":"proton-vpn","name":"Proton VPN","checked":true,"changes":[{"key":"infra.servers","from":"22,300","to":"22,340"},{"key":"clients.trackers","grade":"bad"},{"key":"clients.releases","grade":"good"}]},
     {"date":"2026-12-19","commit":"ad6628a","pr":1277,"id":"purevpn","name":"PureVPN","checked":true,"changes":[{"key":"transparency.canary","from":"Gone stale","to":"No canary","grade":"ok"}]},
