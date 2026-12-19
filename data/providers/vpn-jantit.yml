@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Jantit
 icon: vpn-jantit.png
-checked: 2026-12-02
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -126,7 +126,7 @@ criteria:
     hosting:
       value: rented
       note: Servers run at GTHost and ACE, among others.
-      sources: [usa1, usa9]
+      sources: [usa8, usa9]
     virtual_locations: null
     servers:
       value: 183
@@ -269,12 +269,12 @@ refs:
   ovpn-config:
     url: https://www.vpnjantit.com/download-openvpn.php?server=sg1
     title: VPN Jantit OpenVPN configs for Singapore 1 (zip)
-  usa1:
-    url: https://www.vpnjantit.com/create-free-account?server=usa1&type=SSH
-    title: VPN Jantit free SSH, USA 1 in Miami (provider GTHost)
+  usa8:
+    url: https://www.vpnjantit.com/create-free-account?server=usa8&type=SSH
+    title: VPN Jantit free SSH, USA 8 in Ashburn (provider GTHost)
   usa9:
     url: https://www.vpnjantit.com/create-free-account?server=usa9&type=SSH
-    title: VPN Jantit free SSH, USA 9 in Ashburn (provider ACE)
+    title: VPN Jantit free SSH, USA 9 in Reston (provider ACE)
   rdap:
     url: https://rdap.verisign.com/com/v1/domain/vpnjantit.com
     title: vpnjantit.com domain registration record (registered 3 August 2016)
