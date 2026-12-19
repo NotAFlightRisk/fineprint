@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VP.NET
 icon: vp-net.png
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -159,10 +159,10 @@ criteria:
       evidence: claimed
       sources: [server-list]
     servers:
-      value: 92
+      value: 99
       sources: [server-list]
     countries:
-      value: 32
+      value: 33
       sources: [server-list]
 
   features:
@@ -221,7 +221,7 @@ criteria:
     trackers:
       value: 0
       evidence: tested
-      note: Version 4.0.36, the one Google Play lists, checked against Exodus Privacy's tracker list.
+      note: Version 4.0.39, the one Google Play lists, checked against Exodus Privacy's tracker list.
       sources: [play-android, exodus-signatures]
     fdroid:
       value: false
@@ -236,7 +236,7 @@ criteria:
           date: 2026-12-14
           source: play-android
         - platform: ios
-          date: 2025-11-29
+          date: 2026-12-18
           source: app-store
     store_label:
       value: linked
@@ -328,8 +328,8 @@ refs:
     url: https://vp.net/l/en-US/download
     title: Download vp.net
   changelog:
-    url: https://vp.net/l/en-US/pages/changelog
-    title: vp.net changelog
+    url: https://github.com/vpdotnet/vpnet-desktop/blob/main/CHANGELOG.md
+    title: VP.NET desktop client changelog
   affiliates:
     url: https://vp.net/l/en-US/affiliates
     title: vp.net affiliate program
