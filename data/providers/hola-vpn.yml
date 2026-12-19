@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Hola VPN
 icon: hola-vpn.png
-checked: 2026-12-08
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -231,6 +231,12 @@ criteria:
     fdroid: false
     releases:
       value:
+        - platform: android
+          date: 2026-12-09
+          source: play
+        - platform: browser
+          date: 2026-12-03
+          source: chrome-store
         - platform: ios
           date: 2026-09-14
           source: app-store
