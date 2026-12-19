@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: PrivadoVPN
 icon: privadovpn.svg
-checked: 2026-12-02
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -155,7 +155,7 @@ criteria:
       sources: [servers]
     servers:
       value: 234
-      note: On the list its website reads, on 2026-12-02. Free users get 41 of them, in 10 countries.
+      note: On the list its website reads, on 2026-12-19. Free users get 41 of them, in 10 countries.
       sources: [server-list, servers]
     countries:
       value: 49
@@ -172,9 +172,9 @@ criteria:
     multihop:
       value: true
       note: >-
-        SmartRoute, added to the Windows, macOS and Android apps in 2026, picks the entry server for
-        you. Until March 2026 the apps used the name SmartRoute for split tunnelling.
-      sources: [smart-route, smartroute-kb, windows-log, macos-log, android-log]
+        SmartRoute, added to all four of its apps in 2026, picks the entry server for you. Until March
+        2026 the apps used the name SmartRoute for split tunnelling.
+      sources: [smart-route, smartroute-kb, windows-log, macos-log, android-log, ios-log]
     obfuscation:
       value: [proprietary]
       note: Scramble disguises OpenVPN traffic, and a WireGuard "protocol inspection bypass" option isn't explained.
@@ -228,8 +228,11 @@ criteria:
       sources: [privacy-policy, windows-log, exodus]
     trackers:
       value: 2
-      note: Sentry and Snowplow, in version 3.37 from December 2025, the newest report that would load. Google Play has 4.5.0.
-      sources: [exodus, play]
+      evidence: tested
+      note: >-
+        Sentry and Snowplow, found by checking version 4.6.0 from November 2026, the APK on its site,
+        against Exodus Privacy's tracker list.
+      sources: [software, exodus-signatures]
     fdroid: false
     manual_config:
       value: [wireguard, openvpn]
@@ -363,7 +366,7 @@ refs:
     url: https://privadovpn.com/pricing/?currency=USD
     title: PrivadoVPN pricing in US dollars
   checkout-2y:
-    url: https://signup.privadovpn.com/?currency=USD&coupon=bf26-20-f-12mo&biannualcoupon=bf26-30-f-24mo&monthcoupon=bf26-1099-f-1mo&plan=PREMIUM240&antivirus=false
+    url: https://signup.privadovpn.com/?currency=USD&coupon=WS2025-12mo-homepage2&biannualcoupon=WS2025-24mo-homepage2&monthcoupon=WS2025-1mo-homepage2&plan=PREMIUM240&antivirus=false
     title: PrivadoVPN checkout, 2-year plan in USD, as linked from the pricing page
   coinbase:
     url: https://blog.privadovpn.com/privadovpn-announces-coinbase-integration/
@@ -446,6 +449,9 @@ refs:
   exodus:
     url: https://web.archive.org/web/20251208044815/https://reports.exodus-privacy.eu.org/en/reports/io.privado.android/latest/
     title: Exodus Privacy report for io.privado.android
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
   free-plans:
     url: https://support.privadovpn.com/kb/article/875-what-is-the-difference-between-the-free-and-paid-vpn-plans/
     title: What is the difference between the free and paid VPN plans?
@@ -464,9 +470,6 @@ refs:
   media:
     url: https://privadovpn.com/company/media/
     title: Press and media
-  play:
-    url: https://play.google.com/store/apps/details?id=io.privado.android
-    title: PrivadoVPN on Google Play
   sell-data:
     url: https://support.privadovpn.com/kb/article/876-will-you-sell-my-information/
     title: Will you sell my information?
