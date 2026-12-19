@@ -1,0 +1,238 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: IP Unblock
+icon: ip-unblock.png
+checked: 2026-12-19
+
+criteria:
+  identity:
+    website: https://www.ipunblock.com
+    legal_entity:
+      value: null
+      note: >-
+        The terms only mention an unnamed parent company. The Chrome listing's only contact is an email at
+        phoenixsoftsol.com, the same as FreeVPN.One's, whose terms name CMO Ltd.
+      sources: [terms, cws, freevpn-terms]
+    owner: null
+    founded:
+      value: 2014
+      note: The year its domain was registered.
+      sources: [rdap]
+    team:
+      value: anonymous
+      sources: [terms]
+    sister_brands:
+      value: [FreeVPN.One]
+      note: Its Chrome listing gives the same developer email as FreeVPN.One's, and both use the same North Carolina server.
+      sources: [cws, cws-freevpn, servers]
+    funding:
+      value: [ads]
+      note: The listing says it adds an ad bar while you're connected, though version 4.0.9 has no code for one.
+      sources: [cws, crx]
+
+  jurisdiction:
+    hq:
+      value: BZ
+      evidence: claimed
+      note: The terms are governed by Belize law, but don't name the company or say where it's registered.
+      sources: [terms]
+    entities:
+      value: null
+      note: The company behind it isn't named.
+      sources: [terms]
+
+  logging:
+    traffic:
+      value: 'yes'
+      evidence: claimed
+      note: The policy says the pages you visit, URLs and titles, are stored anonymised for analytics and to show ads, with no time limit.
+      sources: [policy]
+    dns: null
+    timestamps:
+      value: null
+      sources: [policy]
+    bandwidth: null
+    source_ip:
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        The policy says your IP address may be kept in server logs, usually for 7 days but as long as it needs,
+        though another line says it's never logged or stored.
+      sources: [policy]
+    proven: []
+    policy: https://www.ipunblock.com/privacy.html
+    shared:
+      value: partners
+      note: Its service providers may collect your IP address for marketing attribution.
+      sources: [policy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+
+  account:
+    email:
+      value: none
+      note: There's no account at all.
+      sources: [policy]
+    personal_data:
+      value: []
+      sources: [policy]
+    payment:
+      value: []
+      note: The site still sells a Premium plan, but its checkout link is dead.
+      sources: [site]
+
+  security:
+    protocols:
+      value: [other]
+      note: >-
+        It sets Chrome to use plain HTTP proxies, so the link from your browser to the server isn't encrypted,
+        and your network can see the name of every site you visit and anything not on HTTPS.
+      sources: [servers, crx]
+    post_quantum: none
+    kill_switch: none
+    dns:
+      value: null
+      note: Chrome leaves lookups to the proxy server, and whose resolver that uses isn't said.
+      sources: [servers]
+
+  infra:
+    ram_only: null
+    hosting:
+      value: rented
+      note: The US servers are on Cloudfanatic's network, announced by tzulo (AS11878), and the Moldova one on SBCloud's (AS209805).
+      sources: [servers, bgp-us, bgp-md]
+    virtual_locations: null
+    servers:
+      value: 4
+      note: >-
+        The extension only uses the four servers marked for it, three in the US and one in Moldova. The list
+        holds eight more in five other countries for Premium, and the site claims 30+ countries.
+      sources: [servers, crx, site]
+    countries:
+      value: 2
+      sources: [servers, crx]
+    server_countries:
+      value: [US, MD]
+      sources: [servers, crx]
+
+  features:
+    connections:
+      value: unlimited
+      evidence: claimed
+      note: There's no account, so nothing limits how many browsers use it.
+      sources: [policy]
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel:
+      value: false
+      sources: [crx]
+    blocking: []
+
+  clients:
+    platforms:
+      value: [browser]
+      note: >-
+        Chrome only. The site still advertises Premium apps for Windows and Android, but the Windows download is
+        gone and the Android link goes nowhere.
+      sources: [cws, site]
+    open_source: none
+    telemetry:
+      value: forced
+      note: The popup loads an invisible 1px image from its website every time you open it, with no setting to stop it.
+      sources: [crx]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [site]
+    fdroid: false
+    releases:
+      value:
+        - platform: browser
+          date: 2025-09-09
+          source: cws
+
+  pricing:
+    monthly:
+      value: { amount: 0, currency: USD }
+      note: Free and ad-supported, with no paid plan you can actually buy.
+      sources: [cws, site]
+    best: { amount: 0, currency: USD }
+    best_term:
+      value: null
+      grade: na
+      note: It's free.
+    renewal_increase:
+      value: 0
+      note: Nothing renews.
+    free_tier:
+      value: true
+      sources: [site]
+    refund_days:
+      value: null
+      grade: na
+      note: There's nothing to buy, though the terms offer refunds for 7 days.
+      sources: [terms]
+    free_data:
+      value: unlimited
+      evidence: claimed
+      sources: [cws]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        The listing says it secures your connection on public wifi, but its proxies are unencrypted, and its
+        Chrome privacy disclosure says it collects nothing while the policy stores the pages you visit.
+      sources: [cws, cws-privacy, policy, servers]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [terms]
+
+refs:
+  site:
+    url: https://www.ipunblock.com/
+    title: IP Unblock - Free VPN
+  terms:
+    url: https://www.ipunblock.com/terms.html
+    title: IP Unblock Terms of Service
+  policy:
+    url: https://www.ipunblock.com/privacy.html
+    title: IP Unblock Privacy Policy
+  cws:
+    url: https://chromewebstore.google.com/detail/ip-unblock-vpn-a-free-vpn/lochiccbgeohimldjooaakjllnafhaid
+    title: IP Unblock VPN on the Chrome Web Store
+  cws-privacy:
+    url: https://chromewebstore.google.com/detail/ip-unblock-vpn-a-free-vpn/lochiccbgeohimldjooaakjllnafhaid/privacy
+    title: IP Unblock VPN privacy practices on the Chrome Web Store
+  cws-freevpn:
+    url: https://chromewebstore.google.com/detail/free-vpn/jcbiifklmgnkppebelchllpdbnibihel
+    title: FreeVPN.One on the Chrome Web Store
+  freevpn-terms:
+    url: https://www.freevpn.one/terms.html
+    title: FreeVPN.One Terms of Service
+  crx:
+    url: https://clients2.google.com/service/update2/crx?response=redirect&prodversion=131.0&acceptformat=crx2,crx3&x=id%3Dlochiccbgeohimldjooaakjllnafhaid%26uc
+    title: IP Unblock Chrome extension 4.0.9 (CRX package)
+  servers:
+    url: https://www.ipunblock.com/servers.json
+    title: IP Unblock server list (the extension's servers.json)
+  bgp-us:
+    url: https://bgp.he.net/ip/107.152.44.104
+    title: Hurricane Electric BGP Toolkit, 107.152.44.104
+  bgp-md:
+    url: https://bgp.he.net/ip/45.84.0.26
+    title: Hurricane Electric BGP Toolkit, 45.84.0.26
+  rdap:
+    url: https://rdap.verisign.com/com/v1/domain/ipunblock.com
+    title: Verisign RDAP record for ipunblock.com
