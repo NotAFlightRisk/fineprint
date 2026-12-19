@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: IVPN
 icon: ivpn.png
-checked: 2026-12-02
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -272,7 +272,7 @@ criteria:
       value: 0
       evidence: tested
       note: >-
-        Version 2.13.1, the newest release, checked against Exodus Privacy's tracker list. The app is
+        Version 2.13.3, the newest release, checked against Exodus Privacy's tracker list. The app is
         currently off Google Play.
       sources: [android-app, exodus-signatures]
     fdroid:
@@ -296,7 +296,7 @@ criteria:
           date: 2026-10-08
           source: desktop-release
         - platform: android
-          date: 2026-06-24
+          date: 2026-12-18
           source: android-release
         - platform: ios
           date: 2026-06-11
@@ -550,8 +550,8 @@ refs:
     url: https://github.com/ivpn/desktop-app/releases/tag/v3.16.1
     title: IVPN desktop app v3.16.1 release
   android-release:
-    url: https://github.com/ivpn/android-app/releases/tag/v2.13.1
-    title: IVPN Android app v2.13.1 release
+    url: https://github.com/ivpn/android-app/releases/tag/v2.13.3
+    title: IVPN Android app v2.13.3 release
   ios-release:
     url: https://github.com/ivpn/ios-app/releases/tag/2.14.2
     title: IVPN iOS app 2.14.2 release
