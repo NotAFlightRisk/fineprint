@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: PureVPN
 icon: purevpn.png
-checked: 2026-12-02
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -115,11 +115,12 @@ criteria:
       note: Quarterly, with figures up to Q2 2026 when checked.
       sources: [transparency, transparency-court, transparency-subpoena]
     canary:
-      value: stale
+      value: none
       note: >-
-        The Trust Center says it has had no court orders or subpoenas, but its own transparency report
-        lists 14 court orders and 53 subpoenas since 2021.
-      sources: [trust-center, transparency-court, transparency-subpoena]
+        The Trust Center's "warrant canary" now just gives this year's court order and subpoena counts.
+        Until December 2026 it said there had been none, while the transparency report listed 14 court
+        orders and 53 subpoenas since 2021.
+      sources: [trust-center, trust-center-2026, transparency-court, transparency-subpoena]
     bug_bounty:
       value: true
       note: >-
@@ -393,6 +394,9 @@ refs:
   trust-center:
     url: https://www.purevpn.com/trust-center
     title: PureVPN Trust Center
+  trust-center-2026:
+    url: https://web.archive.org/web/20261206001007/https://www.purevpn.com/trust-center
+    title: PureVPN Trust Center (archived 6 December 2026)
   no-log-assessment:
     url: https://www.purevpn.com/no-log-assessment
     title: PureVPN no-log assessment
