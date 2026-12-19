@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Proton VPN
 icon: proton-vpn.svg
-checked: 2026-12-02
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -215,7 +215,7 @@ criteria:
       note: Proton calls them Smart Routing and lists where each one really is.
       sources: [smart-routing]
     servers:
-      value: 22300
+      value: 22340
       sources: [servers]
     countries:
       value: 149
@@ -278,8 +278,8 @@ criteria:
     trackers:
       value: 1
       evidence: tested
-      note: Sentry crash reporting, found by checking version 5.21.57.0 from its GitHub releases against Exodus Privacy's tracker list.
-      sources: [android-release, exodus-signatures]
+      note: Sentry crash reporting, found by checking version 5.22.38.0 from its GitHub releases against Exodus Privacy's tracker list.
+      sources: [android-latest, exodus-signatures]
     fdroid:
       value: true
       sources: [fdroid]
@@ -289,7 +289,7 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-12-02
+          date: 2026-12-15
           source: android-latest
         - platform: windows
           date: 2026-11-26
@@ -493,9 +493,6 @@ refs:
   usage-stats:
     url: https://protonvpn.com/support/share-usage-statistics
     title: Help us fight censorship (usage statistics)
-  android-release:
-    url: https://github.com/ProtonVPN/android-app/releases/tag/5.21.57.0
-    title: Proton VPN for Android 5.21.57.0 (GitHub release)
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
@@ -539,8 +536,8 @@ refs:
     url: https://protonvpn.com/support/vpn-config-download
     title: How to download Proton VPN OpenVPN configuration files
   android-latest:
-    url: https://github.com/ProtonVPN/android-app/releases/tag/5.22.3.0
-    title: Proton VPN Android 5.22.3.0 release
+    url: https://github.com/ProtonVPN/android-app/releases/tag/5.22.38.0
+    title: Proton VPN Android 5.22.38.0 release
   windows-release:
     url: https://github.com/ProtonVPN/win-app/releases/tag/v5.1.10
     title: Proton VPN Windows v5.1.10 release
