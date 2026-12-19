@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: FastestVPN
 icon: fastestvpn.png
-checked: 2026-12-02
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -175,9 +175,11 @@ criteria:
 
   features:
     connections:
-      value: 15
-      note: Extra devices cost $1 each.
-      sources: [pricing]
+      value: 10
+      note: >-
+        Its pricing page has offered 15 since its Black Friday deal began in October 2026. Extra devices
+        cost $1 each.
+      sources: [faq, home, pricing-2026-09, pricing]
     multihop:
       value: true
       note: Its Double VPN servers send traffic through two servers.
@@ -332,6 +334,9 @@ refs:
   pricing:
     url: https://fastestvpn.com/buy-vpn
     title: Buy VPN
+  pricing-2026-09:
+    url: https://web.archive.org/web/20260929055732/https://fastestvpn.com/buy-vpn
+    title: FastestVPN pricing (archived 2026-09-29)
   features:
     url: https://fastestvpn.com/features
     title: VPN features
