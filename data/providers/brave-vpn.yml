@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Brave VPN
 icon: brave-vpn.svg
-checked: 2026-12-03
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -172,10 +172,10 @@ criteria:
       sources: [vpn]
     servers:
       value: 300
-      note: Brave's page says 300+. Guardian's region list, which Brave's apps load, counted 642 on 2026-12-03.
+      note: Brave's page says 300+. Guardian's region list, which Brave's apps load, counted 687 on 2026-12-19.
       sources: [vpn, regions-api, vpn-constants]
     countries:
-      value: 43
+      value: 44
       note: From Guardian's region list, which Brave's apps load. Brave's page says 40+ regions.
       sources: [regions-api, vpn-constants, vpn]
 
@@ -224,24 +224,25 @@ criteria:
       sources: [privacy, p3a, vpn-metrics]
     trackers:
       value: 0
-      note: Exodus's April 2026 report on version 1.88.138 of the Brave browser for Android, which the VPN runs in.
-      sources: [exodus]
+      evidence: tested
+      note: Version 1.101.67 of the Brave browser for Android, which the VPN runs in, checked against Exodus Privacy's tracker list.
+      sources: [github-release, exodus-signatures]
     fdroid:
       value: false
       sources: [fdroid-search]
     releases:
       value:
         - platform: windows
-          date: 2026-12-09
+          date: 2026-12-18
           source: release-notes
         - platform: macos
-          date: 2026-12-09
+          date: 2026-12-18
           source: release-notes
         - platform: android
-          date: 2026-12-02
+          date: 2026-12-18
           source: release-notes
         - platform: ios
-          date: 2026-12-01
+          date: 2026-12-14
           source: app-store
       note: Releases of the Brave browser, which the VPN is built into.
     store_label:
@@ -407,9 +408,9 @@ refs:
   guardian-connect:
     url: https://github.com/GuardianFirewall/GuardianConnect
     title: GuardianFirewall/GuardianConnect on GitHub
-  exodus:
-    url: https://web.archive.org/web/20260411012826/https://reports.exodus-privacy.eu.org/en/reports/com.brave.browser/latest/
-    title: Exodus Privacy report for com.brave.browser 1.88.138 (archived April 2026)
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
   fdroid-search:
     url: https://search.f-droid.org/?q=brave&lang=en
     title: F-Droid search for brave
@@ -435,8 +436,8 @@ refs:
     url: https://apps.apple.com/us/app/brave-browser-search-engine/id1052879175
     title: Brave Browser & Search Engine on the App Store
   github-release:
-    url: https://github.com/brave/brave-browser/releases/tag/v1.101.63
-    title: Brave browser v1.101.63 release on GitHub
+    url: https://github.com/brave/brave-browser/releases/tag/v1.101.67
+    title: Brave browser v1.101.67 release on GitHub
   cancel:
     url: https://support.brave.app/hc/en-us/articles/22359136255885-How-do-I-cancel-my-Brave-VPN-subscription
     title: How do I cancel my Brave VPN subscription?
