@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Stolitomson VPN
 icon: stolitomson-vpn.png
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -179,7 +179,7 @@ criteria:
       value: 18
       note: >-
         Version 2.8.4 from August 2025, mostly advertising SDKs, including Yandex's and myTarget's. Google Play is on
-        3.0.15 now, but no copy of it can be downloaded to count.
+        3.0.19 now, but no copy of it can be downloaded to count.
       sources: [exodus]
     fdroid: false
     releases:
@@ -188,7 +188,7 @@ criteria:
           date: 2026-12-14
           source: app-store
         - platform: android
-          date: 2026-11-06
+          date: 2026-12-16
           source: play
     store_label:
       value: tracking
@@ -196,15 +196,16 @@ criteria:
 
   pricing:
     monthly:
-      value: null
-      note: Premium is sold in the apps only, and Google Play gives a range of $2.99 to $11.99 per item without naming the plans.
-      sources: [play]
+      value: { amount: 4.99, currency: USD }
+      note: The US App Store price. Google Play gives a range of $2.99 to $11.99 per item without naming the plans.
+      sources: [app-store, play]
     best:
-      value: null
-      note: No plan prices are published.
+      value: { amount: 1.87, currency: USD }
+      note: $22.49 a year on the US App Store.
+      sources: [app-store]
     best_term:
-      value: null
-      note: No plan prices are published.
+      value: 12
+      sources: [app-store]
     renewal_increase:
       value: null
       note: The terms say prices can change and you accept them by carrying on using it.
