@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: PandaVPN
 icon: pandavpn.png
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -132,7 +132,7 @@ criteria:
       sources: [server-locations, home]
     countries:
       value: 102
-      note: Countries and territories in its server table on 2026-12-07, including Hong Kong, Taiwan and Puerto Rico.
+      note: Countries and territories in its server table on 2026-12-19, including Hong Kong, Taiwan and Puerto Rico.
       sources: [server-locations]
     server_countries:
       value: [AE, AL, AM, AO, AR, AT, AU, AZ, BA, BD, BE, BG, BH, BR, BY, CA, CH, CL, CO, CR, CY, CZ, DE, DK, DZ, EC, EE, EG, ES, FI, FR, GB, GE, GH, GR, GT, HK, HR, HU, ID, IE, IL, IN, IQ, IS, IT, JO, JP, KE, KG, KH, KR, KZ, LA, LT, LU, LV, LY, MA, MD, ME, MK, MM, MN, MX, MY, MZ, NG, NL, NO, NP, NZ, OM, PA, PE, PH, PK, PL, PR, PT, PY, QA, RO, RS, RU, SA, SE, SG, SI, SK, TH, TJ, TN, TR, TT, TW, UA, US, UY, UZ, VN, ZA]
@@ -141,7 +141,7 @@ criteria:
   features:
     connections:
       value: 10
-      note: The 7-day plan allows 3 and the others 10, and you can pay to add 15 to 500 more.
+      note: Every plan on its pricing page allows 10, and you can pay to add 15 to 500 more.
       sources: [pricing, faq-billing]
     multihop: false
     obfuscation:
@@ -190,8 +190,8 @@ criteria:
       sources: [privacy-policy, exodus]
     trackers:
       value: 7
-      note: Version 9.7.1, the current Android release.
-      sources: [exodus]
+      note: Version 9.7.1 from Google Play, in September 2026. The 10.2.0 APK on its own site has only Crashlytics and Firebase Analytics.
+      sources: [exodus, download-android, exodus-signatures]
     fdroid: false
     releases:
       value:
@@ -242,10 +242,10 @@ criteria:
     refund_days:
       value: 7
       note: Not for the 7-day plan or renewals. App store purchases follow Apple's or Google's rules.
-      sources: [terms, pricing]
+      sources: [faq-billing, pricing]
     refund_terms:
       value: [app_store_excluded, once_only]
-      sources: [terms, faq-billing]
+      sources: [faq-billing]
     trial_days:
       value: 3
       note: Only for first-time subscribers to a yearly plan through Google Play or the App Store.
@@ -318,6 +318,9 @@ refs:
   download-ios:
     url: https://www.pandavpnpro.com/download/ios
     title: Download PandaVPN for iOS
+  download-android:
+    url: https://www.pandavpnpro.com/download/android
+    title: Download PandaVPN for Android
   appstore:
     url: https://apps.apple.com/us/app/id1450910298
     title: PandaVPN on the App Store
@@ -333,3 +336,6 @@ refs:
   release-notes:
     url: https://www.pandavpnpro.com/release-notes
     title: PandaVPN release notes
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
