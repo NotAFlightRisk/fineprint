@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Proxy Master
 icon: vpn-proxy-master.png
-checked: 2026-12-08
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -215,8 +215,8 @@ criteria:
       evidence: tested
       note: >-
         Ad SDKs from AdMob, AppMonet, IAB Open Measurement, InMobi, ironSource, Unity Ads and Yandex Ads, plus
-        Adjust, Crashlytics and Firebase Analytics, found by checking version 2.7.8.2 against Exodus Privacy's
-        tracker list. It also carries AppMetrica 6, whose new package name the list doesn't catch yet.
+        Adjust, Crashlytics and Firebase Analytics, found by checking version 2.7.9.2 from December 2026 against
+        Exodus Privacy's tracker list. It also carries AppMetrica 6, whose new package name the list doesn't catch yet.
       sources: [play, exodus-signatures]
     fdroid: false
     releases:
@@ -225,7 +225,7 @@ criteria:
           date: 2026-12-10
           source: app-store-ios
         - platform: android
-          date: 2026-12-08
+          date: 2026-12-17
           source: play
         - platform: macos
           date: 2026-11-24
