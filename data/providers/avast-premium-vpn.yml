@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Avast Premium VPN
 icon: avast-premium-vpn.svg
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -214,8 +214,11 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-12-10
+          date: 2026-12-18
           source: app-store
+        - platform: android
+          date: 2026-12-15
+          source: play
     store_label:
       value: tracking
       sources: [app-store]
@@ -237,9 +240,9 @@ criteria:
       value: 24
       sources: [home]
     renewal_increase:
-      value: 109
-      note: Renews at $99.99 a year, the renewal price the page quotes for every plan.
-      sources: [home, subscription]
+      value: 130
+      note: Renews at $109.99 a year, the renewal price the page quotes for every plan, which rises from $99.99 on 11 January 2027.
+      sources: [home, pricing-changes, subscription]
     free_tier:
       value: false
       note: Only a 60-day free trial, which needs payment details.
@@ -383,3 +386,9 @@ refs:
   app-store:
     url: https://apps.apple.com/us/app/avast-vpn-secure-fast/id793096595
     title: Avast VPN - Secure & Fast on the App Store
+  play:
+    url: https://play.google.com/store/apps/details?id=com.avast.android.vpn
+    title: Avast VPN on Google Play
+  pricing-changes:
+    url: https://www.avast.com/en-us/pricing-changes
+    title: Subscription renewal pricing changes
