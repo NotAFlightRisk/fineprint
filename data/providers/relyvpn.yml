@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: RelyVPN
 icon: relyvpn.png
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -180,7 +180,7 @@ criteria:
     trackers:
       value: 0
       evidence: tested
-      note: The 5.2.6 APK from its site, checked against Exodus Privacy's tracker list.
+      note: The 5.2.7 APK from its site, checked against Exodus Privacy's tracker list.
       sources: [apk, exodus-signatures]
     fdroid:
       value: false
@@ -199,7 +199,7 @@ criteria:
       sources: [app-store]
     verifiable:
       value: []
-      note: The SHA-256 its download page gives for the Android APK is for version 5.0.4, while the live file is 5.2.6 and doesn't match.
+      note: The SHA-256 its download page gives for the Android APK is for version 5.0.4, while the live file is 5.2.7 and doesn't match.
       sources: [downloads, apk]
   pricing:
     monthly:
