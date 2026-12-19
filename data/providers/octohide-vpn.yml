@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Octohide VPN
 icon: octohide-vpn.png
-checked: 2026-12-02
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -64,7 +64,7 @@ criteria:
     proven:
       value: []
       note: Its only audits are checks of the Android app, which don't cover the servers or the no-logs policy.
-      sources: [masa-2025]
+      sources: [masa-third-year]
     policy: https://octohide.com/privacy-policy
     shared:
       value: partners
@@ -77,17 +77,17 @@ criteria:
         - date: 2025-12-10
           auditor: Leviathan Security Group
           scope: apps
-          source: masa-2025
+          source: masa-third-year
         - date: 2025-02-19
           auditor: MASA lab, not named
           scope: apps
           source: masa-2025-02
       evidence: verified
       note: >-
-        Both are App Defense Alliance checks of the Android app against its baseline, and the 2025 report says
-        it isn't a full security review. The earlier one is dated by its announcement, and has no public report.
+        Both are App Defense Alliance checks of the Android app against its baseline, and ADA certifications
+        only last a year. Neither report is online now, and the earlier one is dated by its announcement.
         Octohide calls the 2025 check its third year in a row, while the same post says two.
-      sources: [ada-record, masa-third-year]
+      sources: [masa-third-year, ada-directory]
     report:
       value: none
       sources: [home]
@@ -290,7 +290,7 @@ criteria:
       note: >-
         It sells itself as an audited no-logs VPN that saves no connection records, timestamps or IP histories.
         Its policy keeps your IP and connection times for 14 days, and the only audits are of the Android app.
-      sources: [home, why-octohide, privacy-policy, masa-2025]
+      sources: [home, why-octohide, privacy-policy, masa-third-year]
     affiliates: false
     review_sites: false
     activism: false
@@ -323,19 +323,16 @@ refs:
     url: https://play.google.com/store/apps/details?id=octohide.vpn&hl=en
     title: Octohide VPN on Google Play
   app-store:
-    url: https://apps.apple.com/us/app/octohide-vpn/id6443674175
+    url: https://apps.apple.com/us/app/octohide-vpn-private-secure/id6443674175
     title: Octohide VPN on the App Store
-  masa-2025:
-    url: https://cert.appdefensealliance.org/certifications/10212/report/download
-    title: Leviathan Security Group, ADA mobile application profile assessment of Octohide VPN (December 2025)
-  ada-record:
-    url: https://cert.appdefensealliance.org/certifications/10212
-    title: App Defense Alliance certification record for octohide.vpn
+  ada-directory:
+    url: https://www.appdefensealliance.org/certification/certified-products
+    title: App Defense Alliance certified products
   masa-2025-02:
-    url: https://octohide.com/support/blog/Octohide-VPN-MASA-certification
+    url: https://octohide.com/blog/Octohide-VPN-MASA-certification
     title: Octohide VPN app earns MASA certification (February 2025)
   masa-third-year:
-    url: https://octohide.com/support/blog/Octohide-VPN-Passes-Independent-MASA-Mobile-Security-Audit-for-the-Second-Year
+    url: https://octohide.com/blog/Octohide-VPN-Passes-Independent-MASA-Mobile-Security-Audit-for-the-Second-Year
     title: Octohide VPN passes independent MASA mobile security audit for the third year
   servers:
     url: https://octohide.com/servers
@@ -344,16 +341,16 @@ refs:
     url: https://octohide.com/shop
     title: Octohide VPN shop
   buy-tokens:
-    url: https://octohide.com/support/blog/How-to-Buy-VPN-VIP-Tokens-on-Octohide-VPN-Shop
+    url: https://octohide.com/blog/How-to-Buy-VPN-VIP-Tokens-on-Octohide-VPN-Shop
     title: How to buy VIP access tokens on the Octohide VPN shop
   vip-options:
-    url: https://octohide.com/support/blog/Explore-Octohide-VPN-s-VIP-Subscription-Options
+    url: https://octohide.com/blog/Explore-Octohide-VPN-s-VIP-Subscription-Options
     title: Octohide VPN VIP subscription options
   vip-devices:
-    url: https://octohide.com/support/blog/How-to-Use-Your-Octohide-VPN-VIP-Subscription-on-Multiple-Devices
+    url: https://octohide.com/blog/How-to-Use-Your-Octohide-VPN-VIP-Subscription-on-Multiple-Devices
     title: How to use your Octohide VPN VIP subscription on multiple devices
   protocols:
-    url: https://octohide.com/support/blog/What-VPN-Protocol-Should-I-Use-in-2025-WireGuard-VPN-over-HTTPS-or-VLESS
+    url: https://octohide.com/blog/What-VPN-Protocol-Should-I-Use-in-2025-WireGuard-VPN-over-HTTPS-or-VLESS
     title: 'What VPN protocol should I use? WireGuard, VPN-over-HTTPS or VLESS'
   faq-general:
     url: https://octohide.com/support/general-introduction
@@ -365,7 +362,7 @@ refs:
     url: https://octohide.com/blog/Free-VPN-Doesn-t-Mean-Untrustworthy-How-Ad-Funded-VPNs-Work
     title: "Free VPN doesn't mean untrustworthy: how ad-funded VPNs work"
   adguard-dns:
-    url: https://octohide.com/support/blog/How-to-Configure-AdGuard-DNS-in-Octohide-VPN-for-Instant-Ad-Free-Protection
+    url: https://octohide.com/blog/How-to-Configure-AdGuard-DNS-in-Octohide-VPN-for-Instant-Ad-Free-Protection
     title: How to configure AdGuard DNS in Octohide VPN
   download:
     url: https://octohide.com/download
