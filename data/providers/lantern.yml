@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Lantern
 icon: lantern.svg
-checked: 2026-12-08
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -151,7 +151,7 @@ criteria:
       value: null
       note: >-
         Lookups for tunnelled sites are resolved on Lantern's servers, whose resolver isn't stated. Other
-        queries go to Quad9, or to AliDNS or Yandex for Chinese, Persian and Russian locales.
+        queries go to Cloudflare or Google, or first to AliDNS in China and Yandex in Russia.
       sources: [radiance-dns]
 
   infra:
@@ -223,7 +223,7 @@ criteria:
     trackers:
       value: 0
       evidence: tested
-      note: Version 11.0.0, checked against Exodus Privacy's tracker list.
+      note: In version 11.0.1 (December 2026).
       sources: [play, exodus-signatures]
     fdroid:
       value: false
@@ -231,16 +231,16 @@ criteria:
     releases:
       value:
         - platform: windows
-          date: 2026-11-23
+          date: 2026-12-17
           source: github-release
         - platform: macos
-          date: 2026-11-23
+          date: 2026-12-17
           source: github-release
         - platform: linux_gui
-          date: 2026-11-23
+          date: 2026-12-17
           source: github-release
         - platform: android
-          date: 2026-11-23
+          date: 2026-12-17
           source: github-release
         - platform: ios
           date: 2026-11-24
@@ -361,8 +361,8 @@ refs:
     url: https://github.com/getlantern/lantern
     title: getlantern/lantern on GitHub
   radiance-dns:
-    url: https://github.com/getlantern/radiance/blob/4338384f03d378ac0c5ac0161e0419943005e7b5/vpn/dnsoptions.go
-    title: Lantern's client DNS settings as shipped in 11.0.0 (radiance, dnsoptions.go)
+    url: https://github.com/getlantern/radiance/blob/de2b85ca383875771fb9ece0396f9af6ac6ecc66/vpn/dnsoptions.go
+    title: Lantern's client DNS settings as shipped in 11.0.1 (radiance, dnsoptions.go)
   fdroid:
     url: https://search.f-droid.org/?q=lantern&lang=en
     title: F-Droid search for lantern
@@ -397,8 +397,8 @@ refs:
     url: https://lantern.io/donate
     title: Donate to Lantern
   github-release:
-    url: https://github.com/getlantern/lantern/releases/tag/v11.0.0
-    title: Lantern v11.0.0 release
+    url: https://github.com/getlantern/lantern/releases/tag/v11.0.1
+    title: Lantern v11.0.1 release
   support-portal:
     url: https://support.lantern.io/en/support/home
     title: Lantern support portal
