@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Satoshi
 icon: vpn-satoshi.png
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -12,18 +12,17 @@ criteria:
       value: Satoshi Technology LLC
       note: >-
         An Armenian company registered in Yerevan in March 2023 as VPN Satoshi LLC, the name its App Store
-        and Play listings still use. Its terms name no company and claim a base in the British Virgin Islands,
-        text copied from ExpressVPN.
-      sources: [register, app-store, play, terms]
+        and Play listings still use. Its terms and privacy policy name it, with its Yerevan address.
+      sources: [register, app-store, play, terms, policy]
     owner:
       value: null
       grade: na
       note: >-
         No parent company. Rafayel Manvelyan has held 53.4% since October 2024, with Mikhail
-        Mikhaylov on 20%, and Elina Manvelyan held all of it before. The policy's "ultimate holding
-        company, Kape Technologies PLC" is copied from ExpressVPN, and Kape doesn't list it as a
-        brand.
-      sources: [register-owners-2026, register-owners-2023, policy, kape-brands]
+        Mikhaylov on 20%, and Elina Manvelyan held all of it before. Until December 2026 its policy named
+        an "ultimate holding company, Kape Technologies PLC", copied from ExpressVPN, and Kape doesn't
+        list it as a brand.
+      sources: [register-owners-2026, register-owners-2023, policy-2026-12, kape-brands]
     founded:
       value: 2023
       note: The company was registered in March 2023 and the iPhone app came out that July.
@@ -49,8 +48,8 @@ criteria:
   jurisdiction:
     hq:
       value: AM
-      note: The terms put it under British Virgin Islands law, copied from ExpressVPN, but the company is Armenian.
-      sources: [register, terms]
+      note: Until December 2026 its policy put it in the British Virgin Islands, copied from ExpressVPN, but the company is Armenian.
+      sources: [register, terms, policy-2026-12]
     entities:
       value: [AM]
       sources: [register]
@@ -212,7 +211,7 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-11-16
+          date: 2026-12-18
           source: app-store
         - platform: android
           date: 2026-11-27
@@ -268,8 +267,9 @@ criteria:
       value: true
       note: >-
         It calls itself "the best VPN on the planet", "completely decentralized on Cosmos blockchain" with "no
-        vulnerabilities", and its policy claims a BVI base and Kape parent copied from ExpressVPN.
-      sources: [play, home, policy]
+        vulnerabilities", and until December 2026 its policy claimed a BVI base and Kape parent copied from
+        ExpressVPN.
+      sources: [play, home, policy-2026-12]
     affiliates: false
     review_sites: false
     activism: false
@@ -290,6 +290,9 @@ refs:
   terms:
     url: https://vpnsatoshi.com/terms-of-service/
     title: Terms of Service
+  policy-2026-12:
+    url: https://web.archive.org/web/20261206082535/https://vpnsatoshi.com/privacy-policy/
+    title: VPN Satoshi privacy policy, naming Kape and the BVI (archived 6 December 2026)
   express-policy:
     url: https://www.expressvpn.com/privacy-policy
     title: ExpressVPN privacy policy (last updated 2 October 2026), the source of most of VPN Satoshi's
