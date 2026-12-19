@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Trust.Zone
 icon: trust-zone.png
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -138,12 +138,11 @@ criteria:
       value: null
       note: It doesn't say whether any of its locations are virtual.
     servers:
-      value: 169
+      value: 166
       sources: [servers]
     countries:
       value: 36
-      note: The pricing page advertises 169 locations.
-      sources: [servers, pricing]
+      sources: [servers]
 
   features:
     connections:
@@ -164,8 +163,9 @@ criteria:
       note: By app and by website in the V2 apps.
       sources: [v2-launch]
     blocking:
-      value: []
-      sources: [premium-features]
+      value: [ads, trackers, malware]
+      note: In the V2 apps on paid plans, with an adult content filter as well.
+      sources: [adblock-post]
     torrenting:
       value: all
       sources: [faq]
@@ -311,9 +311,9 @@ refs:
   port-forwarding:
     url: https://trust.zone/portforwarding
     title: Port forwarding
-  premium-features:
-    url: https://trust.zone/premiumfeatures
-    title: Premium VPN features
+  adblock-post:
+    url: https://trust.zone/post/new-in-trust.zone-vpn-v2-ad-block-malware-protection-content-filters
+    title: "New in Trust.Zone VPN V2: Ad Block, Malware Protection & Content Filters (24 November 2026)"
   download:
     url: https://trust.zone/download
     title: VPN software
