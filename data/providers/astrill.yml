@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Astrill VPN
 icon: astrill.png
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -88,6 +88,10 @@ criteria:
       value: [card, paypal, bank, app_store, bitcoin, monero, other_crypto]
       note: The FAQ also lists Alipay, WeChat Pay and Perfect Money. Other crypto includes Ethereum, Dash and PIVX, and the App Store plan works on iOS only.
       sources: [pricing, faq, kill-switch, ios-plan]
+    deletion:
+      value: self
+      note: Requested from the member zone and done within 7 days.
+      sources: [privacy-policy]
 
   security:
     protocols:
@@ -95,9 +99,10 @@ criteria:
       note: StealthVPN and OpenWeb are its own, and only work in Astrill's apps.
       sources: [protocols]
     post_quantum:
-      value: none
-      note: No post-quantum key exchange is mentioned for any of its protocols.
-      sources: [protocols]
+      value: default
+      evidence: claimed
+      note: OpenWeb pairs X25519 with ML-KEM-768 and WireGuard adds a pre-shared key, with nothing to switch on. StealthVPN and OpenVPN don't have it yet.
+      sources: [post-quantum]
     kill_switch:
       value: app
       note: Desktop apps only. On Windows, App Guard can also block chosen apps when the VPN drops, even with Astrill closed.
@@ -172,13 +177,14 @@ criteria:
       note: The apps are built in house and the terms forbid reverse engineering them.
       sources: [special, terms]
     telemetry:
-      value: null
-      note: Neither the privacy policy nor the app pages say whether the apps send usage or crash data.
+      value: opt_in
+      evidence: claimed
+      note: The iPhone, iPad and Android apps only send daily connection drop counts once you switch on Help improve Astrill. The policy doesn't cover the desktop apps.
       sources: [privacy-policy]
     trackers:
       value: 0
       evidence: tested
-      note: Version 3.14.55, checked against Exodus Privacy's tracker list.
+      note: Version 4.5.4, checked against Exodus Privacy's tracker list.
       sources: [play-android, exodus-signatures]
     fdroid:
       value: false
@@ -186,8 +192,11 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2025-09-09
+          date: 2026-12-17
           source: app-store
+        - platform: android
+          date: 2026-12-14
+          source: play-android
     store_label:
       value: not_collected
       sources: [app-store]
@@ -282,6 +291,9 @@ refs:
   protocols:
     url: https://www.astrill.com/features/vpn-protocols
     title: VPN Protocols
+  post-quantum:
+    url: https://www.astrill.com/features/post-quantum-vpn
+    title: Post-quantum VPN
   stealth-vpn:
     url: https://www.astrill.com/features/vpn-protocols/stealth-vpn
     title: StealthVPN
@@ -322,8 +334,8 @@ refs:
     url: https://play.google.com/store/apps/details?id=com.astrill.astrillvpn
     title: Astrill VPN on Google Play
   app-store:
-    url: https://apps.apple.com/us/app/astrill-vpn-client/id572953702
-    title: Astrill VPN Client on the App Store
+    url: https://apps.apple.com/us/app/astrill-vpn/id572953702
+    title: Astrill VPN on the App Store
   support:
     url: https://www.astrill.com/support
     title: Astrill VPN support
