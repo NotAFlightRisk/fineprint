@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN 360
 icon: vpn-360.png
-checked: 2026-12-08
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -231,8 +231,11 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-11-23
+          date: 2026-12-17
           source: ios-app
+        - platform: android
+          date: 2026-12-10
+          source: play
     store_label:
       value: tracking
       sources: [ios-app]
