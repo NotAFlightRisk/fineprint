@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: ExpressVPN
 icon: expressvpn.png
-checked: 2026-12-02
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -254,8 +254,9 @@ criteria:
     protocols:
       value: [wireguard, openvpn, ikev2, proprietary]
       note: >-
-        Lightway, its own open source protocol, is the default. IKEv2 is only in some of the apps.
-      sources: [lightway, wireguard, server-list]
+        Lightway, its own open source protocol, is the default. IKEv2 was retired in November 2026 everywhere
+        but the iOS app.
+      sources: [lightway, wireguard, server-list, ikev2-retired]
     post_quantum:
       value: default
       note: For Lightway and WireGuard, not OpenVPN or IKEv2.
@@ -285,11 +286,11 @@ criteria:
       sources: [server-list, virtual-locations]
     servers:
       value: null
-      note: ExpressVPN lists 214 locations in 113 countries, but no server count.
+      note: ExpressVPN lists 227 locations in 126 countries, but no server count.
       sources: [server-list]
     countries:
-      value: 113
-      note: ExpressVPN's own list names 57 of them as virtual locations, served from another country.
+      value: 126
+      note: ExpressVPN's own list names 75 of them as virtual locations, served from another country.
       sources: [server-list, virtual-locations]
 
   features:
@@ -368,10 +369,10 @@ criteria:
           date: 2026-12-10
           source: linux-notes
         - platform: android
-          date: 2026-12-14
+          date: 2026-12-17
           source: android-notes
         - platform: ios
-          date: 2026-12-11
+          date: 2026-12-16
           source: app-store
     store_label:
       value: linked
@@ -417,8 +418,9 @@ criteria:
       value: true
       note: >-
         Its no-logs page says it keeps no connection logs, defined there as including connection dates
-        and data used, both of which its privacy policy says it records. The homepage's "#1 Best VPN
-        2026" has a footnote saying it pays review sites for referrals.
+        and data used, both of which its privacy policy says it records. The homepage calls it the "World's
+        #1 premium VPN" and quotes a review calling it one of the best, with a footnote saying it pays such
+        sites for referrals.
       sources: [no-logs, privacy-policy, home]
     affiliates:
       value: true
@@ -594,6 +596,9 @@ refs:
   wireguard:
     url: https://www.expressvpn.com/what-is-vpn/protocols/wireguard
     title: WireGuard VPN protocol explained
+  ikev2-retired:
+    url: https://www.expressvpn.com/news-pr/expressvpn-retires-ikev2
+    title: ExpressVPN has retired IKEv2
   ml-kem:
     url: https://www.expressvpn.com/news-pr/ml-kem-lightway-upgrade
     title: 'Lightway upgrade: Integrating ML-KEM for post-quantum security'
