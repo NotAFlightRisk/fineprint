@@ -225,6 +225,14 @@ criteria:
         Firebase Analytics in the Play build. The December 2026 Windows app adds usage statistics to measure its ads,
         with its own off switch, though the policy says the Windows app has none of its analytics SDKs.
       sources: [privacy-policy, ms-store]
+    trackers:
+      value: 26
+      evidence: tested
+      note: >-
+        20 ad SDKs (AppLovin, ironSource, Unity Ads, Yandex's and more), plus AppsFlyer, Facebook Analytics,
+        Firebase Analytics, myTracker, ACRA and Sentry, found by checking version 9.9.14 from its own site against
+        Exodus Privacy's tracker list. Google Play lists an older 8.0.7.
+      sources: [download, exodus-signatures]
     fdroid: false
     manual_config:
       value: [wireguard, openvpn]
@@ -407,3 +415,6 @@ refs:
   techspot-2025:
     url: https://www.techspot.com/news/107896-vpn-service-cancels-lifetime-subscriptions-after-takeover-new.html
     title: VPN service cancels customers' lifetime subscriptions after takeover (TechSpot)
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
