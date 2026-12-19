@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Celo VPN
 icon: celo-vpn.png
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -91,8 +91,8 @@ criteria:
       note: Your name is optional. A postal address is needed only to pay by card.
       sources: [faq, privacy]
     payment:
-      value: [card, app_store]
-      note: The homepage says it takes cryptocurrency, without saying which coins. The iOS app sells in-app subscriptions.
+      value: [card, paypal, app_store]
+      note: It also says it takes crypto, without saying which coins. The iOS app sells in-app subscriptions.
       sources: [faq, home, app-store]
     two_factor:
       value: true
@@ -116,19 +116,20 @@ criteria:
 
   infra:
     ram_only:
-      value: null
-      sources: [features]
+      value: all
+      evidence: claimed
+      sources: [home, pricing]
     hosting:
       value: null
-      note: It says it runs dedicated servers on dedicated uplinks, without saying whether it owns them.
-      sources: [home]
+      note: It says it runs a dedicated network and servers, without saying whether it owns them.
+      sources: [features]
     virtual_locations:
       value: none
       evidence: claimed
       sources: [home, locations]
     servers:
       value: 26
-      note: One per city on its list, with two in Amsterdam. The homepage says over 20.
+      note: One per city on its list, with two in Amsterdam.
       sources: [locations, home]
     countries:
       value: 17
