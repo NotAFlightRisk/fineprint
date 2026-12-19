@@ -1,0 +1,308 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: XSec
+icon: xsec.png
+checked: 2026-12-19
+
+criteria:
+  identity:
+    website: https://xsecvpn.com
+    legal_entity:
+      value: null
+      note: >-
+        Neither its policies nor its terms name the company behind it, only "the owner of the site". The Chrome
+        listing gives a Proton Mail address and says the developer isn't a trader.
+      sources: [policy, xsec-policy, xsec-terms, cws]
+    owner:
+      value: null
+      sources: [cws, amo-api]
+    founded:
+      value: 2025
+      note: Its domain was registered in January 2025 and the Firefox add-on listed in February 2025.
+      sources: [rdap, amo-api]
+    team:
+      value: anonymous
+      sources: [cws, amo-api]
+    sister_brands:
+      value: [Svobodych, Tubernet, Zavesa]
+      note: >-
+        Proxy extensions from the same Chrome Web Store developer address. XSec's Premium is now sold as XGuard
+        at x-guards.com, where the extension's own links lead.
+      sources: [cws-svobodych, cws-tubernet, cws-zavesa, crx, premium]
+    funding:
+      value: [subscriptions]
+      sources: [faq]
+
+  jurisdiction:
+    hq:
+      value: RU
+      evidence: claimed
+      note: >-
+        No company is named. XSec's own policy is written under Russian data protection law and prices are in
+        roubles, while the newer XGuard policy says it isn't tied to any one country.
+      sources: [xsec-policy, policy, premium]
+    entities:
+      value: null
+      note: No registered company is named anywhere.
+      sources: [xsec-terms, cws]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      note: Its terms also say it spots file sharing and blocks it automatically.
+      sources: [policy, terms]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [policy]
+    timestamps:
+      value: null
+      note: >-
+        The policy doesn't say whether connection times are kept, and the terms keep "anonymised" technical logs,
+        such as code activations, for up to 30 days.
+      sources: [policy, terms]
+    bandwidth: null
+    source_ip:
+      value: null
+      note: >-
+        The policy says connection data is only handled while you're using it, to enforce connection limits, but
+        the terms ban using one code in two countries at once.
+      sources: [policy, terms]
+    proven: []
+    policy: https://x-guards.com/policy
+    shared:
+      value: service_providers
+      note: XSec's older policy also hands data to Russian authorities on official request.
+      sources: [policy, xsec-policy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: Its terms forbid testing it for vulnerabilities without written permission.
+      sources: [terms]
+
+  account:
+    email:
+      value: required
+      note: The free version needs no account, but Premium codes are sent to an email address.
+      sources: [premium]
+    personal_data: []
+    payment:
+      value: [bank, other_crypto]
+      note: Through Russia's SBP bank transfers, or the FKassa gateway, which takes mobile payments and crypto without naming coins.
+      sources: [premium]
+    deletion:
+      value: on_request
+      sources: [xsec-policy]
+
+  security:
+    protocols:
+      value: [other]
+      note: >-
+        The extension points the browser at proxy servers, over plain HTTP unless you turn on its TLS "traffic
+        masking" setting. Premium's phone and PC access is a subscription link for third-party apps such as Happ.
+      sources: [crx, policy]
+    post_quantum: none
+    kill_switch: none
+    dns:
+      value: null
+      note: The proxy servers look up the sites you visit, and whose resolver they use isn't said.
+      sources: [crx]
+
+  infra:
+    ram_only: null
+    virtual_locations: null
+    countries:
+      value: 7
+      evidence: claimed
+      sources: [site]
+    server_countries:
+      value: [US, DE, NL, FI, PL, FR, TR]
+      evidence: claimed
+      sources: [site]
+
+  features:
+    connections:
+      value: null
+      note: >-
+        The FAQ says it doesn't limit devices for personal use, but a monthly code works in one browser and the
+        terms ban activating more than three devices a day.
+      sources: [faq, terms]
+    multihop: false
+    obfuscation:
+      value: []
+      note: >-
+        Its "traffic masking" only switches the link to the proxy to TLS, and the protocol behind Premium's app
+        subscriptions isn't said.
+      sources: [crx, tg-masking]
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: By site rather than by app.
+      sources: [tg-site-settings]
+    blocking:
+      value: []
+      note: The free version redirects about 60,000 sites, mostly adult and torrent ones, to a page selling Premium.
+      sources: [crx]
+    torrenting:
+      value: banned
+      sources: [terms]
+    data_cap:
+      value: unlimited
+      evidence: claimed
+      sources: [faq]
+    censorship:
+      value: [RU]
+      evidence: claimed
+      note: >-
+        Its listing says it works where other services are blocked, though XSec's terms say it isn't meant for
+        getting around blocks.
+      sources: [cws, amo, xsec-terms]
+
+  clients:
+    platforms:
+      value: [browser]
+      note: >-
+        Extensions for Chrome and Firefox. Premium also comes with setup instructions for phones and computers,
+        through third-party apps.
+      sources: [cws, amo, premium, tg-mobile]
+    open_source: none
+    telemetry:
+      value: none
+      note: The extension has no analytics, though each connection request sends your browser's name and version.
+      sources: [crx]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app of its own.
+      sources: [tg-mobile]
+    fdroid: false
+    releases:
+      value:
+        - platform: browser
+          date: 2026-10-26
+          source: cws
+
+  pricing:
+    monthly:
+      value: { amount: 159, currency: RUB }
+      note: For a month, in one browser.
+      sources: [premium]
+    best:
+      value: { amount: 95.33, currency: RUB }
+      note: 1,144 roubles for a year.
+      sources: [premium]
+    best_term: 12
+    renewal_increase:
+      value: 0
+      note: Nothing renews by itself, as codes are bought for a set period.
+      sources: [faq]
+    free_tier:
+      value: true
+      note: Slower, with the country picked for you. A free code also unlocks Premium for 7 hours.
+      sources: [faq, premium]
+    refund_days:
+      value: 1
+      note: >-
+        Only for access that never worked through its own fault, and only if you ask within 24 hours. XSec's older
+        terms, still on its site, allow 10 days if you've barely used it.
+      sources: [terms, xsec-terms]
+    free_data:
+      value: unlimited
+      evidence: claimed
+      sources: [faq]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its site sells it as a VPN "with traffic encryption" and its listing as the most secure VPN, while unless
+        you turn on traffic masking, the link to its proxies isn't encrypted.
+      sources: [site, cws, crx]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    concerns:
+      value:
+        - title: Russian sites always see your real IP
+          summary: >-
+            Every .ru, .su and .рф site, plus Yandex, VK and other Russian services' domains elsewhere, always
+            skips the proxy, with no way to turn it off. Those sites, and Yandex and VK trackers embedded in other
+            sites, see your real IP address while you're connected.
+          severity: serious
+          source: crx
+      note: The extension's settings say it's always on, to get past Russian sites' VPN checks.
+      sources: [tg-315]
+    support:
+      value: [email]
+      note: Plus a Telegram bot.
+      sources: [contacts]
+
+refs:
+  site:
+    url: https://xsecvpn.com/
+    title: XSec, unlimited VPN with traffic encryption
+  policy:
+    url: https://x-guards.com/policy
+    title: XGuard privacy policy (25 November 2026), where the extension's privacy link leads
+  xsec-policy:
+    url: https://xsecvpn.com/policy
+    title: XSec personal data policy (3 February 2025)
+  terms:
+    url: https://x-guards.com/oferta
+    title: XGuard public offer (terms of service)
+  xsec-terms:
+    url: https://xsecvpn.com/oferta
+    title: XSec public offer (terms of service)
+  premium:
+    url: https://x-guards.com/premium
+    title: XGuard Premium prices
+  faq:
+    url: https://xsecvpn.com/faq
+    title: XSec questions and answers
+  contacts:
+    url: https://x-guards.com/contacts
+    title: XGuard support
+  cws:
+    url: https://chromewebstore.google.com/detail/cldpnncecfpbdooabjhhcnpkpiamolgm
+    title: XSec on the Chrome Web Store
+  amo:
+    url: https://addons.mozilla.org/en-US/firefox/addon/xsec-vpn-%D0%B4%D0%BB%D1%8F-youtube-%D0%B8-chatgpt/
+    title: XSec on Firefox Add-ons
+  amo-api:
+    url: https://addons.mozilla.org/api/v5/addons/addon/xsec-vpn-%D0%B4%D0%BB%D1%8F-youtube-%D0%B8-chatgpt/
+    title: XSec Firefox add-on record (created 18 February 2025, by XSec Software)
+  crx:
+    url: https://clients2.google.com/service/update2/crx?response=redirect&prodversion=131.0&acceptformat=crx2,crx3&x=id%3Dcldpnncecfpbdooabjhhcnpkpiamolgm%26uc
+    title: XSec Chrome extension 3.3.7 (CRX package)
+  rdap:
+    url: https://rdap.verisign.com/com/v1/domain/xsecvpn.com
+    title: xsecvpn.com registration record (RDAP)
+  cws-svobodych:
+    url: https://chromewebstore.google.com/detail/ipldmppoefiahjakdomgbmglikalndpp
+    title: Svobodych on the Chrome Web Store (same developer address)
+  cws-tubernet:
+    url: https://chromewebstore.google.com/detail/gbecllcmfddeffkfmjlndaokefpaehie
+    title: Tubernet on the Chrome Web Store (same developer address)
+  cws-zavesa:
+    url: https://chromewebstore.google.com/detail/cpncfgnjmmaanfpkjiaikhdknfibpmpb
+    title: Zavesa on the Chrome Web Store (same developer address)
+  tg-masking:
+    url: https://t.me/xsecvpn/22
+    title: XSec on Telegram, traffic masking launched (8 July 2025)
+  tg-site-settings:
+    url: https://t.me/xsecvpn/25
+    title: XSec on Telegram, per-site settings (31 August 2025)
+  tg-mobile:
+    url: https://t.me/xsecvpn/29
+    title: XSec on Telegram, Android and iOS access for Premium (20 December 2025)
+  tg-315:
+    url: https://t.me/xsecvpn/31
+    title: XSec on Telegram, version 3.1.5 with routing for Russian sites (9 July 2026)
