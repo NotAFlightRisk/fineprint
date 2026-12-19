@@ -1,0 +1,252 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Astar VPN
+icon: astar-vpn.png
+checked: 2026-12-19
+
+criteria:
+  identity:
+    website: https://astarvpn.com
+    legal_entity:
+      value: Kalinux Co., Limited
+      note: A Hong Kong company, incorporated on 25 September 2020 with company number 2980502.
+      sources: [terms, hk-register]
+    owner:
+      value: null
+      note: Kalinux doesn't name its shareholders.
+      sources: [about, hk-register]
+    founded:
+      value: null
+      note: It doesn't say. The domain was registered in March 2019 and the site was up by August 2020, a month before Kalinux was incorporated.
+      sources: [rdap, wayback-2020, hk-register]
+    team:
+      value: anonymous
+      note: Kalinux describes a small remote team but names nobody.
+      sources: [about, site]
+    sister_brands:
+      value: [FastStunnel]
+      sources: [products, faststunnel]
+    funding:
+      value: [subscriptions]
+      sources: [edge, terms]
+
+  jurisdiction:
+    hq:
+      value: HK
+      sources: [terms, hk-register]
+    entities:
+      value: [HK]
+      sources: [hk-register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [policy, edge]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [policy, edge]
+    timestamps:
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        The policy collects connection timestamps to run the service, with no stated limit. The Edge listing
+        promises not to record connection logs, then says it may collect some to optimise the service.
+      sources: [policy, edge]
+    bandwidth:
+      value: null
+      note: The policy only mentions "aggregated diagnostic counters".
+      sources: [policy]
+    source_ip:
+      value: null
+      note: >-
+        Kalinux's 2026 policy rules out linking your IP address to what you do, but the older Astar policy
+        the store listings link to collects your IP and MAC address with your account, kept as long as its business needs require.
+      sources: [policy, astar-policy, cws]
+    proven: []
+    policy: https://kalinux.net/privacy/
+    shared:
+      value: service_providers
+      note: Payment processors, hosting providers, advisers and authorities when the law requires it.
+      sources: [policy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+
+  account:
+    email:
+      value: required
+      note: The free extension needs no account. Premium needs an email address and password.
+      sources: [policy, crx]
+    personal_data: []
+    payment:
+      value: [card]
+      note: >-
+        Through Paymentwall and FasterPay. The extension also carries Alipay, UnionPay, Tenpay, Bitcoin,
+        WebMoney, QIWI and Perfect Money logos, but loads the methods on offer from Astar's server.
+      sources: [terms, crx]
+    deletion:
+      value: on_request
+      sources: [policy]
+
+  security:
+    protocols:
+      value: [other]
+      note: >-
+        The extension routes the browser through HTTPS proxies, and the Android app is a fork of v2rayNG
+        running Xray and Hysteria 2. Which protocols its servers actually use isn't published.
+      sources: [cws, crx, apk]
+    post_quantum: none
+    kill_switch:
+      value: none
+      note: Neither the extension nor the Android app has one.
+      sources: [crx, apk]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers answer your lookups.
+
+  infra:
+    ram_only: null
+    virtual_locations: null
+
+  features:
+    connections:
+      value: 3
+      sources: [site]
+    multihop: false
+    obfuscation:
+      value: [v2ray]
+      note: The Android app runs on the Xray core, with VLESS, VMess, Trojan and Hysteria 2 support.
+      sources: [apk]
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: The extension can send just the sites you pick through the proxy, or skip the ones you list, and the Android app can leave out apps.
+      sources: [cws, apk]
+    blocking:
+      value: [ads, trackers]
+      note: The extension's ad and tracker blocker, off until you turn it on.
+      sources: [cws, crx]
+    data_cap:
+      value: unlimited
+      sources: [site]
+
+  clients:
+    platforms:
+      value: [windows, macos, android, browser]
+      note: >-
+        Extensions for Chrome and Edge, plus a Firefox build you install by hand. Apps for Windows, Mac and
+        Android come from its own site, though Kalinux also claims iOS. The "Astar VPN" on Google Play is
+        published by an unrelated developer.
+      sources: [site, cws, edge, kalinux, play-copycat]
+    open_source: none
+    telemetry:
+      value: forced
+      note: >-
+        The extension (1.3.8) sends your OS, browser and its version with every request, and once you're
+        signed in it reports a device ID, whether you're connected and to which server every five minutes, with no setting to stop it.
+      sources: [crx]
+    trackers:
+      value: 0
+      evidence: tested
+      note: Version 1.4.1 from Astar's own site, checked against Exodus Privacy's tracker list.
+      sources: [apk, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: browser
+          date: 2026-01-25
+          source: cws
+
+  pricing:
+    monthly:
+      value: null
+      note: Astar only shows its prices inside its apps.
+      sources: [site, terms]
+    best: null
+    best_term: null
+    renewal_increase:
+      value: null
+      note: Subscriptions renew automatically, at a price it doesn't publish.
+      sources: [terms]
+    free_tier:
+      value: true
+      sources: [cws]
+    refund_days:
+      value: null
+      note: The terms leave refunds to whatever policy is shown at checkout.
+      sources: [terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: Its site promises "4028-bit encryption technology", which doesn't exist.
+      sources: [site]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [site, contact]
+
+refs:
+  site:
+    url: https://astarvpn.com/index.html
+    title: Astar VPN (downloads and FAQ)
+  policy:
+    url: https://kalinux.net/privacy/
+    title: KALINUX Privacy Policy (29 April 2026)
+  astar-policy:
+    url: https://astarvpn.com/privacy.html
+    title: AstarVPN Privacy Policy (December 10, 2018)
+  terms:
+    url: https://kalinux.net/terms/
+    title: KALINUX Terms of Service (29 April 2026)
+  kalinux:
+    url: https://kalinux.net/
+    title: KALINUX CO., LIMITED
+  about:
+    url: https://kalinux.net/about/
+    title: About KALINUX
+  products:
+    url: https://kalinux.net/products/
+    title: KALINUX products
+  contact:
+    url: https://kalinux.net/contact/
+    title: Contact KALINUX
+  hk-register:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query%5B0%5D%5Bkey1%5D=Brn&query%5B0%5D%5Bkey2%5D=equal&query%5B0%5D%5Bkey3%5D=72258283
+    title: Kalinux Co., Limited, BR 72258283 (Hong Kong Companies Registry)
+  rdap:
+    url: https://rdap.verisign.com/com/v1/domain/astarvpn.com
+    title: astarvpn.com registration record (RDAP)
+  wayback-2020:
+    url: https://web.archive.org/web/20200804230829/https://astarvpn.com/
+    title: astarvpn.com on August 4, 2020 (Wayback Machine)
+  faststunnel:
+    url: https://www.faststunnel.com/
+    title: FastStunnel
+  cws:
+    url: https://chromewebstore.google.com/detail/jajilbjjinjmgcibalaakngmkilboobh
+    title: Astar VPN on the Chrome Web Store
+  edge:
+    url: https://microsoftedge.microsoft.com/addons/detail/astar-vpn-free-and-fast/phnnpafoelnadmgjkinijkbaogoekoff
+    title: Astar VPN on Microsoft Edge Add-ons
+  crx:
+    url: https://clients2.google.com/service/update2/crx?response=redirect&prodversion=131.0&acceptformat=crx2,crx3&x=id%3Djajilbjjinjmgcibalaakngmkilboobh%26uc
+    title: Astar VPN Chrome extension 1.3.8 (CRX package)
+  apk:
+    url: https://dpdc.astarvpn.download/Astar_v1.4.1.apk
+    title: Astar VPN for Android 1.4.1 (APK)
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  play-copycat:
+    url: https://play.google.com/store/apps/details?id=com.astarvpn.vbnnowalsomakeite&hl=en
+    title: "\"Astar VPN\" by ZacStudio on Google Play"
