@@ -1,0 +1,253 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Breakout
+icon: breakout.png
+checked: 2026-12-19
+
+criteria:
+  identity:
+    website:
+      value: https://hhgit.top
+      note: Its Chinese name is 越域加速器VPN, and the site is in Chinese only.
+      sources: [home]
+    legal_entity:
+      value: null
+      note: >-
+        Breakout names no company or person anywhere, and has no terms or privacy policy. Its site also carries
+        guides for BradTeam, a shop selling Telegram, Apple ID and social media accounts, which names nobody either.
+      sources: [home, request, bradteam]
+    owner:
+      value: null
+      note: No company or parent is named behind it.
+      sources: [home]
+    founded:
+      value: null
+      note: >-
+        Nothing says when it started. Its account site's domain was registered in May 2025, and its Android app's
+        signing key was made in May 2026.
+      sources: [rdap, android]
+    team:
+      value: anonymous
+      note: Breakout names nobody who runs it.
+      sources: [home]
+    sister_brands: []
+    acquisitions: []
+    funding:
+      value: [subscriptions]
+      sources: [home]
+
+  jurisdiction:
+    hq:
+      value: HK
+      evidence: claimed
+      note: It names no country. Hong Kong is what its Android app's signing certificate gives, and its prices are in yuan.
+      sources: [android, home]
+    entities:
+      value: null
+      note: It names no registered company.
+      sources: [home]
+
+  logging:
+    traffic:
+      value: null
+      note: There's no privacy policy, and the team makes no claim about logging.
+      sources: [request]
+    dns:
+      value: null
+      note: There's no privacy policy, and the team makes no claim about logging.
+      sources: [request]
+    timestamps:
+      value: null
+      note: There's no privacy policy, and the team makes no claim about logging.
+      sources: [request]
+    bandwidth:
+      value: aggregate
+      evidence: claimed
+      note: Plans have a monthly data allowance, and your account shows how much you've used.
+      sources: [data-usage, home]
+    source_ip:
+      value: null
+      note: There's no privacy policy, and the team makes no claim about logging.
+      sources: [request]
+    proven: []
+    policy:
+      value: null
+      note: There's no privacy policy. The app says signing up means agreeing to terms of service that aren't published anywhere.
+      sources: [home, android]
+
+  transparency:
+    audits:
+      value: []
+      sources: [request]
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
+
+  account:
+    email:
+      value: required
+      note: You sign up with an email address and a code sent to it.
+      sources: [android]
+    personal_data: []
+    payment:
+      value: [card, other_crypto]
+      note: >-
+        Cards through Stripe, USDT on TRC20, and Alipay and WeChat Pay, going by its Android app's checkouts. Which of
+        them are on offer is set by its server, and the site doesn't say.
+      sources: [android]
+
+  security:
+    protocols:
+      value: [other]
+      note: VLESS with REALITY, through the Clash Meta and sing-box cores in its Android app. The site names no protocol.
+      sources: [android]
+    post_quantum:
+      value: null
+      note: It doesn't say.
+    kill_switch:
+      value: null
+      note: It doesn't say, and the Android app has no kill switch setting of its own.
+      sources: [android]
+    dns:
+      value: null
+      note: It doesn't say which resolvers its servers use.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It publishes no server list.
+      sources: [home]
+    servers:
+      value: null
+      note: It publishes no server list or count.
+      sources: [home]
+    countries:
+      value: null
+      note: It publishes no server list, and only says it has lines in several regions.
+      sources: [home]
+
+  features:
+    connections:
+      value: 3
+      note: On the ¥22.80 plan. Dearer plans allow 5 to 30 devices at once.
+      sources: [home, devices]
+    multihop: false
+    obfuscation:
+      value: [v2ray]
+      note: REALITY is from the Xray family.
+      sources: [android]
+    port_forwarding: false
+    split_tunnel:
+      value: false
+      note: Its smart mode sends Chinese sites around the tunnel by itself, but you can't choose apps.
+      sources: [android]
+    blocking: []
+    data_cap:
+      value: 100
+      note: On the ¥22.80 plan, topped up every 30 days. Dearer plans run up to 2,000 GB.
+      sources: [home, plans]
+
+  clients:
+    platforms:
+      value: [windows, android]
+      note: >-
+        Android needs a 64-bit ARM phone, and the Windows installer has no publisher signature, which its download
+        page says. iPhone users are pointed to Shadowrocket, a separate paid app, with a subscription link.
+      sources: [android, windows, vpn-guide]
+    open_source:
+      value: none
+      sources: [android]
+    telemetry:
+      value: null
+      note: There's no privacy policy saying what its apps send.
+      sources: [home]
+    trackers:
+      value: 0
+      evidence: tested
+      note: Version 2.1.8 from its own site, December 2026.
+      sources: [android, exodus-signatures]
+    fdroid: false
+
+  pricing:
+    monthly:
+      value: { amount: 22.8, currency: CNY }
+      note: 100 GB and 3 devices. Plans run up to ¥298 a month for 2,000 GB and 30 devices.
+      sources: [home, plans]
+    best:
+      value: null
+      note: Only monthly prices are published, though its app also sells quarterly, half-yearly and yearly periods.
+      sources: [home, android]
+    best_term: null
+    renewal_increase: null
+    free_tier:
+      value: false
+      note: The download is free, but connecting needs a plan or a trial.
+      sources: [trial]
+    refund_days:
+      value: null
+      note: There are no terms, so nothing says whether you can get a refund.
+      sources: [home]
+    trial_days:
+      value: null
+      note: New accounts may be offered a trial, with its length shown once you've signed up.
+      sources: [trial]
+
+  ethics:
+    misleading_claims: false
+    affiliates:
+      value: true
+      note: Its app runs an agent scheme that pays commission on sales, which you can withdraw.
+      sources: [android]
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [tickets]
+      note: Through its Telegram account, and tickets in the app.
+      sources: [home, android]
+
+refs:
+  home:
+    url: https://hhgit.top/
+    title: 越域加速器VPN (Breakout) homepage, downloads and plans (Chinese)
+  plans:
+    url: https://hhgit.top/plans/
+    title: 越域加速器一个月多少钱？怎么选套餐？ (plans and prices)
+  android:
+    url: https://hhgit.top/android/
+    title: 安卓 VPN 下载与 APK 安装 (Android app 2.1.8, signing details)
+  windows:
+    url: https://hhgit.top/windows/
+    title: Windows 电脑 VPN 下载与安装 (Windows app 2.1.21, unsigned installer)
+  trial:
+    url: https://hhgit.top/trial/
+    title: 越域加速器可以免费试用吗？ (free trial)
+  devices:
+    url: https://hhgit.top/devices/
+    title: 电脑和安卓手机能共用一个 VPN 账号吗？ (devices at once)
+  data-usage:
+    url: https://hhgit.top/data-usage/
+    title: 套餐剩余流量和手机统计为什么不一样？ (data allowance)
+  vpn-guide:
+    url: https://hhgit.top/vpn-guide/
+    title: VPN 加速器怎么选？ (platforms, Shadowrocket for iPhone)
+  bradteam:
+    url: https://hhgit.top/bradteam/
+    title: 航海俱乐部 (BradTeam) account shop guides, on Breakout's site
+  request:
+    url: https://github.com/NotAFlightRisk/fineprint/issues/1380
+    title: Breakout's request to be listed, from its team (19 December 2026)
+  rdap:
+    url: https://rdap.verisign.com/com/v1/domain/eryul.com
+    title: eryul.com registration record (RDAP)
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived October 2026)
