@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: HaloVPN
 icon: halovpn.png
-checked: 2026-12-02
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -146,11 +146,11 @@ criteria:
       note: It doesn't publish a server count.
       sources: [servers, features]
     countries:
-      value: 34
-      note: In 69 cities, most of them for paid users only.
+      value: 35
+      note: In 73 cities, most of them for paid users only.
       sources: [servers]
     server_countries:
-      value: [AR, AM, AU, AZ, BR, BG, CA, CL, FR, DE, HK, HU, IN, ID, IE, IL, IT, JP, KZ, LU, MY, MX, NL, PL, RO, SG, ZA, KR, ES, SE, TR, UA, GB, US]
+      value: [AR, AM, AU, AZ, BR, BG, CA, CL, FR, DE, HK, HU, IN, ID, IE, IL, IT, JP, KZ, LU, MY, MX, NL, PE, PL, RO, SG, ZA, KR, ES, SE, TR, UA, GB, US]
       sources: [servers]
 
   features:
@@ -206,7 +206,7 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-12-09
+          date: 2026-12-15
           source: app-store
         - platform: android
           date: 2026-12-16
@@ -333,8 +333,8 @@ refs:
     url: https://play.google.com/store/apps/developer?id=Halo+Online
     title: Halo Online apps on Google Play
   play-2022:
-    url: https://web.archive.org/web/20220113183837/https://play.google.com/store/apps/details?id=com.thehot.halovpnpro
-    title: 'HaloVPN Pro: Fast VPN Proxy on Google Play (archived January 2022)'
+    url: https://web.archive.org/web/20220821173631/https://play.google.com/store/apps/details?id=com.thehot.halovpnpro
+    title: 'HaloVPN Pro: Fast VPN Proxy on Google Play (archived August 2022)'
   app-store:
     url: https://apps.apple.com/us/app/halovpn-pro-fast-vpn-proxy/id1541921405
     title: 'HaloVPN Pro: Fast VPN Proxy on the App Store (US)'
