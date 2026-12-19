@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: X-VPN
 icon: x-vpn.png
-checked: 2026-12-08
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -70,7 +70,7 @@ criteria:
     bandwidth:
       value: none
       evidence: claimed
-      note: Only server-wide bandwidth totals, for capacity planning, though the free plan has a daily data allowance on some platforms.
+      note: Only server-wide bandwidth totals, for capacity planning, though the free plan's data is only unlimited on most platforms.
       sources: [privacy, free-vpn]
     source_ip:
       value: none
@@ -163,11 +163,11 @@ criteria:
       sources: [protocols, talaria-post, router]
     post_quantum:
       value: optional
-      note: Only on its Everest TLS and TLS-2 protocols.
+      note: Only with its Talaria and Everest TLS protocols, and on Windows and Mac only in the apps from its own site.
       sources: [post-quantum]
     kill_switch:
       value: system
-      note: Off until you turn it on, and Premium only.
+      note: Off until you turn it on, and free users only get it in the mobile apps.
       sources: [kill-switch, kill-switch-help, free-vpn]
     dns:
       value: first_party
@@ -251,18 +251,19 @@ criteria:
         whether you can turn this off.
       sources: [privacy]
     trackers:
-      value: 3
-      note: Google AdMob, Crashlytics and Firebase Analytics, in version 207.0.5. Google Play reviews show 208.6 in use now.
-      sources: [exodus]
+      value: 4
+      evidence: tested
+      note: Adjust, Google AdMob, Crashlytics and Firebase Analytics, in version 208.6.2 (December 2026), a release behind the 208.7 on Google Play.
+      sources: [play, exodus-signatures]
     fdroid: false
     manual_config:
-      value: [openvpn]
-      note: Premium only, from your account page.
-      sources: [router-asus]
+      value: [wireguard, openvpn]
+      note: Premium only, for setting up a router by hand.
+      sources: [open-protocols, router-asus]
     releases:
       value:
         - platform: ios
-          date: 2026-12-07
+          date: 2026-12-18
           source: app-store
     store_label:
       value: not_linked
@@ -344,13 +345,13 @@ refs:
     title: X-VPN homepage
   privacy:
     url: https://xvpn.io/policy
-    title: X-VPN Privacy Policy (November 4, 2026)
+    title: X-VPN Privacy Policy (December 18, 2026)
   privacy-2025:
     url: https://web.archive.org/web/20250924140316/https://xvpn.io/policy
     title: X-VPN Privacy Policy naming Free Connected Limited (archived September 2025)
   terms:
     url: https://xvpn.io/terms-service
-    title: X-VPN Terms of Service (November 20, 2026)
+    title: X-VPN Terms of Service (December 10, 2026)
   about:
     url: https://xvpn.io/about-us
     title: About X-VPN
@@ -465,9 +466,9 @@ refs:
   open-protocols:
     url: https://xvpn.io/help-center/open-source-vpn-protocols-xvpn
     title: What Open-Source VPN Protocols Does X-VPN Support?
-  exodus:
-    url: https://web.archive.org/web/20260521050627/https://reports.exodus-privacy.eu.org/en/reports/com.security.xvpn.z35kb/latest/
-    title: Exodus Privacy report for X-VPN 207.0.5 (archived May 2026)
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
   free-vpn:
     url: https://xvpn.io/free-vpn
     title: X-VPN Free VPN
