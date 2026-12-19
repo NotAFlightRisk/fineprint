@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: ZoogVPN
 icon: zoogvpn.png
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -124,8 +124,8 @@ criteria:
       note: A setting in the Android, iOS, Windows and macOS apps.
       sources: [kill-switch]
     dns:
-      value: null
-      note: Its apps use "other DNS servers" instead of your ISP's, without saying whose.
+      value: first_party
+      evidence: claimed
       sources: [leak-protection]
 
   infra:
@@ -210,7 +210,7 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-11-16
+          date: 2026-12-18
           source: app-store
     store_label:
       value: tracking
@@ -266,9 +266,10 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        Its policy promises you'll "browse with 100% privacy", and its free VPN page says "no ads" while
-        the free Android app shows them.
-      sources: [privacy-policy, free-vpn]
+        Its pricing page lists an "Audited No-Logs Policy" verified by a third party, but the only audit on
+        record is DEKRA's check of the Android app. Its policy also promises you'll "browse with 100%
+        privacy", and its free VPN page says "no ads" while the free Android app shows them.
+      sources: [pricing, masa-cert, privacy-policy, free-vpn]
     affiliates:
       value: true
       note: Up to 80% of the first sale and 30% of renewals.
@@ -298,34 +299,34 @@ refs:
     url: https://zoogvpn.com/legal/privacy-policy/
     title: ZoogVPN privacy policy
   terms:
-    url: https://zoogvpn.com/terms/
+    url: https://zoogvpn.com/legal/terms-of-service/
     title: ZoogVPN terms of service
   refund:
-    url: https://zoogvpn.com/refund/
+    url: https://zoogvpn.com/legal/refund-policy/
     title: ZoogVPN refund policy
   about:
     url: https://zoogvpn.com/about/
     title: About ZoogVPN
   app-store:
-    url: https://apps.apple.com/us/app/zoog-vpn-fast-secure-proxy/id1204851407
-    title: Zoog VPN on the App Store
+    url: https://apps.apple.com/us/app/zoogvpn-private-secure-proxy/id1204851407
+    title: ZoogVPN on the App Store
   pricing:
     url: https://zoogvpn.com/pricing/
     title: ZoogVPN pricing
   free-vpn:
-    url: https://zoogvpn.com/products/free-vpn/
+    url: https://zoogvpn.com/free-vpn/
     title: ZoogVPN free VPN
   faq:
     url: https://zoogvpn.com/faq/
     title: ZoogVPN FAQ
   warrant-canary:
-    url: https://zoogvpn.com/warrant-canary/
+    url: https://zoogvpn.com/legal/warrant-canary/
     title: ZoogVPN warrant canary
   warrant-canary-2025:
     url: https://web.archive.org/web/20250811015914/https://zoogvpn.com/warrant-canary/
     title: ZoogVPN warrant canary (archived August 2025)
   network:
-    url: https://zoogvpn.com/network/
+    url: https://zoogvpn.com/servers/
     title: ZoogVPN network
   features:
     url: https://zoogvpn.com/features/
@@ -340,25 +341,25 @@ refs:
     url: https://zoogvpn.com/features/ad-blocker/
     title: ZoogVPN Ad Blocker
   shadow:
-    url: https://zoogvpn.com/features/zoog-shadowing/
+    url: https://zoogvpn.com/features/shadowing/
     title: 'Shadow protocol: circumventing censorship'
   downloads:
-    url: https://zoogvpn.com/vpn-downloads/
+    url: https://zoogvpn.com/download/
     title: ZoogVPN downloads
   linux:
-    url: https://zoogvpn.com/products/vpn-for-linux/
+    url: https://zoogvpn.com/download/linux/
     title: ZoogVPN for Linux
   router:
-    url: https://zoogvpn.com/products/vpn-for-router/
+    url: https://zoogvpn.com/download/router/
     title: ZoogVPN for routers
   chrome-extension:
-    url: https://zoogvpn.com/chrome-vpn-extension/
+    url: https://zoogvpn.com/download/chrome/
     title: ZoogVPN extension for Chrome
   affiliates:
-    url: https://zoogvpn.com/affiliates/
+    url: https://zoogvpn.com/partners/affiliates/
     title: ZoogVPN affiliate programme
   ceo-interview:
-    url: https://zoogvpn.com/zoogvpn-ceo-interviewed-by-wizcase/
+    url: https://zoogvpn.com/resources/news/wizcase-interview/
     title: ZoogVPN's CEO Yaroslav Savenkov interviewed by WizCase
   masa-cert:
     url: https://cert.appdefensealliance.org/certifications/10202
@@ -388,5 +389,5 @@ refs:
     url: https://zoogvpn.com/help/setup/router/glinet/
     title: How to set up ZoogVPN on a GL.iNet router
   app-settings:
-    url: https://zoogvpn.com/help/app-settings/
+    url: https://zoogvpn.com/help/app/settings/
     title: ZoogVPN app settings
