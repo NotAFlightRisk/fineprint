@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: SafeShell VPN
 icon: safeshell-vpn.png
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -182,7 +182,7 @@ criteria:
           date: 2026-12-04
           source: play
         - platform: ios
-          date: 2026-03-24
+          date: 2026-12-17
           source: app-store
     store_label:
       value: tracking
@@ -196,13 +196,15 @@ criteria:
     monthly:
       value: { amount: 12.99, currency: USD }
       note: >-
-        Shown in your local currency (£10 in the UK), converted from US prices. A 15-minute countdown deal on
-        the pricing page offers a year for $59.99.
-      sources: [pricing]
+        The App Store's monthly plan. The website now sells weekly, three-month and yearly plans, in your local currency
+        converted from US prices.
+      sources: [app-store, pricing]
     best:
-      value: { amount: 6.67, currency: USD }
-      note: $79.99 a year.
-      sources: [pricing]
+      value: { amount: 5, currency: USD }
+      note: >-
+        $59.99 a year on the website, renewing at the same price, under a 15-minute countdown. The App Store's yearly
+        plan is $79.99.
+      sources: [pricing, app-store]
     best_term:
       value: 12
       sources: [pricing]
