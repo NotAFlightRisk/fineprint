@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: BlancVPN
 icon: blancvpn.png
-checked: 2026-12-03
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -113,7 +113,7 @@ criteria:
   security:
     protocols:
       value: [wireguard, openvpn, other]
-      note: Other is V2Ray and Shadowsocks through Outline.
+      note: Other is V2Ray and Shadowsocks through Outline. It drops OpenVPN and Outline on 24 December 2026.
       sources: [protocols, windows]
     post_quantum:
       value: none
