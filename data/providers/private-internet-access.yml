@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Private Internet Access
 icon: private-internet-access.png
-checked: 2026-12-02
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -223,7 +223,7 @@ criteria:
     virtual_locations:
       value: disclosed
       note: >-
-        Labelled as geo-located regions in the apps. The server list the apps use marks 62 of the 113
+        Labelled as geo-located regions in the apps. The server list the apps use marks 63 of the 113
         countries as virtual only.
       sources: [server-list, serverlist-api, settings-android]
     servers:
@@ -245,8 +245,8 @@ criteria:
       sources: [multi-hop]
     obfuscation:
       value: [shadowsocks, amneziawg]
-      note: Shadowsocks on desktop, plus AmneziaWG on Linux and macOS since version 3.8.0 in October 2026.
-      sources: [multi-hop, desktop-changelog]
+      note: Shadowsocks on desktop, plus AmneziaWG on Linux, macOS and Android since October 2026.
+      sources: [multi-hop, desktop-changelog, android-changelog]
     port_forwarding:
       value: true
       note: Not on its US servers.
@@ -298,7 +298,7 @@ criteria:
       value: 0
       evidence: tested
       note: >-
-        Version 4.1.5, the F-Droid build PIA signs itself, checked against Exodus Privacy's tracker list. Its
+        Version 4.1.6, the F-Droid build PIA signs itself, checked against Exodus Privacy's tracker list. Its
         source has no tracker libraries in any flavour, the Google Play one included.
       sources: [fdroid, github, exodus-signatures]
     fdroid:
@@ -323,7 +323,7 @@ criteria:
           date: 2026-11-30
           source: android-changelog
         - platform: ios
-          date: 2026-12-08
+          date: 2026-12-17
           source: app-store
     store_label:
       value: not_linked
