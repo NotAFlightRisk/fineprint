@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: NymVPN
 icon: nymvpn.svg
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -158,12 +158,12 @@ criteria:
       note: Nym places exit servers by IP geolocation rather than trusting where operators say they are.
       sources: [server-location]
     servers:
-      value: 647
-      note: VPN gateways in Nym's directory on 2026-12-07, 610 of them passing Nym's latest test as an exit.
+      value: 643
+      note: VPN gateways in Nym's directory on 2026-12-19, 587 of them passing Nym's latest test as an exit.
       sources: [gateways-api, server-list]
     countries:
       value: 69
-      note: Countries with a gateway on 2026-12-07. Servers that passed as exits were in 66 of them.
+      note: Countries with a gateway on 2026-12-19. Servers that passed as exits were in 66 of them.
       sources: [gateways-api]
 
   features:
@@ -178,8 +178,8 @@ criteria:
       value: [amneziawg, quic]
       note: >-
         AmneziaWG, and QUIC bridges to the entry server. Versions 2026.15 to 2026.17 added TLS and SSH bridges, which
-        the Android app and CLI let you pick.
-      sources: [wireguard-help, china, release-2026-15, release-2026-17]
+        every app and the CLI let you pick.
+      sources: [wireguard-help, china, release-2026-15, release-2026-17, v2026-17]
     port_forwarding:
       value: false
       sources: [torrenting]
@@ -219,8 +219,8 @@ criteria:
     trackers:
       value: 1
       evidence: tested
-      note: Sentry crash reporting, found by checking version 2026.16.0 against Exodus Privacy's tracker list. Every Android build includes it.
-      sources: [fdroid, android-sentry, exodus-signatures]
+      note: Sentry crash reporting, found by checking version 2026.18.1 against Exodus Privacy's tracker list. Every Android build includes it.
+      sources: [play, android-sentry, exodus-signatures]
     fdroid:
       value: true
       sources: [fdroid]
@@ -230,20 +230,20 @@ criteria:
     releases:
       value:
         - platform: windows
-          date: 2026-12-03
-          source: release-2026-17
+          date: 2026-12-16
+          source: release-2026-18
         - platform: macos
-          date: 2026-12-03
-          source: release-2026-17
+          date: 2026-12-16
+          source: release-2026-18
         - platform: linux_gui
-          date: 2026-12-03
-          source: release-2026-17
+          date: 2026-12-16
+          source: release-2026-18
         - platform: linux_cli
-          date: 2026-12-03
-          source: release-2026-17
+          date: 2026-12-16
+          source: release-2026-18
         - platform: android
-          date: 2026-12-03
-          source: release-2026-17
+          date: 2026-12-16
+          source: release-2026-18
         - platform: ios
           date: 2026-12-03
           source: app-store
@@ -259,17 +259,15 @@ criteria:
       value: { amount: 8, currency: USD }
       sources: [pricing, v2026-12]
     best:
-      value: { amount: 4, currency: USD }
-      note: >-
-        Paying in NYM tokens takes another 50% off. A 2-year plan at $3.04 a month came back in December 2026, two
-        months after Nym said it was retiring it, so it may be a holiday deal.
-      sources: [pricing, v2026-12]
+      value: { amount: 3, currency: USD }
+      note: Billed $72 for 2 years, a plan Nym brought back in December 2026. Paying in NYM tokens takes another 50% off.
+      sources: [pricing, v2026-17]
     best_term:
-      value: 12
-      sources: [pricing, v2026-12]
+      value: 24
+      sources: [pricing, v2026-17]
     renewal_increase:
       value: 0
-      note: The year plan's 50% discount is against the monthly rate, not an intro deal. All plans auto-renew.
+      note: The 1-year and 2-year discounts are against the monthly rate, not intro deals. All plans auto-renew.
       sources: [pricing, pricing-help]
     free_tier:
       value: false
@@ -284,8 +282,8 @@ criteria:
       sources: [refund]
     trial_days:
       value: 7
-      note: On 6-month and 1-year plans, paid by card or through an app store.
-      sources: [free-trial]
+      note: On the 1-year and 2-year plans, paid by card, Apple Pay or Google Pay.
+      sources: [pricing, free-trial]
     cancel:
       value: self
       note: Crypto subscriptions need a support request.
@@ -431,6 +429,15 @@ refs:
   release-2026-17:
     url: https://github.com/nymtech/nym-vpn-client/releases/tag/nym-vpn-v2026.17.0
     title: NymVPN v2026.17.0 release notes
+  release-2026-18:
+    url: https://github.com/nymtech/nym-vpn-client/releases/tag/nym-vpn-v2026.18.0
+    title: NymVPN v2026.18.0 release notes
+  v2026-17:
+    url: https://nym.com/blog/nymvpn-v2026.17
+    title: NymVPN v2026.17 is live
+  play:
+    url: https://play.google.com/store/apps/details?id=net.nymtech.nymvpn
+    title: NymVPN on Google Play
   android-changelog:
     url: https://github.com/nymtech/nym-vpn-client/blob/develop/nym-vpn-android/CHANGELOG.md
     title: NymVPN Android changelog
