@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: CometVPN
 icon: cometvpn.svg
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -218,7 +218,7 @@ criteria:
       evidence: tested
       note: >-
         Crashlytics, Facebook Analytics, Facebook Login and Firebase Analytics, found by checking version
-        2.15.0 against Exodus Privacy's tracker list.
+        2.16.0 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid:
       value: false
@@ -230,7 +230,7 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-10-15
+          date: 2026-12-15
           source: play
         - platform: ios
           date: 2026-12-08
