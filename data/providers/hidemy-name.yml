@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: hidemy.name VPN
 icon: hidemy-name.svg
-checked: 2026-12-07
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -144,7 +144,7 @@ criteria:
       value: null
       sources: [home]
     servers:
-      value: 250
+      value: 255
       sources: [what-is-vpn, server-map]
     countries:
       value: 42
@@ -209,8 +209,7 @@ criteria:
       evidence: tested
       note: >-
         AppsFlyer, Crashlytics, Facebook Analytics, Firebase Analytics, Google Analytics, Google Tag Manager and
-        Sentry, found by checking the 3.2.101 APK from its site (Google Play is on 3.2.96) against Exodus Privacy's
-        tracker list.
+        Sentry, found by checking the 3.2.101 APK from its site against Exodus Privacy's tracker list.
       sources: [android, exodus-signatures]
     fdroid: false
     manual_config:
@@ -221,6 +220,9 @@ criteria:
         - platform: ios
           date: 2026-12-04
           source: app-store
+        - platform: android
+          date: 2026-12-01
+          source: play
     store_label:
       value: tracking
       sources: [app-store]
