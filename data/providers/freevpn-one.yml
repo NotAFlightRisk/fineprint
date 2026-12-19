@@ -22,8 +22,9 @@ criteria:
       value: anonymous
       sources: [cws, koi-2025]
     sister_brands:
-      value: []
-      sources: [cws]
+      value: [IP Unblock]
+      note: Its Chrome listing gives the same developer email as IP Unblock's.
+      sources: [cws, cws-ipunblock]
     funding:
       value: [ads]
       sources: [connect]
@@ -249,6 +250,9 @@ refs:
   cws:
     url: https://chromewebstore.google.com/detail/free-vpn/jcbiifklmgnkppebelchllpdbnibihel
     title: Free VPN on the Chrome Web Store
+  cws-ipunblock:
+    url: https://chromewebstore.google.com/detail/ip-unblock/lochiccbgeohimldjooaakjllnafhaid
+    title: IP Unblock on the Chrome Web Store
   cws-privacy:
     url: https://chromewebstore.google.com/detail/free-vpn/jcbiifklmgnkppebelchllpdbnibihel/privacy
     title: Free VPN privacy practices on the Chrome Web Store
