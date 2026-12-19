@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Surfshark
 icon: surfshark.svg
-checked: 2026-12-02
+checked: 2026-12-19
 
 criteria:
   identity:
@@ -54,31 +54,29 @@ criteria:
     traffic:
       value: none
       evidence: verified
-      sources: [privacy, deloitte-2022, deloitte-2025]
+      sources: [privacy, deloitte-2022, deloitte-2025, kpmg-2026]
     dns:
       value: none
       evidence: verified
-      sources: [privacy, deloitte-2022]
+      sources: [privacy, deloitte-2022, kpmg-2026]
     timestamps:
       value: temporary
       evidence: verified
       note: Kept with your user ID while you're connected, and deleted within 15 minutes of disconnecting.
-      sources: [privacy, logs-help, deloitte-2025]
+      sources: [privacy, logs-help, deloitte-2025, kpmg-2026]
     bandwidth:
       value: none
       evidence: verified
       sources: [logs-help, deloitte-2022]
     source_ip:
       value: temporary
-      evidence: claimed
-      note: >-
-        The policy says it may be kept for up to 15 minutes after you disconnect, though the statement
-        Deloitte checked in 2025 only mentions your user ID.
-      sources: [privacy, logs-help, deloitte-2025]
+      evidence: verified
+      note: Kept with your user ID and connection times, and deleted within 15 minutes of disconnecting.
+      sources: [privacy, logs-help, kpmg-2026]
     proven:
       value: [audit]
       evidence: verified
-      sources: [deloitte-2022, deloitte-2025]
+      sources: [deloitte-2022, deloitte-2025, kpmg-2026]
     policy: https://surfshark.com/privacy
     shared:
       value: partners
@@ -88,6 +86,10 @@ criteria:
   transparency:
     audits:
       value:
+        - date: 2026-10-30
+          auditor: KPMG
+          scope: no_logs
+          source: kpmg-2026
         - date: 2026-03-01
           auditor: Cure53
           scope: apps
@@ -179,14 +181,16 @@ criteria:
   security:
     protocols:
       value: [wireguard, openvpn, ikev2, proprietary]
-      note: Its own protocol, Dausos, is only in the macOS app so far, plus a Windows beta for testers.
-      sources: [protocols, dausos, protocols-page]
+      note: >-
+        Its own protocol, Dausos, is in the macOS app, and Surfshark launched it on Windows in December
+        2026, though one help article still calls that a beta.
+      sources: [protocols, dausos, protocols-page, dausos-windows]
     post_quantum:
       value: optional
       note: >-
-        WireGuard uses post-quantum key exchange in the macOS, iOS, Android and Linux apps, but the
-        apps default to an Automatic protocol setting and Windows isn't listed.
-      sources: [protocols-page, pq-launch, pq-2026, protocol-default]
+        WireGuard uses post-quantum key exchange in the macOS, iOS, Android and Linux apps, and so does
+        Dausos, but the apps default to an Automatic protocol setting.
+      sources: [protocols-page, pq-launch, pq-2026, protocol-default, dausos-windows]
     kill_switch:
       value: system
       note: >-
@@ -197,20 +201,20 @@ criteria:
       value: first_party
       sources: [dns-help]
     ipv6:
-      value: null
-      note: Surfshark says it doesn't support IPv6 yet and can't cover an IPv6 address on your network, but not whether the apps block it.
+      value: leaks
+      note: Surfshark doesn't support IPv6 yet and says your IPv6 address may leak, though the apps try to stop it.
       sources: [ipv6-help]
 
   infra:
     ram_only:
       value: all
       evidence: verified
-      note: Deloitte checked this in 2022.
-      sources: [trust-center, servers, deloitte-2022]
+      note: Deloitte checked this in 2022, and KPMG in 2026.
+      sources: [trust-center, servers, deloitte-2022, kpmg-2026]
     hosting:
-      value: null
-      note: Surfshark doesn't say whether it owns or rents its servers.
-      sources: [trust-center, servers]
+      value: rented
+      note: Third-party hosting providers supply the server hardware, data centres and connectivity.
+      sources: [kpmg-2026]
     virtual_locations:
       value: disclosed
       note: >-
@@ -265,9 +269,9 @@ criteria:
       note: Routers need manual setup. The Linux command-line client is a legacy version, so isn't counted.
       sources: [download, linux, linux-legacy, devices]
     open_source:
-      value: none
-      note: Its GitHub only holds a few infrastructure tools.
-      sources: [github]
+      value: some
+      note: Only the Dausos protocol, including its client library and Windows kernel driver, is open source.
+      sources: [github, dausos-open-source]
     telemetry:
       value: null
       note: >-
@@ -278,7 +282,7 @@ criteria:
       value: 3
       evidence: tested
       note: >-
-        AppsFlyer, Crashlytics and Firebase Analytics, found by checking version 3.39.0 from its site, the
+        AppsFlyer, Crashlytics and Firebase Analytics, found by checking version 3.40.0 from its site, the
         same version Google Play lists, against Exodus Privacy's tracker list.
       sources: [play-android, exodus-signatures]
     fdroid:
@@ -419,6 +423,9 @@ refs:
   deloitte-2025:
     url: https://surfshark.com/wp-content/uploads/2025/06/ISAE_3000-_Report-Surfshark_No_Log_VPN.pdf
     title: Deloitte, no-logs assurance report for Surfshark B.V. (2025)
+  kpmg-2026:
+    url: https://surfshark.com/media/kpmg-audit-report-2026.pdf
+    title: KPMG, no-logs assurance report for Surfshark (2026)
   audit-cure53-2026:
     url: https://surfshark.com/media/NOR-29-summary.pdf
     title: Cure53, Dausos protocol architecture and crypto audit, summary (2026)
@@ -476,6 +483,12 @@ refs:
   protocols-page:
     url: https://surfshark.com/features/surfshark-vpn-protocols
     title: 'Surfshark VPN protocols: Dausos, WireGuard, OpenVPN, IKEv2'
+  dausos-windows:
+    url: https://surfshark.com/blog/dausos-for-windows
+    title: Surfshark's Dausos comes to Windows
+  dausos-open-source:
+    url: https://surfshark.com/blog/open-source-dausos
+    title: Our fully post-quantum secure Dausos is now open source
   pq-launch:
     url: https://surfshark.com/blog/surfshark-launches-post-quantum-protection-on-wireguard
     title: Surfshark launches post-quantum protection on WireGuard
