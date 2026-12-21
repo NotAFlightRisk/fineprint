@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Urban VPN
 icon: urban-vpn.svg
-checked: 2026-12-11
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -189,7 +189,7 @@ criteria:
   clients:
     platforms:
       value: [windows, macos, ios, android, browser]
-      note: The extensions for Chrome, Edge and Firefox are free. The iOS and Mac apps are Premium only, and free Android use is capped at 100MB a day.
+      note: The Chrome and Edge extensions are free. Urban still lists a Firefox one, but Mozilla's add-on site no longer has it. The iOS and Mac apps are Premium only, and free Android use is capped at 100MB a day.
       sources: [faq, why-free, premium, app-store, amo]
     open_source: none
     telemetry:
@@ -202,9 +202,15 @@ criteria:
     fdroid: false
     releases:
       value:
+        - platform: browser
+          date: 2026-12-14
+          source: cws
         - platform: ios
           date: 2026-12-07
           source: app-store
+        - platform: android
+          date: 2026-11-27
+          source: play
     store_label:
       value: not_linked
       note: For the Premium-only iOS app, not the free extensions that collect your browsing.
@@ -304,7 +310,7 @@ refs:
     title: Urban VPN Proxy on the Chrome Web Store
   amo:
     url: https://addons.mozilla.org/en-US/firefox/addon/urban-vpn/
-    title: Urban VPN Proxy for Firefox
+    title: Urban VPN Proxy for Firefox (no longer available)
   play:
     url: https://play.google.com/store/apps/details?id=com.urbanvpn.android&hl=en
     title: Urban VPN on Google Play
@@ -325,7 +331,7 @@ refs:
     title: B.I Science (2009) Ltd. Trust Center (Prighter)
   chrome-extension:
     url: https://clients2.google.com/service/update2/crx?response=redirect&prodversion=140.0&acceptformat=crx2,crx3&x=id%3Deppiocemhmnlbhjplcgkofciiegomcon%26uc
-    title: Urban VPN Proxy Chrome extension 5.15.1 (CRX package)
+    title: Urban VPN Proxy Chrome extension 5.16.0 (CRX package)
   pwned-2026:
     url: https://amibeingpwned.com/blog/urban-vpn-postmessage-command-injection
     title: Am I Being Pwned, Urban VPN postMessage command injection (May 27, 2026)
