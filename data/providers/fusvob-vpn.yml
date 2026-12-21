@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Fusvob VPN
 icon: fusvob-vpn.png
-checked: 2026-12-11
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -31,7 +31,7 @@ criteria:
       sources: [play, hk-register-red-seek]
     sister_brands:
       value: [PaperVPN]
-      note: PaperVPN is another Android VPN from Red Seek Limited.
+      note: Red Seek Limited's other Android VPN. Its Play listing now goes by FusvobVPN 2027, though the description still calls it PaperVPN.
       sources: [play-papervpn]
     acquisitions:
       value: null
@@ -177,14 +177,14 @@ criteria:
       note: >-
         Ad SDKs from AppLovin, AppMonet, Chartboost, Fyber, IAB Open Measurement, InMobi, ironSource,
         Mintegral, myTarget, Pangle, Startapp, Tapjoy, Unity Ads and Yandex Ads, plus AppsFlyer, Crashlytics,
-        Firebase Analytics and myTracker, found by checking version 1.3.9 against Exodus Privacy's tracker
+        Firebase Analytics and myTracker, found by checking version 1.4.0 against Exodus Privacy's tracker
         list. It also carries AppMetrica 6, whose new package name the list doesn't catch yet.
       sources: [play, exodus-signatures]
     fdroid: false
     releases:
       value:
         - platform: ios
-          date: 2026-12-10
+          date: 2026-12-17
           source: app-store
         - platform: android
           date: 2026-12-14
@@ -277,7 +277,7 @@ refs:
     title: Fusvob VPN on Google Play (Red Seek Limited)
   play-papervpn:
     url: https://play.google.com/store/apps/details?id=com.aeris.vpn.app&hl=en
-    title: PaperVPN on Google Play (Red Seek Limited)
+    title: FusvobVPN 2027, formerly listed as PaperVPN, on Google Play (Red Seek Limited)
   fuxinnet-2024:
     url: https://web.archive.org/web/20240516070639/https://www.fuxinnet.com/
     title: FuXin Net, Shenzhen Fuxin Hudong Technology's VPN site with its Shenzhen address (archived May 2024)
