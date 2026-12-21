@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Free VPN .org
 icon: freevpn-org.png
-checked: 2026-12-11
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -59,26 +59,28 @@ criteria:
       note: Stated on the CLI page, which uses the same network as the apps.
       sources: [cli, privacy]
     timestamps:
-      value: null
-      note: >-
-        The policy says it never stores connection history or metadata, while the CLI page says it sees a device ID
-        and "standard VPN flow metadata" without saying what that holds.
-      sources: [privacy, cli]
-    bandwidth:
-      value: null
-      note: It doesn't say whether data use is recorded.
+      value: 'yes'
+      evidence: claimed
+      note: The policy keeps when each device last connected, and which days it was used, against its device ID.
       sources: [privacy]
+    bandwidth:
+      value: 'yes'
+      evidence: claimed
+      note: The policy keeps daily totals of the data each device uses, with the country and server, for as long as it needs them.
+      sources: [privacy, trust]
     source_ip:
-      value: null
+      value: 'yes'
+      evidence: claimed
       note: >-
-        The policy says it keeps no metadata, but a 2021 database a researcher attributed to the network's operator
+        IP addresses stay out of its databases, but each VPN server's fault logs can hold yours, with your device ID
+        and Wi-Fi network name, for up to 5 days. A 2021 database a researcher attributed to the network's operator
         held users' IP addresses while the policy of the day said nothing at all was collected.
       sources: [privacy, org-privacy, hibp]
     proven: []
     policy: https://freevpnapp.org/privacy-policy/
     shared:
       value: partners
-      note: The free tier carries AdMob and ironSource, which may process device and general location data under their own policies.
+      note: The free mobile apps carry AdMob and Unity LevelPlay (formerly ironSource) ads, which get your IP address, device details and an app-specific device ID.
       sources: [privacy, trust]
 
   transparency:
@@ -140,8 +142,8 @@ criteria:
       sources: [play-2026-09]
     dns:
       value: third_party
-      note: The CLI and desktop app use Cloudflare's 1.1.1.1 by default. It doesn't say what the mobile apps use.
-      sources: [cli-skill]
+      note: The VPN servers pass lookups to Cloudflare, or to Google on some servers. The CLI and desktop app use Cloudflare's 1.1.1.1 by default.
+      sources: [privacy, cli-skill]
 
   infra:
     ram_only:
@@ -149,8 +151,10 @@ criteria:
       note: It doesn't say how its servers are run.
     hosting:
       value: null
-      note: The network is run by ActMobile Networks, which doesn't say whether it owns or rents the servers.
-      sources: [actmobile]
+      note: >-
+        The network is run by ActMobile Networks. The policy puts its central systems with DigitalOcean and velia.net
+        and its VPN servers in data centres, without saying whether it owns or rents them.
+      sources: [actmobile, privacy]
     virtual_locations:
       value: null
       note: Google Play advertises "thousands of virtual locations" without saying which ones, or where they really are.
@@ -198,8 +202,8 @@ criteria:
     telemetry:
       value: null
       note: >-
-        Both store listings say no data is collected, but the policy says the free tier carries AdMob and ironSource ad
-        SDKs that process device and location data, and the desktop VPN core reports connection successes and failures.
+        Both store listings say no data is collected, but the policy says the free tier carries AdMob and Unity LevelPlay
+        ad SDKs that get your IP address and device details, and the desktop VPN core reports connection successes and failures.
         Nothing says you can turn either off.
       sources: [play, app-store, privacy, cli-deb]
     fdroid: false
@@ -278,13 +282,13 @@ refs:
     title: About Free VPN LLC
   trust:
     url: https://freevpnapp.org/trust/
-    title: Free VPN Trust Center (last reviewed 15 October 2026)
+    title: Free VPN Trust Center (last reviewed 17 December 2026)
   security-txt:
     url: https://freevpnapp.org/.well-known/security.txt
     title: Free VPN security.txt
   privacy:
     url: https://freevpnapp.org/privacy-policy/
-    title: Free VPN Privacy Policy (last reviewed 21 September 2026)
+    title: Free VPN Privacy Policy (last updated 17 December 2026)
   org-privacy:
     url: https://www.freevpn.org/privacy-policy/
     title: Free VPN .org Privacy Policy (last updated 9 August 2019)
@@ -323,7 +327,7 @@ refs:
     title: VPN Pro - for Private Browsing on the App Store (US)
   dash-app-store:
     url: https://apps.apple.com/us/app/x-vpn-dash-free-vpn-best-x/id570036360
-    title: X VPN Dash, Free VPN on the App Store (US), sold by ActMobile
+    title: Dash Free VPN, now listed as X VPN, on the App Store (US), sold by ActMobile
   actmobile:
     url: https://actmobile.com/
     title: ActMobile Networks
