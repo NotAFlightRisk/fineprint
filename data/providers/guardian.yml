@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Guardian Firewall + VPN
 icon: guardian.png
-checked: 2026-12-11
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -262,6 +262,9 @@ criteria:
         - platform: ios
           date: 2026-12-02
           source: app-store
+        - platform: android
+          date: 2026-02-20
+          source: play-android
     store_label:
       value: not_collected
       sources: [app-store]
