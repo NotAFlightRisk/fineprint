@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN99
 icon: vpn99.png
-checked: 2026-12-08
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -169,12 +169,12 @@ criteria:
       note: Given as over 300.
       sources: [home, servers]
     countries:
-      value: 54
+      value: 55
       note: Its homepage says over 60.
       sources: [servers, home]
     server_countries:
       value: [AR, AU, AT, BE, BR, BG, CA, CL, CN, CO, CY, CZ, DK, EE, FI, FR, GE, DE, GR, HK, IE,
-        IL, IT, JP, KZ, LV, LT, LU, MY, MX, MD, NL, NZ, NG, NO, PH, PL, RO, RU, SA, RS, SG, ZA, KR,
+        IL, IT, JP, KZ, LV, LT, LU, MY, MX, MD, NL, NZ, NG, NO, PH, PL, PT, RO, RU, SA, RS, SG, ZA, KR,
         ES, SE, CH, TW, TH, TR, US, GB, UA, AE]
       sources: [servers]
 
@@ -244,6 +244,9 @@ criteria:
         - platform: macos
           date: 2026-02-03
           source: app-store
+        - platform: windows
+          date: 2026-06-22
+          source: windows-app
         - platform: browser
           date: 2023-12-12
           source: chrome
