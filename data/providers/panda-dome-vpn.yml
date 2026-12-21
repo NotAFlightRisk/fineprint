@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Panda Dome VPN
 icon: panda-dome-vpn.svg
-checked: 2026-12-08
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -234,6 +234,9 @@ criteria:
     fdroid: false
     releases:
       value:
+        - platform: android
+          date: 2026-10-30
+          source: play
         - platform: ios
           date: 2025-06-10
           source: app-store
