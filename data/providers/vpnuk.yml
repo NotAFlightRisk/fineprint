@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPNUK
 icon: vpnuk.png
-checked: 2026-12-08
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -51,24 +51,26 @@ criteria:
       evidence: claimed
       sources: [terms]
     timestamps:
-      value: null
-      note: The privacy section says no connection times are stored, but its logs section keeps access attempts and session duration, with no time limit given.
-      sources: [privacy, logs-policy]
+      value: none
+      evidence: claimed
+      note: Until December 2026 its logs policy said it could log access attempts and session duration.
+      sources: [logs-policy, terms-2026-11]
     bandwidth:
       value: none
       evidence: claimed
       sources: [privacy]
     source_ip:
-      value: null
-      note: The privacy section says no IP addresses are stored, but the logs section keeps access attempts without saying what they record.
-      sources: [privacy, logs-policy]
+      value: none
+      evidence: claimed
+      note: Until December 2026 its logs policy said it could log access attempts to its servers.
+      sources: [logs-policy, terms-2026-11]
     proven:
       value: []
       sources: [logs-policy]
     policy: https://www.vpnuk.net/terms/
     shared:
       value: partners
-      note: Its processors only cover payments, email and analytics, but the analytics are Firebase in the Android app and Google Analytics on the site.
+      note: The policy names no one, only payment, hosting, email, support and analytics providers, and the Android app carries Firebase Analytics.
       sources: [privacy, play]
 
   transparency:
@@ -93,15 +95,15 @@ criteria:
       sources: [privacy]
     personal_data:
       value: []
-      note: The terms say it may ask new customers for proof of ID before handing over account details, to fight fraud.
+      note: The terms say it doesn't routinely ask for photo ID, but may check you own an account where needed.
       sources: [id-check]
     payment:
       value: [card, paypal, bank, app_store]
       note: Bank is direct debit through GoCardless. The policy and checkout also take cryptocurrency through PayGate.to, without saying which coins.
       sources: [sale, store-api]
     retention:
-      value: set_period
-      note: Up to two years after you last use the service.
+      value: no_limit
+      note: Accounts inactive for over 24 months are reviewed for deletion, which the policy says isn't a deadline.
       sources: [privacy]
     deletion:
       value: on_request
@@ -136,7 +138,7 @@ criteria:
       sources: [server-status]
     servers:
       value: 61
-      note: Servers on the status list on 2026-12-08, 36 shared and 25 for dedicated IPs.
+      note: Servers on the status list on 2026-12-21, 36 shared and 25 for dedicated IPs.
       sources: [server-status, status-api]
     countries:
       value: 30
@@ -200,7 +202,7 @@ criteria:
       sources: [github, windows-source]
     telemetry:
       value: null
-      note: The policy says a third party handles basic app analytics, without saying whether it can be turned off.
+      note: The policy calls analytics optional, with consent where the law requires it, without saying what the apps do.
       sources: [privacy]
     trackers:
       value: 2
@@ -217,9 +219,15 @@ criteria:
       sources: [wireguard-generator, openvpn-generator]
     releases:
       value:
+        - platform: macos
+          date: 2026-12-18
+          source: app-store-mac
         - platform: windows
           date: 2026-11-06
           source: windows-release
+        - platform: android
+          date: 2026-10-14
+          source: play
         - platform: ios
           date: 2026-06-16
           source: app-store-ios
@@ -250,8 +258,8 @@ criteria:
       sources: [compare]
     refund_days:
       value: 30
-      note: Not for one-off crypto payments.
-      sources: [sale, refund]
+      note: Only for subscriptions that start with a payment. Taking the one-month free trial replaces the guarantee.
+      sources: [guarantee, refund]
     trial_days:
       value: 30
       note: No payment details needed.
@@ -263,8 +271,8 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: Its pages promise "Complete Online Privacy & Anonymity", "zero logs" and "no trace left behind", while its logs policy keeps access attempts and session duration.
-      sources: [shared, logs-faq, logs-policy]
+      note: Its pages promise "Complete Online Privacy & Anonymity" and "no trace left behind", while its own terms say a VPN doesn't guarantee complete anonymity.
+      sources: [shared, logs-faq, encryption]
     affiliates:
       value: true
       note: Pays up to 25% recurring commission.
@@ -290,13 +298,22 @@ refs:
     title: Terms of sale
   id-check:
     url: https://www.vpnuk.net/terms/#id
-    title: Additional security procedures
+    title: Account security
   privacy:
     url: https://www.vpnuk.net/terms/#privacy
     title: Privacy policy
   logs-policy:
     url: https://www.vpnuk.net/terms/#user
-    title: Logs policy and user information
+    title: No-logs policy and lawful disclosure
+  terms-2026-11:
+    url: https://web.archive.org/web/20261107121941/https://www.vpnuk.net/terms/
+    title: Terms and logs policy before the December 2026 rewrite (Wayback, November 2026)
+  guarantee:
+    url: https://www.vpnuk.net/terms/#guarantee
+    title: Money-back guarantee and refunds
+  encryption:
+    url: https://www.vpnuk.net/terms/#encryption
+    title: Encryption
   based:
     url: https://www.vpnuk.net/faq/general/where-are-you-based/
     title: Where are you based?
