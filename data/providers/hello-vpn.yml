@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Hello VPN
 icon: hello-vpn.png
-checked: 2026-12-11
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -89,13 +89,14 @@ criteria:
 
   account:
     email:
-      value: none
-      note: The app makes an anonymous user ID. The terms still say an email may be collected at registration.
-      sources: [privacy, terms]
+      value: optional
+      note: The mobile apps make an anonymous user ID. Web plans and the Windows app use an account that signs in with an email address and password.
+      sources: [privacy, pricing-web, download-windows, sign-in]
     personal_data: []
     payment:
-      value: [app_store]
-      sources: [home, terms]
+      value: [card, app_store]
+      note: Web plans are paid by card through Stripe.
+      sources: [home, pricing-web]
 
   security:
     protocols:
@@ -111,8 +112,8 @@ criteria:
       sources: [play, apk]
     kill_switch:
       value: app
-      note: A setting in the Android app.
-      sources: [apk]
+      note: A setting in the Android and Windows apps.
+      sources: [apk, download-windows]
     dns:
       value: null
       note: It doesn't say whose DNS servers the apps use.
@@ -134,17 +135,23 @@ criteria:
       sources: [apk, home]
     servers:
       value: null
-      note: Its site says over 20 servers, and the Play listing claims 50+ locations.
-      sources: [home, play]
+      note: Not published. Its site lists 12 locations, and the Play listing claims 50+.
+      sources: [servers, play]
     countries:
-      value: null
-      note: It doesn't publish a list. The Android app's built-in one covers 13 countries.
-      sources: [apk, play]
+      value: 12
+      note: >-
+        Premium locations on its site's server list, one city each. The Play listing also names Germany and
+        Indonesia, which the list doesn't have.
+      sources: [servers, play]
+    server_countries:
+      value: [US, GB, JP, FR, AU, NL, ES, IN, SE, GR, UA, CY]
+      sources: [servers]
 
   features:
     connections:
-      value: 3
-      sources: [terms]
+      value: 10
+      note: Its terms still say three.
+      sources: [pricing-web, terms]
     multihop: false
     obfuscation:
       value: [v2ray, proprietary]
@@ -155,7 +162,11 @@ criteria:
     split_tunnel:
       value: false
       sources: [play]
-    blocking: []
+    blocking:
+      value: [ads, trackers, malware]
+      evidence: claimed
+      note: DNS filtering, where it's turned on. It says availability depends on the server and device.
+      sources: [pricing-web]
     data_cap:
       value: unlimited
       note: The policy says it may end the membership of anyone using more than thousands of other users combined.
@@ -163,9 +174,9 @@ criteria:
 
   clients:
     platforms:
-      value: [ios, macos, android]
-      note: The Mac app comes from the App Store.
-      sources: [home, app-store, play]
+      value: [windows, macos, ios, android]
+      note: The Windows app is a beta, first released on 19 December 2026. The Mac app is the iPhone one, for Apple silicon Macs.
+      sources: [home, download-windows, app-store, play]
     open_source:
       value: none
       note: The terms forbid reverse engineering the apps.
@@ -194,33 +205,40 @@ criteria:
         - platform: android
           date: 2026-12-04
           source: play
+        - platform: windows
+          date: 2026-12-19
+          source: download-windows
     store_label:
       value: tracking
       sources: [app-store]
 
   pricing:
     monthly:
-      value: { amount: 10.49, currency: USD }
-      note: The cheaper of two monthly plans on the US App Store. The other is $11.99. Weekly plans cost $6.99 to $10.49.
-      sources: [app-store]
+      value: { amount: 9.99, currency: USD }
+      note: On its website. The US App Store charges $10.49 or $11.99, and weekly plans cost $6.99 to $10.49.
+      sources: [pricing-web, app-store]
     best:
       value: { amount: 2.92, currency: USD }
-      note: $34.99 a year on the US App Store, which also lists a $49.99 yearly plan.
-      sources: [app-store]
+      note: >-
+        $34.99 a year on the US App Store, which also lists a $49.99 yearly plan. The website charges $69.99 for two
+        years, the same per month, or $47.99 a year.
+      sources: [app-store, pricing-web]
     best_term:
       value: 12
       sources: [app-store]
     renewal_increase:
       value: null
-      note: It doesn't say what plans renew at, and the terms say price changes take effect on renewal.
-      sources: [terms]
+      note: >-
+        Web plans renew at their list prices. The App Store listing doesn't say what its plans renew at, and the
+        terms say price changes take effect on renewal.
+      sources: [pricing-web, terms]
     free_tier:
       value: true
       note: Ad-supported, with a slow free server. Ads show before you connect and after you disconnect.
       sources: [itunes-lookup, play, apk]
     refund_days:
       value: null
-      note: Refunds are left to the App Store and Google Play.
+      note: The terms leave refunds to the App Store, and say nothing about web plans.
       sources: [terms]
     trial_days:
       value: 3
@@ -250,7 +268,19 @@ criteria:
 refs:
   home:
     url: https://hellovpn.app/
-    title: Hello VPN - Fast VPN Proxy
+    title: HelloVPN - VPN for iPhone, Android and Windows
+  pricing-web:
+    url: https://hellovpn.app/pricing/
+    title: HelloVPN Premium pricing
+  servers:
+    url: https://hellovpn.app/servers/
+    title: HelloVPN server locations
+  download-windows:
+    url: https://hellovpn.app/download/windows/
+    title: HelloVPN for Windows Beta 0.1.8 (released 19 December 2026)
+  sign-in:
+    url: https://hellovpn.app/account/sign-in/
+    title: HelloVPN account sign in
   privacy:
     url: https://hellovpn.app/en/privacy/
     title: Hello VPN Privacy Policy
