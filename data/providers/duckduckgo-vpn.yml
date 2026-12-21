@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: DuckDuckGo VPN
 icon: duckduckgo-vpn.svg
-checked: 2026-12-11
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -231,7 +231,7 @@ criteria:
       value: 0
       evidence: tested
       note: >-
-        Version 5.307.0 of the DuckDuckGo Android app, checked against Exodus Privacy's tracker list.
+        Version 5.308.0 of the DuckDuckGo Android app, checked against Exodus Privacy's tracker list.
       sources: [play-android, exodus-signatures]
     fdroid:
       value: true
@@ -248,7 +248,7 @@ criteria:
           date: 2026-12-14
           source: android-release
         - platform: ios
-          date: 2026-12-07
+          date: 2026-12-14
           source: app-store
     store_label:
       value: not_linked
@@ -259,13 +259,13 @@ criteria:
     monthly:
       value: { amount: 9.99, currency: USD }
       note: The Plus plan. Pro, at $19.99 a month, only adds AI features.
-      sources: [pro, plans]
+      sources: [pro, plans, pro-plan]
     best:
       value: { amount: 8.33, currency: USD }
       note: >-
         Plus at $99.99 a year. It's sold as a bundle with AI chat and identity theft help, and only in
         the US, Canada, the UK and the EU.
-      sources: [pro, regions]
+      sources: [pro, regions, pro-plan]
     best_term:
       value: 12
       sources: [pro]
@@ -407,7 +407,7 @@ refs:
     url: https://github.com/duckduckgo/Android/blob/develop/network-protection/network-protection-impl/src/main/java/com/duckduckgo/networkprotection/impl/pixels/NetworkProtectionPixels.kt
     title: NetworkProtectionPixels.kt, the Android VPN's usage events
   ios-strings:
-    url: https://github.com/duckduckgo/apple-browsers/blob/main/iOS/DuckDuckGo/UserInterfaceResources/en.lproj/Localizable.strings
+    url: https://github.com/duckduckgo/apple-browsers/blob/main/iOS/DuckDuckGo/UserInterfaceResources/Localizable.xcstrings
     title: iOS app strings, including the crash report prompt
   fdroid:
     url: https://f-droid.org/en/packages/com.duckduckgo.mobile.android/
