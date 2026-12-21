@@ -30,6 +30,12 @@ describe('search', () => {
     expect(search(index, 'pia')[0].provider.name).toBe('Private Internet Access');
   });
 
+  it("doesn't read every VPN as a typo of IVPN", () => {
+    const found = search(index, 'ivpn');
+    expect(found[0].provider.name).toBe('IVPN');
+    expect(found.length).toBeLessThan(50);
+  });
+
   it("shows a provider's summary when it's what was searched for", () => {
     expect(search(index, 'mullvad')[0].matches).toEqual([]);
   });

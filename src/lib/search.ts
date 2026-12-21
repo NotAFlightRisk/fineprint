@@ -90,6 +90,7 @@ function closeness({ text: term, typing }: Term, word: string) {
   if (stem(word) === stem(term)) return 0.9;
   if (typing && word.startsWith(term)) return 0.8;
   if (typing && term.length > 2 && word.includes(term)) return 0.5;
+  if (filler.has(word)) return 0;
   const limit = typosAllowed(term);
   const away = limit ? distance(term, word, limit) : 1;
   return away <= limit ? 0.7 - away * 0.2 : 0;
