@@ -125,6 +125,7 @@ const favour = (grade: Grade | undefined, value?: Value) =>
 
 const record = (criterion: Criterion, item: Item) =>
   Object.entries(criterion.fields ?? {})
+    .filter(([name]) => name !== 'source')
     .map(([name, spec]) =>
       spec.type === 'date' ? formatDate(item[name], true) : optionLabel(spec, item[name])
     )

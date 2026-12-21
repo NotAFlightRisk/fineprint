@@ -36,6 +36,10 @@ describe('search', () => {
     expect(found.length).toBeLessThan(50);
   });
 
+  it("doesn't find providers by the ids of the sources they cite", () => {
+    expect(search(index, 'crx').map(({ provider }) => provider.name)).toEqual([]);
+  });
+
   it("shows a provider's summary when it's what was searched for", () => {
     expect(search(index, 'mullvad')[0].matches).toEqual([]);
   });
