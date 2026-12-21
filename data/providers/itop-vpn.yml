@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: iTop VPN
 icon: itop-vpn.svg
-checked: 2026-12-11
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -31,8 +31,8 @@ criteria:
     sister_brands:
       value: null
       note: >-
-        Its Android download link goes to iFlip VPN, which gives iTop's support address on Google Play but
-        runs under the terms of WiseAir Limited, and no shared owner is on record.
+        Its Android download link goes to iFlip VPN, listed on Google Play as by iTop Tech but from a personal
+        developer account, and run under the terms of WiseAir Limited. No shared owner is on record.
       sources: [android, play-iflip, iflip-terms]
     acquisitions: []
     funding:
@@ -220,7 +220,7 @@ criteria:
           date: 2026-12-04
           source: play-iflip
         - platform: ios
-          date: 2026-11-27
+          date: 2026-12-16
           source: app-store
       note: The Android app is iFlip VPN, which its Android page links to.
     store_label:
