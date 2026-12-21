@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: TotalAV VPN
 icon: totalav-vpn.png
-checked: 2026-12-11
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -170,11 +170,11 @@ criteria:
 
   features:
     connections:
-      value: 1
+      value: 2
       note: >-
-        Total VPN on its own is licensed for one device. Internet Security covers 6, without saying how
-        many of them can use the VPN.
-      sources: [totalvpn-matrix, renewal-usd]
+        Total VPN Premium, the plan Total VPN's pricing page sells, covers 2 devices and Total VPN Advanced
+        covers 1. Internet Security covers 6, without saying how many of them can use the VPN.
+      sources: [totalvpn-matrix, totalvpn-pricing, renewal-usd]
     multihop: false
     obfuscation: []
     port_forwarding: false
@@ -209,6 +209,9 @@ criteria:
     fdroid: false
     releases:
       value:
+        - platform: android
+          date: 2026-12-03
+          source: play-listing
         - platform: ios
           date: 2025-12-10
           source: app-store
