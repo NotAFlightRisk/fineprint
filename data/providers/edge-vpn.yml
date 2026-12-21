@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Edge VPN
 icon: edge-vpn.png
-checked: 2026-12-11
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -170,14 +170,14 @@ criteria:
       evidence: tested
       note: >-
         Ad SDKs from AdMob, AppMonet, Facebook Ads, IAB Open Measurement, Mintegral and Yandex Ads, plus
-        Crashlytics and Firebase Analytics, found by checking version 1.8.3 against Exodus Privacy's tracker list. It also carries
+        Crashlytics and Firebase Analytics, found by checking version 1.8.5 against Exodus Privacy's tracker list. It also carries
         AppMetrica 6, whose new package name the list doesn't catch yet.
       sources: [play, exodus-signatures]
     fdroid: false
     releases:
       value:
         - platform: android
-          date: 2026-12-14
+          date: 2026-12-17
           source: play
 
   pricing:
