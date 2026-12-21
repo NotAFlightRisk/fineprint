@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: UFO VPN
 icon: ufo-vpn.png
-checked: 2026-12-11
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -63,19 +63,23 @@ criteria:
       evidence: claimed
       note: >-
         The Android app's 2024 policy collects connection timestamps and session duration with no time
-        limit, though the no-log page says only the date is kept. Its exposed 2020 logs held timestamps.
+        limit, and the no-log page only rules out logs that tie a session to what you do. Its exposed 2020
+        logs held timestamps.
       sources: [android-policy, no-log, register-2020]
     bandwidth:
       value: aggregate
       evidence: claimed
-      note: A daily data total per user.
-      sources: [no-log]
+      note: &gt;-
+        The no-log page says only anonymous service statistics are kept, though the Android app's 2024
+        policy lists data usage statistics next to connection times.
+      sources: [no-log, android-policy]
     source_ip:
       value: null
       note: >-
-        It claims none, but its exposed 2020 logs held users' IP addresses under the same policy. In
-        December 2025 it said it had switched off logging on servers and apps, which nobody has checked.
-        The Android app's policy collects your IP "temporarily".
+        Its no-log page now lists your IP address and rough location among what it collects, to suggest
+        servers and spot connection problems, without saying for how long. Its exposed 2020 logs held
+        users' IP addresses, and in December 2025 it said it had switched off logging on servers and apps,
+        which nobody has checked. The Android app's policy collects your IP "temporarily".
       sources: [no-log, register-2020, wls-2020, android-policy]
     proven: []
     policy: https://ufovpn.io/privacy
@@ -128,8 +132,9 @@ criteria:
     protocols:
       value: [openvpn, ikev2, proprietary, other]
       note: >-
-        Its App Store listing names OpenVPN, IKEv2, V2Ray and its own "Super" protocol. The website
-        only lists unnamed Protocols A to D, and the Android app is built on Xray with no OpenVPN library.
+        Its App Store listing names OpenVPN, IKEv2, V2Ray and its own "Super" protocol. The website names
+        a custom protocol, UFOrbit, next to WireGuard and Trojan as common types, and the Android app is
+        built on Xray with no OpenVPN library.
       sources: [app-store, protocols, apk]
     post_quantum:
       value: none
@@ -179,8 +184,7 @@ criteria:
     multihop: false
     obfuscation:
       value: [v2ray]
-      note: It also has protocols it says are built to get past Middle East and school firewalls.
-      sources: [app-store, protocols]
+      sources: [app-store]
     port_forwarding: false
     split_tunnel:
       value: true
@@ -211,10 +215,10 @@ criteria:
     telemetry:
       value: null
       note: >-
-        It says diagnostics can be turned off in the apps, without saying the default. The Android
-        app carries Firebase Analytics, Crashlytics, AppsFlyer and Facebook's SDK alongside a dozen ad
-        networks, and its App Store labels say device identifiers are used to track you for ads.
-      sources: [no-log, apk, app-store, play-data-safety]
+        Its pages no longer say whether diagnostics can be turned off. The Android app carries Firebase
+        Analytics, Crashlytics, AppsFlyer and Facebook's SDK alongside a dozen ad networks, and its App
+        Store labels say device identifiers are used to track you for ads.
+      sources: [apk, app-store, play-data-safety]
     trackers:
       value: 18
       evidence: tested
@@ -222,17 +226,17 @@ criteria:
         Ad SDKs from AdMob, AppLovin, AppMonet, Chartboost, Facebook Ads, IAB Open Measurement, InMobi,
         ironSource, Mintegral, Pangle, Unity Ads and Yandex, plus AppsFlyer, Crashlytics, Facebook Analytics,
         Facebook Login, Facebook Share and Firebase Analytics, found by checking version 2.6.26 from August
-        2026, the APK on its site, against Exodus Privacy's tracker list. Google Play has 2.7.3. It also
+        2026, the APK on its site, against Exodus Privacy's tracker list. Google Play has 2.7.6. It also
         carries AppMetrica 6, whose new package name the list doesn't catch yet.
       sources: [download-android, exodus-signatures]
     fdroid: false
     releases:
       value:
         - platform: android
-          date: 2026-12-12
+          date: 2026-12-18
           source: play
         - platform: ios
-          date: 2026-11-17
+          date: 2026-12-20
           source: app-store
     store_label:
       value: tracking
