@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Toggle VPN
 icon: toggle-vpn.svg
-checked: 2026-12-08
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -77,7 +77,7 @@ criteria:
     proven:
       value: []
       note: It calls its no-logs policy independently audited, but no audit has been published.
-      sources: [download, pr-launch]
+      sources: [servers, pr-launch]
     policy: https://toggle.org/privacy-policy
     shared:
       value: partners
@@ -90,7 +90,7 @@ criteria:
       note: >-
         Its website and launch press release say independent auditors confirmed its no-logs policy, but no
         auditor or report is named.
-      sources: [download, pr-launch]
+      sources: [servers, pr-launch]
     report: none
     canary: none
     bug_bounty: false
@@ -209,17 +209,17 @@ criteria:
       value: 4
       evidence: tested
       note: >-
-        Amplitude, Crashlytics, Firebase Analytics and Singular, found by checking version 1.23.16 against
+        Amplitude, Crashlytics, Firebase Analytics and Singular, found by checking version 1.24.15 against
         Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
     releases:
       value:
         - platform: ios
-          date: 2026-11-26
+          date: 2026-12-21
           source: app-store
         - platform: android
-          date: 2026-11-23
+          date: 2026-12-16
           source: play
     store_label:
       value: tracking
@@ -236,8 +236,8 @@ criteria:
     best:
       value: { amount: 4.17, currency: USD }
       note: >-
-        $49.99 a year, among the US App Store's in-app purchases. The App Store also lists other weekly and
-        monthly prices without saying which are offers.
+        $49.99 a year, among the US App Store's in-app purchases. The App Store also lists a $29.99 year and other
+        weekly and monthly prices without saying which are offers.
       sources: [app-store, pricing]
     best_term:
       value: 12
