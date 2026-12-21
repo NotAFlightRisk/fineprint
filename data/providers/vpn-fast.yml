@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Fast
 icon: vpn-fast.png
-checked: 2026-12-08
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -15,14 +15,17 @@ criteria:
       sources: [app-store, terms]
     owner:
       value: null
-      note: The company's partners aren't named anywhere it publishes.
+      grade: na
+      note: Trushit Rohit Vasavada and Ashish Siddharth Anjaria are the LLP's only partners, per India's company register.
+      sources: [register]
     founded:
       value: 2020
       note: The iOS app came out in April 2020.
       sources: [app-store]
     team:
-      value: anonymous
-      sources: [terms]
+      value: partial
+      note: Its site names nobody, but India's company register lists the LLP's two designated partners.
+      sources: [terms, register]
     sister_brands: []
     acquisitions: []
     funding:
@@ -72,10 +75,7 @@ criteria:
       sources: [privacy]
 
   transparency:
-    audits:
-      value: []
-      note: Its server page says third-party audits confirm its privacy claims, but none has been published.
-      sources: [servers]
+    audits: []
     report: none
     canary: none
     bug_bounty: false
@@ -114,8 +114,8 @@ criteria:
       note: It says nothing about its key exchange.
     kill_switch:
       value: null
-      note: The site advertises one without saying how it works, and Tom's Guide found none in 2024.
-      sources: [home, tomsguide-2024]
+      note: Its Google Play listing promises an automatic kill switch without saying how it works, and Tom's Guide found none in 2024.
+      sources: [play, tomsguide-2024]
     dns:
       value: first_party
       evidence: claimed
@@ -170,9 +170,9 @@ criteria:
     platforms:
       value: [ios, macos, android, windows, browser]
       note: >-
-        On Android it's only on Amazon's app store and Huawei's AppGallery, whose copy hasn't been updated since
-        December 2024. Its Google Play app has gone.
-      sources: [app-store, ms-store, cws, huawei, amazon]
+        On Android it's on Google Play as "VPN -super unlimited proxy vpn", Amazon's app store and Huawei's
+        AppGallery, whose copy hasn't been updated since December 2024.
+      sources: [app-store, ms-store, cws, play, huawei, amazon]
     open_source: none
     telemetry:
       value: null
@@ -190,20 +190,22 @@ criteria:
           date: 2026-11-24
           source: cws
         - platform: windows
-          date: 2026-07-27
+          date: 2026-12-16
           source: ms-store
+        - platform: android
+          date: 2026-10-15
+          source: play
     store_label:
       value: tracking
       sources: [app-store]
     tv:
-      value: [fire_tv]
-      note: The site also advertises a Google TV app, but its Google Play listing has gone.
-      sources: [fire-tv, amazon]
+      value: [fire_tv, android_tv]
+      sources: [fire-tv, amazon, play]
 
   pricing:
     monthly:
       value: { amount: 8.99, currency: USD }
-      note: Premium. A Basic plan without unlimited data, the 1500+ servers or the kill switch is $5.99.
+      note: Premium. A Basic plan without unlimited data, private DNS or the 1500+ servers is $5.99.
       sources: [pricing]
     best:
       value: { amount: 3.33, currency: USD }
@@ -230,10 +232,10 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        It sells a strict no-logs policy the privacy policy contradicts, audits nobody has seen and 190+
-        countries from a list of 105. In the UK and India the App Store app is called "VPN super unlimited
-        proxy", the name of a much bigger rival.
-      sources: [home, privacy, servers, app-store-gb]
+        It sells a strict no-logs policy the privacy policy contradicts, and 190+ countries from a list of 105.
+        Its Google Play app, and its App Store app in the UK and India, go by VPN Super, a much bigger rival's
+        name.
+      sources: [home, privacy, servers, app-store-gb, play]
     affiliates: false
     review_sites: false
     activism: false
@@ -296,8 +298,11 @@ refs:
     url: https://www.amazon.com/gp/product/B0DGGCYCKC
     title: VPNFast on the Amazon Appstore
   register:
-    url: https://www.zaubacorp.com/GREEN-DYGITAL-CONSULTING-LLP-AAQ-2824
-    title: Green Dygital Consulting LLP (LLPIN AAQ-2824), Zauba Corp
+    url: https://www.tofler.in/green-dygital-consulting-llp/company/AAQ-2824
+    title: Green Dygital Consulting LLP (LLPIN AAQ-2824), partners and registration, Tofler
+  play:
+    url: https://play.google.com/store/apps/details?id=com.vpn.super.unlimited.proxy.open.free&hl=en
+    title: VPN -super unlimited proxy vpn on Google Play, by Green Dygital Consulting LLP
   tomsguide-2024:
     url: https://www.tomsguide.com/computing/vpns/1-million-downloads-down-the-drain-why-you-cant-trust-this-vpn
     title: Tom's Guide, 1 million downloads down the drain - why you can't trust this VPN (2024)
