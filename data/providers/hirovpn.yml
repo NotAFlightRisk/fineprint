@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Hiro VPN
 icon: hirovpn.png
-checked: 2026-12-11
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -175,25 +175,25 @@ criteria:
       value: null
       note: >-
         The policy says the app collects anonymous crash reports and diagnostics without saying whether you can
-        turn them off, and the Android app carries Firebase Analytics, Crashlytics, Sentry, AppsFlyer, myTracker
-        and AppMetrica.
+        turn them off, and the Android app carries Firebase Analytics, Crashlytics, AppsFlyer, myTracker and
+        AppMetrica.
       sources: [policy, apk]
     trackers:
       value: 22
       evidence: tested
       note: >-
-        Version 1.23.4 from November 2026, the one Google Play lists, checked against Exodus Privacy's tracker
-        list. Most are ad networks, plus AppsFlyer, Crashlytics, Firebase Analytics, myTracker and Sentry. It
-        also has AppMetrica 6, which that list misses.
+        Version 1.24.0 from December 2026, the one Google Play lists, checked against Exodus Privacy's tracker
+        list. Most are ad networks, plus AppsFlyer, Crashlytics, Firebase Analytics, Huawei Mobile Services and
+        myTracker. It also has AppMetrica 6, which that list misses.
       sources: [play, exodus-signatures]
     fdroid: false
     releases:
       value:
         - platform: ios
-          date: 2026-11-24
+          date: 2026-12-18
           source: app-store
         - platform: android
-          date: 2026-11-24
+          date: 2026-12-16
           source: play
     store_label:
       value: not_collected
@@ -297,7 +297,7 @@ refs:
     title: HiroVPN data safety on Google Play
   apk:
     url: https://hiro.s3.regru.cloud/HiroApp_latest.apk
-    title: HiroVPN Android app 1.23.4 (APK from hirovpn.com)
+    title: HiroVPN Android app 1.24.0 (APK from hirovpn.com)
   tg-hardware:
     url: https://t.me/hirovpnblog/171
     title: New server hardware for Premium and Legend (Telegram, March 2026)
