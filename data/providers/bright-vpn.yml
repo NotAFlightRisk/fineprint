@@ -1,0 +1,341 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Bright VPN
+icon: bright-vpn.png
+checked: 2026-12-21
+
+criteria:
+  identity:
+    website: https://brightvpn.com
+    legal_entity:
+      value: Bright Data Ltd.
+      sources: [terms, register]
+    owner:
+      value: EMK Capital
+      note: >-
+        Bright Data runs Bright VPN itself. The London private equity firm EMK Capital controls Bright Data
+        through IPPN Group Limited and its subsidiaries, which hold 96.03% of it.
+      sources: [faq-owner, accounts-2025, emk-portfolio]
+    founded:
+      value: 2021
+      sources: [hns-2021]
+    team:
+      value: public
+      note: Bright VPN's own site names nobody, but Bright Data, the company that runs it, names its leadership.
+      sources: [bright-data-about, terms]
+    sister_brands:
+      value: [Hola VPN]
+      sources: [sdk-bundles, accounts-2025]
+    funding:
+      value: [parent]
+      note: Bright Data pays for it by selling its customers the use of your internet connection to collect web data.
+      sources: [how-free, terms]
+
+  jurisdiction:
+    hq:
+      value: IL
+      sources: [terms, register]
+    entities:
+      value: [IL]
+      note: Bright Data's group also has companies in the UK, Jersey, the US and Cyprus.
+      sources: [register, accounts-2025]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [policy]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [policy]
+    timestamps:
+      value: null
+      note: The policy logs your connection timestamp and keeps it "for short periods of time only", without saying how long.
+      sources: [policy]
+    bandwidth:
+      value: null
+      sources: [policy]
+    source_ip:
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        The policy says it may collect and retain your IP address, and the FAQ says illegal activity on its
+        network is reported to the authorities with your real IP.
+      sources: [policy, faq-criminals]
+    proven: []
+    policy: https://brightvpn.com/legal/privacy
+    shared:
+      value: partners
+      note: Besides service providers, it shares data with partners for analytics, and its website uses Google Analytics.
+      sources: [policy]
+
+  transparency:
+    audits:
+      value: []
+      note: It says outside auditors check its code every three months, but it hasn't published any audit reports.
+      sources: [faq-safe]
+    report: none
+    canary: none
+    bug_bounty:
+      value: true
+      note: A basic $100 for a qualifying bug and more for critical ones, through Bright Data's programme.
+      sources: [faq-vuln, bug-bounty]
+    incidents: []
+    disclosure:
+      value: true
+      sources: [faq-vuln, bug-bounty]
+
+  account:
+    email:
+      value: none
+      note: There are no accounts.
+      sources: [home]
+    personal_data: []
+    payment:
+      value: []
+      note: It's free, with no paid plan.
+      sources: [faq-paid]
+
+  security:
+    protocols:
+      value: [ikev2]
+      note: >-
+        The Windows and macOS apps use IKEv2 with AES-256, SHA-1 and a 2048-bit key exchange. The Android app
+        only points your DNS at Bright VPN's smart DNS servers, so your traffic isn't tunnelled or encrypted.
+      sources: [faq-protocols, faq-android, aptoide]
+    post_quantum:
+      value: none
+      sources: [faq-protocols]
+    kill_switch:
+      value: none
+      evidence: claimed
+      note: Its security features page says a kill switch is coming soon.
+      sources: [security-features]
+    dns:
+      value: null
+      note: The Android app uses Bright VPN's own smart DNS servers, but it doesn't say who answers lookups on the desktop apps.
+      sources: [faq-android, aptoide]
+
+  infra:
+    ram_only: null
+    virtual_locations: null
+    countries:
+      value: 38
+      note: Its home page says it unblocks sites from over 150 countries.
+      sources: [servers, home]
+    server_countries:
+      value: [AT, BE, BG, CH, CZ, DE, ES, FI, FR, GB, GR, HR, HU, IS, IT, NL, NO, PL, RO, RU, RS, SE, UA, CA, MX, US, AR, BR, AU, HK, SG, IN, KZ, JP, KR, NZ, IL, TR]
+      sources: [servers]
+
+  features:
+    connections:
+      value: unlimited
+      note: There are no accounts, so nothing limits devices.
+      sources: [home]
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel:
+      value: false
+      note: The FAQ says the desktop app sends all your traffic through the VPN, and the Android app has no way to pick apps.
+      sources: [faq-incognito, aptoide]
+    blocking: []
+    torrenting:
+      value: banned
+      sources: [faq-torrent]
+    streaming:
+      value: []
+      note: The FAQ says it doesn't work with streaming platforms.
+      sources: [faq-streaming]
+    smart_dns:
+      value: true
+      note: The Android and LG TV apps work as smart DNS rather than a VPN.
+      sources: [faq-android, faq-lg]
+
+  clients:
+    platforms:
+      value: [windows, macos, android, browser]
+      note: The browser extensions only control the desktop app, and there's an LG TV app too.
+      sources: [faq-platforms, faq-extension, chrome-store]
+    open_source: none
+    telemetry:
+      value: forced
+      evidence: claimed
+      note: >-
+        The browser extension reports install and usage events, like button clicks and the country you pick,
+        to perr.brightvpn.com, kept for 6 days, and the FAQ offers no way to turn it off.
+      sources: [faq, chrome-store]
+    fdroid: false
+    releases:
+      value:
+        - platform: browser
+          date: 2026-12-13
+          source: chrome-store
+    tv:
+      value: [smart_tv]
+      note: For LG TVs.
+      sources: [faq-platforms, faq-lg]
+
+  pricing:
+    monthly:
+      value: { amount: 0, currency: USD }
+      note: Free, with no paid plan.
+      sources: [faq-paid]
+    best:
+      value: { amount: 0, currency: USD }
+      sources: [faq-paid]
+    best_term:
+      value: null
+      grade: na
+      note: It's free.
+      sources: [faq-paid]
+    renewal_increase:
+      value: 0
+      note: Nothing renews.
+      sources: [faq-paid]
+    free_tier:
+      value: true
+      note: In return, Bright Data's customers use your internet connection, and there's no paid version without that.
+      sources: [terms, faq-paid]
+    refund_days:
+      value: null
+      grade: na
+      note: It's free.
+      sources: [faq-paid]
+    free_data:
+      value: unlimited
+      sources: [servers]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        The site says you "remain 100% anonymous" and that it doesn't "see, collect or send any personal data,
+        ever", while its policy keeps your IP address and connection times, and the Android app it offers as a
+        VPN only changes your DNS.
+      sources: [home, policy, faq-android]
+    affiliates:
+      value: true
+      note: It pays publishers $5 an install in the US, and app makers per install for offering it in their own installers.
+      sources: [partners, sdk-bundle]
+    review_sites: false
+    activism: false
+
+  other:
+    concerns:
+      value:
+        - title: Your device is an exit node for Bright Data
+          summary: >-
+            Bright Data's customers send their web requests out through your internet connection and IP address,
+            and the VPN won't run with that switched off. There's no paid version without it, it only connects
+            from a home IP address, and the terms also let it route some of your own requests through other users' devices.
+          severity: serious
+          source: terms
+      sources: [terms, faq-opt-out, faq-paid, faq-residential]
+    support:
+      value: [email]
+      sources: [faq-support]
+
+refs:
+  policy:
+    url: https://brightvpn.com/legal/privacy
+    title: BrightVPN Privacy Policy (October 7, 2021)
+  terms:
+    url: https://brightvpn.com/legal/sla
+    title: BrightVPN End User License Agreement
+  faq:
+    url: https://brightvpn.com/faq
+    title: Bright VPN FAQ
+  faq-owner:
+    url: https://brightvpn.com/faq#who-owns-bright-vpn
+    title: Who owns Bright VPN? (Bright VPN FAQ)
+  faq-paid:
+    url: https://brightvpn.com/faq#is-there-a-paid-version-of-bright-vpn-that-does-not-include-bright-data
+    title: Is there a paid version of Bright VPN that does not include Bright Data? (Bright VPN FAQ)
+  faq-opt-out:
+    url: https://brightvpn.com/faq#how-do-i-opt-out-stop-allowing-bright-data-to-use-my-network
+    title: How do I opt out and stop allowing Bright Data to use my network? (Bright VPN FAQ)
+  faq-residential:
+    url: https://brightvpn.com/faq#ip-type-requirements
+    title: IP type requirements (Bright VPN FAQ)
+  faq-criminals:
+    url: https://brightvpn.com/faq#could-the-bright-vpn-network-be-used-by-criminals-to-hide-their-identity
+    title: Could the Bright VPN network be used by criminals to hide their identity? (Bright VPN FAQ)
+  faq-safe:
+    url: https://brightvpn.com/faq#is-bright-vpn-safe
+    title: Is Bright VPN safe? (Bright VPN FAQ)
+  faq-vuln:
+    url: https://brightvpn.com/faq#reporting-vulnerability
+    title: Reporting vulnerability (Bright VPN FAQ)
+  faq-protocols:
+    url: https://brightvpn.com/faq#which-security-protocols-does-bright-vpn-support
+    title: Which security protocols does Bright VPN support? (Bright VPN FAQ)
+  faq-android:
+    url: https://brightvpn.com/faq#is-bright-vpn-for-android-a-real-vpn
+    title: Is Bright VPN for Android a "real" VPN? (Bright VPN FAQ)
+  faq-incognito:
+    url: https://brightvpn.com/faq#how-to-access-sites-in-incognito
+    title: How to access sites in Incognito? (Bright VPN FAQ)
+  faq-torrent:
+    url: https://brightvpn.com/faq#is-bittorrent-supported
+    title: Is BitTorrent supported? (Bright VPN FAQ)
+  faq-streaming:
+    url: https://brightvpn.com/faq#can-i-use-bright-vpn-to-access-streaming-platforms-such-as-netflix-amazon-prime-and-disney
+    title: Can I use Bright VPN to access streaming platforms? (Bright VPN FAQ)
+  faq-platforms:
+    url: https://brightvpn.com/faq#what-platforms-are-supported
+    title: What platforms are supported? (Bright VPN FAQ)
+  faq-extension:
+    url: https://brightvpn.com/faq#can-i-only-use-the-browser-extension
+    title: Can I only use the browser extension? (Bright VPN FAQ)
+  faq-lg:
+    url: https://brightvpn.com/faq#how-to-set-up-bright-vpn-on-lg-tv-app-dns-server
+    title: How to set up Bright VPN on the LG TV app (Bright VPN FAQ)
+  faq-support:
+    url: https://brightvpn.com/faq#how-can-i-get-technical-support
+    title: How can I get technical support? (Bright VPN FAQ)
+  home:
+    url: https://brightvpn.com/
+    title: Bright VPN
+  how-free:
+    url: https://brightvpn.com/service-terms-simplified
+    title: How is Bright VPN free?
+  security-features:
+    url: https://brightvpn.com/vpn-security-features
+    title: Bright VPN security features
+  servers:
+    url: https://brightvpn.com/vpn-servers-list
+    title: Bright VPN proxy server locations
+  partners:
+    url: https://brightvpn.com/partners
+    title: Become a Partner! (Bright VPN)
+  sdk-bundle:
+    url: https://brightdata-31a14106.mintlify.app/integration-guides/bright-vpn
+    title: Bright VPN bundle integration guide (Bright SDK documentation)
+  sdk-bundles:
+    url: https://brightdata-31a14106.mintlify.app/integration-guides/overview-bundle
+    title: Bundles integrations, listing Hola VPN and Bright VPN (Bright SDK documentation)
+  register:
+    url: https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514114842
+    title: Bright Data Ltd (514114842) in Israel's company register, on data.gov.il
+  accounts-2025:
+    url: https://find-and-update.company-information.service.gov.uk/company/10897981/filing-history/MzU0NDEyNjg2MWFkaXF6a2N4/document?format=pdf&download=0
+    title: IPPN Group Limited, group accounts to 31 December 2025 (Companies House)
+  emk-portfolio:
+    url: https://www.emkcapital.com/our-portfolio/bright-data
+    title: Bright Data in EMK Capital's portfolio
+  bright-data-about:
+    url: https://brightdata.com/about
+    title: About Bright Data
+  hns-2021:
+    url: https://www.helpnetsecurity.com/2021/12/14/bright-data-brightvpn/
+    title: BrightVPN allows users to protect their IP from being tracked for commercial reason (Help Net Security, December 14, 2021)
+  bug-bounty:
+    url: https://brightdata.com/security-vulnerabilities-reward-program
+    title: Bright Data security vulnerabilities reward program
+  chrome-store:
+    url: https://chromewebstore.google.com/detail/bright-vpn-secure-private/fbffombkfihfokifmkihbddiafipndnb
+    title: Bright VPN extension (Chrome Web Store)
+  aptoide:
+    url: https://ws75.aptoide.com/api/7/app/getMeta?package_name=com.brd.brightvpn.aptoide
+    title: Bright VPN 1.3.2 for Android on Aptoide, whose APK only sets DNS and carries Bright Data's peer SDK
