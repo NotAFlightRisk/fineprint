@@ -1,0 +1,360 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Aloha Browser
+icon: aloha-browser.svg
+checked: 2026-12-21
+
+criteria:
+  identity:
+    website:
+      value: https://alohabrowser.com
+      sources: [home]
+    legal_entity:
+      value: ORWELL FANS LTD
+      note: >-
+        A Cyprus company (HE 352095), registered in 2016. The same company has also been registered as Aloha
+        Mobile Ltd, the name the App Store shows.
+      sources: [terms, register, register-old-name, app-store]
+    owner:
+      value: null
+      note: >-
+        Cyprus's open register data names a director and a company secretary but not the shareholders, and
+        Aloha doesn't say who owns it. Andrew Frost Moroz calls himself its founder.
+      sources: [register, founder]
+    founded:
+      value: 2017
+      note: Its homepage offered the free VPN by May 2017, the oldest archived copy, though its About page now dates the VPN to 2019.
+      sources: [home-2017, about]
+    team:
+      value: partial
+      note: Its founder, Andrew Frost Moroz, writes under his own name, but the site names nobody.
+      sources: [founder, about]
+    sister_brands:
+      value: []
+      note: The same developer also publishes a standalone Aloha VPN app and Aloha Browser Lite.
+      sources: [play]
+    funding:
+      value: [subscriptions, ads]
+      note: Premium pays for it, plus sponsored Speed Dial tiles and affiliate links to partners like Booking.com.
+      sources: [premium, about, speed-dial]
+
+  jurisdiction:
+    hq:
+      value: CY
+      sources: [terms, register]
+    entities:
+      value: [CY]
+      note: A second Cyprus company at the same address, Aloha Mobile Services Ltd, was struck off in 2024.
+      sources: [register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [policy]
+    dns:
+      value: none
+      evidence: claimed
+      note: The policy rules out recording the sites you visit, without mentioning DNS separately.
+      sources: [policy]
+    timestamps:
+      value: null
+      note: >-
+        The policy says the VPN servers keep no access logs, but the Android app's analytics, on by default, has
+        events for each VPN connection and how long it lasted.
+      sources: [policy, privacy-page, apk]
+    bandwidth:
+      value: null
+      note: Neither policy mentions data use.
+      sources: [policy, vpn-policy]
+    source_ip:
+      value: none
+      evidence: claimed
+      note: The policy adds that some partners, like search engines and service providers, might log your real IP.
+      sources: [policy]
+    proven: []
+    policy: https://alohabrowser.com/privacy-policy
+    shared:
+      value: partners
+      note: >-
+        The policy shares data with providers that do data analysis, the app carries Adjust and Amplitude, and the
+        Play listing says crash logs and location are shared with other companies.
+      sources: [policy, play-data-safety, apk]
+
+  transparency:
+    audits:
+      value:
+        - date: 2026-07-31
+          auditor: Leviathan Security Group
+          scope: apps
+          source: masa-report
+      evidence: verified
+      note: >-
+        A MASA Level 2 assessment of the Android app (version 8.11.1) for Google's App Defense Alliance, which
+        doesn't cover the VPN servers or the no-logs claim.
+      sources: [masa]
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt and no page on reporting security bugs.
+      sources: [home]
+
+  account:
+    email:
+      value: optional
+      note: >-
+        The VPN and in-app Premium need no account. Buying Premium on the web goes through an Aloha Profile,
+        which takes an email.
+      sources: [privacy-page, buy-kb]
+    personal_data: []
+    payment:
+      value: [app_store, card, paypal]
+      note: >-
+        In the apps, or by card or PayPal through an Aloha Profile on the web. A help article also lists Bitcoin,
+        but the profile site's checkout only has Stripe and PayPal.
+      sources: [premium, buy-kb, profile]
+
+  security:
+    protocols:
+      value: [ikev2, other]
+      note: Other is VLESS and Shadowsocks, through Xray. Taken from the Android app, since the site just says it uses modern protocols.
+      sources: [apk]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: app
+      note: Only on iOS, the site says. The Android app has none.
+      sources: [vpn, apk]
+    dns:
+      value: null
+      note: The app says DNS leak protection is always on, but nothing says whose DNS servers answer inside the tunnel.
+      sources: [apk]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: null
+      note: It doesn't say whether it owns or rents its servers.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    servers:
+      value: null
+      note: It doesn't give a count. Free users share a separate pool of a few servers in Europe and the US.
+      sources: [vpn, servers-kb]
+    countries:
+      value: 80
+      note: It says 80+, all for Premium. The free VPN picks a server for you.
+      sources: [premium]
+
+  features:
+    connections:
+      value: unlimited
+      note: Premium covers every device signed in to the same Aloha Profile or store account, with no limit given.
+      sources: [premium]
+    multihop: false
+    obfuscation:
+      value: [shadowsocks, v2ray]
+      note: V2Ray here is Xray's VLESS. A separate TrafficMask setting, built on the SpoofDPI tool, also helps get past blocked sites.
+      sources: [apk]
+    port_forwarding: false
+    split_tunnel:
+      value: false
+      note: >-
+        The free VPN only covers the browser, and Premium's device-wide VPN covers every app, with no way to pick
+        apps in between.
+      sources: [vpn, apk]
+    blocking:
+      value: [ads]
+      note: Premium's VPN adds DNS-based ad blocking, on top of the browser's own ad and tracker blocker.
+      sources: [vpn]
+    data_cap:
+      value: unlimited
+      sources: [vpn]
+
+  clients:
+    platforms:
+      value: [windows, macos, ios, android]
+      note: >-
+        The VPN is part of the browser, and only Premium on phones extends it to other apps. A Linux beta of the
+        browser exists, but Aloha doesn't list it among the platforms with the VPN.
+      sources: [vpn, download]
+    open_source:
+      value: none
+      note: >-
+        Only Aloha Core, its fork of Chromium's engine, is published. The apps and the VPN client aren't, despite
+        the footer calling Aloha open source.
+      sources: [aloha-core, home]
+    telemetry:
+      value: opt_out
+      note: >-
+        Aloha says product analytics is on by default, though its privacy policy calls the UX program opt-in. Its
+        events cover VPN connections, and there are switches for analytics and crash reports.
+      sources: [privacy-page, policy, apk]
+    trackers:
+      value: 3
+      evidence: tested
+      note: Adjust, Amplitude and Bugsnag, found by checking version 8.15.0 against Exodus Privacy's tracker list.
+      sources: [play, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-10
+          source: play
+        - platform: ios
+          date: 2026-12-08
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: null
+      note: >-
+        Premium is only sold in the apps, at prices the site doesn't publish. The US App Store lists it at $7.99
+        and $10.49 a month, $69.99 and $89.99 a year, and $4.49 a week.
+      sources: [premium, app-store-us]
+    best:
+      value: null
+      note: It doesn't publish its prices.
+    best_term:
+      value: null
+      note: It doesn't publish its prices.
+    renewal_increase:
+      value: null
+      note: It doesn't publish its prices.
+    free_tier:
+      value: true
+      note: The free VPN covers the browser only, on a server it picks for you.
+      sources: [vpn]
+    refund_days:
+      value: null
+      note: >-
+        No refund window is published. Store purchases follow Google's or Apple's rules, and for web purchases it
+        says to email support. The terms call fees non-refundable when an account ends.
+      sources: [refund-kb, terms]
+    trial_days:
+      value: 7
+      sources: [premium]
+    cancel:
+      value: self
+      note: In the store you subscribed through.
+      sources: [premium]
+    free_data:
+      value: unlimited
+      sources: [vpn]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Every page's footer calls Aloha open source, but only its fork of Chromium's engine is published, not the
+        apps or the VPN.
+      sources: [home, aloha-core]
+    affiliates:
+      value: true
+      note: Affiliates get a share of each new user's first Premium subscription.
+      sources: [affiliate]
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email, forum]
+      sources: [policy, community]
+
+refs:
+  home:
+    url: https://alohabrowser.com/
+    title: 'Aloha Browser: Private Browser with Free VPN & Ad Blocker'
+  about:
+    url: https://alohabrowser.com/about
+    title: About Aloha Browser
+  vpn:
+    url: https://alohabrowser.com/vpn
+    title: Free VPN built into the browser
+  premium:
+    url: https://alohabrowser.com/premium
+    title: Aloha Premium
+  privacy-page:
+    url: https://alohabrowser.com/privacy
+    title: Private Mode and privacy FAQ
+  policy:
+    url: https://alohabrowser.com/privacy-policy
+    title: Privacy policy
+  vpn-policy:
+    url: https://alohabrowser.com/vpn-privacy
+    title: VPN privacy policy (2019)
+  terms:
+    url: https://alohabrowser.com/terms
+    title: Terms & conditions
+  download:
+    url: https://alohabrowser.com/download
+    title: Download Aloha
+  affiliate:
+    url: https://alohabrowser.com/affiliate
+    title: Affiliate program
+  speed-dial:
+    url: https://alohabrowser.com/speed-dial-placement
+    title: Speed Dial placement
+  community:
+    url: https://community.alohabrowser.com/
+    title: Aloha Browser Community
+  buy-kb:
+    url: https://community.alohabrowser.com/knowledge-base/article/how-to-purchase-premium-subscription-2
+    title: How to purchase a Premium subscription?
+  refund-kb:
+    url: https://community.alohabrowser.com/knowledge-base/article/how-to-request-a-refund-for-premium-subscription-3
+    title: How to request a refund for a Premium subscription?
+  servers-kb:
+    url: https://community.alohabrowser.com/knowledge-base/article/where-are-vpn-servers-located-6
+    title: Where are VPN servers located?
+  profile:
+    url: https://alohaprofile.com/
+    title: Aloha Profile
+  home-2017:
+    url: https://web.archive.org/web/20170523105948/https://alohabrowser.com/
+    title: Aloha Browser homepage (archived May 2017)
+  register:
+    url: https://data.gov.cy/el/dataset/mitroo-eggegrammenon-etaireion-emporikon-eponymion-kai-synetairismon-stin-kypro
+    title: Cyprus Registrar of Companies, register of companies (open data)
+  register-old-name:
+    url: https://cyprusregistry.com/companies/HE/352095
+    title: ALOHA MOBILE LTD (HE 352095) on CyprusRegistry
+  founder:
+    url: https://hackernoon.com/why-i-chose-to-open-source-aloha-my-commitment-to-privacy-and-collaboration
+    title: 'Andrew Frost Moroz, Why I Chose to Open Source Aloha (2024)'
+  aloha-core:
+    url: https://github.com/AlohaBrowser/aloha-core
+    title: AlohaBrowser/aloha-core on GitHub
+  masa:
+    url: https://cert.appdefensealliance.org/certifications/10309
+    title: App Defense Alliance certificate 10309, Aloha Browser - Private VPN
+  masa-report:
+    url: https://cert.appdefensealliance.org/certifications/10309/report/download
+    title: Leviathan Security Group, MASA compliance report for the Android app (2026)
+  play:
+    url: https://play.google.com/store/apps/details?id=com.aloha.browser
+    title: Aloha Browser - Private VPN on Google Play
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.aloha.browser
+    title: Aloha Browser - Private VPN data safety on Google Play
+  app-store:
+    url: https://apps.apple.com/ie/app/aloha-browser-private-vpn/id1105317682
+    title: Aloha Browser - Private VPN on the App Store (Ireland)
+  app-store-us:
+    url: https://apps.apple.com/us/app/aloha-browser-private-vpn/id1105317682
+    title: Aloha Browser - Private VPN on the App Store (US)
+  apk:
+    url: https://apkpure.com/aloha-browser-private-vpn/com.aloha.browser
+    title: Aloha Browser for Android 8.15.0, whose APK holds strongSwan and Xray with Adjust, Amplitude and Bugsnag
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
