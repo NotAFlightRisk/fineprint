@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: OysterVPN
 icon: oystervpn.svg
-checked: 2026-12-08
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -22,8 +22,10 @@ criteria:
       sources: [cro, play]
     team:
       value: partial
-      note: Its AppSumo listing names its founder, Jason Gray. Its own site and policies name nobody.
-      sources: [appsumo, home, privacy]
+      note: >-
+        Its AppSumo listing named Jason Gray as its founder in January 2026 and now calls him a product marketer.
+        Its own site and policies name nobody.
+      sources: [appsumo, appsumo-2026, home, privacy]
     sister_brands:
       value: []
       note: Its Google Play and App Store developer accounts list only OysterVPN and a live chat app, Voo.Chat.
@@ -112,7 +114,6 @@ criteria:
       sources: [checkout]
     payment:
       value: [card, paypal, app_store]
-      note: Its pricing page title mentions Bitcoin, but checkout offers only cards and PayPal.
       sources: [checkout, payment-faq, pricing, play]
     retention:
       value: set_period
@@ -208,7 +209,7 @@ criteria:
       value: [windows, macos, ios, android, browser]
       note: >-
         Also Apple TV, Fire TV and Android TV apps. The browser extensions are proxies. Linux and routers use
-        manual setup. The Android app was updated in October 2026.
+        manual setup. The Android app was updated in December 2026.
       sources: [download, windows-app, mac-app, app-store, play, chrome-ext, linux, routers]
     open_source:
       value: none
@@ -222,7 +223,7 @@ criteria:
     trackers:
       value: 2
       evidence: tested
-      note: Firebase Analytics and Sentry, found by checking version 1.16.5 against Exodus Privacy's tracker list.
+      note: Firebase Analytics and Sentry, found by checking version 1.16.6 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid:
       value: false
@@ -236,7 +237,7 @@ criteria:
           date: 2026-11-01
           source: app-store
         - platform: android
-          date: 2026-10-28
+          date: 2026-12-13
           source: play
         - platform: browser
           date: 2026-10-20
@@ -426,6 +427,9 @@ refs:
   appsumo:
     url: https://appsumo.com/products/oystervpn/
     title: OysterVPN on AppSumo
+  appsumo-2026:
+    url: https://web.archive.org/web/20260114140613/https://appsumo.com/products/oystervpn/
+    title: OysterVPN on AppSumo (January 2026 copy, Wayback Machine)
   affiliates:
     url: https://oystervpn.com/affiliates/
     title: OysterVPN affiliate programme
