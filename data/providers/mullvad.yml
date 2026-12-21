@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Mullvad VPN
 icon: mullvad.svg
-checked: 2026-12-11
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -157,7 +157,7 @@ criteria:
     incidents:
       value:
         - date: 2026-05-15
-          summary: A third-party write-up showed users got exit IPs at the same relative spot on every server, so sites could often link someone who switched servers. Mullvad disclosed it five days later and its fix covered 96% of servers by October 2026.
+          summary: A third-party write-up showed users got exit IPs at the same relative spot on every server, so sites could often link someone who switched servers. Mullvad disclosed it five days later and its fix reached every server by 30 October 2026.
           handled: well
           source: exit-ip
         - date: 2024-04-22
@@ -226,18 +226,18 @@ criteria:
       sources: [server-list, ram-only]
     hosting:
       value: mixed
-      note: 120 of 553 WireGuard servers were listed as owned on 2026-10-31. The rest are dedicated servers rented from hosts.
-      sources: [server-list, relays-api]
+      note: 127 of 563 WireGuard servers were listed as owned on 2026-12-21. The rest are dedicated servers rented from hosts.
+      sources: [server-list, servers]
     virtual_locations:
       value: none
       sources: [server-list]
     servers:
-      value: 564
-      note: WireGuard servers on the list on 2026-12-11, 513 of them online. Leaves out 13 bridge servers.
-      sources: [servers, relays-api]
+      value: 563
+      note: WireGuard servers on the list on 2026-12-21, 529 of them online. Leaves out 13 bridge servers.
+      sources: [servers]
     countries:
       value: 50
-      sources: [servers, relays-api]
+      sources: [servers]
     server_countries:
       value: [AL, AR, AU, AT, BE, BR, BG, CA, CL, CO, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HK, HU, ID, IE, IL, IT, JP, MY, MX, NL, NZ, NG, NO, PE, PH, PL, PT, RO, RS, SG, SK, SI, ZA, ES, SE, CH, TH, TR, GB, UA, US]
       sources: [servers]
@@ -300,7 +300,7 @@ criteria:
     trackers:
       value: 0
       evidence: tested
-      note: Version 2026.12, checked against Exodus Privacy's tracker list.
+      note: Version 2026.14, checked against Exodus Privacy's tracker list.
       sources: [play-android, exodus-signatures]
     fdroid:
       value: true
@@ -312,7 +312,7 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-12-03
+          date: 2026-12-16
           source: android-release
         - platform: windows
           date: 2026-11-25
@@ -531,9 +531,6 @@ refs:
   servers:
     url: https://mullvad.net/en/servers
     title: Servers
-  relays-api:
-    url: https://api.mullvad.net/www/relays/all/
-    title: Mullvad relay list (API)
   multihop-help:
     url: https://mullvad.net/en/help/multihop-wireguard
     title: Multihop with WireGuard
@@ -601,5 +598,5 @@ refs:
     url: https://github.com/mullvad/mullvadvpn-app/releases/tag/2026.6
     title: Mullvad VPN desktop 2026.6 release
   android-release:
-    url: https://github.com/mullvad/mullvadvpn-app/releases/tag/android/2026.13
-    title: Mullvad VPN Android 2026.13 release
+    url: https://github.com/mullvad/mullvadvpn-app/releases/tag/android/2026.14
+    title: Mullvad VPN Android 2026.14 release
