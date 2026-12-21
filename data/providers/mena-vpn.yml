@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: MenaVPN
 icon: mena-vpn.png
-checked: 2026-12-11
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -184,7 +184,7 @@ criteria:
       value: 4
       evidence: tested
       note: >-
-        AdMob, Crashlytics, Firebase Analytics and Singular, found by checking version 3.7.3 against Exodus
+        AdMob, Crashlytics, Firebase Analytics and Singular, found by checking version 3.7.6 against Exodus
         Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
@@ -194,7 +194,7 @@ criteria:
           date: 2026-12-14
           source: play
         - platform: ios
-          date: 2026-11-27
+          date: 2026-12-16
           source: app-store
         - platform: browser
           date: 2025-09-02
