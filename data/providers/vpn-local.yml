@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Local
 icon: vpn-local.svg
-checked: 2026-12-08
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -121,7 +121,7 @@ criteria:
     kill_switch:
       value: system
       note: On Android it points you to Android's own "Block connections without VPN" setting.
-      sources: [play-usa]
+      sources: [apk-page]
     dns: null
 
   infra:
@@ -130,7 +130,7 @@ criteria:
     virtual_locations: null
     servers:
       value: null
-      note: The home page claims 500+ servers, while the download page lists 127 to 190 "VPNs worldwide" depending on the app.
+      note: The home page claims 500+ servers, while the download page lists 119 to 183 "VPNs worldwide" depending on the app.
       sources: [home, apk-page]
     countries:
       value: null
@@ -150,7 +150,7 @@ criteria:
     split_tunnel:
       value: true
       note: The Android app can bypass the VPN for apps you pick.
-      sources: [play-usa]
+      sources: [apk-page]
     blocking: []
     data_cap:
       value: unlimited
