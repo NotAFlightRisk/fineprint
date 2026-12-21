@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Sekai VPN
 icon: sekai-vpn.png
-checked: 2026-12-08
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -193,8 +193,8 @@ criteria:
       value: 0
       evidence: tested
       note: >-
-        Its only Android app is the Android TV one. Version 1.0.0, the one Google Play lists, checked against
-        Exodus Privacy's tracker list.
+        Its only Android app is the Android TV one. Version 1.0.0, the build its own site still hands out, checked
+        against Exodus Privacy's tracker list. Google Play has had 1.0.3 since December 2026.
       sources: [play-tv, exodus-signatures]
     fdroid:
       value: false
@@ -298,10 +298,10 @@ refs:
     url: https://web.archive.org/web/20240528094638/https://www.interlink.or.jp/sekaivpn_signup/step3_new
     title: Sekai VPN online signup, customer details step (Wayback, May 2024)
   annual-faq:
-    url: https://faq.interlink.or.jp/qa/79
+    url: https://faq.interlink.or.jp/qa/25.md?view
     title: Do you offer annual billing?
   compare-faq:
-    url: https://faq.interlink.or.jp/qa/359
+    url: https://faq.interlink.or.jp/qa/102.md?view
     title: Sekai VPN, My IP and My IP SoftEther comparison
   sessions:
     url: https://support.interlink.or.jp/manual/sekaivpn/28.md?view
@@ -337,10 +337,10 @@ refs:
     url: https://www.interlink.or.jp/aff/
     title: Interlink affiliate partner programme
   police-faq:
-    url: https://faq.interlink.or.jp/qa/275
+    url: https://faq.interlink.or.jp/qa/76.md?view
     title: Inquiries for police investigations
   cancel-faq:
-    url: https://faq.interlink.or.jp/qa/4
+    url: https://faq.interlink.or.jp/qa/1.md?view
     title: How do I cancel my membership?
   server-list:
     url: https://www.interlink.or.jp/support/vpn/sekaivpn/serverlist.xml
