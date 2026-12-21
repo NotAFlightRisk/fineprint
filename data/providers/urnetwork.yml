@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: URnetwork
 icon: urnetwork.png
-checked: 2026-12-11
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -186,12 +186,12 @@ criteria:
       note: Locations come from the address BringYour sees, so a member can't just declare a city, though it's an estimate.
       sources: [faq-location]
     servers:
-      value: 64476
-      note: Member devices providing on 2026-12-11, not servers BringYour runs.
+      value: 92578
+      note: Member devices providing on 2026-12-20, not servers BringYour runs.
       sources: [stats-api]
     countries:
-      value: 101
-      note: Countries with a providing device on 2026-12-11.
+      value: 96
+      note: Countries with a providing device on 2026-12-20. It moves from day to day, between 96 and 108 earlier in December.
       sources: [stats-api]
 
   features:
@@ -238,7 +238,7 @@ criteria:
       sources: [install]
     open_source:
       value: all
-      note: MPL-2.0 for the Android, Apple and extension apps and the core. The Windows and Linux app repos carry no licence.
+      note: MPL-2.0 for every app, the browser extension, the core and the server.
       sources: [source-code, android-licence, windows-repo]
     telemetry:
       value: forced
@@ -250,8 +250,8 @@ criteria:
     trackers:
       value: 0
       evidence: tested
-      note: Version 2026.11.28-play, checked against Exodus Privacy's tracker list.
-      sources: [play, exodus-signatures]
+      note: Version 2026.12.12 from F-Droid, checked against Exodus Privacy's tracker list, as was 2026.11.28 from Google Play.
+      sources: [fdroid, play, exodus-signatures]
     fdroid:
       value: true
       sources: [fdroid]
@@ -274,8 +274,8 @@ criteria:
           date: 2026-11-30
           source: appstore
         - platform: android
-          date: 2026-11-29
-          source: play
+          date: 2026-12-20
+          source: fdroid
         - platform: browser
           date: 2026-11-29
           source: chrome-web-store
@@ -352,7 +352,7 @@ refs:
     title: URnetwork, The Privacy Network
   privacy:
     url: https://ur.io/privacy
-    title: URnetwork privacy policy (December 12, 2026)
+    title: URnetwork privacy policy (December 13, 2026)
   terms:
     url: https://ur.io/terms
     title: URnetwork terms of service
