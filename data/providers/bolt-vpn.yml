@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Bolt VPN
 icon: bolt-vpn.svg
-checked: 2026-12-08
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -37,8 +37,8 @@ criteria:
     hq:
       value: PK
       note: >-
-        Its Play listing and company site put it in Rawalpindi, while the contact page gives a placeholder "123
-        Cybersecurity Avenue, Tech City" address.
+        Its Play listing puts it in Rawalpindi and its company site in Islamabad, while the contact page gives a
+        placeholder "123 Cybersecurity Avenue, Tech City" address.
       sources: [play, galixo-ai, contact]
     entities:
       value: [PK, AE, US]
@@ -189,9 +189,9 @@ criteria:
     platforms:
       value: [android, ios, windows, browser]
       note: >-
-        Chrome and Edge extensions. The site also offers a Linux download, but it points at a host that doesn't
-        resolve.
-      sources: [download, play, app-store, chrome, edge]
+        Chrome, Edge and Firefox extensions. The site also offers a Linux download, but it points at a host that
+        doesn't resolve.
+      sources: [download, play, app-store, chrome, edge, firefox]
     open_source:
       value: none
       note: The apps' source code isn't published.
@@ -214,11 +214,14 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-12-14
+          date: 2026-12-17
           source: play
         - platform: ios
-          date: 2026-10-29
+          date: 2026-12-21
           source: app-store
+        - platform: windows
+          date: 2026-10-20
+          source: download
         - platform: browser
           date: 2026-12-07
           source: chrome
@@ -329,6 +332,9 @@ refs:
   edge:
     url: https://microsoftedge.microsoft.com/addons/detail/bhhljejbdjhpnighjjjemnlbgpaohibf
     title: Bolt VPN & Proxy on Microsoft Edge Add-ons
+  firefox:
+    url: https://addons.mozilla.org/en-US/firefox/addon/bolt-vpn/
+    title: Bolt VPN & Proxy on Firefox Add-ons
   galixo-ai:
     url: https://galixo.ai/
     title: GalixoAI company site
