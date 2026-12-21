@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: AzireVPN
 icon: azirevpn.svg
-checked: 2026-12-11
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -41,7 +41,7 @@ criteria:
       sources: [tos-2024, about]
     entities:
       value: null
-      note: Malwarebytes Inc. offers the service. Netbouncer AB, which ran it before the sale, has had a merger pending since September 2026, and no other Swedish company is named.
+      note: Malwarebytes Inc. offers the service. Netbouncer AB, which ran it before the sale, was dissolved in a merger on 4 December 2026, and no other Swedish company is named.
       sources: [tos-2024, privacy-change-2024, allabolag]
 
   logging:
@@ -112,8 +112,8 @@ criteria:
       sources: [register, about]
     payment:
       value: [card, paypal, bank, app_store]
-      note: Bank is SEPA Direct Debit and the iOS app bills through Apple. The Google Play listing still mentions Bitcoin and Monero, but the site no longer lists crypto or cash.
-      sources: [faq, about, pricing, app-store, play-store]
+      note: Bank is SEPA Direct Debit and the iOS app bills through Apple. Crypto and cash are no longer offered.
+      sources: [faq, about, pricing, app-store]
 
   security:
     protocols:
@@ -211,6 +211,9 @@ criteria:
       sources: [linux-guide, openwrt-guide, openvpn-end]
     releases:
       value:
+        - platform: android
+          date: 2026-09-02
+          source: play-store
         - platform: ios
           date: 2025-11-20
           source: app-store
