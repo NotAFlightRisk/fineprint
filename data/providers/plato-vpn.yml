@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: PlatoVPN
 icon: plato-vpn.png
-checked: 2026-12-11
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -10,9 +10,9 @@ criteria:
       value: Plato Master Technology Limited
       note: >-
         The iOS app is sold by MogoTech Inc., which the app terms named as the operator until at least
-        April 2025 and whose website is a copy of Plato Master's. The terms the apps link to now name
-        "Plato Master Super Fast VPN Proxy Ltd.".
-      sources: [terms, play, app-store, app-terms, terms-2025, mogotech, platomaster]
+        April 2025 and whose website was a copy of Plato Master's in 2024 and 2025. The terms the apps link
+        to now name "Plato Master Super Fast VPN Proxy Ltd.".
+      sources: [terms, play, app-store, app-terms, terms-2025, mogotech-2025, platomaster]
     owner:
       value: null
       note: Neither company names a parent, and how Plato Master and MogoTech Inc. are related isn't stated.
@@ -39,9 +39,9 @@ criteria:
     entities:
       value: [HK]
       note: >-
-        MogoTech Inc., which sells the iOS app, gives addresses in Toronto and Shanghai without saying
+        MogoTech Inc., which sells the iOS app, gave a Toronto address on its website in 2025 without saying
         where it's registered.
-      sources: [terms, mogotech]
+      sources: [terms, mogotech-2025]
 
   logging:
     traffic:
@@ -125,7 +125,7 @@ criteria:
   features:
     connections:
       value: 5
-      sources: [account-guide]
+      sources: [play]
     multihop: null
     obfuscation:
       value: null
@@ -143,7 +143,7 @@ criteria:
     platforms:
       value: [android, ios]
       note: The iOS app also installs on Apple silicon Macs from the App Store.
-      sources: [download-guide, app-store]
+      sources: [home, app-store]
     open_source: none
     telemetry:
       value: null
@@ -180,7 +180,7 @@ criteria:
     free_tier:
       value: true
       note: The free version has ads and fewer servers.
-      sources: [play, account-guide]
+      sources: [play]
     refund_days:
       value: 30
       note: App Store purchases go through Apple's own refund process.
@@ -240,17 +240,14 @@ refs:
     url: https://apps.apple.com/us/app/platovpn-super-vpn-fast-proxy/id6444485605
     title: 'PlatoVPN: Super VPN Fast Proxy on the App Store'
   mogotech:
-    url: https://mogotech.net/
-    title: MogoTech Inc. website
+    url: https://www.mogotech.net/
+    title: MogoTech website, which now sells IT consulting and network acceleration
+  mogotech-2025:
+    url: https://web.archive.org/web/20250206160137/https://mogotech.net/
+    title: MogoTech Inc. website, a copy of PlatoMaster's with a Toronto address (archived February 2025)
   platomaster:
     url: https://platomaster.com/
     title: PlatoMaster website
   payment:
     url: https://www.platovpn.com/en/payment
     title: PlatoVPN checkout
-  account-guide:
-    url: https://www.platovpn.com/en/blog/how-to-create-an-account-on-plato-vpn
-    title: How to Create an Account on PlatoVPN
-  download-guide:
-    url: https://www.platovpn.com/en/blog/how-to-download-platovpn
-    title: How to Download or Update PlatoVPN on Your Devices
