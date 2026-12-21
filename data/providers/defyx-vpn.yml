@@ -24,12 +24,12 @@ criteria:
     team:
       value: partial
       note: Its site and impressum name nobody, but the commercial register names the company's owner and manager.
-      sources: [impressum, register]
+      sources: [impressum, register, northdata]
     sister_brands:
       value: []
       note: >-
-        Its Google Play account also publishes Begzar VPN and Hiddify, but UnboundTech's site only lists Defyx as
-        its own, and nothing else ties them to it.
+        Its Google Play account also publishes Begzar VPN, Hiddify and ZedSecure, but UnboundTech's site only lists
+        Defyx as its own, and nothing else ties them to it.
       sources: [play-developer, begzar, unboundtech]
     acquisitions:
       value: []
@@ -97,15 +97,16 @@ criteria:
 
   account:
     email:
-      value: none
-      note: The free service needs no account, and Priority accounts are made through its Telegram bot, tied to your Telegram ID.
-      sources: [home, terms]
+      value: optional
+      note: The free service needs no account, and Premium signs in with an email address, a Telegram login code or a guest account.
+      sources: [home, policy]
     personal_data:
       value: []
-      sources: [terms]
+      note: Defyx Market's web signup asks for your name, but the apps and its Telegram bot don't.
+      sources: [terms, market-signup]
     payment:
-      value: [app_store, other_crypto]
-      note: Crypto goes through its Telegram bot, without saying which coins.
+      value: [app_store, card, paypal, other_crypto]
+      note: Defyx Market takes cards through Stripe and PayPal, and crypto goes through its Telegram bot.
       sources: [market, app-store]
     retention:
       value: set_period
@@ -130,10 +131,9 @@ criteria:
       note: A setting keeps the tunnel up when the connection behind it drops, so traffic stops instead of going out unprotected.
       sources: [kill-switch-source]
     dns:
-      value: third_party
-      evidence: claimed
-      note: Its Play listing says it uses Cloudflare's DNS filtering.
-      sources: [play]
+      value: null
+      note: DNS is handled inside DXcore, its closed core, and nothing it publishes says whose servers answer.
+      sources: [dxcore, github]
 
   infra:
     ram_only:
@@ -153,21 +153,21 @@ criteria:
 
   features:
     connections:
-      value: null
-      note: Each Priority pack has its own device limit, shown before you buy.
-      sources: [terms]
+      value: 1
+      note: On the cheapest packs. Each pack can cover up to 5 devices, for up to twice the price.
+      sources: [market]
     blocking:
-      value: [malware]
-      evidence: claimed
-      sources: [play]
+      value: null
+      note: Nothing it publishes mentions DNS filtering, and DNS is handled inside its closed core.
+      sources: [dxcore]
     obfuscation:
       value: [shadowsocks, v2ray, proprietary]
       evidence: claimed
       note: Through Outline, Xray, Psiphon and its own closed core.
       sources: [github, dxcore]
     data_cap:
-      value: 300
-      note: Every Premium pack allows 300 GB for each 30 days it lasts.
+      value: 60
+      note: For one device. Each extra device adds 60 GB, up to 300 GB a month with five.
       sources: [market]
 
   clients:
@@ -183,34 +183,34 @@ criteria:
       value: forced
       evidence: claimed
       note: >-
-        A daily anonymous usage count goes to its own servers with no off switch. Firebase Analytics and Crashlytics
+        A daily anonymous usage count goes to its own servers with no off switch. Google Analytics and Crashlytics
         are on by default outside the EU, EEA, UK and Switzerland, where it asks first, and a setting turns them off.
       sources: [policy, pubspec]
     trackers:
       value: 3
       evidence: tested
       note: >-
-        AdMob, Crashlytics and Firebase Analytics, found by checking the 5.16.5 APK from its GitHub releases
-        (November 2026) against Exodus Privacy's tracker list.
+        AdMob, Crashlytics and Firebase Analytics, found by checking the 6.2.1 APK from its GitHub releases
+        (December 2026) against Exodus Privacy's tracker list.
       sources: [github, exodus-signatures]
     fdroid: false
     releases:
       value:
         - platform: windows
-          date: 2026-12-15
+          date: 2026-12-20
           source: ms-store
         - platform: android
-          date: 2026-12-14
+          date: 2026-12-20
           source: play
         - platform: ios
-          date: 2026-12-10
+          date: 2026-12-16
           source: app-store
         - platform: macos
-          date: 2026-12-10
+          date: 2026-12-16
           source: app-store
         - platform: linux_gui
-          date: 2026-12-10
-          source: release-5174
+          date: 2026-12-14
+          source: release-621
     store_label:
       value: tracking
       sources: [app-store]
@@ -220,17 +220,17 @@ criteria:
 
   pricing:
     monthly:
-      value: { amount: 4.76, currency: EUR }
-      note: A one-off 30 days with 300 GB.
+      value: { amount: 2.38, currency: EUR }
+      note: A one-off 30 days on one device with 60 GB. Five devices and 300 GB cost €4.76.
       sources: [market]
     best:
-      value: { amount: 3.47, currency: EUR }
-      note: €41.59 for 365 days with 3,600 GB.
+      value: { amount: 1.04, currency: EUR }
+      note: €12.48 for 365 days on one device with 720 GB.
       sources: [market]
     best_term: 12
     renewal_increase:
       value: 0
-      note: Priority packs are one-off payments that don't renew.
+      note: Premium plans are one-off payments that don't renew.
       sources: [terms]
     free_tier:
       value: true
@@ -245,9 +245,9 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        Its Play listing promises a "strict no-logs policy" where it never stores your activity, while the privacy
-        policy keeps connection times and bandwidth for 30 days.
-      sources: [play, policy]
+        Defyx Market's About page says it never logs or tracks you and promises "military-grade encryption", while the
+        privacy policy keeps connection times and bandwidth for 30 days.
+      sources: [market-about, policy]
     affiliates:
       value: null
     review_sites: false
@@ -255,9 +255,9 @@ criteria:
 
   other:
     support:
-      value: [email]
+      value: [email, tickets]
       note: Also GitHub issues for bugs and a Telegram community.
-      sources: [contact]
+      sources: [contact, home]
 
 refs:
   home:
@@ -277,7 +277,13 @@ refs:
     title: UnboundTech impressum (HRB 273739 B, Amtsgericht Charlottenburg)
   market:
     url: https://market.defyxvpn.com/
-    title: Defyx Marketplace, Priority packs and prices
+    title: Defyx Marketplace, Premium plans and prices
+  market-signup:
+    url: https://market.defyxvpn.com/customer/signup
+    title: Defyx Market signup, asking for name and email
+  market-about:
+    url: https://market.defyxvpn.com/about
+    title: About DefyxVPN, Defyx Market
   github:
     url: https://github.com/UnboundTechCo/defyxVPN
     title: UnboundTechCo/defyxVPN on GitHub (MIT)
@@ -293,6 +299,9 @@ refs:
   register:
     url: https://handelsregister.ai/en/organizations/berlin/computer-consultancy-activities/unboundtech-ug-haftungsbeschrankt-56ff68c90d83666da5cce9c011db31e0
     title: UnboundTech UG (HRB 273739 B), directors and shareholders from the Berlin commercial register
+  northdata:
+    url: https://www.northdata.com/UnboundTech%20UG%20(haftungsbeschr%C3%A4nkt),%20Berlin/Amtsgericht%20Charlottenburg%20(Berlin)%20HRB%20273739%20B
+    title: UnboundTech UG (HRB 273739 B) on North Data, with its managing director
   play-developer:
     url: https://play.google.com/store/apps/developer?id=UnboundTechCo
     title: UnboundTechCo apps on Google Play
@@ -320,6 +329,6 @@ refs:
   ms-store:
     url: https://apps.microsoft.com/detail/9n0qtbzz4kx4
     title: Defyx VPN on the Microsoft Store
-  release-5174:
-    url: https://github.com/UnboundTechCo/defyxVPN/releases/tag/v5.17.4
-    title: Defyx 5.17.4 for Android, Windows and Linux, GitHub release
+  release-621:
+    url: https://github.com/UnboundTechCo/defyxVPN/releases/tag/v6.2.1
+    title: Defyx 6.2.1 for Android, Windows and Linux, GitHub release
