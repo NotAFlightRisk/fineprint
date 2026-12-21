@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Turbo VPN
 icon: turbo-vpn.png
-checked: 2026-12-08
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -224,11 +224,14 @@ criteria:
       sources: [privacy, play-data-safety, hidden-links-2025]
     trackers:
       value: 30
-      note: Version 4.2.9.6, mostly advertising SDKs that pay for the free version. Google Play is on 4.4.1 now.
+      note: Version 4.2.9.6, mostly advertising SDKs that pay for the free version. Google Play is on 4.4.0.3 now.
       sources: [exodus]
     fdroid: false
     releases:
       value:
+        - platform: android
+          date: 2026-12-16
+          source: play
         - platform: ios
           date: 2026-11-24
           source: app-store
