@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Webroot Secure VPN
 icon: webroot-secure-vpn.png
-checked: 2026-12-11
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -234,6 +234,9 @@ criteria:
         - platform: ios
           date: 2026-10-29
           source: app-store
+        - platform: android
+          date: 2026-10-13
+          source: play
     store_label:
       value: not_collected
       note: The Android app still sends analytics to Firebase and Mixpanel.
@@ -310,7 +313,7 @@ refs:
     title: Webroot consumer terms and conditions for UK customers (September 2024)
   privacy-policy:
     url: https://www.opentext.com/about/privacy
-    title: OpenText privacy policy (June 2026)
+    title: OpenText privacy policy (November 2026)
   about:
     url: https://www.webroot.com/about/
     title: About Webroot
