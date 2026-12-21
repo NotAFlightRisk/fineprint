@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: SkyBlueVPN
 icon: skybluevpn.png
-checked: 2026-12-11
+checked: 2026-12-21
 
 criteria:
   identity:
@@ -166,8 +166,8 @@ criteria:
     platforms:
       value: [windows, macos, ios]
       note: >-
-        The Android app is no longer on Google Play and was last updated in late 2021. The iOS app was last
-        updated in September 2022, and the desktop installers date from 2021.
+        The Android app is no longer on Google Play and was last updated in late 2021, and the desktop installers
+        date from 2021. Only the iOS app is still updated.
       sources: [home, app-store, play-2022, apk, windows-app]
     open_source:
       value: none
@@ -188,7 +188,7 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2022-09-13
+          date: 2026-12-18
           source: app-store
     store_label:
       value: tracking
@@ -219,8 +219,8 @@ criteria:
       sources: [terms, faq, home]
     trial_days:
       value: 3
-      note: The App Store listing mentions a one-week trial instead, if offered.
-      sources: [pricing, faq, app-store]
+      note: The App Store listing and the annual plan's Stripe checkout offer a week instead.
+      sources: [pricing, faq, app-store, checkout]
     cancel:
       value: self
       sources: [terms, faq]
