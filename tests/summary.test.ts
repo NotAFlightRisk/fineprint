@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { unify } from '#lib/data/build.ts';
 import { loadCriteria, readProvider } from '#lib/data/load.ts';
 import { absolute, ogPage } from '#lib/site.ts';
-import type { Entry, Grade, Value } from '#lib/data/types.ts';
+import type { Entry, Grade, Match, Value } from '#lib/data/types.ts';
 import {
   byId,
   checks,
   completeness,
+  describeRule,
   redFlags,
   redFlagsOf,
   summarise,
@@ -125,6 +126,21 @@ describe('privacy checks', () => {
 
   it('leaves them Unknown for apps it just has no way to check', () => {
     expect(gradesWith(['ios'])).toMatchObject({ open: null, trackers: null });
+  });
+});
+
+describe('grading rules', () => {
+  const good = (id: string) => {
+    const criterion = criteria.get(id)!;
+    return describeRule(criterion, criterion.rules!.good as Match);
+  };
+
+  it('names a limit the way the provider pages do', () => {
+    expect(good('features.data_cap')).toBe('Unlimited');
+  });
+
+  it('says how many before how recent', () => {
+    expect(good('clients.releases')).toBe('At least 1, in the last 12 months');
   });
 });
 

@@ -57,7 +57,9 @@ export function checklist(provider: Provider, criteria: Map<string, Criterion>) 
 const options = (criterion: Criterion, values: (string | boolean)[]) =>
   values
     .map((value) =>
-      typeof value === 'boolean' ? (value ? 'Yes' : 'No') : optionLabel(criterion, value)
+      typeof value === 'boolean' || criterion.type === 'limit'
+        ? formatValue(criterion, value)
+        : optionLabel(criterion, value)
     )
     .join(' or ');
 
@@ -71,12 +73,12 @@ export function describeRule(criterion: Criterion, match: Match): string {
     const kind = options({ options: criterion.fields?.[field].options } as Criterion, allowed);
     parts.push(match.max === 0 ? `None ${kind.toLowerCase()}` : `Covering ${kind.toLowerCase()}`);
   }
-  if (match.within) parts.push(`in the last ${match.within} months`);
   const many = criterion.type === 'set' || criterion.type === 'records';
   if (!match.where && match.max === 0) parts.push(many ? 'None' : `0${unit}`);
   else if (match.min !== undefined && match.max === undefined && !match.where)
     parts.push(many ? `At least ${match.min}` : `${match.min}${unit} or more`);
   else if (match.max !== undefined && match.max > 0) parts.push(`Up to ${match.max}${unit}`);
+  if (match.within) parts.push(`in the last ${match.within} months`);
   return parts.join(', ') || 'Anything else';
 }
 
