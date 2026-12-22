@@ -127,13 +127,26 @@ describe('dates near the edges', () => {
   });
 });
 
-describe('derived values that do not apply', () => {
-  it('marks the per-device price n/a when devices are unlimited', () => {
-    const { raw } = readProvider('tests/fixtures/good.yml');
-    const unlimited = structuredClone(raw) as { criteria: { features: { connections: unknown } } };
-    unlimited.criteria.features.connections = 'unlimited';
-    expect(
-      unify(categories, 'good', unlimited as never, today).criteria['pricing.per_connection']
-    ).toMatchObject({ value: null, grade: 'na' });
+describe('per-device price', () => {
+  const { raw } = readProvider('tests/fixtures/good.yml');
+  const perDevice = (connections: unknown, best: unknown = { amount: 5, currency: 'EUR' }) => {
+    const copy = structuredClone(raw) as { criteria: Record<string, Record<string, unknown>> };
+    copy.criteria.features.connections = connections;
+    copy.criteria.pricing.best = best;
+    return unify(categories, 'good', copy as never, today).criteria['pricing.per_connection'];
+  };
+
+  it("doesn't apply when devices are unlimited, or the price itself doesn't apply", () => {
+    expect(perDevice('unlimited')).toMatchObject({ value: null, grade: 'na' });
+    expect(perDevice(5, { value: null, grade: 'na' })).toMatchObject({ value: null, grade: 'na' });
+  });
+
+  it('is unknown when the price or device count is', () => {
+    expect(perDevice(null)).toMatchObject({ value: null, grade: null });
+    expect(perDevice(5, null)).toMatchObject({ value: null, grade: null });
+  });
+
+  it('is only left out when one of them was never checked', () => {
+    expect(perDevice(undefined)).toBeUndefined();
   });
 });

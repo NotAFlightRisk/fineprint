@@ -16,20 +16,24 @@ export const entryOf = (raw: unknown) => (isLong(raw) ? raw : { value: (raw ?? n
 
 function derive(criteria: Record<string, Entry>, criterion: Criterion): Partial<Entry> | undefined {
   const hq = criteria['jurisdiction.hq']?.value as string | null;
-  const best = criteria['pricing.best']?.value as Price | null;
+  const best = criteria['pricing.best'];
   const devices = criteria['features.connections']?.value;
   switch (criterion.id) {
     case 'jurisdiction.eyes':
       return hq ? { value: eyes(hq) } : undefined;
     case 'pricing.per_connection':
-      if (best && devices === 'unlimited')
+      if (devices === 'unlimited')
         return { value: null, grade: 'na', note: 'Unlimited devices, so there is no per-device price.' };
-      if (!best || typeof devices !== 'number') return undefined;
-      return {
-        value: { amount: Math.round((best.amount / devices) * 100) / 100, currency: best.currency }
-      };
+      if (!best || devices === undefined) return undefined;
+      if (best.grade === 'na') return { value: null, grade: 'na' };
+      return { value: split(best.value as Price | null, devices) };
   }
 }
+
+const split = (price: Price | null, devices: Value) =>
+  price && typeof devices === 'number'
+    ? { ...price, amount: Math.round((price.amount / devices) * 100) / 100 }
+    : null;
 
 export function unify(categories: Category[], id: string, raw: Raw, today: Date): Provider {
   const criteria: Record<string, Entry> = {};
