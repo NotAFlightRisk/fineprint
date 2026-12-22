@@ -6,12 +6,18 @@ import { loadCriteria, loadProviders } from '#lib/data/load.ts';
 
 const { values: args } = parseArgs({ options: { file: { type: 'string' } } });
 
+const only = args.file && resolve(args.file);
 const sources = loadProviders();
+if (only && !sources.some(({ file }) => file === only)) {
+  console.error(`❌ ${args.file} isn't one of the files in data/providers`);
+  process.exit(1);
+}
+
 const problems = check(loadCriteria(), sources, {
   icons: resolve('static/icons'),
   today: new Date()
 })
-  .filter((problem) => !args.file || resolve(problem.file) === resolve(args.file))
+  .filter((problem) => !only || problem.file === only)
   .map((problem) => ({ ...problem, file: relative(process.cwd(), problem.file) }));
 
 const errors = problems.filter((problem) => !problem.warning);
