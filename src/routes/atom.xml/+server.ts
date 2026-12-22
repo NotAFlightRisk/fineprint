@@ -5,14 +5,17 @@ import { absolute, site } from '#lib/site.ts';
 
 export const prerender = true;
 
-const LIMIT = 50;
+const DAYS = 14;
 
 const escape = (text: string) => text.replace(/[&<>"]/g, (char) => `&#${char.charCodeAt(0)};`);
 
 export const GET = () => {
   const labels = labelsOf(data().categories);
   const label = (key: string) => labels[key] ?? key;
-  const entries = changelog().slice(0, LIMIT);
+  const updated = changelog()[0]?.date ?? data().built;
+  const entries = changelog().filter(
+    ({ date }) => Date.parse(updated) - Date.parse(date) <= DAYS * 864e5
+  );
 
   const title = ({ name, added, removed, checked, changes = [] }: LogEntry) => {
     if (added) return `${name} added`;
@@ -55,7 +58,7 @@ export const GET = () => {
     `<link href="${absolute('/atom.xml')}" rel="self"/>`,
     `<link href="${absolute('/changelog')}"/>`,
     `<id>${absolute('/changelog')}</id>`,
-    `<updated>${entries[0]?.date ?? data().built}T00:00:00Z</updated>`,
+    `<updated>${updated}T00:00:00Z</updated>`,
     `<author><name>${site.name}</name><uri>${site.url}</uri></author>`,
     ...items,
     '</feed>'
