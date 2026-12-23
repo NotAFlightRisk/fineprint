@@ -17,7 +17,7 @@ export const GET = () => {
     '',
     `> ${site.description}`,
     '',
-    `${counts.providers} VPN providers graded on ${counts.criteria} privacy criteria with the same published rules, backed by ${counts.sources} sources. Nobody pays to be listed and there are no affiliate links. Grades are good, ok or bad, "Unknown" means the provider doesn't say, and "Not checked" means nobody has looked yet. Data last checked ${counts.updated}.`,
+    `${counts.providers} VPN providers graded on ${counts.criteria} privacy criteria with the same published rules, backed by ${counts.sources} sources. Nobody pays to be listed and there are no affiliate links. Grades are good, ok or bad, "Unknown" means the provider doesn't say, and "Not checked" means nobody has looked yet. Data last updated ${counts.updated}.`,
     '',
     '## Providers',
     '',
