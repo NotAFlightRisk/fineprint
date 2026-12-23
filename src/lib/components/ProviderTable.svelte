@@ -1,38 +1,50 @@
 <script lang="ts">
-  import { SvelteSet } from 'svelte/reactivity';
   import External from '#lib/components/External.svelte';
   import Flag from '#lib/components/Flag.svelte';
   import GradeMark from '#lib/components/GradeMark.svelte';
   import type { Category, Entry, Provider } from '#lib/data/types.ts';
-  import { sortBy, type Sort } from '#lib/filters.ts';
+  import { sortBy, sortColumn, type Sort } from '#lib/filters.ts';
   import { byId, type Summary } from '#lib/summary.ts';
-  import { cellText, compare, toCsv, download, visibleSort, type TableSort } from '#lib/table.ts';
+  import {
+    cellText,
+    compare,
+    toCsv,
+    download,
+    visibleSort,
+    type TableLayout,
+    type TableSort
+  } from '#lib/table.ts';
   import { tip } from '#lib/tip.ts';
 
   let {
     summaries,
     providers,
     categories,
-    order
-  }: { summaries: Summary[]; providers: Provider[]; categories: Category[]; order: Sort } =
-    $props();
+    order,
+    sort: selected = $bindable(),
+    layout = $bindable(),
+    scroller = $bindable()
+  }: {
+    summaries: Summary[];
+    providers: Provider[];
+    categories: Category[];
+    order: Sort;
+    sort: TableSort;
+    layout: TableLayout;
+    scroller?: HTMLElement;
+  } = $props();
 
   const criteria = $derived(byId(categories));
   const lookup = $derived(new Map(providers.map((provider) => [provider.id, provider])));
-  const columnFor: Record<Sort, string> = { flags: 'flags', price: 'pricing.best', name: 'name' };
 
-  // follows the chosen order until a header is clicked
-  let selected = $derived<TableSort>({ id: columnFor[order], direction: 1 });
   let active = $state<string>();
-  const hidden = new SvelteSet<string>();
-  let extras = $state(false);
 
-  const shown = $derived(categories.filter((category) => !hidden.has(category.id)));
+  const shown = $derived(categories.filter((category) => !layout.hidden.includes(category.id)));
   const columnsOf = (category: Category) =>
-    category.criteria.filter((criterion) => extras || !criterion.extra);
+    category.criteria.filter((criterion) => layout.extras || !criterion.extra);
   const columns = $derived(shown.flatMap(columnsOf));
 
-  const sort = $derived(visibleSort(selected, columnFor[order], columns));
+  const sort = $derived(visibleSort(selected, sortColumn[order], columns));
   const rows = $derived.by(() => {
     const { id, direction } = sort;
     return summaries
@@ -48,8 +60,11 @@
     (selected = { id, direction: sort.id === id ? (-sort.direction as 1 | -1) : 1 });
   const ariaSort = (id: string) =>
     sort.id === id ? (sort.direction === 1 ? 'ascending' : 'descending') : undefined;
-  const toggle = (set: SvelteSet<string>, id: string) =>
-    set.has(id) ? set.delete(id) : set.add(id);
+
+  function toggle(id: string) {
+    const { hidden } = layout;
+    layout.hidden = hidden.includes(id) ? hidden.filter((one) => one !== id) : [...hidden, id];
+  }
 
   const long = (text: string) => text.length > 60;
   const cellTip = (entry: Entry | undefined, text: string) =>
@@ -79,7 +94,7 @@
 {/snippet}
 
 <section class="tools" aria-label="Table controls">
-  <details class="columns">
+  <details class="columns" bind:open={layout.choosing}>
     <summary>
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
       Columns <span>{shown.length} of {categories.length}</span>
@@ -90,8 +105,8 @@
         <label>
           <input
             type="checkbox"
-            checked={!hidden.has(category.id)}
-            onchange={() => toggle(hidden, category.id)}
+            checked={!layout.hidden.includes(category.id)}
+            onchange={() => toggle(category.id)}
           />
           {category.label}
         </label>
@@ -100,7 +115,7 @@
   </details>
 
   <label class="extras" {@attach tip('Details only some providers publish, like who owns them')}>
-    <input type="checkbox" bind:checked={extras} />
+    <input type="checkbox" bind:checked={layout.extras} />
     Extras
   </label>
 
@@ -113,7 +128,7 @@
 
 <a class="visually-hidden" href="#table-end">Skip past the table</a>
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<div class="scroller" role="region" aria-label="Comparison table" tabindex="0">
+<div class="scroller" role="region" aria-label="Comparison table" tabindex="0" bind:this={scroller}>
   <table onpointerleave={() => (active = undefined)}>
     <caption class="visually-hidden">
       Every provider against every criterion. Column headers sort.
