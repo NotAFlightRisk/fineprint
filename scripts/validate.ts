@@ -1,10 +1,13 @@
+import { execFileSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { check, type Problem } from '#lib/data/check.ts';
 import { loadCriteria, loadProviders } from '#lib/data/load.ts';
 
-const { values: args } = parseArgs({ options: { file: { type: 'string' } } });
+const { values: args } = parseArgs({
+  options: { file: { type: 'string' }, since: { type: 'string' } }
+});
 
 const only = args.file && resolve(args.file);
 const sources = loadProviders();
@@ -13,12 +16,18 @@ if (only && !sources.some(({ file }) => file === only)) {
   process.exit(1);
 }
 
+const changedSince = (ref: string) =>
+  execFileSync('git', ['diff', '--name-only', ref, '--', 'data'], { encoding: 'utf8' }).split('\n');
+const changed = args.since && changedSince(args.since);
+const warnAll = !changed || changed.includes('data/criteria.yml');
+
 const problems = check(loadCriteria(), sources, {
   icons: resolve('static/icons'),
   today: new Date()
 })
   .filter((problem) => !only || problem.file === only)
-  .map((problem) => ({ ...problem, file: relative(process.cwd(), problem.file) }));
+  .map((problem) => ({ ...problem, file: relative(process.cwd(), problem.file) }))
+  .filter(({ warning, file }) => !warning || warnAll || changed.includes(file));
 
 const errors = problems.filter((problem) => !problem.warning);
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
