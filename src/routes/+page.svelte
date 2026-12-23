@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Snapshot } from '@sveltejs/kit';
-  import { onMount } from 'svelte';
+  import { snapshot } from '$app/navigation';
+  import { onMount, tick } from 'svelte';
   import { MediaQuery } from 'svelte/reactivity';
   import { fade } from 'svelte/transition';
   import { loadData } from '#lib/api.svelte.ts';
@@ -9,9 +9,10 @@
   import ProviderCard from '#lib/components/ProviderCard.svelte';
   import Seo from '#lib/components/Seo.svelte';
   import SortBy from '#lib/components/SortBy.svelte';
-  import { applyFilters, sorts, type Filters } from '#lib/filters.ts';
+  import { applyFilters, sortColumn, sorts, type Filters } from '#lib/filters.ts';
   import { gradeNames } from '#lib/marks.ts';
   import { absolute, schemaIds, site } from '#lib/site.ts';
+  import type { TableLayout, TableSort } from '#lib/table.ts';
 
   let { data } = $props();
   const { summaries, stats } = $derived(data);
@@ -35,10 +36,32 @@
   );
   const clear = () => ((filters.q = ''), (filters.must = []), (filters.incomplete = false));
 
-  export const snapshot: Snapshot<{ filters: Filters; open: boolean }> = {
-    capture: () => ({ filters: $state.snapshot(filters), open }),
-    restore: (saved) => ({ filters, open } = saved)
-  };
+  // follows the chosen order until a table header is clicked
+  let sort = $derived<TableSort>({ id: sortColumn[filters.sort], direction: 1 });
+  let layout = $state<TableLayout>({ hidden: [], choosing: false, extras: false });
+  let scroller = $state<HTMLElement>();
+
+  snapshot({
+    capture: () => ({
+      filters: $state.snapshot(filters),
+      open,
+      sort,
+      layout: $state.snapshot(layout),
+      top: scrollY,
+      inside: { left: scroller?.scrollLeft, top: scroller?.scrollTop }
+    }),
+    async restore({ top, inside, ...saved }) {
+      ({ filters, open, sort, layout } = saved);
+      await tick();
+      if (view === 'table') {
+        await table?.catch(() => {});
+        await tick();
+        if (!scroller) return;
+        scroller.scrollTo(inside);
+      }
+      scrollTo({ top });
+    }
+  });
 
   // the table and every value it shows only load once someone asks for it
   async function loadTable() {
@@ -193,6 +216,9 @@
           providers={loaded.providers}
           categories={loaded.categories}
           order={filters.sort}
+          bind:sort
+          bind:layout
+          bind:scroller
         />
       </div>
     {/if}

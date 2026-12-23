@@ -2,6 +2,11 @@ import type { Summary } from '#lib/summary.ts';
 
 export const sorts = { flags: 'Fewest red flags', price: 'Cheapest', name: 'A to Z' };
 export type Sort = keyof typeof sorts;
+export const sortColumn: Record<Sort, string> = {
+  flags: 'flags',
+  price: 'pricing.best',
+  name: 'name'
+};
 
 export const minComplete = 75;
 

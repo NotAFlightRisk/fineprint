@@ -2,6 +2,7 @@ import type { Criterion, Entry, Grade, Price, Provider, Value } from '#lib/data/
 import { formatValue, inUsd, showEntry } from '#lib/format.ts';
 
 export type TableSort = { id: string; direction: 1 | -1 };
+export type TableLayout = { hidden: string[]; choosing: boolean; extras: boolean };
 
 export function visibleSort(
   selected: TableSort,
