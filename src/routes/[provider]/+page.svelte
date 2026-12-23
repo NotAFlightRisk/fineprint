@@ -15,7 +15,7 @@
   import { tip } from '#lib/tip.ts';
 
   let { data } = $props();
-  const { provider, categories, changes } = $derived(data);
+  const { provider, categories, changes, modified } = $derived(data);
 
   const criteria = $derived(byId(categories));
   const labels = $derived(labelsOf(categories));
@@ -71,7 +71,7 @@
   description="{verdict(summary)} Logging, audits, payment and pricing, every claim sourced."
   path="/{provider.id}"
   crumb={provider.name}
-  modified={provider.checked}
+  {modified}
   about={company}
 />
 

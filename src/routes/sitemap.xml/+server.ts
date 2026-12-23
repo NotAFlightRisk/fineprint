@@ -1,4 +1,4 @@
-import { changelog, data, stats } from '#lib/server/data.ts';
+import { changelog, data, modified, stats } from '#lib/server/data.ts';
 import { absolute } from '#lib/site.ts';
 
 export const prerender = true;
@@ -12,7 +12,10 @@ export const GET = () => {
     { path: '/search' },
     { path: '/changelog', modified: changelog()[0]?.date },
     { path: '/api' },
-    ...data().providers.map(({ id, checked }) => ({ path: `/${id}`, modified: checked }))
+    ...data().providers.map((provider) => ({
+      path: `/${provider.id}`,
+      modified: modified(provider)
+    }))
   ];
   const urls = pages
     .map(
