@@ -22,7 +22,7 @@ jobs:
         include:
           - label: data
             emoji: 📋
-            run: npm run validate
+            run: npm run validate -- ${{ github.event_name == 'pull_request' && '--since HEAD^' || '' }}
           - label: format
             emoji: 🎨
             run: npm run format:check
@@ -34,10 +34,11 @@ jobs:
             run: npm test
           - label: build
             emoji: 🏗️
-            run: npm run build
+            run: npx vite build
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
