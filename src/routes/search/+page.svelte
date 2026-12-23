@@ -316,6 +316,7 @@
 
     & h2 {
       font-size: var(--text-lg);
+      overflow-wrap: anywhere;
     }
   }
 

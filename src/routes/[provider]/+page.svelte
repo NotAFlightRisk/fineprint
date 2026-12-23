@@ -172,7 +172,7 @@
                     <Flag code={entry.value} />
                   {/if}
                   {#if criterion.type === 'url' && typeof entry?.value === 'string'}
-                    <a class="url" href={entry.value} target="_blank" rel="noopener external">
+                    <a href={entry.value} target="_blank" rel="noopener external">
                       {showEntry(criterion, entry)}
                     </a>
                   {:else}
@@ -287,7 +287,11 @@
       margin-top: var(--space-3);
       color: var(--text-muted);
 
-      & > * {
+      & > a {
+        overflow-wrap: anywhere;
+      }
+
+      & > span {
         white-space: nowrap;
       }
     }
@@ -469,6 +473,8 @@
   }
 
   .text {
+    overflow-wrap: anywhere;
+
     & .tag,
     & :global(.cite) {
       margin-left: var(--space-1);
@@ -477,10 +483,6 @@
 
   .unknown {
     color: var(--text-muted);
-  }
-
-  .url {
-    overflow-wrap: anywhere;
   }
 
   .note {
@@ -518,6 +520,7 @@
 
     & a {
       font-weight: 600;
+      overflow-wrap: anywhere;
     }
 
     & p {
