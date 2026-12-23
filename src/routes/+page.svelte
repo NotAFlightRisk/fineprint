@@ -354,6 +354,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
+    max-width: 100%;
 
     & span {
       min-width: var(--label-width);
@@ -362,6 +363,7 @@
 
     & input {
       width: var(--control-width);
+      min-width: 0;
       padding: var(--space-1) var(--space-2);
       border: var(--rule-thin) solid var(--rule);
       border-radius: 0;

@@ -138,6 +138,7 @@
     display: grid;
     gap: var(--space-1);
     margin: 0;
+    overflow-wrap: anywhere;
   }
 
   .value {

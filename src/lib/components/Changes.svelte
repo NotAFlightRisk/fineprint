@@ -108,6 +108,7 @@
       padding: 0;
       list-style: none;
       font-size: var(--text-sm);
+      overflow-wrap: anywhere;
     }
 
     & li {

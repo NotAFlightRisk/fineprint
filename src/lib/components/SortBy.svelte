@@ -21,6 +21,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
+    max-width: 100%;
     font-size: var(--text-sm);
 
     & > span:first-child {
@@ -32,11 +33,13 @@
   .select {
     position: relative;
     display: flex;
+    min-width: 0;
   }
 
   select {
     appearance: none;
-    min-width: var(--control-width, auto);
+    width: var(--control-width, auto);
+    max-width: 100%;
     padding: var(--space-1) var(--space-6) var(--space-1) var(--space-2);
     border: var(--rule-thin) solid var(--rule);
     border-radius: 0;
