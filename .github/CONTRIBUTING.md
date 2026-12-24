@@ -136,10 +136,10 @@ Once it's agreed, it's an edit to `data/criteria.yml`. The comment at the top ex
 
 ## Work on the site
 
-You'll need [Node](https://nodejs.org/) 22.18 or newer.
+You'll need [Node](https://nodejs.org/) 22.18 or newer. Fork the repo, then clone your fork:
 
 ```bash
-git clone git@github.com:NotAFlightRisk/fineprint.git
+git clone https://github.com/YOUR-USERNAME/fineprint.git
 cd fineprint
 npm install
 npm run dev
