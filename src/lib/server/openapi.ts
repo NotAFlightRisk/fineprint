@@ -183,7 +183,7 @@ export function openapi({ categories, providers }: Dataset) {
             criteria: {
               type: 'object',
               description:
-                'One entry per criterion, keyed by its id. Ones with nothing known are left out',
+                'One entry per criterion, keyed by its id. Ones not checked yet are left out, and unknown ones have a null value',
               additionalProperties: false,
               required: criteria.filter((criterion) => criterion.required).map(({ id }) => id),
               properties: Object.fromEntries(criteria.map((c) => [c.id, entry(c)]))
@@ -195,7 +195,8 @@ export function openapi({ categories, providers }: Dataset) {
             },
             flags: {
               type: 'array',
-              description: 'Ids of the criteria graded bad, serious ones first',
+              description:
+                'Ids of the criteria graded bad, serious ones first. Extras are left out',
               items: { type: 'string', enum: criteria.map(({ id }) => id) }
             }
           }

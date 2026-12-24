@@ -328,7 +328,7 @@ To add a provider, `npm run new -- example-vpn "Example VPN"`, then edit the new
 It's a fully static site, so it'll run anywhere that serves files.
 There's several options for deploying:
 
-- **Cloudflare**: Fork the repo, add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` then trigger the [Deploy](https://github.com/NotAFlightRisk/fineprint/actions/workflows/deploy.yml) workflow
+- **Cloudflare**: Follow the [Development](#development) steps below, then run `npm run build` and `npx wrangler deploy --name fineprint --assets build --compatibility-date 2026-10-01`. That puts it on your own `workers.dev` address (the Deploy workflow in this repo only works for fineprint.peng.ly)
 - **Docker**: Just run `docker run -p 8080:8080 notaflightrisk/fineprint`
 - **From release**: Download `site.zip` from the [releases tab](https://github.com/NotAFlightRisk/fineprint/releases), then run `unzip site.zip -d site && npx serve site`
 - **From source**: Follow the [Development](#development) steps below, then run `npm run build`, and serve `build/`
@@ -341,7 +341,7 @@ There's several options for deploying:
 You'll need [Node](https://nodejs.org/) 22.18 or newer, plus [Git](https://git-scm.com/).
 
 ```bash
-git clone git@github.com:NotAFlightRisk/fineprint.git
+git clone https://github.com/NotAFlightRisk/fineprint.git
 cd fineprint
 npm install
 npm run dev
