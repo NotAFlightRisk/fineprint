@@ -55,10 +55,11 @@ criteria:
       evidence: claimed
       sources: [privacy]
     timestamps:
-      value: null
+      value: 'yes'
+      evidence: claimed
       note: >-
         It records that a device connected and deletes those records "on a fixed schedule" without saying when,
-        and notes whether you've used it in the last 30 days.
+        and notes whether you've used it in the last 30 days. The policy also says it can't link you to a connection time.
       sources: [privacy]
     bandwidth:
       value: null
@@ -108,18 +109,23 @@ criteria:
       note: The website's checkout is PayPal's, which also takes cards.
       sources: [order, app-store, play]
     deletion:
-      value: on_request
-      sources: [privacy]
+      value: self
+      note: In the app.
+      sources: [windows-msi, privacy]
 
   security:
     protocols:
-      value: [openvpn, other]
-      note: Its Windows installer bundles OpenVPN 3 and Xray-core. Nothing says what the mobile apps use.
+      value: [wireguard, openvpn, other]
+      note: >-
+        Its Windows app has OpenVPN, AmneziaWG, which is an obfuscated fork of WireGuard, and Xray. Nothing says what the
+        mobile apps use.
       sources: [windows-msi, download]
     post_quantum:
       value: null
     kill_switch:
-      value: null
+      value: app
+      note: In the Windows app, as a setting.
+      sources: [windows-msi]
     dns:
       value: null
 
@@ -133,9 +139,10 @@ criteria:
       note: Its site claims 1,000+ servers and its Google Play listing 800+.
       sources: [home, play]
     countries:
-      value: null
-      note: It only says 50+ locations.
-      sources: [home]
+      value: 30
+      evidence: claimed
+      note: It says 50+ locations in 30+ countries.
+      sources: [why]
 
   features:
     connections:
@@ -145,9 +152,9 @@ criteria:
     multihop:
       value: null
     obfuscation:
-      value: null
-      note: Its Windows app bundles Xray-core, but nothing says whether you can use it to disguise your traffic.
-      sources: [windows-msi]
+      value: [amneziawg, v2ray]
+      note: AmneziaWG and Xray are in its Windows app. Its Play listing says it picks whichever works where VPNs are blocked.
+      sources: [windows-msi, play]
     port_forwarding:
       value: null
     split_tunnel:
@@ -168,11 +175,11 @@ criteria:
       value: none
       note: The apps' source code isn't published.
     telemetry:
-      value: null
+      value: opt_out
       note: >-
-        The App Store label lists analytics on your device ID, usage and rough location, and the policy says device
-        identifiers may be used for marketing. Nothing says whether it can be turned off.
-      sources: [app-store, privacy]
+        The policy says you can turn off crash reports and usage statistics in the app's settings, but the Windows app
+        has no switch for them. The App Store label lists analytics on your device ID, usage and rough location.
+      sources: [privacy, windows-msi, app-store]
     fdroid: false
     releases:
       value:
@@ -250,6 +257,9 @@ refs:
   privacy:
     url: https://starvpnapp.com/privacy.html
     title: Star VPN Privacy Policy
+  why:
+    url: https://starvpnapp.com/why-star-vpn.html
+    title: Why Star VPN (servers, locations and countries)
   terms:
     url: https://starvpnapp.com/terms.html
     title: Star VPN Terms of Service
@@ -261,7 +271,7 @@ refs:
     title: Download Star VPN
   windows-msi:
     url: https://ddog1sfjmlk2b.cloudfront.net/win/StarVPNSetup.msi
-    title: Star VPN Windows installer (bundles OpenVPN 3.11.7 and Xray-core)
+    title: Star VPN Windows app 26.23.0 (OpenVPN 3.11.7, AmneziaWG and Xray-core)
   app-store:
     url: https://apps.apple.com/us/app/star-vpn-super-fast-proxy/id1115864690
     title: Star VPN - Super Fast Proxy on the App Store (description, in-app purchases and privacy label)
