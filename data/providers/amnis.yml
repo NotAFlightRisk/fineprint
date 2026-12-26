@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Amnis
 icon: amnis.png
-checked: 2026-12-13
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -22,8 +22,8 @@ criteria:
       sources: [home]
     founded:
       value: 2026
-      note: SpeedtestRun's domain, which it lives on, was registered in August 2026, the month its Telegram channel opened.
-      sources: [rdap, channel-start]
+      note: SpeedtestRun's domain, which it lives on, was registered in August 2026.
+      sources: [rdap]
     team:
       value: anonymous
       note: Amnis names nobody who runs it.
@@ -220,11 +220,8 @@ criteria:
 
   ethics:
     misleading_claims:
-      value: true
-      note: >-
-        Its privacy policy lists the services that get your data, but not Yandex Metrica, which runs on every page
-        of its site with session replay on.
-      sources: [privacy, home, metrica-replay]
+      value: false
+      sources: [home, privacy]
     affiliates:
       value: false
       note: Its referral scheme pays in free days, not money.
@@ -269,9 +266,6 @@ refs:
   rdap:
     url: https://rdap.nic.surf/domain/speedtestrun.surf
     title: speedtestrun.surf registration record (RDAP)
-  channel-start:
-    url: https://t.me/s/amnis_privacy/1
-    title: Amnis's Telegram channel, created 13 August 2026
   owner-pr:
     url: https://github.com/lissy93/awesome-privacy/pull/940
     title: Amnis's owner adding it to Awesome Privacy, from GitHub account cool3401 (9 December 2026)
@@ -284,6 +278,3 @@ refs:
   sverka-about:
     url: https://sverka.store/about
     title: О сервисе, Сверка (names its operator, sole trader Kuzmin Valeriy Viktorovich)
-  metrica-replay:
-    url: https://yandex.com/support/metrica/en/code/counter-initialize
-    title: Yandex Metrica tag settings, where webvisor turns on Session Replay
