@@ -147,6 +147,9 @@ criteria:
     kill_switch:
       value: none
       sources: [features]
+    ipv6:
+      value: blocked
+      sources: [ipv6-reject]
     dns:
       value: null
       note: >-
@@ -218,8 +221,8 @@ criteria:
     telemetry:
       value: opt_in
       evidence: claimed
-      note: Covers crash reports and usage data. The apps always send a random device ID.
-      sources: [faq, policy]
+      note: Covers crash reports and usage data. The apps always send a random device ID. Before version 11.0.1, the Android, iOS and macOS apps forgot your choice when they restarted.
+      sources: [faq, policy, telemetry-fix]
     trackers:
       value: 0
       evidence: tested
@@ -243,7 +246,7 @@ criteria:
           date: 2026-12-17
           source: github-release
         - platform: ios
-          date: 2026-11-24
+          date: 2026-12-23
           source: app-store
     store_label:
       value: not_linked
@@ -306,6 +309,12 @@ criteria:
       sources: [faq, support-portal]
 
 refs:
+  telemetry-fix:
+    url: https://github.com/getlantern/lantern/pull/9392
+    title: Lantern, respect the saved telemetry choice on Android, iOS and macOS
+  ipv6-reject:
+    url: https://github.com/getlantern/lantern/pull/9380
+    title: Lantern, reject public IPv6 early
   home:
     url: https://lantern.io/
     title: Lantern home page
