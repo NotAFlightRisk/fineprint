@@ -132,15 +132,16 @@ criteria:
       evidence: claimed
       sources: [home]
     countries:
-      value: 44
+      value: 49
       evidence: claimed
-      note: It lists 44, but says it has more than 50.
-      sources: [deal, home]
+      note: Its two server lists name 49 between them, but it says it has more than 50.
+      sources: [deal, uae, home]
     server_countries:
       value:
-        [US, CA, MX, BR, AR, PE, UY, GB, IE, FR, DE, NL, ES, IT, MC, CH, DK, SE, PL, RO, UA, RU, TR, IL, AE, SA, BH, KZ,
-         IN, BD, TH, VN, KH, MY, SG, PH, HK, TW, KR, JP, AU, NZ, ZA, NG]
-      sources: [deal]
+        [US, CA, MX, BR, AR, PE, UY, CO, GB, IE, FR, DE, NL, BE, ES, IT, MC, CH, AT, DK, SE, PL, RO, UA, RU, TR, IL, AE,
+         SA, BH, EG, KZ, IN, BD, TH, VN, KH, MY, SG, ID, PH, HK, TW, KR, JP, AU, NZ, ZA, NG]
+      note: Five of them are only on its UAE page, and eight only on its Christmas deal page.
+      sources: [deal, uae]
 
   features:
     connections:
