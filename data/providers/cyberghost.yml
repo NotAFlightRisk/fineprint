@@ -82,6 +82,10 @@ criteria:
         case or seizure has tested it in public.
       sources: [audit-deloitte-2025, transparency]
     policy: https://www.cyberghostvpn.com/privacypolicy
+    shared:
+      value: partners
+      note: Its website lets other companies track you, and AppsFlyer and Google get data for analytics.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -164,6 +168,10 @@ criteria:
         Checkout offers cards, PayPal, Apple Pay and Google Pay, plus Amazon Pay in the US. The privacy
         policy still mentions Bitcoin through BitPay, but checkout doesn't offer it.
       sources: [pricing, privacy-policy]
+    retention:
+      value: no_limit
+      note: Your details are kept for as long as it says it needs them, unless you ask otherwise.
+      sources: [privacy-policy]
     deletion:
       value: self
       sources: [delete-account]
@@ -208,6 +216,9 @@ criteria:
     countries:
       value: 100
       sources: [server-list]
+    server_countries:
+      value: [AD, AE, AL, AM, AR, AT, AU, BA, BD, BE, BG, BO, BR, BS, BY, CA, CH, CL, CN, CO, CR, CY, CZ, DE, DK, DO, DZ, EC, EE, EG, ES, FI, FR, GB, GE, GL, GR, GT, HK, HR, HU, ID, IE, IL, IM, IN, IR, IS, IT, JP, KE, KH, KR, KZ, LA, LI, LK, LT, LU, LV, MA, MC, MD, ME, MK, MM, MN, MO, MT, MX, MY, NG, NL, 'NO', NP, NZ, PA, PE, PH, PK, PL, PT, QA, RO, RS, RU, SA, SE, SG, SI, SK, TH, TR, TW, UA, US, UY, VE, VN, ZA]
+      sources: [server-list]
 
   features:
     connections:
@@ -231,6 +242,9 @@ criteria:
       value: [ads, trackers, malware]
       note: Through its DNS-based Content Blocker.
       sources: [features]
+    data_cap:
+      value: unlimited
+      sources: [pricing]
     torrenting:
       value: some
       note: Only on its P2P servers.
@@ -273,6 +287,9 @@ criteria:
         - platform: ios
           date: 2026-12-14
           source: app-store
+        - platform: android
+          date: 2026-12-07
+          source: play
     store_label:
       value: not_linked
       sources: [app-store]
@@ -309,6 +326,10 @@ criteria:
       value: [app_store_excluded]
       note: Gift cards and resellers have their own refund rules.
       sources: [refund-help]
+    trial_days:
+      value: 7
+      note: On iPhone. It's 3 days on Android and 24 hours on Windows and Mac.
+      sources: [free-trial]
     cancel:
       value: self
       sources: [cancel-help]
@@ -339,6 +360,12 @@ criteria:
       sources: [delete-account, refund-help]
 
 refs:
+  play:
+    url: https://play.google.com/store/apps/details?id=de.mobileconcepts.cyberghost
+    title: CyberGhost VPN on Google Play
+  free-trial:
+    url: https://www.cyberghostvpn.com/vpn-free-trial
+    title: CyberGhost VPN free trial
   home:
     url: https://www.cyberghostvpn.com/
     title: CyberGhost VPN homepage
