@@ -71,6 +71,10 @@ criteria:
       value: none
       evidence: claimed
       sources: [no-log-faq, wireguard-ip]
+    shared:
+      value: partners
+      note: Ad companies can track you on its services, and Google Analytics gets data too.
+      sources: [privacy-policy]
     proven:
       value: [audit]
       evidence: verified
@@ -140,6 +144,10 @@ criteria:
       value: [card, paypal, app_store]
       note: Cards include UnionPay, plus Apple Pay and Google Pay. It takes no crypto.
       sources: [payment-methods, crypto, pricing]
+    retention:
+      value: on_close
+      note: It says it may keep some details for longer to deal with fraud or legal matters.
+      sources: [privacy-policy]
     deletion:
       value: self
       sources: [delete-account]
@@ -198,6 +206,10 @@ criteria:
     multihop:
       value: false
       sources: [features]
+    censorship:
+      value: [RU, IN, TR, IR]
+      note: With Chameleon.
+      sources: [chameleon]
     obfuscation:
       value: [proprietary]
       note: Chameleon, its own scrambling of OpenVPN packet metadata.
@@ -255,6 +267,9 @@ criteria:
         - platform: ios
           date: 2026-10-13
           source: app-store
+        - platform: android
+          date: 2026-10-12
+          source: play
     store_label:
       value: linked
       sources: [app-store]
