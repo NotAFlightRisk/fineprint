@@ -69,8 +69,10 @@ criteria:
     source_ip:
       value: none
       evidence: claimed
-      note: The policy adds that some partners, like search engines and service providers, might log your real IP.
-      sources: [policy]
+      note: >-
+        The policy adds that some partners, like search engines and service providers, might log your real IP. If you
+        turn on two-factor for an Aloha Profile, it can keep the IP address and location of those sign-ins.
+      sources: [policy, profile-policy]
     proven: []
     policy: https://alohabrowser.com/privacy-policy
     shared:
@@ -115,6 +117,17 @@ criteria:
         In the apps, or by card or PayPal through an Aloha Profile on the web. A help article also lists Bitcoin,
         but the profile site's checkout only has Stripe and PayPal.
       sources: [premium, buy-kb, profile]
+    retention:
+      value: set_period
+      note: An Aloha Profile is kept until a year after you last signed in.
+      sources: [profile-policy]
+    deletion:
+      value: self
+      sources: [delete-kb]
+    two_factor:
+      value: true
+      note: With a one-time code sent to your email.
+      sources: [profile-policy]
 
   security:
     protocols:
@@ -150,7 +163,7 @@ criteria:
     countries:
       value: 80
       note: It says 80+, all for Premium. The free VPN picks a server for you.
-      sources: [premium]
+      sources: [vpn]
 
   features:
     connections:
@@ -181,9 +194,9 @@ criteria:
     platforms:
       value: [windows, macos, ios, android]
       note: >-
-        The VPN is part of the browser, and only Premium on phones extends it to other apps. A Linux beta of the
-        browser exists, but Aloha doesn't list it among the platforms with the VPN.
-      sources: [vpn, download]
+        The VPN is part of the browser, and only Premium extends it to other apps. A Linux beta of the browser exists,
+        but Aloha doesn't list it among the platforms with the VPN.
+      sources: [vpn, download, device-wide-kb]
     open_source:
       value: none
       note: >-
@@ -216,20 +229,19 @@ criteria:
 
   pricing:
     monthly:
-      value: null
-      note: >-
-        Premium is only sold in the apps, at prices the site doesn't publish. The US App Store lists it at $7.99
-        and $10.49 a month, $69.99 and $89.99 a year, and $4.49 a week.
-      sources: [premium, app-store-us]
+      value: { amount: 7.99, currency: USD }
+      note: From its App Store description. The same page also lists monthly plans from $1.99 to $10.49, and the website gives no prices.
+      sources: [app-store-us, premium]
     best:
-      value: null
-      note: It doesn't publish its prices.
+      value: { amount: 5.83, currency: USD }
+      note: $69.99 a year.
+      sources: [app-store-us]
     best_term:
-      value: null
-      note: It doesn't publish its prices.
+      value: 12
+      sources: [app-store-us]
     renewal_increase:
-      value: null
-      note: It doesn't publish its prices.
+      value: 0
+      sources: [app-store-us]
     free_tier:
       value: true
       note: The free VPN covers the browser only, on a server it picks for you.
@@ -245,8 +257,8 @@ criteria:
       sources: [premium]
     cancel:
       value: self
-      note: In the store you subscribed through.
-      sources: [premium]
+      note: In the store you subscribed through. Plans can also be bought on the web, through an Aloha Profile.
+      sources: [premium, buy-kb]
     free_data:
       value: unlimited
       sources: [vpn]
@@ -319,6 +331,15 @@ refs:
   profile:
     url: https://alohaprofile.com/
     title: Aloha Profile
+  profile-policy:
+    url: https://alohaprofile.com/public/privacy
+    title: Aloha Profile privacy policy (2 September 2026)
+  delete-kb:
+    url: https://community.alohabrowser.com/knowledge-base/article/how-to-delete-aloha-profile-account-2
+    title: How to delete Aloha Profile account
+  device-wide-kb:
+    url: https://community.alohabrowser.com/knowledge-base/article/how-can-i-use-device-wide-vpn-service
+    title: How can I use device wide VPN service? (Windows)
   home-2017:
     url: https://web.archive.org/web/20170523105948/https://alohabrowser.com/
     title: Aloha Browser homepage (archived May 2017)
