@@ -140,7 +140,7 @@ criteria:
   security:
     protocols:
       value: [wireguard, openvpn, ikev2, proprietary, other]
-      note: Its own protocol is KeepSolid Wise, built on OpenVPN. Other covers VLESS over Xray, in the apps since April 2026, and L2TP for manual setups.
+      note: Its own protocol is KeepSolid Wise, built on OpenVPN. Other covers VLESS over Xray, in the apps since April 2026, Hysteria2 on Windows, and L2TP for manual setups.
       sources: [protocols, wise, history]
     post_quantum:
       value: none
@@ -217,6 +217,14 @@ criteria:
     censorship:
       value: [CN, IR, AE, TR]
       sources: [china, history]
+    auto_connect:
+      value: true
+      note: When you join a network you haven't marked as trusted.
+      sources: [android]
+    custom_dns:
+      value: true
+      note: In the Windows app.
+      sources: [history]
 
   clients:
     platforms:
@@ -269,8 +277,9 @@ criteria:
       value: { amount: 4.5, currency: USD }
       note: >-
         The 3-year plan, at $161.99 paid once. A lifetime plan was listed at $5,599.99 until at least
-        September 2026; its page now redirects to the pricing page, which shows no lifetime option.
-      sources: [pricing, lifetime-archived]
+        September 2026; its page now redirects to the pricing page, which shows no lifetime option. That month
+        it moved some features out of older lifetime plans into a paid upgrade, then gave them back in December.
+      sources: [pricing, lifetime-archived, lifetime-features, play-android]
     best_term:
       value: 36
       sources: [pricing]
@@ -317,6 +326,9 @@ criteria:
       sources: [account-faq, contacts]
 
 refs:
+  lifetime-features:
+    url: https://consumerrights.wiki/w/KeepSolid_VPN_Unlimited_lifetime_subscription_restrictions_(2026)
+    title: Consumer Rights Wiki, KeepSolid VPN Unlimited lifetime subscription restrictions (2026)
   mac-app-store:
     url: https://apps.apple.com/us/app/vpn-unlimited-fast-vpn-proxy/id727593140?mt=12
     title: VPN Unlimited on the Mac App Store
