@@ -49,27 +49,33 @@ criteria:
     traffic:
       value: none
       evidence: claimed
-      note: Only its App Store listing promises no logs, and the privacy policy doesn't mention VPN traffic.
-      sources: [app-store, policy]
+      note: An article on its site and the App Store listing say so. Neither of its two privacy policies mentions VPN traffic.
+      sources: [how-it-works, app-store, policy, policy-play]
     dns:
       value: none
       evidence: claimed
-      note: The App Store listing's no-logs promise covers browsing, without mentioning DNS separately.
-      sources: [app-store]
-    timestamps: null
+      note: Its no-logs promises cover browsing and "VPN activity", without mentioning DNS separately.
+      sources: [how-it-works, app-store]
+    timestamps:
+      value: none
+      evidence: claimed
+      note: The article on its site rules out connection logs, but neither privacy policy mentions them.
+      sources: [how-it-works, policy, policy-play]
     bandwidth: null
     source_ip:
-      value: null
-      note: Nothing it publishes says whether it keeps connection times or IP addresses.
-      sources: [policy, app-store]
+      value: none
+      evidence: claimed
+      note: The article on its site rules out IP logs, but neither privacy policy mentions them.
+      sources: [how-it-works, policy, policy-play]
     proven: []
     policy: https://policy.landingplanes.xyz/privacy.html
     shared:
       value: partners
       note: >-
         The policy says it won't share personal data without your permission, but counts sharing with third parties
-        for advertising among what you consent to, and the Android app carries ad SDKs from Google, Meta, AppLovin, Unity and others.
-      sources: [policy, apk]
+        for advertising among what you consent to, and the Android app carries ad SDKs from Google, Meta, AppLovin,
+        Unity and others. Google Play links another policy, which uses your device and advertising IDs for ads.
+      sources: [policy, policy-play, apk]
 
   transparency:
     audits:
@@ -104,19 +110,33 @@ criteria:
   security:
     protocols:
       value: [other]
-      note: The Android app is built on the open-source v2rayNG client and its Xray core.
-      sources: [apk]
+      note: >-
+        The Android app is built on the open-source v2rayNG client and its Xray core. An article on its site describes
+        OpenVPN, WireGuard and IKEv2, without saying which of its apps use them.
+      sources: [apk, how-it-works]
     post_quantum: null
     kill_switch:
       value: app
       evidence: claimed
-      note: Only the Mac app claims one.
-      sources: [download]
+      note: On Android, Windows and Mac.
+      sources: [devices, download]
     dns: null
 
   infra:
-    ram_only: null
+    ram_only:
+      value: null
+      note: An article on its site claims "Diskless RAM-only VPN servers", and lists NVMe SSD storage for the same servers.
+      sources: [how-it-works]
     virtual_locations: null
+    servers:
+      value: 3000
+      evidence: claimed
+      sources: [app-store]
+    countries:
+      value: 70
+      evidence: claimed
+      note: Its site says 70+, and the App Store listing 85+.
+      sources: [how-it-works, app-store]
 
   features:
     connections:
@@ -192,8 +212,7 @@ criteria:
     trial_days:
       value: 7
       evidence: claimed
-      note: On iOS.
-      sources: [app-store]
+      sources: [app-store, play]
     refund_days:
       value: 30
       evidence: claimed
@@ -210,8 +229,11 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: Its pricing page sells "Military-grade encryption".
-      sources: [subscribe]
+      note: >-
+        Its site says it's "Incorporated in privacy-friendly jurisdiction with no mandatory data retention", but its apps
+        come from companies in Hefei, and China's cybersecurity law has network operators store logs for at least six
+        months. Its pricing page also sells "Military-grade encryption".
+      sources: [how-it-works, app-store, play, china-law, subscribe]
     affiliates: false
     review_sites: false
     activism: false
@@ -244,6 +266,18 @@ refs:
   policy:
     url: https://policy.landingplanes.xyz/privacy.html
     title: Quark VPN privacy policy
+  policy-play:
+    url: https://www.quarkvpn.com/privacy.html
+    title: Speedy Quark VPN privacy policy, linked from Google Play
+  how-it-works:
+    url: https://www.quarkvpn.com/news/item8
+    title: 'How QuarkVPN Works: Servers, Protocols and Security'
+  devices:
+    url: https://www.quarkvpn.com/news/item4
+    title: How to Use QuarkVPN on All Your Devices
+  china-law:
+    url: https://www.chinalawtranslate.com/en/2016-cybersecurity-law/
+    title: China's Cybersecurity Law, article 21 (English translation)
   terms:
     url: https://policy.landingplanes.xyz/terms.html
     title: Quark VPN member automatic renewal service agreement (2020)
