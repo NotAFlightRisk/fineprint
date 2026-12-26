@@ -56,7 +56,7 @@ criteria:
       evidence: claimed
       note: >-
         With the Tracker and Ad Blocker on, it briefly keeps the names and counts of blocked trackers in
-        memory, without user details.
+        memory, without user details. The policy also says it can see the domains you visit while that's on.
       sources: [privacy-policy]
     timestamps:
       value: aggregate
@@ -85,6 +85,10 @@ criteria:
         customer, before its current no-logs policy.
       sources: [kpmg-2023, torrentfreak-2017]
     policy: https://www.purevpn.com/privacy-policy
+    shared:
+      value: partners
+      note: The policy lists Facebook Pixel and Google Analytics among the tools it uses.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -129,6 +133,13 @@ criteria:
       sources: [vdp]
     incidents:
       value:
+        - date: 2026-12-13
+          summary: >-
+            A researcher published a flaw in the Mac app, up to version 7.2.1 from 2019, that lets any program on the
+            computer run commands as root (CVE-2026-150717). PureVPN didn't answer them, but later told TechRadar that
+            it's been fixed.
+          handled: poorly
+          source: mac-helper-2026
         - date: 2025-09-17
           summary: >-
             A researcher found the Linux apps leaked IPv6 traffic after a network change and wiped the
@@ -179,6 +190,10 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto]
       note: Crypto goes through CoinPayments, and those payments can't be refunded.
       sources: [pricing, refund]
+    retention:
+      value: no_limit
+      note: It only deletes your email address if you ask.
+      sources: [privacy-policy]
     deletion:
       value: on_request
       note: By emailing support.
@@ -299,6 +314,12 @@ criteria:
         - platform: ios
           date: 2026-12-09
           source: app-store
+        - platform: macos
+          date: 2026-11-25
+          source: mac-releases
+        - platform: windows
+          date: 2026-08-25
+          source: windows-releases
     store_label:
       value: linked
       sources: [app-store]
@@ -315,8 +336,8 @@ criteria:
       value: { amount: 2.16, currency: USD }
       note: >-
         An intro price on the 2-year Standard plan, which PureVPN rounds to $2.15. It then renews at about
-        $4 a month.
-      sources: [pricing, renewal]
+        $4 a month. There's a 5-year plan too, at $1.49 a month in its holiday sale.
+      sources: [pricing, renewal, order]
     best_term:
       value: 27
       note: A 2-year plan with 3 months added.
@@ -360,10 +381,22 @@ criteria:
 
   other:
     support:
-      value: [email, tickets]
-      sources: [refund-31, support-ticket]
+      value: [live_chat, email, tickets]
+      sources: [features, refund-31, support-ticket]
 
 refs:
+  order:
+    url: https://www.purevpn.com/order
+    title: PureVPN order page
+  mac-helper-2026:
+    url: https://www.techradar.com/vpn/vpn-services/purevpn-mac-security-flaw-could-give-hackers-powerful-access-to-your-mac-and-the-company-hasnt-responded
+    title: TechRadar, PureVPN Mac security flaw (December 2026)
+  mac-releases:
+    url: https://support.purevpn.com/en_US/release-note/mac-release-notes
+    title: PureVPN Mac release notes
+  windows-releases:
+    url: https://support.purevpn.com/en_US/windows-release-notes
+    title: PureVPN Windows release notes
   home:
     url: https://www.purevpn.com/
     title: PureVPN homepage
