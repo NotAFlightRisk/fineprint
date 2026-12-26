@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPNHouse
 icon: vpnhouse.png
-checked: 2026-12-07
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -201,7 +201,7 @@ criteria:
       evidence: tested
       note: >-
         Counted in version 3.0.3, the APK on its own site in December 2026, against Exodus Privacy's tracker list.
-        Google Play has since moved on to 3.0.16. Most are ad networks for the free plan.
+        Google Play has since moved on to 3.0.17. Most are ad networks for the free plan.
       sources: [android, exodus-signatures]
     fdroid: false
     releases:
@@ -210,7 +210,7 @@ criteria:
           date: 2026-12-18
           source: app-store
         - platform: android
-          date: 2026-12-16
+          date: 2026-12-21
           source: play
         - platform: browser
           date: 2026-05-09
