@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: IPVanish
 icon: ipvanish.png
-checked: 2026-12-02
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -82,14 +82,18 @@ criteria:
       value: [audit]
       evidence: verified
       note: >-
-        Schellman checked it in 2025. In 2016, under a previous owner, it gave US investigators a
-        user's real IP address and connection details despite claiming no logs.
-      sources: [schellman-2025, torrentfreak-2018]
+        Schellman checked it in 2025 and 2026. In 2016, under a previous owner, it gave US investigators
+        a user's real IP address and connection details despite claiming no logs.
+      sources: [schellman-2025, audit-2026-post, torrentfreak-2018]
     policy: https://www.ipvanish.com/privacy-policy/
 
   transparency:
     audits:
       value:
+        - date: 2026-09-25
+          auditor: Schellman
+          scope: no_logs
+          source: audit-2026-post
         - date: 2026-06-19
           auditor: DEKRA
           scope: apps
@@ -104,9 +108,9 @@ criteria:
           source: audit-2022-post
       evidence: verified
       note: >-
-        Leviathan's 2022 report is only given to customers, so its date is the month IPVanish
-        published it. DEKRA's is a Google Play MASA check of the Android app.
-      sources: [trust, audit-2025-post, audit-2022-post, masa-2026]
+        Schellman's 2026 report and Leviathan's are only given to customers, and Leviathan's date is
+        the month IPVanish published it. DEKRA's is a Google Play MASA check of the Android app.
+      sources: [trust, audit-2026-post, audit-2022-post, masa-2026]
     report:
       value: regular
       note: Quarterly since late 2024.
@@ -161,9 +165,9 @@ criteria:
       value: [wireguard, openvpn, ikev2]
       sources: [protocols]
     post_quantum:
-      value: none
-      note: Its protocols page and help centre don't mention a post-quantum option.
-      sources: [protocols]
+      value: default
+      note: Only over WireGuard, using ML-KEM-1024.
+      sources: [pq-help, pq-launch]
     kill_switch:
       value: system
       note: >-
@@ -211,8 +215,8 @@ criteria:
       sources: [features]
     obfuscation:
       value: [proprietary]
-      note: Scramble, which disguises OpenVPN traffic, in the Windows, macOS and Fire TV apps.
-      sources: [windows-guide, macos-guide, fire-tv-guide]
+      note: Scramble, which disguises OpenVPN traffic, in the Windows, macOS, Linux and Fire TV apps.
+      sources: [windows-guide, macos-guide, linux-cli, fire-tv-guide]
     port_forwarding:
       value: false
       sources: [port-forwarding]
@@ -236,20 +240,20 @@ criteria:
 
   clients:
     platforms:
-      value: [windows, macos, ios, android]
+      value: [windows, macos, linux_gui, linux_cli, ios, android]
       note: >-
-        Also Fire TV, Apple TV, Android TV and Chrome OS. Linux and routers have to be set up by hand
-        with OpenVPN, WireGuard or IKEv2.
-      sources: [setup, linux, routers]
+        Also Fire TV, Apple TV, Android TV and Chrome OS. The Linux app is for Ubuntu, Debian and
+        Linux Mint, and routers have to be set up by hand.
+      sources: [setup, linux-app, routers]
     open_source:
       value: none
       sources: [github]
     telemetry:
       value: null
       note: >-
-        The iOS app asks before it sends crash reports and analytics. The other apps' guides don't say
-        whether they're on by default or can be turned off.
-      sources: [ios-guide, privacy-policy]
+        The iOS app asks before it sends crash reports and analytics. The Windows and macOS apps have
+        a setting to turn them off, but their guides don't say if they're on by default.
+      sources: [ios-guide, windows-guide, macos-guide, privacy-policy]
     trackers:
       value: 3
       evidence: tested
@@ -266,6 +270,9 @@ criteria:
         - platform: ios
           date: 2026-12-10
           source: app-store
+        - platform: android
+          date: 2026-12-07
+          source: play-android
     store_label:
       value: linked
       sources: [app-store]
@@ -375,9 +382,12 @@ refs:
   setup:
     url: https://www.ipvanish.com/vpn-setup/
     title: IPVanish VPN setup guides
-  linux:
-    url: https://www.ipvanish.com/vpn-setup/linux/
-    title: IPVanish Linux VPN
+  linux-app:
+    url: https://support.ipvanish.com/hc/en-us/articles/58887284426907-IPVanish-Linux-App
+    title: IPVanish help, IPVanish Linux App
+  linux-cli:
+    url: https://support.ipvanish.com/hc/en-us/articles/58888029628059-IPVanish-Linux-App-Command-Line-CLI
+    title: IPVanish help, IPVanish Linux App command line (CLI)
   routers:
     url: https://www.ipvanish.com/vpn-setup/routers/
     title: IPVanish VPN router setup
@@ -390,6 +400,12 @@ refs:
   bugcrowd:
     url: https://bugcrowd.com/engagements/ziffdavis-vdp-pro
     title: Ziff Davis vulnerability disclosure program (Bugcrowd)
+  pq-help:
+    url: https://support.ipvanish.com/hc/en-us/articles/59776120558491-IPVanish-post-quantum-VPN-protection
+    title: IPVanish help, post-quantum VPN protection
+  pq-launch:
+    url: https://www.morningstar.com/news/business-wire/20261201883999/ipvanish-introduces-post-quantum-protection-and-launches-new-linux-vpn-app
+    title: IPVanish introduces post-quantum protection and launches new Linux VPN app (press release, December 2026)
   kill-switch:
     url: https://support.ipvanish.com/hc/en-us/articles/6494085521307-Kill-Switch
     title: IPVanish help, Kill Switch
@@ -411,7 +427,7 @@ refs:
   schellman-2025:
     url: https://www.ipvanish.com/wp-content/uploads/2025/04/J2-Global-Ventures-2025-IPVanish-No-Log-Assessment-Report.pdf
     title: Schellman, IPVanish no-log functionality validation assessment (February 2025)
-  audit-2025-post:
+  audit-2026-post:
     url: https://www.ipvanish.com/blog/no-log-vpn-audit/
     title: IPVanish completes new independent no-log VPN audit
   audit-2022-post:
