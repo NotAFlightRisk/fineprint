@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Proton VPN
 icon: proton-vpn.svg
-checked: 2026-12-19
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -78,7 +78,7 @@ criteria:
     policy: https://protonvpn.com/privacy-policy
     shared:
       value: service_providers
-      note: Only the companies that process its card, PayPal and Bitcoin payments.
+      note: The companies that process its payments, and Zendesk and Atlassian if you contact support.
       sources: [proton-privacy]
 
   transparency:
@@ -88,15 +88,19 @@ criteria:
           auditor: Securitum
           scope: no_logs
           source: audit-2026
+        - date: 2025-11-21
+          auditor: Ruben Santamarta
+          scope: apps
+          source: audit-apps-2025-11
         - date: 2025-09-19
           auditor: Securitum
           scope: no_logs
           source: audit-2025
-        - date: 2025-01-01
+        - date: 2025-01-13
           auditor: Ruben Santamarta
           scope: apps
           source: audit-apps-2025
-        - date: 2024-09-01
+        - date: 2024-09-12
           auditor: Ruben Santamarta
           scope: apps
           source: audit-extension-2024
@@ -130,9 +134,9 @@ criteria:
           source: audit-2019-windows
       evidence: verified
       note: >-
-        Dates are the last day of testing. Santamarta's audits of the apps and the browser extension
-        are dated to the month by Privacy Guides.
-      sources: [no-logs-audits, open-source, privacy-guides, audit-2026-news]
+        Dates are the last day of testing, except Santamarta's and SEC Consult's, which are the date on the
+        report.
+      sources: [no-logs-audits, open-source, audit-2026-news]
     report:
       value: regular
       sources: [transparency, proton-transparency]
@@ -215,7 +219,7 @@ criteria:
       note: Proton calls them Smart Routing and lists where each one really is.
       sources: [smart-routing]
     servers:
-      value: 22340
+      value: 23111
       sources: [servers]
     countries:
       value: 149
@@ -241,7 +245,7 @@ criteria:
       sources: [port-forwarding]
     split_tunnel:
       value: true
-      note: Not on iOS.
+      note: Paid plans only, and not on iOS.
       sources: [split-tunnel]
     blocking:
       value: [ads, trackers, malware]
@@ -406,6 +410,9 @@ refs:
   audit-2022:
     url: https://securitum.com/public-reports/securitum-protonvpn-nologs-20220330.pdf
     title: Securitum, ProtonVPN's No-Logs policy regarding VPN activity (2022)
+  audit-apps-2025-11:
+    url: https://drive.proton.me/urls/7VB8XDCPA0#A7Uanf6V1JV1
+    title: Ruben Santamarta, Proton VPN clients security assessment (November 2025)
   audit-apps-2025:
     url: https://drive.proton.me/urls/RVW8TXG484#uTXX5Fc9GADo
     title: Ruben Santamarta, Proton VPN apps security audit
@@ -424,9 +431,6 @@ refs:
   audit-2019-windows:
     url: https://protonvpn.com/files/proton-vpn-windows-app-audit-report-2020.pdf
     title: SEC Consult, Proton VPN Windows app security assessment
-  privacy-guides:
-    url: https://www.privacyguides.org/en/vpn/
-    title: VPN services (Privacy Guides)
   bug-bounty:
     url: https://proton.me/security/bug-bounty
     title: The Proton bug bounty program
