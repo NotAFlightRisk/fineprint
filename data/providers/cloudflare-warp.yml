@@ -54,15 +54,16 @@ criteria:
       note: >-
         The policy lists destination IPs among the data it collects and stores, but says it keeps no
         link between your IP and the sites you visit. It doesn't say whether they're tied to your
-        pseudonymous account.
+        pseudonymous account. It also counts traffic by website and region.
       sources: [policy, warp-privacy]
     dns:
-      value: none
+      value: aggregate
       evidence: claimed
       note: >-
-        Lookups go to the 1.1.1.1 resolver, which keeps query logs without your IP and deletes the
-        truncated IP within 25 hours. KPMG checked that for the resolver, not for WARP.
-      sources: [policy, kpmg-2026]
+        Lookups go to the 1.1.1.1 resolver, which deletes its query logs within 25 hours but can keep a list of every
+        domain looked up, with counts by region, for good. None of it has your IP address. KPMG checked that for the
+        resolver, not for WARP.
+      sources: [policy, resolver-privacy, kpmg-2026]
     timestamps:
       value: null
       note: >-
@@ -91,7 +92,8 @@ criteria:
     policy: https://www.cloudflare.com/application/privacypolicy/
     shared:
       value: service_providers
-      sources: [policy]
+      note: APNIC, the Asia-Pacific internet registry, can also see anonymised DNS lookups for its research.
+      sources: [policy, resolver-privacy]
 
   transparency:
     audits:
@@ -118,6 +120,13 @@ criteria:
       sources: [disclosure, hackerone, dns-leak]
     incidents:
       value:
+        - date: 2025-08-12
+          summary: >-
+            Attackers who'd broken into Salesloft's Drift chat tool copied Cloudflare's customer support cases from
+            Salesforce. Cloudflare found 104 of its own API tokens in them and replaced those, told affected
+            customers and published a full account in September 2025.
+          handled: well
+          source: drift-2025
         - date: 2023-11-23
           summary: >-
             A suspected nation-state attacker used credentials Cloudflare hadn't rotated after the
@@ -338,6 +347,12 @@ criteria:
       sources: [faq, policy]
 
 refs:
+  resolver-privacy:
+    url: https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/
+    title: Cloudflare's commitment to privacy, 1.1.1.1 public DNS resolver
+  drift-2025:
+    url: https://blog.cloudflare.com/response-to-salesloft-drift-incident/
+    title: The impact of the Salesloft Drift breach on Cloudflare and our customers
   home:
     url: https://one.one.one.one/
     title: 1.1.1.1 with WARP
