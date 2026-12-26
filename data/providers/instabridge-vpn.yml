@@ -94,7 +94,13 @@ criteria:
     report: none
     canary: none
     bug_bounty: false
-    incidents: []
+    incidents:
+      value: []
+      grade: ok
+      note: >-
+        A 2026 study of 281 free Android VPNs caught the app sending some of its own data unencrypted. No response or fix
+        is on record, so it's graded ok rather than good.
+      sources: [ndss-2026]
     disclosure:
       value: false
       note: There's no security.txt and no page on reporting security bugs.
@@ -310,3 +316,6 @@ refs:
   delete-account:
     url: https://help.instabridge.com/en/article/how-to-delete-your-instabridge-account-lybafj/
     title: How to delete your Instabridge account
+  ndss-2026:
+    url: https://www.ndss-symposium.org/wp-content/uploads/2026-s1573-paper.pdf
+    title: 'Wang et al., MVPNalyzer: Auditing the Security & Privacy of Mobile VPNs (NDSS 2026), Table VI'
