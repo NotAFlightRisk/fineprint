@@ -140,7 +140,7 @@ criteria:
   security:
     protocols:
       value: [wireguard, openvpn, ikev2, proprietary, other]
-      note: Its own protocol is KeepSolid Wise, built on OpenVPN. Other covers VLESS over Xray, in the apps since April 2026, and L2TP for manual setups.
+      note: Its own protocol is KeepSolid Wise, built on OpenVPN. Other covers VLESS over Xray, in the apps since April 2026, Hysteria2 on Windows, and L2TP for manual setups.
       sources: [protocols, wise, history]
     post_quantum:
       value: none
@@ -153,6 +153,10 @@ criteria:
     dns:
       value: first_party
       sources: [dns-leak]
+    ipv6:
+      value: leaks
+      note: Its FAQ says to turn IPv6 off on your device. The Linux app has supported it since May 2026.
+      sources: [faq, history]
 
   infra:
     ram_only:
@@ -183,14 +187,14 @@ criteria:
       sources: [account-faq, additional-devices]
     multihop: false
     obfuscation:
-      value: [proprietary, v2ray]
-      note: KeepSolid Wise wraps OpenVPN to look like HTTPS traffic. V2Ray here is VLESS over Xray, added to the apps in April 2026.
+      value: [proprietary, v2ray, quic]
+      note: KeepSolid Wise wraps OpenVPN to look like HTTPS traffic. V2Ray here is VLESS over Xray, added to the apps in April 2026, and QUIC is Hysteria2 in the Windows app.
       sources: [wise, history, telegram-bot]
     port_forwarding: false
     split_tunnel:
       value: true
-      note: Windows 10 and 11, and Android (App Exceptions).
-      sources: [split-tunnel, android]
+      note: By app on Windows 10 and 11, Android and Mac. The iPhone app does it by website or IP address.
+      sources: [split-tunnel, android, app-store, mac-app-store]
     blocking:
       value: []
       note: Ad and malware blocking moved to KeepSolid's separate DNS Firewall app in 2021.
@@ -211,8 +215,16 @@ criteria:
       value: [iplayer, disney_plus, prime_video, max, hulu]
       sources: [streaming]
     censorship:
-      value: [CN]
-      sources: [china]
+      value: [CN, IR, AE, TR]
+      sources: [china, history]
+    auto_connect:
+      value: true
+      note: When you join a network you haven't marked as trusted.
+      sources: [android]
+    custom_dns:
+      value: true
+      note: In the Windows app.
+      sources: [history]
 
   clients:
     platforms:
@@ -244,18 +256,18 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-12-01
+          date: 2026-12-24
           source: app-store
         - platform: android
-          date: 2026-12-08
+          date: 2026-12-22
           source: play-android
     store_label:
       value: linked
       sources: [app-store]
     tv:
-      value: [fire_tv]
-      note: Apple TV only gets AirPlay from a phone or Mac, not an app of its own.
-      sources: [fire-tv, apple-tv]
+      value: [fire_tv, apple_tv]
+      note: Its own guide still says to use AirPlay for Apple TV, but the App Store has an app for it.
+      sources: [fire-tv, app-store, apple-tv]
 
   pricing:
     monthly:
@@ -265,8 +277,9 @@ criteria:
       value: { amount: 4.5, currency: USD }
       note: >-
         The 3-year plan, at $161.99 paid once. A lifetime plan was listed at $5,599.99 until at least
-        September 2026; its page now redirects to the pricing page, which shows no lifetime option.
-      sources: [pricing, lifetime-archived]
+        September 2026; its page now redirects to the pricing page, which shows no lifetime option. That month
+        it moved some features out of older lifetime plans into a paid upgrade, then gave them back in December.
+      sources: [pricing, lifetime-archived, lifetime-features, play-android]
     best_term:
       value: 36
       sources: [pricing]
@@ -275,9 +288,9 @@ criteria:
       note: The monthly and yearly plans renew at the same price, and the 3-year plan is a one-off payment.
       sources: [pricing]
     free_tier:
-      value: false
-      note: There's a 7-day free trial.
-      sources: [account-faq]
+      value: null
+      note: Its Google Play listing mentions a slower free mode in beta, but its website only offers a 7-day trial.
+      sources: [play-android, account-faq]
     refund_days:
       value: 30
       note: Not for renewals, or for anything paid with gift cards or redemption codes.
@@ -313,6 +326,12 @@ criteria:
       sources: [account-faq, contacts]
 
 refs:
+  lifetime-features:
+    url: https://consumerrights.wiki/w/KeepSolid_VPN_Unlimited_lifetime_subscription_restrictions_(2026)
+    title: Consumer Rights Wiki, KeepSolid VPN Unlimited lifetime subscription restrictions (2026)
+  mac-app-store:
+    url: https://apps.apple.com/us/app/vpn-unlimited-fast-vpn-proxy/id727593140?mt=12
+    title: VPN Unlimited on the Mac App Store
   home:
     url: https://www.vpnunlimited.com/
     title: VPN Unlimited
