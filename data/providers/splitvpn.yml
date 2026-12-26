@@ -170,12 +170,12 @@ criteria:
     multihop: false
     obfuscation:
       value: [v2ray, shadowsocks]
-      note: VLESS counts as V2Ray here.
-      sources: [play]
+      note: VLESS counts as V2Ray here. A 2026 study could still tell it was a VPN with simple checks.
+      sources: [play, ndss-2026]
     port_forwarding: false
     split_tunnel:
       value: true
-      note: By app on Android and by website on iOS, and only what you pick goes through the VPN unless you change it.
+      note: By app or website on Android and by website on iOS, and only what you pick goes through the VPN unless you change it.
       sources: [play, telegram-update]
     blocking: []
     data_cap:
