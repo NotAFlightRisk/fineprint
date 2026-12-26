@@ -106,6 +106,14 @@ criteria:
     personal_data:
       value: []
       sources: [privacy]
+    retention:
+      value: no_limit
+      note: It keeps your email address, token and transaction ID in case you lose the token.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      note: By emailing support.
+      sources: [privacy]
     payment:
       value: [card, paypal, bitcoin, monero, other_crypto]
       note: Cards through PayPal or CCBill. Other crypto through BitPay and NOWPayments, which takes about 200 coins.
@@ -223,6 +231,10 @@ criteria:
     fdroid:
       value: false
       sources: [fdroid-search]
+    verifiable:
+      value: [signed]
+      note: PGP-signed checksums for the Windows app.
+      sources: [windows, windows-hashes]
     releases:
       value:
         - platform: windows
@@ -235,6 +247,10 @@ criteria:
   pricing:
     monthly:
       value: { amount: 6, currency: USD }
+      sources: [home]
+    cancel:
+      value: self
+      note: Only PayPal and CCBill can renew by themselves, and the homepage has a button to stop either.
       sources: [home]
     best:
       value: { amount: 3.92, currency: USD }
@@ -288,10 +304,17 @@ criteria:
 
   other:
     support:
-      value: [email]
-      sources: [refund]
+      value: [live_chat, email]
+      note: The live chat is a public IRC channel.
+      sources: [home, refund]
+    onion:
+      value: stormwayszuh4juycoy4kwoww5gvcu2c4tdtpkup667pdwe4qenzwayd.onion
+      sources: [privacy]
 
 refs:
+  windows-hashes:
+    url: https://cryptostorm.is/cryptostorm_setup.exe.txt
+    title: Signed checksums for the Windows app
   home:
     url: https://cryptostorm.is/
     title: cryptostorm homepage (features, pricing, footer)
