@@ -106,16 +106,16 @@ criteria:
     payment:
       value: [card, paypal, app_store]
       note: Also Alipay. There's no crypto or cash option.
-      sources: [payment-methods]
+      sources: [payment-methods, pay-invoice]
     deletion:
       value: on_request
       sources: [delete-account]
 
   security:
     protocols:
-      value: [wireguard, openvpn, ikev2, other]
-      note: Other is the older Cisco-style IPSec, kept for legacy devices.
-      sources: [protocols]
+      value: [wireguard, openvpn, ikev2, proprietary, other]
+      note: Its own is StrongStealth, only in the Android app. Other is the older Cisco-style IPSec, kept for legacy devices.
+      sources: [protocols, protocol-types]
     post_quantum:
       value: none
       sources: [protocols]
@@ -165,8 +165,8 @@ criteria:
       sources: [home]
     obfuscation:
       value: [proprietary]
-      note: Scramble, a patch that disguises OpenVPN traffic, in every app but iOS.
-      sources: [protocols, best-protocol]
+      note: Scramble, a patch that disguises OpenVPN traffic, in every app but iOS. The Android app also has StrongStealth, made to look like HTTPS.
+      sources: [protocols, best-protocol, protocol-types]
     port_forwarding:
       value: false
       sources: [port-forwarding]
@@ -344,6 +344,9 @@ refs:
   payment-methods:
     url: https://support.strongvpn.com/hc/en-us/articles/115003039274-Payment-methods
     title: StrongVPN help, payment methods
+  pay-invoice:
+    url: https://support.strongvpn.com/hc/en-us/articles/115003809833-How-to-pay-an-invoice
+    title: StrongVPN help, how to pay an invoice
   kill-switch:
     url: https://support.strongvpn.com/hc/en-us/articles/360059298373-Kill-Switch
     title: StrongVPN help, Kill Switch
@@ -365,6 +368,9 @@ refs:
   android-features:
     url: https://support.strongvpn.com/hc/en-us/articles/360043261254--StrongVPN-Android-App-Feature-Map-Description
     title: StrongVPN help, Android app feature map
+  protocol-types:
+    url: https://support.strongvpn.com/hc/en-us/articles/360035584814-Types-of-VPN-Protocols
+    title: StrongVPN help, types of VPN protocols
   best-protocol:
     url: https://support.strongvpn.com/hc/en-us/articles/360049145674-Selecting-the-Best-VPN-Protocol-Location
     title: StrongVPN help, selecting the best VPN protocol and location
