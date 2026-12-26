@@ -65,9 +65,10 @@ criteria:
     source_ip:
       value: null
       note: >-
-        The policy says IP addresses are trimmed down to country, city and postcode without saying when, and
-        the extension sends your real IP to Troywell each time you connect.
-      sources: [vpn-policy, crx]
+        The VPN policy says IP addresses are trimmed down to country, city and postcode without saying when, and
+        the extension sends your real IP to Troywell each time you connect. The policy its Chrome listings link lists
+        your IP address among what it collects, without mentioning any trimming.
+      sources: [vpn-policy, policy, crx]
     proven: []
     policy: https://troywell.org/privacy-policy
     shared:
@@ -140,21 +141,22 @@ criteria:
     port_forwarding: false
     split_tunnel:
       value: true
-      note: Sites on your exclusion list skip the proxy.
-      sources: [cws]
+      note: Sites on your exclusion list skip the proxy, and so do the ones on a list that Troywell sends, which was PayPal and Stripe in July 2026.
+      sources: [cws, crx, herman-2026]
     blocking: []
     censorship:
       value: [RU]
-      note: Its old site said it gets past Roskomnadzor's blocking.
+      note: Its VPN site says it gets past Roskomnadzor's blocking.
       sources: [vpn-home]
 
   clients:
     platforms:
       value: [browser]
       note: >-
-        A proxy for Chrome alone, as three extensions (the main one, Lite and Pro). The Android and iOS apps
-        its old site listed as coming soon never appeared.
-      sources: [cws, cws-lite, cws-pro, vpn-home]
+        A proxy for the browser alone, as three Chrome extensions (the main one, Lite and Pro). There's also a Community
+        Edition for Chrome, Edge, Opera and Yandex, which is a ZIP that you load by hand. The Android and iOS apps its VPN
+        site listed as coming soon never appeared.
+      sources: [cws, cws-lite, cws-pro, vpn-ce, vpn-home]
     open_source: none
     telemetry:
       value: forced
@@ -204,9 +206,9 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        The listing promises "strong encryption on all traffic" for a plain HTTP proxy, and its old site said
-        "We don't store logs" while the policy collects the pages you visit.
-      sources: [cws, servers, vpn-policy]
+        The listing promises "strong encryption on all traffic" for a plain HTTP proxy, and its VPN site says "We don't
+        store logs" and promises "absolute anonymity online" while the policy collects the pages you visit.
+      sources: [cws, servers, vpn-ce, vpn-policy]
     affiliates: false
     review_sites: false
     activism: false
@@ -243,6 +245,9 @@ refs:
   vpn-home:
     url: https://web.archive.org/web/20260814094932/https://troywellvpn.com/
     title: Troywell VPN homepage, archived August 2026
+  vpn-ce:
+    url: https://troywellvpn.com/download/vpn-ce/
+    title: Troywell VPN Community Edition
   servers:
     url: https://web.archive.org/web/20260421192405/https://troywellvpn.com/servers/
     title: Troywell VPN servers, archived April 2026
