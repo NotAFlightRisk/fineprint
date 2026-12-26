@@ -1,0 +1,275 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Gulf Super VPN
+icon: gulf-super-vpn.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://gulfsupervpn.net
+      sources: [home]
+    legal_entity:
+      value: Cypher Packet Inc.
+      evidence: claimed
+      note: Its site and Google Play listing name it at a New York address, but the state's register of active corporations doesn't have it.
+      sources: [home, play, ny-register]
+    owner:
+      value: null
+      note: >-
+        Nobody is named as owning it. The Google ad account that its site lists for the app is in another company's
+        name, Secure Socket Inc.
+      sources: [home, app-ads, seller]
+    founded:
+      value: 2022
+      note: The year its domain was registered.
+      sources: [whois]
+    team:
+      value: anonymous
+      note: Nobody is named on its site or its Play listing.
+      sources: [home]
+    sister_brands: []
+    funding:
+      value: [subscriptions, ads]
+      note: Free with ads, and its app has a Premium plan without them.
+      sources: [play, apk]
+
+  jurisdiction:
+    hq:
+      value: US
+      evidence: claimed
+      note: It gives a New York address, but Cypher Packet Inc. isn't in the state's register of active corporations.
+      sources: [play, ny-register]
+    entities:
+      value: null
+      note: No company registration could be confirmed in New York or anywhere else.
+      sources: [ny-register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    timestamps:
+      value: aggregate
+      evidence: claimed
+      note: >-
+        The policy keeps whether you connected on a given day, to which location, and from which country and ISP. It's
+        ExpressVPN's wording, but without the part which says that the time of day isn't kept.
+      sources: [privacy, expressvpn-policy]
+    bandwidth:
+      value: aggregate
+      evidence: claimed
+      note: It records the total amount of data each user transfers.
+      sources: [privacy]
+    source_ip:
+      value: null
+      note: >-
+        Its homepage says it never collects your IP address. The policy is copied from ExpressVPN's, but leaves out the
+        words which say that your IP address isn't kept.
+      sources: [home, privacy, expressvpn-policy]
+    proven: []
+    policy: https://gulfsupervpn.net/privacy-policy.html
+    shared:
+      value: partners
+      note: >-
+        The policy shares anonymised diagnostics with Firebase, and uses mobile identifiers to credit its advertising
+        partners. The app carries ad SDKs from Google, Meta, AppLovin, Yandex and others.
+      sources: [privacy, apk]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
+
+  account:
+    email:
+      value: none
+      note: There's no sign-up or account.
+      sources: [faq]
+    personal_data: []
+    payment:
+      value: [app_store]
+      note: Through Google Play, for the Premium plan in its app. The website says there are no payments at all.
+      sources: [apk, home]
+    deletion:
+      value: none
+      note: There's no account, and its Play data-safety form says data can't be deleted.
+      sources: [data-safety]
+
+  security:
+    protocols:
+      value: [openvpn]
+      note: Its APK bundles the OpenVPN for Android client and fetches server configs; no other protocol is present.
+      sources: [apk]
+    post_quantum:
+      value: none
+      note: It uses OpenVPN and publishes nothing about its key exchange.
+      sources: [apk]
+    kill_switch:
+      value: null
+      note: It doesn't mention one.
+      sources: [home, play]
+    dns:
+      value: null
+      note: Its servers push the DNS to use, and it doesn't say whose.
+      sources: [apk]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+      sources: [privacy]
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+      sources: [home]
+    servers:
+      value: 99
+      evidence: claimed
+      note: It says 99+, without a list.
+      sources: [home]
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices can connect at once.
+      sources: [play]
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel:
+      value: false
+      note: >-
+        You can't pick apps, but the app does. It reads the list of what's installed, and leaves itself and any app that
+        matches lists it downloads out of the VPN.
+      sources: [apk]
+    blocking: []
+    torrenting:
+      value: banned
+      note: The terms forbid connecting to torrent-related sites.
+      sources: [terms]
+
+  clients:
+    platforms:
+      value: [android]
+      note: Android only.
+      sources: [faq]
+    open_source:
+      value: none
+      note: It's a rebranded build of the open-source OpenVPN for Android client, with its own code kept closed.
+      sources: [apk]
+    telemetry:
+      value: forced
+      note: >-
+        The policy calls diagnostics opt-in, but Firebase Analytics and Crashlytics are built in with no way to turn them
+        off. It also lists your installed apps among the data it collects.
+      sources: [privacy, data-safety, apk]
+    trackers:
+      value: 18
+      evidence: tested
+      note: >-
+        AppLovin, Unity Ads, Pangle, ironSource, Mintegral, AdMob, Firebase and others in version 1.6.1, counted
+        against Exodus Privacy's tracker list.
+      sources: [apk, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-12
+          source: play
+
+  pricing:
+    monthly:
+      value: null
+      note: >-
+        The website says that it's free with no payments, but version 1.6.1 of the app has a Premium plan, for 1 to 12
+        months. No prices are published.
+      sources: [home, play, apk]
+    best:
+      value: null
+      note: It doesn't publish any prices.
+      sources: [home]
+    best_term:
+      value: null
+      note: It doesn't publish any prices.
+      sources: [home]
+    free_tier:
+      value: true
+      note: With ads. Some servers, and extra time, cost coins that you earn by watching more of them.
+      sources: [faq, apk]
+    refund_days:
+      value: null
+      note: Its terms don't mention refunds.
+      sources: [terms]
+    renewal_increase:
+      value: null
+      note: It doesn't publish any prices.
+      sources: [home]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its site claims "10+ years of experience", though its domain dates from 2022. It also promises free servers with
+        "no restrictions, subscriptions, or hidden limitations", while the app has coins, a time limit and a Premium plan.
+      sources: [home, whois, apk]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      note: By email, with round-the-clock support claimed.
+      sources: [home]
+
+refs:
+  home:
+    url: https://gulfsupervpn.net/
+    title: Gulf Super VPN homepage
+  faq:
+    url: https://gulfsupervpn.net/#faq
+    title: Gulf Super VPN FAQ
+  privacy:
+    url: https://gulfsupervpn.net/privacy-policy.html
+    title: Gulf Super VPN Privacy Policy
+  expressvpn-policy:
+    url: https://www.expressvpn.com/privacy-policy
+    title: ExpressVPN Privacy Policy, for the wording Gulf Super VPN copied
+  terms:
+    url: https://gulfsupervpn.net/tos.html
+    title: Gulf Super VPN Terms of Service
+  play:
+    url: https://play.google.com/store/apps/details?id=com.gulfsupervpn
+    title: Gulf Super VPN on Google Play
+  data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.gulfsupervpn
+    title: Gulf Super VPN data safety on Google Play
+  apk:
+    url: https://apkpure.net/gulf-super-vpn/com.gulfsupervpn
+    title: Gulf Super VPN for Android 1.6.1
+  whois:
+    url: https://rdap.verisign.com/net/v1/domain/gulfsupervpn.net
+    title: gulfsupervpn.net registration record (RDAP)
+  ny-register:
+    url: https://data.ny.gov/resource/n9v6-gdp6.json?$where=upper(current_entity_name)%20like%20%27%25CYPHER%20PACKET%25%27
+    title: New York State active corporations, no match for Cypher Packet
+  seller:
+    url: https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json
+    title: Google's list of ad sellers, pub-4921961467542410 is Secure Socket Inc (a 107 MB file)
+  app-ads:
+    url: https://gulfsupervpn.net/app-ads.txt
+    title: Gulf Super VPN app-ads.txt
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
