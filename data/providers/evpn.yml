@@ -1,0 +1,241 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: EVPN
+icon: evpn.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://evpn.club
+      note: Called EVPN x Super VPN for iPhone on the App Store.
+      sources: [home, app-store]
+    legal_entity:
+      value: Carambolico Ltd
+      note: Registered in Cyprus in March 2018 (HE381702).
+      sources: [contacts, register]
+    owner:
+      value: null
+      note: It doesn't say who owns the company.
+      sources: [contacts]
+    founded:
+      value: 2023
+      note: The app came out in May 2023.
+      sources: [app-store]
+    team:
+      value: partial
+      note: Its site names nobody, but Cyprus's register names the company's director.
+      sources: [contacts, register]
+    sister_brands:
+      value: [VPN Sunrise]
+      note: >-
+        Neither names an owner, but both companies give the same Nicosia office as their address, and EVPN's 2023
+        privacy policy still called the service Sunrise VPN in one place.
+      sources: [contacts, sunrise-privacy, privacy-2023]
+    funding:
+      value: [subscriptions, ads]
+      sources: [app-store]
+
+  jurisdiction:
+    hq:
+      value: CY
+      sources: [contacts, register]
+    entities:
+      value: [CY]
+      sources: [register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    timestamps:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    bandwidth:
+      value: null
+      note: The policy doesn't mention how much data you use.
+      sources: [privacy]
+    source_ip:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    proven: []
+    policy: https://evpn.club/privacy-policy/
+    shared:
+      value: partners
+      note: The policy only mentions service providers, but its App Store label says device IDs are used for third-party advertising.
+      sources: [privacy, app-store]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [contacts]
+
+  account:
+    email:
+      value: optional
+      note: The policy only collects one if you make an account or buy through its website.
+      sources: [privacy]
+    personal_data: []
+    payment:
+      value: [app_store]
+      note: Its policies also cover paying on its website, but there's no checkout there.
+      sources: [refund, home]
+    retention:
+      value: on_close
+      note: Apart from billing records the law makes it keep.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      sources: [privacy]
+
+  security:
+    protocols:
+      value: [ikev2]
+      sources: [app-store]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      note: Neither its site nor its App Store listing mentions one.
+      sources: [home, app-store]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers the app uses.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    countries:
+      value: 100
+      note: From its App Store screenshots, with no list to back it up. Its site claimed both 10 and 59 in 2023.
+      sources: [app-store, home-2023]
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices a subscription covers.
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel: false
+    blocking:
+      value: [ads, trackers]
+      note: Through a content blocker in Safari, so it doesn't work in other apps.
+      sources: [home]
+
+  clients:
+    platforms:
+      value: [ios]
+      sources: [app-store, home]
+    open_source: none
+    telemetry:
+      value: null
+      note: The policy says the app may send crash reports and performance data, with nothing on turning them off.
+      sources: [privacy]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [home]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-09-11
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 29.99, currency: USD }
+      note: On the US App Store. There's also a weekly plan at $12.99.
+      sources: [app-store]
+    best:
+      value: { amount: 5.83, currency: USD }
+      note: $69.99 a year on the US App Store.
+      sources: [app-store]
+    best_term:
+      value: 12
+      sources: [app-store]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+    free_tier:
+      value: true
+      note: With ads, slower speeds and fewer servers.
+      sources: [app-store]
+    refund_days:
+      value: 0
+      note: Website purchases aren't refundable unless the law says so. App Store refunds go through Apple.
+      sources: [refund]
+    trial_days:
+      value: 3
+      sources: [app-store]
+    cancel:
+      value: self
+      note: In your Apple account's settings.
+      sources: [refund]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its privacy policy says the app's crash and performance data "cannot be used to identify you or your activity",
+        while its App Store label lists crash data as linked to your identity.
+      sources: [privacy, app-store]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email, live_chat]
+      sources: [contacts, app-store]
+
+refs:
+  home:
+    url: https://evpn.club/
+    title: EVPN homepage
+  home-2023:
+    url: https://web.archive.org/web/20230531231943/https://evpn.club/
+    title: EVPN homepage (archived May 2023)
+  privacy:
+    url: https://evpn.club/privacy-policy/
+    title: EVPN Privacy Policy (effective February 2026)
+  privacy-2023:
+    url: https://web.archive.org/web/20230329221543/https://evpn.club/privacy-policy
+    title: EVPN Privacy Policy (archived March 2023)
+  refund:
+    url: https://evpn.club/subscription-refund/
+    title: EVPN Subscription & Refund Policy (effective February 2026)
+  contacts:
+    url: https://evpn.club/contacts/
+    title: EVPN contact page
+  app-store:
+    url: https://apps.apple.com/us/app/evpn-x-super-vpn-for-iphone/id6446501128
+    title: EVPN x Super VPN for iPhone on the App Store (US)
+  register:
+    url: https://companiesregistry.cy/company-details/carambolico-ltd-381702/
+    title: CARAMBOLICO LTD (HE381702), Cyprus register data via CompaniesRegistry.cy
+  sunrise-privacy:
+    url: https://sunrise-vpn.com/privacy-policy.html
+    title: Sunrise VPN Privacy Policy (effective 26 May 2021)
