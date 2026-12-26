@@ -39,7 +39,6 @@ criteria:
     hq:
       value: GE
       evidence: claimed
-      note: The terms only say the law of wherever Digital Services LLC is established applies.
       sources: [app-store, terms]
     entities:
       value: [GE, AE]
@@ -58,17 +57,20 @@ criteria:
     timestamps:
       value: aggregate
       evidence: claimed
-      note: Connections per device per day are kept 31 days and the last day a device was seen indefinitely. A row tying a device to a session is deleted an hour after it ends.
+      note: >-
+        Daily connection counts per device are kept 31 days, or longer once a device stops connecting. Monthly counts
+        and the day it was last seen stay indefinitely. A row tying a device to a session is deleted an hour after it
+        ends.
       sources: [policy]
     bandwidth:
       value: aggregate
       evidence: claimed
-      note: Bytes per device per day for 31 days, and per month indefinitely.
-      sources: [security]
+      note: Bytes per device per day for 31 days, or longer once it stops connecting, and per month indefinitely.
+      sources: [security, policy]
     source_ip:
-      value: none
+      value: temporary
       evidence: claimed
-      note: The country and network operator of each ticket request are kept for 90 days under a pseudonymous device tag. Gcore, used on blocked networks, keeps IP addresses for 3 days.
+      note: Held in its servers' memory until your session ends, 24 hours at most. Gcore, which can carry the app's own requests on blocked networks, keeps IP addresses for 3 days.
       sources: [policy]
     proven:
       value: []
@@ -135,8 +137,8 @@ criteria:
     dns:
       value: third_party
       evidence: claimed
-      note: Lookups inside the tunnel go to a public resolver operator at the exit's location.
-      sources: [dns-leak-test]
+      note: Cloudflare by default, passed on by its exit servers.
+      sources: [policy, dns-leak-test]
 
   infra:
     ram_only:
@@ -205,9 +207,9 @@ criteria:
 
   clients:
     platforms:
-      value: [windows, macos, linux_gui, linux_cli, ios, android, router]
-      note: Also Apple TV and Android TV. Routers are MikroTik and OpenWrt.
-      sources: [download]
+      value: [windows, macos, linux_gui, linux_cli, ios, android, router, browser]
+      note: Also Apple TV and Android TV. The Chrome and Firefox extensions need its Browser Helper program installed. Routers are MikroTik and OpenWrt.
+      sources: [download, policy]
     open_source:
       value: none
       note: Only an old 2023 CLI and API clients are on GitHub, not the current Rust core or apps.
@@ -277,22 +279,25 @@ criteria:
       sources: [pricing]
     refund_days:
       value: 14
-      note: Web card payments, if you ask within 14 days, and in the EU you pay for the time used. Store purchases are refunded by Apple or Google, and crypto isn't refunded.
+      note: >-
+        Stripe card payments, if you ask within 14 days. A CloudPayments subscription can be ended any time for the
+        unused part back. EU buyers can also withdraw from card payments within 14 days, paying for the time used.
+        Crypto isn't refunded, and app stores mostly handle their own.
       sources: [checkout, terms]
     refund_terms:
       value: [app_store_excluded]
       sources: [terms]
     trial_days:
       value: 3
-      note: Only on the yearly plan in the App Store, or seven days in the Fire TV app.
+      note: Only on the yearly plan in the App Store or Google Play, or seven days in the Amazon Appstore version.
       sources: [terms, help-payments-store]
     cancel:
       value: self
       sources: [terms, help-payments-web]
     free_data:
       value: 80
-      note: Also capped at 5 GB a day, and each connection ends after an hour or 2 GB, five times a day.
-      sources: [help-data-allowance]
+      note: Also capped at 5 GB a day and 25 GB a week, and each connection ends after an hour or 2 GB, five times a day.
+      sources: [terms, help-data-allowance]
 
   ethics:
     misleading_claims:
@@ -320,10 +325,10 @@ refs:
     title: About ForestVPN
   terms:
     url: https://fvpn.net/en/legal/terms/
-    title: ForestVPN terms of service
+    title: ForestVPN terms of service (last updated 26 December 2026)
   policy:
     url: https://fvpn.net/en/legal/privacy/
-    title: ForestVPN privacy policy
+    title: ForestVPN privacy policy (last updated 26 December 2026)
   security:
     url: https://fvpn.net/en/security/
     title: Security and privacy at ForestVPN
