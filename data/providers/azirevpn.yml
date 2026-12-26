@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: AzireVPN
 icon: azirevpn.svg
-checked: 2026-12-21
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -40,7 +40,7 @@ criteria:
       note: The team and office are in Stockholm, but the service is offered by Malwarebytes Inc. of Santa Clara, California.
       sources: [tos-2024, about]
     entities:
-      value: null
+      value: [US]
       note: Malwarebytes Inc. offers the service. Netbouncer AB, which ran it before the sale, was dissolved in a merger on 4 December 2026, and no other Swedish company is named.
       sources: [tos-2024, privacy-change-2024, allabolag]
 
@@ -110,6 +110,10 @@ criteria:
     personal_data:
       value: []
       sources: [register, about]
+    retention:
+      value: set_period
+      note: Payment records are deleted after six months.
+      sources: [about]
     payment:
       value: [card, paypal, bank, app_store]
       note: Bank is SEPA Direct Debit and the iOS app bills through Apple. Crypto and cash are no longer offered.
@@ -132,6 +136,9 @@ criteria:
     dns:
       value: first_party
       sources: [servers]
+    ipv6:
+      value: tunnelled
+      sources: [home, servers]
 
   infra:
     ram_only:
@@ -153,6 +160,10 @@ criteria:
       value: 36
       note: Counted from the 62 locations on its server list.
       sources: [servers]
+    server_countries:
+      value:
+        [AR, AU, AT, BE, CA, CL, CO, CZ, DK, EE, FI, FR, DE, GR, HK, ID, IE, IL, IT, JP, MX, NL, NZ, NO, PL, PT, RO, SG, ZA, ES, SE, CH, TH, UA, GB, US]
+      sources: [servers]
 
   features:
     connections:
@@ -170,8 +181,12 @@ criteria:
       value: true
       sources: [home]
     split_tunnel:
-      value: null
-      note: AzireVPN doesn't mention it, and third-party reviews disagree on whether the Android app has it.
+      value: true
+      note: Only on Android, where you can pick apps to leave out.
+      sources: [play-store]
+    torrenting:
+      value: all
+      sources: [about]
     blocking:
       value: []
       note: Only one internal DNS resolver is offered, with no filtering.
