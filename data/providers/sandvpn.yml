@@ -41,16 +41,17 @@ criteria:
       value: 'yes'
       evidence: claimed
       note: >-
-        The policy says the browser add-ons, once you accept a pop-up, collect the address and referrer of the pages
-        you visit and share them "in exchange for financial support" with partners such as Urban Cyber Security, Urban
-        VPN's company. It says the apps don't log what you do online.
-      sources: [policy]
+        Once you accept a pop-up, the Chrome and Firefox add-ons send SandVPN the address and referrer of every page you
+        open, with a fixed ID. The policy says it shares them, anonymised, "in exchange for financial support", which the
+        pop-up doesn't mention. It says the apps don't log what you do online.
+      sources: [policy, chrome-web-store, firefox-addon]
     dns:
       value: null
       note: The policy says it doesn't log DNS queries, while the add-ons' data sharing covers the address of every page you visit.
       sources: [policy]
     timestamps:
-      value: null
+      value: 'yes'
+      evidence: claimed
       note: The policy and terms keep connection logs for at least a year, to hand to the authorities in a criminal investigation, without saying what's in them.
       sources: [policy, terms]
     bandwidth: null
@@ -62,8 +63,10 @@ criteria:
     policy: https://sandvpn.com/policy
     shared:
       value: sold
-      note: The browser add-ons pass the pages you visit, stripped of your identity, to partners such as Urban Cyber Security in exchange for money.
-      sources: [policy]
+      note: >-
+        The browser add-ons pass on the pages you visit, which it says are anonymised, in exchange for money. The partner
+        it names is Urban Cyber Security, which belongs to BIScience, a data broker.
+      sources: [policy, biscience-2025]
 
   transparency:
     audits: []
@@ -102,6 +105,7 @@ criteria:
     kill_switch:
       value: system
       evidence: claimed
+      note: It says it's on by default, but on Linux you add it to the connect command.
       sources: [kill-switch, windows, linux]
     dns:
       value: third_party
@@ -133,9 +137,11 @@ criteria:
       note: In the Windows and Linux apps, and on Windows only over Xray or Shadowsocks.
       sources: [windows, linux]
     blocking:
-      value: [trackers]
-      note: Only the Chrome extension claims to block trackers. Its ad blocker, SandBlock, is a separate Firefox add-on.
-      sources: [chrome, apps]
+      value: []
+      note: >-
+        Its site says that the Chrome extension blocks tracking scripts, but version 5.5.4 has no list of any to block. Its
+        ad blocker, SandBlock, is a separate Firefox add-on.
+      sources: [chrome, chrome-web-store, apps]
     data_cap:
       value: unlimited
       sources: [apps]
@@ -158,8 +164,10 @@ criteria:
     open_source: none
     telemetry:
       value: opt_out
-      note: Sentry crash reports and its own usage stats, both on until you turn them off in the app's settings.
-      sources: [policy]
+      note: >-
+        Sentry crash reports and its own usage stats, both on until you turn them off in the Android app's settings. The
+        Chrome extension sends usage stats too, with no setting for it.
+      sources: [policy, chrome-web-store]
     trackers:
       value: 3
       evidence: tested
@@ -180,6 +188,10 @@ criteria:
         - platform: browser
           date: 2026-12-15
           source: chrome-web-store
+    tv:
+      value: [android_tv]
+      note: New in December 2026.
+      sources: [play-tv]
     verifiable:
       value: [signed]
       note: The Linux packages are signed with its GPG key.
@@ -222,8 +234,11 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: It calls itself a "fast, secure & anonymous VPN" with "no activity logs", while its policy keeps connection logs for at least a year.
-      sources: [home, apps, policy]
+      note: >-
+        It calls itself a "fast, secure & anonymous VPN" with "no activity logs", while its policy keeps connection logs
+        for at least a year. The add-ons' pop-ups ask to check the pages you visit for threats, without saying that they're
+        also shared for money.
+      sources: [home, apps, policy, chrome-web-store, firefox-addon]
     affiliates:
       value: true
       sources: [affiliates]
@@ -285,6 +300,15 @@ refs:
   chrome-web-store:
     url: https://chromewebstore.google.com/detail/ngigoeagdgecjjbmielklflkmnlnddop
     title: SandVPN on the Chrome Web Store
+  firefox-addon:
+    url: https://addons.mozilla.org/en-US/firefox/addon/sandvpn/
+    title: SandVPN for Firefox 9.7.4
+  play-tv:
+    url: https://play.google.com/store/apps/details?id=com.sandvpn.tv
+    title: SandVPN TV on Google Play
+  biscience-2025:
+    url: https://palant.info/2025/01/13/biscience-collecting-browsing-history-under-false-pretenses/
+    title: 'Wladimir Palant, BIScience: Collecting browsing history under false pretenses (January 2025)'
   kill-switch:
     url: https://sandvpn.com/features/kill-switch
     title: SandVPN kill switch
