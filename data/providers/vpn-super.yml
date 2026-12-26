@@ -107,8 +107,8 @@ criteria:
     personal_data: []
     payment:
       value: [card, paypal, app_store]
-      note: The website takes cards, Apple Pay, Google Pay and PayPal, charged in USD whatever currency it shows.
-      sources: [payment-methods, pricing, app-store]
+      note: The website takes cards, Apple Pay, Google Pay and PayPal, charged in your own currency where it's supported and in USD elsewhere.
+      sources: [payment-methods, currencies, app-store]
     deletion:
       value: self
       sources: [delete-account]
@@ -116,7 +116,7 @@ criteria:
   security:
     protocols:
       value: [wireguard, openvpn, ikev2, other]
-      note: Other is V2Ray.
+      note: Other is V2Ray and its own Super protocol.
       sources: [features, protocols]
     post_quantum:
       value: null
@@ -125,7 +125,7 @@ criteria:
     kill_switch:
       value: app
       evidence: claimed
-      note: In the iOS, Android and Windows apps, off until you turn it on.
+      note: In the iOS, Android, Windows and Mac apps, off until you turn it on.
       sources: [kill-switch, app-features]
     dns:
       value: null
@@ -145,28 +145,28 @@ criteria:
         used them, and the current list has none.
       sources: [servers-2026-10, servers]
     servers:
-      value: 2307
+      value: 2042
       note: The total on its server list, which moves a lot and was 3,308 in early November.
       sources: [servers, servers-2026-11]
     countries:
-      value: 63
+      value: 65
       note: Its pages also claim 90+ countries and 100+ locations.
       sources: [servers, features]
     server_countries:
-      value: [AR, AU, AT, BD, BE, BR, BG, KH, CA, CO, HR, CZ, DK, EG, EE, FI, FR, DE, GR, HK, HU, IS, IN, ID, IE, IL, IT, JP, LV, LT, LU, MY, MX, MD, NP, NL, NZ, NG, NO, PE, PH, PL, PT, RO, RU, RS, SG, SK, ZA, KR, ES, LK, SE, CH, TW, TJ, TH, TR, TM, UA, GB, US, VN]
+      value: [AR, AU, AT, BD, BE, BR, BG, KH, CA, CL, CO, HR, CZ, DK, EG, EE, FI, FR, DE, GR, HK, HU, IS, IN, ID, IE, IL, IT, JP, KZ, LV, LT, LU, MY, MX, MD, NP, NL, NZ, NG, NO, PE, PH, PL, PT, RO, RU, RS, SG, SK, ZA, KR, ES, LK, SE, CH, TW, TJ, TH, TR, TM, UA, GB, US, VN]
       sources: [servers]
 
   features:
     connections:
       value: 10
-      note: The website's plans say up to 10 devices, while its features page says "every device".
       sources: [pricing, features]
     multihop:
       value: null
       note: It doesn't mention multi-hop.
     obfuscation:
-      value: [v2ray]
-      sources: [features]
+      value: [v2ray, proprietary]
+      note: Its own Super protocol is in the iOS and Android apps in some countries.
+      sources: [features, app-features]
     port_forwarding:
       value: null
       note: It doesn't mention port forwarding.
@@ -185,8 +185,8 @@ criteria:
   clients:
     platforms:
       value: [windows, macos, ios, android]
-      note: Apple TV and Android TV are covered by the iOS and Android apps. The Mac app needs Apple silicon.
-      sources: [download, app-store]
+      note: Apple TV and Android TV are covered by the iOS and Android apps. The Mac app needs macOS 13 or later.
+      sources: [download, supported-devices, app-store]
     open_source: none
     telemetry:
       value: null
@@ -206,7 +206,7 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-12-07
+          date: 2026-12-23
           source: app-store
         - platform: android
           date: 2026-11-27
@@ -216,7 +216,8 @@ criteria:
       sources: [app-store]
     tv:
       value: [android_tv, apple_tv, fire_tv]
-      sources: [android-tv, apple-tv, fire-tv]
+      note: It offers a Fire TV app on the Amazon Appstore, though its support page says Fire TV isn't supported.
+      sources: [android-tv, apple-tv, fire-tv, supported-devices]
 
   pricing:
     monthly:
@@ -225,15 +226,15 @@ criteria:
       sources: [pricing-guide, app-store]
     best:
       value: { amount: 4.99, currency: USD }
-      note: $59.88 a year on the website. Its pricing page sometimes offers two years for less.
+      note: $59.88 a year on the website. Its pricing page also offers two years for less.
       sources: [pricing-guide, pricing]
     best_term:
       value: 12
       sources: [pricing-guide]
     renewal_increase:
       value: null
-      note: Plans renew automatically, and no renewal price is stated.
-      sources: [pricing-guide]
+      note: Its pricing guide says you keep your original price until you cancel, but the terms let it change what a plan renews at.
+      sources: [pricing-guide, terms]
     free_tier:
       value: true
       note: Ad-supported, with fewer locations.
@@ -339,9 +340,15 @@ refs:
   payment-methods:
     url: https://vpnsuper.com/support-articles/accepted-payment-methods
     title: Accepted payment methods
+  currencies:
+    url: https://vpnsuper.com/support-articles/supported-currencies
+    title: Which currencies does VPN Super accept?
   app-features:
     url: https://vpnsuper.com/support-articles/app-features
     title: VPN Super app features
+  supported-devices:
+    url: https://vpnsuper.com/support-articles/supported-devices
+    title: What devices does VPN Super support?
   super-unlimited:
     url: https://superunlimited.com/
     title: Super Unlimited
