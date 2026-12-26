@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Xeovo
 icon: xeovo.png
-checked: 2026-12-11
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -86,6 +86,9 @@ criteria:
     incidents:
       value: []
       sources: [updates]
+    disclosure:
+      value: true
+      sources: [bug-bounty]
 
   account:
     email:
@@ -95,6 +98,12 @@ criteria:
     personal_data:
       value: []
       sources: [privacy-data, signup]
+    deletion:
+      value: self
+      sources: [xeovo-2]
+    two_factor:
+      value: true
+      sources: [xeovo-2]
     payment:
       value: [card, paypal, bitcoin, monero, other_crypto, cash]
       note: >-
@@ -142,6 +151,9 @@ criteria:
       value: 24
       note: For the VPN. The stealth proxies add Bulgaria, Lithuania, Moldova and South Korea.
       sources: [status]
+    server_countries:
+      value: [AL, AU, BR, CA, FI, FR, DE, IE, IT, JP, LV, LU, NL, NO, PL, RO, SG, ES, SE, CH, TR, UA, GB, US]
+      sources: [status]
 
   features:
     connections:
@@ -181,8 +193,10 @@ criteria:
       note: It says Netflix and other big services block its IPs.
       sources: [faq]
     censorship:
-      value: [CN, RU, EG, IR, AE]
-      note: Using its stealth protocols, where they're available in your region.
+      value: [CN, RU, EG, UZ, IR, AE]
+      note: >-
+        Using its stealth protocols. In Russia and Iran its status page rates every protocol as partly or mostly
+        blocked.
       sources: [faq, status]
 
   clients:
@@ -268,8 +282,11 @@ criteria:
 
   other:
     support:
-      value: [tickets]
-      sources: [faq]
+      value: [email, tickets]
+      sources: [contact, faq]
+    onion:
+      value: xeovok4d6ehoclmlyviwuq7zlmcvucuekhrt2677r33ny2csyd4yldyd.onion
+      sources: [onion-post]
 
 refs:
   home:
@@ -323,6 +340,12 @@ refs:
   signup:
     url: https://xeovo.com/signup/
     title: Sign Up
+  contact:
+    url: https://xeovo.com/contact/
+    title: Contact Us
+  onion-post:
+    url: https://hub.xeovo.com/posts/24-unblocking-borders-introducing-our-onion-tor-mirror
+    title: Unblocking borders, introducing our .onion Tor mirror
   bug-bounty:
     url: https://xeovo.com/bug-bounty/
     title: Bug Bounty
