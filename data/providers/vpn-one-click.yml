@@ -1,0 +1,312 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: VPN One Click
+icon: vpn-one-click.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://www.vpnoneclick.com
+      sources: [home]
+    legal_entity:
+      value: BravoTelco Limited
+      note: >-
+        The policy calls it Bravotelco LLC. Two Dubai companies sell its apps, KryptoTel FZ-LLC on the App Store and
+        Samra Consulting FZCO on Google Play.
+      sources: [terms, hk-register, privacy, app-store-ie, play]
+    owner:
+      value: null
+      note: It doesn't say who owns BravoTelco, or how it's tied to the two Dubai companies.
+      sources: [terms, app-store-ie, play]
+    founded:
+      value: 2011
+      note: Its site says 2010, but the first app came out in November 2011.
+      sources: [why, app-store-lookup, home-2011]
+    team:
+      value: anonymous
+      note: >-
+        Its site names nobody. Samuele Landi, who founded KryptoTel and was sentenced in Italy to 14 years for
+        fraudulent bankruptcy, died in 2024.
+      sources: [why, landi]
+    sister_brands:
+      value: []
+      sources: [developer, play-developer]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
+
+  jurisdiction:
+    hq:
+      value: HK
+      note: Both of the companies behind its apps are in Dubai.
+      sources: [terms, hk-register]
+    entities:
+      value: [HK, AE]
+      sources: [hk-register, app-store-ie, play]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    dns:
+      value: none
+      evidence: claimed
+      note: The policy rules out logging your browsing, without mentioning DNS separately.
+      sources: [privacy]
+    timestamps:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    bandwidth:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    source_ip:
+      value: none
+      evidence: claimed
+      sources: [terms]
+    proven: []
+    policy: https://www.vpnoneclick.com/privacy-policy
+    shared:
+      value: partners
+      note: >-
+        Its site uses Google Analytics and Google's ad cookies. The policy says third parties may handle app analytics
+        too, without naming them.
+      sources: [privacy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [support]
+
+  account:
+    email:
+      value: optional
+      note: The apps have a guest mode. Buying on its site needs an account.
+      sources: [home, signup]
+    personal_data:
+      value: []
+      sources: [signup]
+    payment:
+      value: [card, app_store, other_crypto]
+      note: Crypto has to be arranged by email, and it doesn't say which coins it takes.
+      sources: [billing]
+    deletion:
+      value: on_request
+      note: By email or chat.
+      sources: [billing]
+
+  security:
+    protocols:
+      value: [wireguard, openvpn]
+      note: Both are in its Mac app. It doesn't say what the other apps use.
+      sources: [download]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch: none
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers it uses. A WireGuard config bundled with its Mac app points to Google's.
+      sources: [download]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: rented
+      sources: [privacy]
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    servers:
+      value: 105
+      note: Its homepage says 50+.
+      sources: [why, home]
+    countries:
+      value: 64
+      note: That's how many its site lists. The App Store listing says 51.
+      sources: [why, app-store]
+    server_countries:
+      value: [US, CA, MX, PA, AR, CL, CO, GB, AT, BE, BG, CZ, DK, FI, FR, DE, GR, HU, IS, IE, IM, IT, LV, LT, LU, MD, NL, 'NO', PL, PT, RO, RU, RS, SI, ES, SE, CH, CY, HR, EE, MK, HK, IN, ID, IL, JP, QA, TW, SA, KR, PK, IQ, MY, BD, KW, OM, NP, KH, TH, AE, VN, AU, NZ, ZA, EG]
+      note: The UK is missing from its site's list, but both app listings name it.
+      sources: [why, play, app-store]
+
+  features:
+    connections:
+      value: 3
+      sources: [app-store]
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel: false
+    blocking: []
+    dedicated_ip:
+      value: false
+      note: There's a waiting list for one.
+      sources: [dedicated-ip]
+    data_cap:
+      value: unlimited
+      sources: [app-store]
+    streaming:
+      value: [netflix, hulu, max, disney_plus, iplayer, prime_video]
+      sources: [why]
+
+  clients:
+    platforms:
+      value: [windows, macos, ios, android]
+      note: >-
+        The Windows and Mac downloads date from October 2024. There's also an older Mac App Store version, last updated
+        in 2020.
+      sources: [download, app-store-ie, play, mac-app-store]
+    open_source: none
+    telemetry:
+      value: null
+      note: >-
+        Its Google Play form says the app collects device and user IDs for analytics. The policy doesn't say whether you
+        can turn that off.
+      sources: [play-data, privacy]
+    fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-04-04
+          source: play
+        - platform: ios
+          date: 2025-05-30
+          source: app-store
+        - platform: windows
+          date: 2024-10-23
+          source: download
+        - platform: macos
+          date: 2024-10-23
+          source: download
+    store_label:
+      value: not_collected
+      note: >-
+        The same listing says the app collects your account login, your device model, and your iOS and app versions.
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 3.99, currency: USD }
+      note: For iOS and Android. The macOS and Windows plan is $4.99.
+      sources: [pricing]
+    best:
+      value: { amount: 1.42, currency: USD }
+      note: $16.99 a year for iOS and Android. The macOS and Windows plan is $26.99 a year.
+      sources: [pricing]
+    best_term:
+      value: 12
+      sources: [pricing]
+    renewal_increase:
+      value: 0
+      sources: [pricing]
+    free_tier:
+      value: true
+      note: The apps have a few free servers.
+      sources: [app-store]
+    refund_days:
+      value: 30
+      sources: [refund, terms]
+    refund_terms:
+      value: [app_store_excluded]
+      note: Apple and Google decide on refunds for anything bought through them.
+      sources: [refund]
+    trial_days:
+      value: 7
+      sources: [refund, app-store]
+    cancel:
+      value: self
+      note: In your App Store settings, if you subscribed there.
+      sources: [app-store]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: Its homepage promises "Complete Online Anonymity" and "military-grade encryption".
+      sources: [home]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [refund, billing]
+
+refs:
+  home:
+    url: https://www.vpnoneclick.com/
+    title: VPN One Click homepage
+  why:
+    url: https://www.vpnoneclick.com/why-vpn-one-click
+    title: Why VPN One Click
+  privacy:
+    url: https://www.vpnoneclick.com/privacy-policy
+    title: VPN One Click Privacy Policy
+  terms:
+    url: https://www.vpnoneclick.com/terms-and-conditions
+    title: VPN One Click Terms & Conditions (effective February 2025)
+  pricing:
+    url: https://www.vpnoneclick.com/pricing
+    title: VPN One Click pricing
+  download:
+    url: https://www.vpnoneclick.com/download
+    title: VPN One Click downloads
+  support:
+    url: https://www.vpnoneclick.com/support
+    title: VPN One Click support
+  billing:
+    url: https://www.vpnoneclick.com/account-and-billing
+    title: VPN One Click account and billing support
+  refund:
+    url: https://www.vpnoneclick.com/refund-policy
+    title: VPN One Click 30-day refund policy
+  dedicated-ip:
+    url: https://www.vpnoneclick.com/dedicated-ip
+    title: VPN One Click dedicated IP waiting list
+  signup:
+    url: https://order.vpnoneclick.com/sign-up
+    title: VPN One Click sign-up page
+  home-2011:
+    url: https://web.archive.org/web/20111028172136/http://vpnoneclick.com/
+    title: VPN One Click homepage (archived 2011-10-28)
+  app-store:
+    url: https://apps.apple.com/us/app/vpn-one-click-connect-fast/id480454364
+    title: VPN One Click on the App Store (US)
+  app-store-ie:
+    url: https://apps.apple.com/ie/app/vpn-one-click-connect-fast/id480454364
+    title: VPN One Click on the App Store (Ireland), with the trader's details
+  app-store-lookup:
+    url: https://itunes.apple.com/lookup?id=480454364
+    title: App Store lookup for VPN One Click (seller, release date, version)
+  mac-app-store:
+    url: https://apps.apple.com/us/app/vpnoneclick-pro/id490409145?mt=12
+    title: VpnOneClick Pro on the Mac App Store
+  developer:
+    url: https://apps.apple.com/us/developer/kryptotel-fz-llc/id766229949
+    title: Apps by KryptoTel FZ-LLC on the App Store
+  play:
+    url: https://play.google.com/store/apps/details?id=com.vpnoneclick.android&hl=en
+    title: VPN One Click on Google Play
+  play-data:
+    url: https://play.google.com/store/apps/datasafety?id=com.vpnoneclick.android&hl=en
+    title: VPN One Click's data safety form on Google Play
+  play-developer:
+    url: https://play.google.com/store/apps/developer?id=Node+Overflow&hl=en
+    title: Apps by Node Overflow on Google Play
+  hk-register:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Brn&query[0][key2]=equal&query[0][key3]=60349521
+    title: Hong Kong Companies Registry, Bravotelco Limited (60349521), incorporated 12 September 2012
+  landi:
+    url: https://www.thestar.com.my/news/focus/2025/01/27/done-in-by-one-lawhe-couldnt-dodge
+    title: Done in by one law he couldn't dodge, The New York Times via The Star (January 2025)
