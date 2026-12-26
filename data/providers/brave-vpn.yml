@@ -198,7 +198,7 @@ criteria:
       note: Only on Android.
       sources: [android-vpn-prefs]
     blocking:
-      value: [ads, trackers]
+      value: [ads, trackers, malware]
       note: The firewall blocks trackers for every app on the device, not just the browser.
       sources: [vpn, guardian-home]
     auto_connect:
@@ -233,10 +233,10 @@ criteria:
     releases:
       value:
         - platform: windows
-          date: 2026-12-18
+          date: 2026-12-22
           source: release-notes
         - platform: macos
-          date: 2026-12-18
+          date: 2026-12-22
           source: release-notes
         - platform: android
           date: 2026-12-18
