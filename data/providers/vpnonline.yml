@@ -16,12 +16,19 @@ criteria:
       value: null
       note: The site's domain was registered in December 2023, but no launch date is given.
       sources: [whois]
+    owner:
+      value: null
+      grade: na
+      note: The Estonian register names one person, Miguel Rocafort Perez, as its sole shareholder.
+      sources: [register]
     team:
-      value: anonymous
-      sources: [about, onworks-about]
+      value: partial
+      note: Neither VPNOnline's site nor OnWorks' names anyone. The register names OffiDocs Group's owner and its one board member.
+      sources: [about, onworks-about, register]
     sister_brands:
-      value: []
-      sources: [onworks-about]
+      value: [OnVPN]
+      note: Another free Chrome extension, from its RunApps brand.
+      sources: [research, offidocs, onvpn]
 
   jurisdiction:
     hq:
@@ -36,9 +43,9 @@ criteria:
     traffic:
       value: null
       note: >-
-        The policy says it collects no personal information but doesn't say what the proxies keep, and the
+        The site promises "a strict no-log policy", but the privacy policy doesn't say what the proxies keep, and the
         extension itself sends some of the URLs you visit to OnWorks (see Other red flags).
-      sources: [policy, crx]
+      sources: [site, policy, crx]
     dns:
       value: null
       note: The policy doesn't say what the proxy servers log.
@@ -101,16 +108,23 @@ criteria:
       sources: [crx]
     dns:
       value: null
-      note: Chrome hands site names to the proxy to look up, but nothing says who runs the proxy servers.
+      note: Chrome hands site names to the proxy to look up, but nothing says whose DNS the proxies use.
       sources: [crx]
 
   infra:
     ram_only: null
     virtual_locations: null
     hosting:
-      value: null
-      note: OnWorks says its own site runs on Cloudflare and Hetzner, but nothing says where the proxies are.
-      sources: [onworks-about]
+      value: rented
+      note: From Contabo. Everyone signs in to the proxies with the same username and password.
+      sources: [research]
+    servers:
+      value: 8
+      sources: [research]
+    countries:
+      value: 5
+      note: The US, Germany, the UK, India and Singapore.
+      sources: [research]
 
   features:
     connections:
@@ -180,7 +194,7 @@ criteria:
       note: >-
         The site says it encrypts your traffic and the policy says it uses no tracking, while the extension
         uses plain HTTP proxies and sends some visited URLs to OnWorks with an ID.
-      sources: [site, policy, crx]
+      sources: [site, policy, crx, research]
     affiliates: false
     review_sites: false
     activism: false
@@ -194,6 +208,13 @@ criteria:
             OnWorks and sends matching URLs to onworks.net with an ID kept per install. In November 2026 the
             list held "exe", "msi", "tar", "iso" and "ama", so any Amazon page counts, and the reply can
             send your tab to an OnWorks page.
+          severity: serious
+          source: crx
+        - title: HTTPS sites can skip the proxy
+          summary: >-
+            Switching it on sends HTTP and HTTPS sites through the proxy. But whenever Chrome restarts its background
+            script, version 1.5.4 sets the proxy again for plain HTTP only, so HTTPS sites load directly and see your
+            real IP address, while the icon still shows it as on.
           severity: serious
           source: crx
     support:
@@ -237,6 +258,15 @@ refs:
   crx:
     url: https://clients2.google.com/service/update2/crx?response=redirect&prodversion=131.0&acceptformat=crx2,crx3&x=id%3Dojoiohfkfnfkdcmccickjhkmcdgeeifl%26uc
     title: VPNOnline Chrome extension 1.5.4 (CRX package)
+  research:
+    url: https://amibeingpwned.com/blog/offidocs-campaign
+    title: James Arnott, The OffiDocs Campaign (Am I Being Pwned?, 20 October 2026)
+  offidocs:
+    url: https://www.offidocs.com/
+    title: OffiDocs, listing RunApps and VPNOnline among its sites
+  onvpn:
+    url: https://www.runapps.org/free-vpn-premium/
+    title: RunApps' page for OnVPN
   keywords:
     url: https://web.archive.org/web/20261102190213/https://www.onworks.net/gtranslate/api/ft.php
     title: The word list the extension matches URLs against (archived November 2026)
