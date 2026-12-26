@@ -154,9 +154,9 @@ criteria:
 
   security:
     protocols:
-      value: [wireguard, openvpn, ikev2, other]
-      note: Other is L2TP/IPsec and the deprecated PPTP, for manual setups. Chameleon is under obfuscation.
-      sources: [protocols, protocol-compare]
+      value: [wireguard, openvpn, ikev2]
+      note: It switched off PPTP and L2TP on every server in June 2026. Chameleon is under obfuscation.
+      sources: [service-history, protocols, protocol-compare]
     post_quantum:
       value: none
       sources: [protocol-compare, features]
@@ -172,8 +172,8 @@ criteria:
       sources: [vyprdns, vyprdns-when]
     ipv6:
       value: null
-      note: It only tunnels IPv4 and doesn't say whether the apps block IPv6.
-      sources: [ipv6]
+      note: It only tunnels IPv4. The Linux guide says you may need to turn IPv6 off, and it doesn't say whether the other apps block it.
+      sources: [ipv6, wireguard-go]
 
   infra:
     ram_only:
@@ -264,6 +264,12 @@ criteria:
       sources: [routers]
     releases:
       value:
+        - platform: windows
+          date: 2025-12-15
+          source: changelog-windows
+        - platform: macos
+          date: 2025-12-15
+          source: changelog-mac
         - platform: ios
           date: 2026-10-13
           source: app-store
@@ -336,6 +342,15 @@ criteria:
       sources: [support-contact]
 
 refs:
+  service-history:
+    url: https://support.vyprvpn.com/hc/en-us/articles/50176476297741-VyprVPN-Service-History
+    title: VyprVPN service history
+  changelog-windows:
+    url: https://www.vyprvpn.com/resources/changelog/vyprvpn-changelog-windows
+    title: VyprVPN changelog for Windows
+  changelog-mac:
+    url: https://www.vyprvpn.com/resources/changelog/vyprvpn-changelog-mac
+    title: VyprVPN changelog for Mac
   home:
     url: https://www.vyprvpn.com/
     title: VyprVPN
