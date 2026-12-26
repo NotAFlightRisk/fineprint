@@ -1,0 +1,276 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: iNinja VPN
+icon: ininja-vpn.svg
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://ininja.org
+      sources: [home]
+    legal_entity:
+      value: Ininja Ltd
+      note: >-
+        The App Store names Ininja Ltd, a UK company dissolved in July 2019. The privacy policy names Ininja Network
+        Ltd, dissolved in March 2021.
+      sources: [app-store-ie, privacy, register-ltd, register-network]
+    owner:
+      value: null
+      grade: na
+      note: No parent company. The register lists Vladimir Fomenko as the main shareholder of both companies when they closed.
+      sources: [owner-ltd, owner-network]
+    founded:
+      value: 2017
+      note: Its site was offering a VPN by June 2017, and the iPhone app came out in September 2018.
+      sources: [home-2017, app-store]
+    team:
+      value: partial
+      note: The company register names one director, but its site doesn't name anyone.
+      sources: [officers-network, home]
+    sister_brands:
+      value: []
+      note: >-
+        The download button on its own site leads to a Chrome extension called Ninja VPN, whose 2023 terms let other
+        companies use your connection. It doesn't say who owns it, and it isn't the Ninja VPN app from ninjavpn.app.
+      sources: [home, ninja-chrome, ninja-terms]
+    funding:
+      value: [subscriptions]
+      note: The terms say free users may share their bandwidth in return.
+      sources: [app-store, terms]
+
+  jurisdiction:
+    hq:
+      value: GB
+      note: Both of its UK companies have been dissolved, but the App Store still gives their London address.
+      sources: [app-store-ie, register-ltd, register-network]
+    entities:
+      value: []
+      note: Its two UK companies have both been dissolved.
+      sources: [register-ltd, register-network]
+
+  logging:
+    traffic:
+      value: null
+      note: The policy doesn't mention the sites you visit, but the App Store label lists browsing and search history used for ads.
+      sources: [privacy, app-store]
+    dns:
+      value: null
+      note: The policy doesn't mention DNS lookups.
+      sources: [privacy]
+    timestamps:
+      value: 'yes'
+      evidence: claimed
+      note: It logs when you connect and for how long, with no fixed time limit.
+      sources: [privacy]
+    bandwidth:
+      value: null
+      note: The policy doesn't mention how much data you use.
+      sources: [privacy]
+    source_ip:
+      value: 'yes'
+      evidence: claimed
+      note: It collects your IP address when you use the VPN, with no fixed time limit.
+      sources: [privacy]
+    proven: []
+    policy: https://ininja.org/privacy
+    shared:
+      value: partners
+      note: The policy says it shares IP addresses with "other Clients and Users", and pseudonymous data with advertisers.
+      sources: [privacy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+
+  account:
+    email:
+      value: optional
+      note: Some services need an account with a username, password and email address.
+      sources: [terms, privacy]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [app-store]
+    retention:
+      value: set_period
+      note: Email addresses are kept for up to five years, and messages for up to one.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      sources: [privacy]
+
+  security:
+    protocols:
+      value: [wireguard]
+      evidence: claimed
+      note: Its App Store version history says it switched to WireGuard in March 2023.
+      sources: [app-store]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+      sources: [home]
+    kill_switch:
+      value: null
+      note: It doesn't mention one.
+      sources: [home, app-store]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers the app uses.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    countries:
+      value: 8
+      evidence: claimed
+      note: That's from its site. The App Store listing says four cities, and its screenshots show 18 countries.
+      sources: [home, app-store]
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices a subscription covers.
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel: false
+    blocking: []
+    data_cap:
+      value: unlimited
+      sources: [app-store]
+
+  clients:
+    platforms:
+      value: [ios]
+      note: Its blog mentions Android, Windows and Mac apps too, but its site doesn't offer them and the Android one is gone from Google Play.
+      sources: [app-store, home, blog-wifi]
+    open_source: none
+    telemetry:
+      value: forced
+      note: The policy says it collects data on how you use the app and doesn't mention a way to turn that off.
+      sources: [privacy]
+    trackers:
+      value: null
+      grade: na
+      note: Its Android app is no longer on Google Play.
+      sources: [blog-wifi]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2024-11-19
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 5.99, currency: USD }
+      note: The cheaper of two monthly plans on the US App Store. The other is $12.99.
+      sources: [app-store]
+    best:
+      value: { amount: 3.00, currency: USD }
+      note: $35.99 a year on the US App Store, which also lists a yearly plan at $49.99.
+      sources: [app-store]
+    best_term:
+      value: 12
+      sources: [app-store]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+      sources: [app-store]
+    free_tier:
+      value: true
+      note: The terms say your connection may carry other users' traffic in return.
+      sources: [app-store, terms]
+    refund_days:
+      value: null
+      note: Its terms don't mention refunds.
+      sources: [terms]
+    trial_days:
+      value: 7
+      note: The App Store also lists plans with three days free.
+      sources: [app-store]
+    cancel:
+      value: self
+      note: Through Apple's subscription settings.
+      sources: [app-store]
+    free_data:
+      value: unlimited
+      sources: [app-store]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        The App Store listing says it's "100% free of charge", then lists its subscriptions. Its blog says it doesn't
+        record details about your activity, while the policy says it logs your connections.
+      sources: [app-store, blog-wifi, privacy]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    concerns:
+      value:
+        - title: Free users may carry other people's traffic
+          summary: >-
+            The terms say other devices on its network can use a free user's internet connection, so strangers' traffic
+            may leave through your IP address. They say to buy Premium if you don't want that.
+          severity: serious
+          source: terms
+    support:
+      value: [email]
+      sources: [app-store-ie]
+
+refs:
+  home:
+    url: https://ininja.org/
+    title: iNinja homepage
+  home-2017:
+    url: https://web.archive.org/web/20170619153138/https://ininja.org/
+    title: iNinja homepage (archived June 2017)
+  privacy:
+    url: https://ininja.org/privacy
+    title: iNinja Privacy Policy (April 23, 2019)
+  terms:
+    url: https://ininja.org/terms
+    title: iNinja End User License Agreement (2019)
+  blog-wifi:
+    url: https://ininja.org/blog/reasons-to-use-vpn-when-connected-to-a-public-wifi/
+    title: Why should you use VPN when connected to a public WiFi? (iNinja Blog, April 28, 2021)
+  app-store:
+    url: https://apps.apple.com/us/app/vpn-ininja-fast-unlimited/id1433935212
+    title: VPN iNinja - Fast & Unlimited on the App Store (US)
+  app-store-ie:
+    url: https://apps.apple.com/ie/app/ininja-unlimited-vpn-defender/id1433935212
+    title: iNinja on the App Store (Ireland), with its trader details
+  register-ltd:
+    url: https://find-and-update.company-information.service.gov.uk/company/10646141
+    title: Ininja Ltd (10646141), Companies House
+  owner-ltd:
+    url: https://find-and-update.company-information.service.gov.uk/company/10646141/persons-with-significant-control
+    title: Ininja Ltd, persons with significant control (Companies House)
+  register-network:
+    url: https://find-and-update.company-information.service.gov.uk/company/11443372
+    title: Ininja Network Ltd (11443372), Companies House
+  owner-network:
+    url: https://find-and-update.company-information.service.gov.uk/company/11443372/persons-with-significant-control
+    title: Ininja Network Ltd, persons with significant control (Companies House)
+  officers-network:
+    url: https://find-and-update.company-information.service.gov.uk/company/11443372/officers
+    title: Ininja Network Ltd, officers (Companies House)
+  ninja-chrome:
+    url: https://chromewebstore.google.com/detail/ninja-vpn-secure-proxy-vp/apbcbecdpjefgklcokinpapmmdekecah
+    title: "Ninja VPN: Secure Proxy & VPN (Chrome Web Store)"
+  ninja-terms:
+    url: https://web.archive.org/web/20230508004948/https://ninjavpn.io/terms
+    title: Ninja VPN Terms of Service (March 6, 2023, archived)
