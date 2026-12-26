@@ -72,7 +72,13 @@ criteria:
     report: none
     canary: none
     bug_bounty: false
-    incidents: []
+    incidents:
+      value: []
+      grade: ok
+      note: >-
+        A 2026 study of 281 free Android VPNs caught the app sending some of its own data unencrypted. No response or fix
+        is on record, so it's graded ok rather than good.
+      sources: [ndss-2026]
     disclosure:
       value: false
       note: There's no security.txt or disclosure policy.
@@ -130,8 +136,8 @@ criteria:
     multihop: false
     obfuscation:
       value: [shadowsocks]
-      note: The terms say it isn't guaranteed to work in mainland China.
-      sources: [faq, android, tos]
+      note: The terms say it isn't guaranteed to work in mainland China, and a 2026 study could still tell it was a VPN with simple checks.
+      sources: [faq, android, tos, ndss-2026]
     port_forwarding: false
     split_tunnel:
       value: true
@@ -259,3 +265,6 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  ndss-2026:
+    url: https://www.ndss-symposium.org/wp-content/uploads/2026-s1573-paper.pdf
+    title: 'Wang et al., MVPNalyzer: Auditing the Security & Privacy of Mobile VPNs (NDSS 2026), Table VI'
