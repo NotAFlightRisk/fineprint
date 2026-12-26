@@ -277,8 +277,8 @@ criteria:
       sources: [pricing, terms]
     free_tier:
       value: false
-      note: Firefox's separate built-in VPN is free, but only covers the browser and normally stops at 50 GB a month.
-      sources: [terms, builtin-vpn, builtin-unlimited]
+      note: Firefox's separate built-in VPN is free, but only covers the browser and normally stops at 50 GB a month, or 5 GB on iOS.
+      sources: [terms, builtin-vpn, builtin-unlimited, builtin-blog]
     refund_days:
       value: 30
       note: Only for your first subscription, and not when bought through the app stores.
@@ -345,6 +345,9 @@ refs:
   builtin-unlimited:
     url: https://www.firefox.com/en-US/blog/built-in-vpn-unlimited-data/
     title: Firefox's free built-in VPN uncaps data limit through January 2027
+  builtin-blog:
+    url: https://www.firefox.com/en-US/blog/built-in-vpn/
+    title: A free VPN you can trust, now built into Firefox
   mullvad-partners:
     url: https://mullvad.net/en/help/partnerships-and-resellers
     title: Mullvad partnerships and resellers
