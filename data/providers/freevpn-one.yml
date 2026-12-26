@@ -10,17 +10,23 @@ criteria:
       value: CMO Ltd.
       evidence: claimed
       note: >-
-        The terms and policy name it as the parent company without a registered number, address or
-        country. The Chrome listing's only contact is an email at phoenixsoftsol.com.
-      sources: [terms, policy, cws]
-    owner: null
+        The terms and policy still name it as the parent company, but it was struck off the UK's company register in
+        October 2025 (14985712). The Chrome listing gave its London address in July 2025, and now only has an email at
+        phoenixsoftsol.com.
+      sources: [terms, policy, companies-house, cws-2025, cws]
+    owner:
+      value: null
+      grade: na
+      note: Companies House names one person, Panayiotis Kalogeropoulos, with at least 75% of CMO Ltd's shares.
+      sources: [companies-house-owner]
     founded:
       value: 2020
       note: The year it went on the Chrome Web Store.
       sources: [infosec-2025, koi-2025]
     team:
-      value: anonymous
-      sources: [cws, koi-2025]
+      value: partial
+      note: Its site names nobody. Companies House names CMO Ltd's owner, who was also its only director.
+      sources: [cws, koi-2025, companies-house-owner]
     sister_brands:
       value: [IP Unblock]
       note: Its Chrome listing gives the same developer email as IP Unblock's.
@@ -31,14 +37,13 @@ criteria:
 
   jurisdiction:
     hq:
-      value: BZ
-      evidence: claimed
-      note: The terms are governed by Belize law, but don't say where CMO Ltd. is registered.
-      sources: [terms]
+      value: GB
+      note: CMO Ltd. was registered in London until it was struck off. The terms are governed by Belize law.
+      sources: [companies-house, terms]
     entities:
-      value: null
-      note: Where CMO Ltd. is registered isn't public.
-      sources: [terms]
+      value: [GB]
+      note: Struck off in October 2025, and no other company is named.
+      sources: [companies-house]
 
   logging:
     traffic:
@@ -86,9 +91,10 @@ criteria:
           handled: poorly
           source: koi-2025
       note: >-
-        The policy at the time said screenshots could be kept and used to train its models. Version 3.2.2
-        (February 2026) has no screenshot code, and that part of the policy is gone.
-      sources: [koi-2025, infosec-2025, policy-2025, crx]
+        The policy at the time said screenshots could be kept and used to train its models. Google took the extension
+        down after the report, but it's back. Version 3.2.2 (February 2026) has no screenshot code, and that part of the
+        policy is gone.
+      sources: [koi-2025, infosec-2025, policy-2025, fox-2025, crx]
 
   account:
     email:
@@ -160,11 +166,11 @@ criteria:
       sources: [cws, site]
     open_source: none
     telemetry:
-      value: null
+      value: forced
       note: >-
-        Version 3.2.2 of the extension sends no usage data itself, but you pick servers on its website's
-        connect page, which runs Google Analytics and ads, and the Chrome listing says it handles your
-        location, web history and page content.
+        Version 3.2.2's own page loads an invisible 1px image from logonless.com each time it opens, with no setting to
+        stop it. You pick servers on its website's connect page, which runs Google Analytics and ads, and the Chrome
+        listing says it handles your location, web history and page content.
       sources: [crx, connect, cws-privacy]
     trackers:
       value: null
@@ -250,6 +256,9 @@ refs:
   cws:
     url: https://chromewebstore.google.com/detail/free-vpn/jcbiifklmgnkppebelchllpdbnibihel
     title: Free VPN on the Chrome Web Store
+  cws-2025:
+    url: https://web.archive.org/web/20250730055345/https://chromewebstore.google.com/detail/freevpnone-%E2%80%93-free-vpn-for/jcbiifklmgnkppebelchllpdbnibihel
+    title: FreeVPN.One on the Chrome Web Store (archived 30 July 2025)
   cws-ipunblock:
     url: https://chromewebstore.google.com/detail/ip-unblock/lochiccbgeohimldjooaakjllnafhaid
     title: IP Unblock on the Chrome Web Store
@@ -271,3 +280,12 @@ refs:
   infosec-2025:
     url: https://www.infosecurity-magazine.com/news/chrome-vpn-extension-spyware/
     title: Infosecurity Magazine, Legitimate Chrome VPN extension turns to browser spyware (August 19, 2025)
+  companies-house:
+    url: https://find-and-update.company-information.service.gov.uk/company/14985712
+    title: Companies House, CMO LTD (14985712), dissolved 21 October 2025
+  companies-house-owner:
+    url: https://find-and-update.company-information.service.gov.uk/company/14985712/persons-with-significant-control
+    title: Companies House, who controlled CMO LTD
+  fox-2025:
+    url: https://www.foxnews.com/tech/chrome-vpn-extension-secretly-spies-you
+    title: Fox News, FreeVPN.One extension caught capturing browsing surveillance data (2025)
