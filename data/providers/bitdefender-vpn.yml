@@ -161,15 +161,16 @@ criteria:
       note: A setting called Internet Kill-Switch, which Bitdefender says needs to stay on for TunnelVision protection on macOS and iOS.
       sources: [windows-guide, mac-settings, tunnelvision]
     dns:
-      value: null
-      note: It doesn't say whose DNS servers answer your lookups.
-      sources: [protocols, faq]
+      value: first_party
+      note: Its App Store listing says it has its own.
+      sources: [app-store]
 
   infra:
     ram_only:
-      value: null
-      note: Bitdefender doesn't say whether its servers run from RAM.
-      sources: [no-log, faq]
+      value: all
+      evidence: claimed
+      note: Its App Store listing promises "RAM-only servers", with no detail.
+      sources: [app-store]
     hosting:
       value: null
       note: The privacy policy names IPVanish as the processor that runs the VPN service for Bitdefender.
@@ -199,8 +200,8 @@ criteria:
       sources: [pricing, faq]
     multihop:
       value: true
-      note: Called Double Hop, on Windows, Android and iOS, and not with every protocol.
-      sources: [double-hop, features-availability]
+      note: Called Double Hop, and it doesn't work with every protocol.
+      sources: [double-hop, features-availability, mac-settings]
     obfuscation:
       value: [proprietary]
       note: A Scramble switch for OpenVPN on Windows and Android.
@@ -217,6 +218,10 @@ criteria:
       value: [ads, trackers]
       note: Not with WireGuard or OpenVPN.
       sources: [mac-settings, features-availability]
+    dedicated_ip:
+      value: true
+      note: The iPhone app sells one for $4.49 a month.
+      sources: [app-store]
     data_cap:
       value: unlimited
       note: The standard version that comes with Bitdefender's security products gets 200 MB a day per device.
@@ -252,8 +257,11 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-12-09
+          date: 2026-12-20
           source: app-store
+        - platform: android
+          date: 2026-12-14
+          source: play
     store_label:
       value: linked
       sources: [app-store]
@@ -264,8 +272,8 @@ criteria:
   pricing:
     monthly:
       value: null
-      note: The US page only sells a yearly plan, though the help centre mentions monthly subscriptions.
-      sources: [pricing, refund-monthly]
+      note: The US page only sells a yearly plan. The iPhone app sells a monthly one for $6.99.
+      sources: [pricing, app-store]
     best:
       value: { amount: 2.92, currency: USD }
       note: >-
