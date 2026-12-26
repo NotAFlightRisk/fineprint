@@ -128,6 +128,10 @@ criteria:
       value: [card, app_store, bank, bitcoin, other_crypto, gift_card]
       note: Also Apple Pay and local e-wallets through third-party processors. Gift card codes are redeemed on its website.
       sources: [help-payments, pricing, gift-card]
+    retention:
+      value: no_limit
+      note: It keeps an archive for "a commercially reasonable time", though the terms say deleting your account deletes everything.
+      sources: [privacy, terms]
     deletion:
       value: self
       sources: [help-delete]
@@ -224,13 +228,13 @@ criteria:
       sources: [privacy, play-data-safety, hidden-links-2025]
     trackers:
       value: 30
-      note: Version 4.2.9.6, mostly advertising SDKs that pay for the free version. Google Play is on 4.4.0.3 now.
+      note: Version 4.2.9.6, mostly advertising SDKs that pay for the free version. Google Play is on 4.4.1.2 now.
       sources: [exodus]
     fdroid: false
     releases:
       value:
         - platform: android
-          date: 2026-12-16
+          date: 2026-12-24
           source: play
         - platform: ios
           date: 2026-11-24
@@ -281,8 +285,8 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: Its plans are sold as "100% anonymous and untraceable", and the Play listing promises "military-grade" encryption.
-      sources: [gift-card, play]
+      note: Its plans are sold as "100% anonymous and untraceable".
+      sources: [free-vpn, gift-card]
     affiliates:
       value: true
       note: Run through the Admitad affiliate network.
