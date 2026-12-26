@@ -74,8 +74,8 @@ criteria:
       value: partners
       evidence: claimed
       note: >-
-        Ad partners get device details and profile tags that don't name you. Sharing for national security or criminal
-        cases needs no consent.
+        The policy says its ad kits collect your phone's IMEI, MAC address, SIM ID and Wi-Fi name. Sharing for national
+        security or criminal cases needs no consent.
       sources: [policy]
 
   transparency:
@@ -169,7 +169,7 @@ criteria:
     data_cap:
       value: unlimited
       evidence: claimed
-      note: Filling the line with long downloads or P2P loses you the right to a refund.
+      note: Hogging the line with long downloads can get you slowed down, and loses you the right to a refund.
       sources: [play, terms]
 
   clients:
@@ -219,13 +219,13 @@ criteria:
 
   pricing:
     monthly:
-      value: { amount: 4.49, currency: USD }
-      note: The App Store subscription. A one-off 30 days is $4.99.
-      sources: [app-store]
+      value: { amount: 25, currency: CNY }
+      note: A one-off 30 days on its website. The App Store subscription is $4.49 a month.
+      sources: [pricing, app-store]
     best:
-      value: { amount: 3.42, currency: USD }
-      note: Billed as $40.99 a year.
-      sources: [app-store]
+      value: { amount: 21.67, currency: CNY }
+      note: ¥260 for 360 days on its website. The App Store plan is $40.99 a year.
+      sources: [pricing, app-store]
     best_term: 12
     renewal_increase:
       value: null
@@ -339,3 +339,6 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  pricing:
+    url: https://www.transocks.com/payment
+    title: Transocks VIP prices (Chinese)
