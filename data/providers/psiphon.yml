@@ -63,8 +63,8 @@ criteria:
       value: 'yes'
       evidence: claimed
       note: >-
-        Each connection's start time and length is kept with your city and ISP for 90 days, or longer
-        during big censorship events. There's no account or IP address to tie it to you.
+        Each connection's start time and length is kept with your city and ISP for 90 days. Some of it is kept for
+        longer after big censorship events, sometimes for good. There's no account or IP address to tie it to you.
       sources: [what-we-collect, retention, tunnel-server]
     bandwidth:
       value: 'yes'
@@ -91,10 +91,6 @@ criteria:
   transparency:
     audits:
       value:
-        - date: 2025-12-23
-          auditor: NowSecure
-          scope: apps
-          source: masa-2025
         - date: 2024-05-24
           auditor: Cure53
           scope: apps
@@ -137,7 +133,7 @@ criteria:
         2017 and 2024 code audits included the server software, and iSEC's 2014 one the server setup.
         2019 pentests of its servers and websites by Digital Boundary Group, MDSec and PacketLabs are
         only available on request, so they're left out.
-      sources: [trust-center, masa-2025]
+      sources: [trust-center]
     report:
       value: none
       note: It says it gets about 20 requests for user data a year and has complied with none, but publishes no figures beyond that.
@@ -224,7 +220,7 @@ criteria:
       value: none
       note: >-
         It has no kill switch of its own and points you to Android's block connections without VPN and
-        iOS Connect On Demand. Traffic pauses while it reconnects.
+        iOS Connect On Demand, with nothing like that for Windows. Traffic pauses while it reconnects.
       sources: [connection-security]
     dns:
       value: third_party
@@ -289,8 +285,10 @@ criteria:
   clients:
     platforms:
       value: [windows, ios, android]
-      note: The Windows app is the legacy client. A macOS app is in development.
-      sources: [download]
+      note: >-
+        The Windows app is the legacy client, and only covers apps that use its proxy unless you switch on VPN mode. A
+        macOS app is in development.
+      sources: [download, windows-legacy]
     open_source:
       value: some
       note: >-
@@ -302,7 +300,7 @@ criteria:
       evidence: claimed
       note: >-
         Every connection sends the app version, platform, how you got the app and connection failure
-        stats. There's no crash reporter, and diagnostic feedback is opt-in.
+        stats. There's no crash reporter, and diagnostic feedback is opt-in but can be kept for good.
       sources: [what-we-collect, diagnostic-feedback, server-api]
     fdroid:
       value: false
@@ -376,6 +374,9 @@ criteria:
       sources: [contact]
 
 refs:
+  windows-legacy:
+    url: https://psiphon.ca/en/faq.html
+    title: Psiphon help, including Psiphon for Windows (Legacy)
   home:
     url: https://psiphon.ca/en/index.html
     title: Psiphon home page
@@ -457,9 +458,6 @@ refs:
   c22-bill:
     url: https://www.parl.ca/legisinfo/en/bill/45-1/c-22
     title: LEGISinfo - C-22, Lawful Access Act, 2026
-  masa-2025:
-    url: https://cert.appdefensealliance.org/certifications/10178/report/download
-    title: NowSecure, MASA assessment of Psiphon Pro for Android (December 2025)
   audit-2024-core:
     url: https://cure53.de/pentest-report_psiphon_4.pdf
     title: Cure53, Pentest-Report Psiphon Tunnel Core Codebase (2024)
