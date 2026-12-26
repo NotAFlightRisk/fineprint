@@ -62,8 +62,10 @@ criteria:
       sources: [privacy]
     source_ip:
       value: null
-      note: The policy says crash logs leave out your IP address, and nothing about the VPN itself.
-      sources: [privacy]
+      note: >-
+        The policy says crash logs leave out your IP address, and nothing about the VPN itself. A second policy on the
+        company's own site only says payment firms handle the address you pay from.
+      sources: [privacy, company-privacy]
     proven: []
     policy: https://sunrise-vpn.com/privacy-policy.html
     shared:
@@ -85,12 +87,13 @@ criteria:
   account:
     email:
       value: none
-      note: There's no sign-up.
-      sources: [app-store]
+      note: There's no sign-up in the app, though the policy on the company's own site says you need an email address to register.
+      sources: [app-store, company-privacy]
     personal_data: []
     payment:
       value: [app_store]
-      sources: [eula]
+      note: The policy on the company's own site also mentions cards and cryptocurrency, but the app's site only sends you to the App Store.
+      sources: [eula, company-privacy]
 
   security:
     protocols:
@@ -228,6 +231,9 @@ refs:
   company:
     url: https://bluedesertltd.com/
     title: Blue Desert Technologies homepage
+  company-privacy:
+    url: https://bluedesertltd.com/privacy
+    title: Blue Desert Technologies Privacy Policy for SunriseVPN
   app-store:
     url: https://apps.apple.com/us/app/vpn-sunrise/id1575180748
     title: VPN Sunrise on the App Store (US)
