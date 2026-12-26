@@ -1,0 +1,340 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Edge Secure Network
+icon: edge-secure-network.svg
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website: https://www.microsoft.com/en-us/edge/features/edge-secure-network-vpn
+    legal_entity:
+      value: Microsoft Corporation
+      note: Cloudflare runs the servers on Microsoft's behalf.
+      sources: [msa, support]
+    owner:
+      value: null
+      grade: na
+      note: Microsoft is a public company listed in the US, with no parent above it.
+      sources: [leadership]
+    founded:
+      value: 2022
+      note: Testing started in May 2022, and by September 2023 it was in the regular version of Edge in most countries.
+      sources: [preview, cloudflare-blog]
+    team:
+      value: public
+      note: Microsoft names its executives and board, though nobody in charge of Secure Network itself.
+      sources: [leadership]
+    sister_brands:
+      value: []
+      note: Microsoft Defender had its own VPN, which ended in February 2025.
+      sources: [defender]
+    acquisitions: []
+    funding:
+      value: [parent]
+      note: Free with Edge, which Microsoft also uses to show you personalised ads.
+      sources: [feature, privacy]
+
+  jurisdiction:
+    hq:
+      value: US
+      sources: [msa]
+    entities:
+      value: [IE, US]
+      note: The two companies responsible for your data. Microsoft has others around the world.
+      sources: [privacy]
+
+  logging:
+    traffic:
+      value: temporary
+      evidence: claimed
+      note: Cloudflare logs the IP address of each site you visit, and deletes it within 25 hours.
+      sources: [support, cloudflare-notice]
+    dns:
+      value: null
+      note: Lookups go to Cloudflare's 1.1.1.1 resolver, and neither company says what's kept from them.
+      sources: [cloudflare-blog, cloudflare-notice, support]
+    timestamps:
+      value: temporary
+      evidence: claimed
+      note: Logged with each request, and deleted within 25 hours.
+      sources: [support, cloudflare-notice]
+    bandwidth:
+      value: aggregate
+      evidence: claimed
+      note: Microsoft keeps a running total against your account, to enforce the 5 GB limit.
+      sources: [support]
+    source_ip:
+      value: temporary
+      evidence: claimed
+      note: >-
+        Cloudflare logs it next to the sites you visit, and deletes it within 25 hours. Microsoft logs it too
+        whenever you sign in to your account.
+      sources: [support, cloudflare-notice, privacy]
+    proven: []
+    policy: https://www.cloudflare.com/microsoft/microsoft-edge-privacy-notice/
+    shared:
+      value: partners
+      note: >-
+        Cloudflare can't sell or pass on the VPN's logs. Microsoft does use what you do in Edge for personalised
+        ads, and shares data with ad partners, unless you opt out.
+      sources: [cloudflare-notice, privacy]
+
+  transparency:
+    audits: []
+    report:
+      value: regular
+      note: Twice a year for all of Microsoft, with no separate figures for Secure Network.
+      sources: [requests]
+    canary: none
+    bug_bounty:
+      value: true
+      note: Microsoft pays up to $30,000 for bugs in Edge.
+      sources: [bounty]
+    incidents:
+      value:
+        - date: 2023-07-11
+          summary: >-
+            Hackers linked to China forged sign-ins with a stolen Microsoft account key, and read the email of over
+            500 people. A US government review said it "was preventable and should never have occurred", and that
+            Microsoft was slow to correct its own inaccurate statements about it.
+          handled: poorly
+          source: csrb
+      sources: [storm-0558]
+    disclosure:
+      value: true
+      sources: [security-txt, bounty]
+
+  account:
+    email:
+      value: required
+      note: >-
+        You need a personal Microsoft account, made with an email address or phone number. Signing in to Edge also
+        turns on syncing of your browsing data.
+      sources: [support, create-account]
+    personal_data:
+      value: [dob]
+      note: Microsoft asks for your country and date of birth, to check if you need a parent's consent.
+      sources: [age-checks]
+    payment:
+      value: []
+      note: It's free.
+      sources: [feature]
+    retention:
+      value: on_close
+      note: After a 30 or 60 day window in case you change your mind.
+      sources: [close-account]
+    deletion:
+      value: self
+      sources: [close-account]
+    two_factor:
+      value: true
+      sources: [two-step]
+
+  security:
+    protocols:
+      value: [other]
+      note: >-
+        An HTTP CONNECT proxy, which only covers what you do in Edge. Everything else on your computer uses your
+        normal connection.
+      sources: [cloudflare-blog, heise]
+    post_quantum:
+      value: null
+      note: Neither Microsoft nor Cloudflare says.
+      sources: [support, cloudflare-blog]
+    kill_switch:
+      value: none
+      note: If the connection fails, Edge carries on without it. The only sign is a cross on its toolbar icon.
+      sources: [heise, support]
+    dns:
+      value: first_party
+      note: Cloudflare's 1.1.1.1, so the company running the servers answers your lookups too.
+      sources: [cloudflare-blog]
+
+  infra:
+    ram_only:
+      value: null
+      note: Neither Microsoft nor Cloudflare says.
+      sources: [support, cloudflare-notice]
+    hosting:
+      value: null
+      note: It runs on Cloudflare's network.
+      sources: [support, cloudflare-blog]
+    virtual_locations:
+      value: null
+      grade: na
+      note: There are no locations to pick. You get an IP address from roughly where you are.
+      sources: [support, cloudflare-blog]
+
+  features:
+    connections:
+      value: null
+      note: Microsoft doesn't give a limit, but the 5 GB is for your whole account.
+      sources: [support, feature]
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: By website, not by app.
+      sources: [feature, support]
+    blocking:
+      value: []
+      note: Edge's own tracking prevention works with or without it.
+      sources: [feature]
+    streaming:
+      value: []
+      note: Netflix, Hulu and other streaming sites skip it, unless you turn it on for every site.
+      sources: [support]
+    auto_connect:
+      value: true
+      sources: [support, feature]
+
+  clients:
+    platforms:
+      value: [windows]
+      note: >-
+        Part of the Edge browser. Edge's Android app doesn't have it, and Microsoft doesn't say whether the Mac, Linux
+        and iPhone versions do.
+      sources: [support, windows-latest, play]
+    open_source:
+      value: none
+      sources: [heise]
+    telemetry:
+      value: forced
+      evidence: claimed
+      note: Edge always sends basic diagnostic data. You can turn off the rest, which can include the sites you visit.
+      sources: [privacy, edge-privacy]
+    trackers:
+      value: null
+      grade: na
+      note: Edge's Android app doesn't have it.
+      sources: [play]
+    fdroid: false
+    releases:
+      value:
+        - platform: windows
+          date: 2026-12-21
+          source: releases
+
+  pricing:
+    monthly:
+      value: { amount: 0, currency: USD }
+      sources: [feature]
+    best:
+      value: { amount: 0, currency: USD }
+      sources: [feature]
+    best_term:
+      value: null
+      grade: na
+      note: It's free.
+      sources: [feature]
+    renewal_increase:
+      value: 0
+      note: Nothing renews.
+      sources: [feature]
+    free_tier:
+      value: true
+      note: There's no paid plan for when you run out.
+      sources: [feature]
+    free_data:
+      value: 5
+      sources: [feature, support]
+    refund_days:
+      value: null
+      grade: na
+      note: It's free.
+      sources: [feature]
+
+  ethics:
+    misleading_claims:
+      value: false
+      sources: [feature, support]
+    affiliates: false
+    review_sites: false
+    activism:
+      value: true
+      note: Microsoft sued the US government in 2016 over orders that stop it telling people their data's been handed over.
+      sources: [secrecy]
+
+  other:
+    concerns:
+      value:
+        - title: Skips most sites unless you change a setting
+          summary: >-
+            By default it only covers open Wi-Fi and sites without proper encryption, so most of what you do at home
+            still goes out from your own IP address.
+          severity: minor
+          source: support
+
+refs:
+  feature:
+    url: https://explore.microsoft.com/en-us/edge/features/edge-secure-network-vpn
+    title: Edge Secure Network
+  support:
+    url: https://support.microsoft.com/en-us/edge/use-the-microsoft-edge-secure-network-to-protect-your-browsing
+    title: Use the Microsoft Edge Secure Network to protect your browsing
+  cloudflare-notice:
+    url: https://www.cloudflare.com/microsoft/microsoft-edge-privacy-notice/
+    title: Cloudflare's privacy notice for the proxy behind Edge
+  cloudflare-blog:
+    url: https://blog.cloudflare.com/cloudflare-now-powering-microsoft-edge-secure-network/
+    title: Cloudflare is now powering Microsoft Edge Secure Network (September 2023)
+  privacy:
+    url: https://www.microsoft.com/en-us/privacy/privacystatement
+    title: Microsoft Privacy Statement
+  edge-privacy:
+    url: https://learn.microsoft.com/en-us/legal/microsoft-edge/privacy
+    title: Microsoft Edge privacy whitepaper
+  msa:
+    url: https://www.microsoft.com/en-us/servicesagreement
+    title: Microsoft Services Agreement
+  leadership:
+    url: https://news.microsoft.com/source/leadership/
+    title: Microsoft leadership
+  preview:
+    url: https://techcommunity.microsoft.com/discussions/edgeinsiderannouncements/introducing-microsoft-edge-secure-network/3367243
+    title: Introducing Microsoft Edge Secure Network (May 2022)
+  defender:
+    url: https://support.microsoft.com/en-us/defender/microsoft-defender-privacy-protection-faq
+    title: Microsoft Defender privacy protection FAQ
+  requests:
+    url: https://www.microsoft.com/en-us/corporate-responsibility/reports/government-requests/customer-data
+    title: Microsoft's government requests for customer data report
+  bounty:
+    url: https://www.microsoft.com/en-us/msrc/bounty-new-edge
+    title: Microsoft Edge Bounty Program
+  security-txt:
+    url: https://www.microsoft.com/.well-known/security.txt
+    title: Microsoft security.txt
+  storm-0558:
+    url: https://www.microsoft.com/en-us/msrc/blog/2023/07/microsoft-mitigates-china-based-threat-actor-storm-0558-targeting-of-customer-email
+    title: Microsoft mitigates Storm-0558 targeting of customer email (July 2023)
+  csrb:
+    url: https://www.cisa.gov/sites/default/files/2025-03/CSRBReviewOfTheSummer2023MEOIntrusion508.pdf
+    title: Cyber Safety Review Board, Review of the Summer 2023 Microsoft Exchange Online Intrusion (March 2024)
+  create-account:
+    url: https://support.microsoft.com/en-us/accounts-billing/manage/how-to-create-a-new-microsoft-account
+    title: How to create a new Microsoft account
+  age-checks:
+    url: https://www.microsoft.com/en-us/copilot/blog/2018/05/08/announcing-microsoft-account-age-related-features/
+    title: Introducing Microsoft account age-related features (May 2018)
+  close-account:
+    url: https://support.microsoft.com/en-us/accounts-billing/manage/how-to-close-your-microsoft-account
+    title: How to close your Microsoft account
+  two-step:
+    url: https://support.microsoft.com/en-us/accounts-billing/security/how-to-use-two-step-verification-with-your-microsoft-account
+    title: How to use two-step verification with your Microsoft account
+  heise:
+    url: https://www.heise.de/en/news/Microsoft-Edge-Tumult-over-VPN-function-11186992.html
+    title: 'heise online, Microsoft Edge: Tumult over VPN function (February 2026)'
+  windows-latest:
+    url: https://www.windowslatest.com/2026/02/23/privacy-researcher-debunks-microsoft-edges-free-vpn-marketing-says-its-not-a-vpn/
+    title: Windows Latest on a privacy researcher's look at Edge's VPN (February 2026)
+  play:
+    url: https://play.google.com/store/apps/details?id=com.microsoft.emmx
+    title: Microsoft Edge on Google Play
+  releases:
+    url: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel
+    title: Microsoft Edge stable channel release notes
+  secrecy:
+    url: https://blogs.microsoft.com/on-the-issues/2016/04/14/keeping-secrecy-exception-not-rule-issue-consumers-businesses/
+    title: Keeping secrecy the exception, not the rule (April 2016)
