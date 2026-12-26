@@ -50,8 +50,10 @@ criteria:
       sources: [support, cloudflare-notice]
     dns:
       value: null
-      note: Lookups go to Cloudflare's 1.1.1.1 resolver, and neither company says what's kept from them.
-      sources: [cloudflare-blog, cloudflare-notice, support]
+      note: >-
+        Lookups go to Cloudflare's 1.1.1.1 resolver. Cloudflare deletes its logs for that within 25 hours, but doesn't
+        say if the same goes for Edge.
+      sources: [cloudflare-blog, resolver-privacy, cloudflare-notice]
     timestamps:
       value: temporary
       evidence: claimed
@@ -74,8 +76,9 @@ criteria:
     shared:
       value: partners
       note: >-
-        Cloudflare can't sell or pass on the VPN's logs. Microsoft does use what you do in Edge for personalised
-        ads, and shares data with ad partners, unless you opt out.
+        Cloudflare can't sell the VPN's logs without Microsoft's permission, or pass them on unless the law or an
+        emergency calls for it. Microsoft does use what you do in Edge for personalised ads, and shares data with ad
+        partners, unless you opt out.
       sources: [cloudflare-notice, privacy]
 
   transparency:
@@ -113,7 +116,7 @@ criteria:
     personal_data:
       value: [dob]
       note: Microsoft asks for your country and date of birth, to check if you need a parent's consent.
-      sources: [age-checks]
+      sources: [age-checks, privacy]
     payment:
       value: []
       note: It's free.
@@ -192,8 +195,8 @@ criteria:
     platforms:
       value: [windows]
       note: >-
-        Part of the Edge browser. Edge's Android app doesn't have it, and Microsoft doesn't say whether the Mac, Linux
-        and iPhone versions do.
+        Part of the Edge browser, though not on work-managed devices or in some regions. Edge's Android app doesn't
+        have it, and Microsoft doesn't say whether the Mac, Linux and iPhone versions do.
       sources: [support, windows-latest, play]
     open_source:
       value: none
@@ -262,10 +265,13 @@ criteria:
           summary: >-
             By default it only covers open Wi-Fi and sites without proper encryption, so most of what you do at home
             still goes out from your own IP address.
-          severity: minor
-          source: support
+          severity: serious
+          source: heise
 
 refs:
+  resolver-privacy:
+    url: https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/
+    title: Cloudflare's commitment to privacy, 1.1.1.1 public DNS resolver
   feature:
     url: https://explore.microsoft.com/en-us/edge/features/edge-secure-network-vpn
     title: Edge Secure Network
