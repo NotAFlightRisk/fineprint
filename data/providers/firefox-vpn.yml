@@ -1,0 +1,417 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Firefox VPN
+icon: firefox-vpn.svg
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://www.firefox.com/en-US/features/browser-with-built-in-vpn-secure-browsing/
+      sources: [feature-page]
+    legal_entity:
+      value: Mozilla Corporation
+      sources: [terms, organizations]
+    owner:
+      value: Mozilla Foundation
+      note: The nonprofit at the top of the Mozilla group. Since June 2026 Mozilla.org runs the group's companies on its behalf.
+      sources: [organizations, mozilla-org]
+    founded:
+      value: 2026
+      note: It arrived in Firefox 149 on 24 March 2026, first in the US, UK, Germany and France.
+      sources: [launch, release-149]
+    team:
+      value: public
+      sources: [leadership]
+    sister_brands:
+      value: [Mozilla VPN]
+      note: Mozilla VPN is the paid one, which covers the whole device and runs on Mullvad's servers rather than Fastly's.
+      sources: [help, mullvad-partners]
+    acquisitions:
+      value: []
+      sources: [organizations]
+
+  jurisdiction:
+    hq:
+      value: US
+      sources: [terms]
+    entities:
+      value: [US]
+      note: The terms and privacy notice only name Mozilla Corporation.
+      sources: [terms]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      note: Fastly, which runs the servers, can see which sites you connect to but says it doesn't log them.
+      sources: [privacy-notice, fastly]
+    dns:
+      value: none
+      evidence: claimed
+      note: The proxy looks sites up for you, and Fastly says it doesn't log where requests go.
+      sources: [fastly, filter-src]
+    timestamps:
+      value: 'yes'
+      evidence: claimed
+      note: Firefox tells Mozilla when the VPN starts and stops, and for how long, unless you turn off its usage data.
+      sources: [help, telemetry-src]
+    bandwidth:
+      value: aggregate
+      evidence: claimed
+      note: Mozilla says it may record how much data you used on a given day. It also counts your monthly allowance.
+      sources: [help]
+    source_ip:
+      value: null
+      note: Fastly has to see your IP address to pass traffic on, and neither it nor Mozilla says whether it's kept.
+      sources: [fastly, privacy-notice]
+    proven:
+      value: []
+      sources: [privacy-notice]
+    policy: https://www.mozilla.org/en-US/privacy/firefox/
+    shared:
+      value: partners
+      note: >-
+        That's Firefox as a whole, which tells marketing partners how you found it and whether you still use it.
+        Mozilla says they never get your browsing history.
+      sources: [privacy-notice]
+
+  transparency:
+    audits:
+      value: []
+      note: Cure53's published audits are of Mozilla VPN, which is a separate service.
+      sources: [audit-blog-2023]
+    report:
+      value: regular
+      note: >-
+        Mozilla-wide figures, not broken out for the VPN. The 2025 global report promised for spring 2026
+        hasn't appeared, after a February DSA report that only counts EU government requests.
+      sources: [transparency, transparency-2025]
+    canary:
+      value: none
+      sources: [transparency]
+    bug_bounty:
+      value: true
+      note: Mozilla's client bounty covers Firefox on desktop, Android and iOS.
+      sources: [client-bounty]
+    incidents:
+      value:
+        - date: 2026-03-26
+          summary: >-
+            A researcher reported that websites could still find your real IP address through WebRTC while the VPN
+            was on (CVE-2026-6782). Mozilla fixed it in Firefox 150 on 21 April and published an advisory.
+          handled: well
+          source: webrtc-bug
+      note: Only counts problems with the VPN itself, not the rest of Firefox.
+      sources: [mfsa-2026-30]
+    disclosure:
+      value: true
+      sources: [security-txt, client-bounty]
+
+  account:
+    email:
+      value: required
+      note: It needs a Mozilla account, except on iPhone and iPad.
+      sources: [help, launch]
+    personal_data:
+      value: []
+      sources: [accounts-notice]
+    payment:
+      value: []
+      note: It's free.
+      sources: [feature-page]
+    retention:
+      value: set_period
+      note: Account details are kept while the account is active, and usage data for up to 25 months.
+      sources: [accounts-notice]
+    deletion:
+      value: self
+      sources: [accounts-src]
+    two_factor:
+      value: true
+      note: On the Mozilla account it signs in with.
+      sources: [accounts-src]
+
+  security:
+    protocols:
+      value: [other]
+      note: >-
+        An encrypted web proxy for the browser rather than a VPN tunnel. It launched on HTTP CONNECT on desktop,
+        and uses the newer MASQUE on iPhone and iPad.
+      sources: [fastly, filter-src, ios-src]
+    post_quantum:
+      value: null
+      note: Neither Mozilla nor Fastly says.
+      sources: [filter-src]
+    kill_switch:
+      value: app
+      note: If the connection fails, Firefox shows an error rather than loading pages without it, until you choose to carry on.
+      sources: [launch, state-docs]
+    dns:
+      value: null
+      note: The proxy looks sites up for you, but whose DNS servers it uses isn't said.
+      sources: [filter-src, fastly]
+
+  infra:
+    ram_only:
+      value: null
+      note: Neither Mozilla nor Fastly says.
+      sources: [fastly]
+    hosting:
+      value: null
+      note: Fastly runs the servers for Mozilla.
+      sources: [feature-page]
+    virtual_locations:
+      value: null
+      note: Neither Mozilla nor Fastly says whether each server sits in the country it's listed under.
+      sources: [fastly]
+    countries:
+      value: 6
+      note: >-
+        On desktop, more than 20 once Firefox is your default browser or you pay for Mozilla VPN. Mozilla has
+        opened up more during promotions.
+      sources: [strings-src, panel-src, summer]
+    server_countries:
+      value: [AU, CO, DE, JP, US, ZA]
+      note: The ones everyone gets.
+      sources: [help]
+
+  features:
+    connections:
+      value: null
+      note: Mozilla doesn't give a device limit.
+      sources: [terms]
+    multihop:
+      value: false
+      sources: [filter-src]
+    obfuscation:
+      value: []
+      sources: [filter-src]
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: By website rather than app, as it only covers Firefox. On desktop you can set sites to always or never use it.
+      sources: [help, release-161]
+    blocking:
+      value: []
+      note: Firefox has its own tracker blocking, but the VPN doesn't block anything itself.
+      sources: [feature-page]
+
+  clients:
+    platforms:
+      value: [windows, macos, linux_gui, ios, android]
+      note: Only inside Firefox, and still rolling out by country. It isn't offered on computers managed by a company.
+      sources: [help, launch, release-150]
+    open_source:
+      value: all
+      note: MPL 2.0.
+      sources: [source-code, ios-code]
+    telemetry:
+      value: opt_out
+      evidence: claimed
+      note: Firefox sends usage data, VPN use included, unless you turn it off in settings.
+      sources: [privacy-notice, telemetry-src]
+    trackers:
+      value: 3
+      evidence: tested
+      note: Adjust, Sentry and Mozilla's own telemetry, in Firefox 162.0.2, checked against Exodus Privacy's tracker list.
+      sources: [play-android, exodus-signatures]
+    fdroid:
+      value: false
+      note: F-Droid only has Fennec, a build of Firefox with its telemetry taken out.
+      sources: [fdroid-fennec]
+    releases:
+      value:
+        - platform: windows
+          date: 2026-12-21
+          source: release-162
+        - platform: macos
+          date: 2026-12-21
+          source: release-162
+        - platform: linux_gui
+          date: 2026-12-21
+          source: release-162
+        - platform: android
+          date: 2026-12-21
+          source: release-162-android
+        - platform: ios
+          date: 2026-12-18
+          source: app-store
+    store_label:
+      value: linked
+      note: For the whole of Firefox. It lists your name and email address.
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 0, currency: USD }
+      note: Free with Firefox.
+      sources: [launch]
+    best:
+      value: { amount: 0, currency: USD }
+      sources: [unlimited]
+    best_term:
+      value: null
+      grade: na
+      note: It's free.
+      sources: [unlimited]
+    renewal_increase:
+      value: 0
+      note: Nothing renews.
+      sources: [unlimited]
+    free_tier:
+      value: true
+      sources: [feature-page]
+    refund_days:
+      value: null
+      grade: na
+      note: It's free.
+      sources: [feature-page]
+    free_data:
+      value: 50
+      note: >-
+        The standard allowance on desktop and Android, with 5 GB on iPhone and iPad. Mozilla sometimes
+        lifts the 50 GB for promotions, such as from 10 November 2026 to 31 January 2027.
+      sources: [feature-page, launch, unlimited]
+
+  ethics:
+    misleading_claims:
+      value: false
+      note: Mozilla says plainly that it only covers the browser and won't make you anonymous.
+      sources: [feature-page, unlimited]
+    affiliates:
+      value: false
+      sources: [affiliate-faq]
+    review_sites:
+      value: false
+      sources: [organizations]
+    activism:
+      value: true
+      note: Mozilla lobbies on privacy, surveillance and encryption laws, as each transparency report's policy section sets out.
+      sources: [transparency-2024b]
+
+  other:
+    support:
+      value: [forum]
+      sources: [help]
+
+refs:
+  feature-page:
+    url: https://www.firefox.com/en-US/features/browser-with-built-in-vpn-secure-browsing/
+    title: 'Browser With Built-In VPN: Secure Browsing'
+  launch:
+    url: https://www.firefox.com/en-US/blog/built-in-vpn/
+    title: A free VPN you can trust, now built into Firefox
+  unlimited:
+    url: https://www.firefox.com/en-US/blog/built-in-vpn-unlimited-data/
+    title: Firefox's free built-in VPN uncaps data limit through January 2027
+  summer:
+    url: https://www.firefox.com/en-US/blog/firefox-built-in-vpn-summer/
+    title: Browse more privately all summer with Firefox's free built-in VPN (June 2026)
+  help:
+    url: https://web.archive.org/web/20261210194341/https://support.mozilla.org/en-US/kb/built-in-vpn
+    title: Use built-in VPN in Firefox, help article (archived December 2026)
+  privacy-notice:
+    url: https://www.mozilla.org/en-US/privacy/firefox/
+    title: Firefox Privacy Notice, effective 2026-05-04
+  terms:
+    url: https://www.mozilla.org/en-US/about/legal/terms/firefox/
+    title: Firefox Terms of Use, effective 2026-09-16
+  accounts-notice:
+    url: https://www.mozilla.org/en-US/privacy/mozilla-accounts/
+    title: Mozilla accounts privacy notice
+  accounts-src:
+    url: https://github.com/mozilla/fxa/tree/main/packages/fxa-settings/src/components/Settings
+    title: Mozilla account settings pages source (mozilla/fxa)
+  organizations:
+    url: https://www.mozilla.org/en-US/about/governance/organizations/
+    title: Mozilla organizations
+  mozilla-org:
+    url: https://wiki.mozilla.org/Mozilla_org
+    title: Mozilla.org, how it relates to the Mozilla Foundation
+  leadership:
+    url: https://www.mozilla.org/en-US/about/leadership/
+    title: Mozilla leadership
+  mullvad-partners:
+    url: https://mullvad.net/en/help/partnerships-and-resellers
+    title: Mullvad partnerships and resellers
+  fastly:
+    url: https://www.fastly.com/blog/we-built-proxy-behind-firefoxs-new-built-in-vpn-heres-how-it-works
+    title: Fastly, we built the proxy behind Firefox's new built-in VPN (June 2026)
+  filter-src:
+    url: https://github.com/mozilla-firefox/firefox/blob/release/toolkit/components/ipprotection/IPPChannelFilter.sys.mjs
+    title: Firefox VPN proxy connection source (mozilla-firefox/firefox)
+  state-docs:
+    url: https://github.com/mozilla-firefox/firefox/blob/release/toolkit/components/ipprotection/docs/StateMachine.md
+    title: Firefox VPN connection states, developer docs (mozilla-firefox/firefox)
+  telemetry-src:
+    url: https://github.com/mozilla-firefox/firefox/blob/release/toolkit/components/ipprotection/metrics.yaml
+    title: Firefox VPN telemetry list (mozilla-firefox/firefox)
+  strings-src:
+    url: https://github.com/mozilla-firefox/firefox/blob/release/browser/locales/en-US/browser/ipProtection.ftl
+    title: Firefox VPN interface text (mozilla-firefox/firefox)
+  panel-src:
+    url: https://github.com/mozilla-firefox/firefox/blob/release/browser/components/ipprotection/IPProtectionPanel.sys.mjs
+    title: Firefox VPN panel source (mozilla-firefox/firefox)
+  source-code:
+    url: https://github.com/mozilla-firefox/firefox
+    title: mozilla-firefox/firefox on GitHub
+  ios-code:
+    url: https://github.com/mozilla-mobile/firefox-ios
+    title: mozilla-mobile/firefox-ios on GitHub
+  ios-src:
+    url: https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/Client/VPN/VPNServerManager.swift
+    title: Firefox for iOS VPN server selection source (mozilla-mobile/firefox-ios)
+  webrtc-bug:
+    url: https://bugzilla.mozilla.org/show_bug.cgi?id=2026571
+    title: Bug 2026571, WebRTC can expose real IP address when IP Protection is active
+  mfsa-2026-30:
+    url: https://www.mozilla.org/en-US/security/advisories/mfsa2026-30/
+    title: MFSA 2026-30, security vulnerabilities fixed in Firefox 150
+  audit-blog-2023:
+    url: https://blog.mozilla.org/security/2023/12/06/mozilla-vpn-security-audit-2023/
+    title: Mozilla VPN Security Audit 2023
+  transparency:
+    url: https://www.mozilla.org/en-US/about/policy/transparency/
+    title: Mozilla transparency reports
+  transparency-2025:
+    url: https://www.mozilla.org/en-US/about/policy/transparency/2025/
+    title: Mozilla 2025 transparency reports
+  transparency-2024b:
+    url: https://www.mozilla.org/en-US/about/policy/transparency/jul-dec-2024/
+    title: Mozilla transparency report, July to December 2024
+  client-bounty:
+    url: https://www.mozilla.org/en-US/security/client-bug-bounty/
+    title: Mozilla Client Bug Bounty Program
+  security-txt:
+    url: https://www.mozilla.org/.well-known/security.txt
+    title: security.txt
+  release-149:
+    url: https://www.firefox.com/en-US/firefox/149.0/releasenotes/
+    title: Firefox 149 release notes
+  release-150:
+    url: https://www.firefox.com/en-US/firefox/150.0/releasenotes/
+    title: Firefox 150 release notes
+  release-161:
+    url: https://www.firefox.com/en-US/firefox/161.0/releasenotes/
+    title: Firefox 161 release notes
+  release-162:
+    url: https://www.firefox.com/en-US/firefox/162.0.2/releasenotes/
+    title: Firefox 162.0.2 release notes
+  release-162-android:
+    url: https://www.firefox.com/en-US/firefox/android/162.0.2/releasenotes/
+    title: Firefox for Android 162.0.2 release notes
+  app-store:
+    url: https://apps.apple.com/us/app/firefox-fast-private-browser/id989804926
+    title: Firefox on the App Store
+  play-android:
+    url: https://play.google.com/store/apps/details?id=org.mozilla.firefox
+    title: Firefox on Google Play
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  fdroid-fennec:
+    url: https://f-droid.org/en/packages/org.mozilla.fennec_fdroid/
+    title: Fennec F-Droid
+  affiliate-faq:
+    url: https://web.archive.org/web/20251012182846/https://support.mozilla.org/en-US/kb/mozilla-vpn-affiliate-program-faq
+    title: Mozilla VPN affiliate program FAQ (archived)

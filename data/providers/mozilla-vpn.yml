@@ -23,9 +23,9 @@ criteria:
       value: public
       sources: [leadership]
     sister_brands:
-      value: []
-      note: Firefox has had its own free VPN for browser traffic since version 149 in 2026, which isn't sold separately.
-      sources: [builtin-vpn]
+      value: [Firefox VPN]
+      note: Firefox's own free VPN, built in since version 149 in 2026. It only covers the browser, and Fastly runs the servers.
+      sources: [builtin-vpn, builtin-feature]
     acquisitions:
       value: []
       sources: [organizations, launch-2020]
@@ -140,10 +140,14 @@ criteria:
       value: [card, paypal, app_store]
       note: Through Stripe, PayPal or Google Pay on the website, or in-app through Apple and Google.
       sources: [privacy-notice, terms]
+    deletion:
+      value: self
+      note: From your Mozilla account's settings.
+      sources: [accounts-src]
     two_factor:
       value: true
       note: On the Mozilla account it signs in with.
-      sources: [accounts-notice]
+      sources: [accounts-src]
 
   security:
     protocols:
@@ -395,6 +399,12 @@ refs:
   transparency-2024b:
     url: https://www.mozilla.org/en-US/about/policy/transparency/jul-dec-2024/
     title: Mozilla transparency report, July to December 2024
+  builtin-feature:
+    url: https://www.firefox.com/en-US/features/browser-with-built-in-vpn-secure-browsing/
+    title: 'Browser With Built-In VPN: Secure Browsing'
+  accounts-src:
+    url: https://github.com/mozilla/fxa/tree/main/packages/fxa-settings/src/components/Settings
+    title: Mozilla account settings pages source (mozilla/fxa)
   hackerone:
     url: https://hackerone.com/mozilla
     title: Mozilla's web bug bounty on HackerOne
@@ -479,6 +489,3 @@ refs:
   app-store:
     url: https://apps.apple.com/us/app/mozilla-vpn-secure-private/id1489407738
     title: Mozilla VPN on the App Store
-  accounts-notice:
-    url: https://www.mozilla.org/en-US/privacy/mozilla-accounts/
-    title: Mozilla accounts privacy notice
