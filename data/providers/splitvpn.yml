@@ -1,0 +1,337 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: SplitVPN
+icon: splitvpn.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://splitvpn.io
+      sources: [home]
+    legal_entity:
+      value: SplitVPN Technologies LLC
+      note: >-
+        A North Carolina company, going by its trademark application. Google Play sells the Android app under a
+        second one, AppWizard LLC, and the copy on SplitVPN's own site is signed by a sole trader, Valerii Kovalskii.
+      sources: [privacy, trademark, app-store, play, android]
+    owner:
+      value: null
+      note: Neither company says who owns it.
+      sources: [privacy, trademark]
+    founded:
+      value: 2022
+      note: It launched as NotVPN and took the SplitVPN name in late 2025.
+      sources: [home, trademark]
+    team:
+      value: anonymous
+      sources: [home, privacy]
+    sister_brands:
+      value: [NotVPN]
+      note: Its old name, still a separate Android app from the same developer. The two share a Telegram channel.
+      sources: [play-notvpn, telegram]
+    acquisitions:
+      value: null
+      note: >-
+        No sale is on record, but NotVPN's privacy policy still names a different company, FUM Company Ltd.
+      sources: [notvpn-privacy]
+    funding:
+      value: [subscriptions, ads]
+      note: Free users see an ad before they connect.
+      sources: [play]
+
+  jurisdiction:
+    hq:
+      value: US
+      note: TechRadar calls it Russian, and its Telegram channel is written for people in Russia.
+      sources: [trademark, techradar, telegram]
+    entities:
+      value: [US]
+      sources: [trademark, play]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    dns:
+      value: none
+      evidence: claimed
+      note: The policy says it keeps no record of what you access through the VPN, without mentioning DNS separately.
+      sources: [privacy]
+    timestamps:
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        The policy collects when and how long you use it. A rival VPN's researchers also found 58 million
+        connection records, each with a device, server and time, in its stolen database, which SplitVPN says are fake.
+      sources: [privacy, securityaffairs, techradar]
+    bandwidth:
+      value: 'yes'
+      evidence: claimed
+      note: The policy collects how much bandwidth you use, with no time limit.
+      sources: [privacy]
+    source_ip:
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        The policy uses your IP address to work out where you are, and customers' IP addresses were in its stolen
+        database. The website still promises "no logs, no IPs, no history".
+      sources: [privacy, hibp, home]
+    proven: []
+    policy: https://splitvpn.io/privacy-policy
+    shared:
+      value: partners
+      note: >-
+        Ad networks such as Google get free users' advertising ID, IP address and device details, which the policy
+        says may count as selling it under Californian law.
+      sources: [privacy]
+
+  transparency:
+    audits:
+      value: []
+      note: It told TechRadar that outside specialists were auditing its servers after the breach. Nothing's been published.
+      sources: [techradar]
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents:
+      value:
+        - date: 2026-07-21
+          summary: >-
+            Its customer database was stolen and passed around a crime forum, with 865,000 email addresses, IP
+            addresses, countries and parts of card numbers. It told TechRadar the customer data was real and that
+            it had closed the hole and changed its keys, but its website still says it keeps no IP addresses.
+          handled: poorly
+          source: hibp
+      note: >-
+        A 2026 study of free Android VPNs also caught both of its apps sending some data unencrypted, and its Google
+        Play form still says data isn't encrypted.
+      sources: [hibp, techradar, home, ndss-2026, play-data-safety]
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [privacy]
+
+  account:
+    email:
+      value: optional
+      note: You can start as a guest on Android and iOS. The Windows app needs an email address to sign in.
+      sources: [play, app-store, windows]
+    personal_data: []
+    payment:
+      value: [card, app_store]
+      note: Its stolen database held partial card numbers and billing tokens from Russia's Tinkoff payment service.
+      sources: [play, app-store, securityaffairs]
+    deletion:
+      value: self
+      note: In the Android app's settings.
+      sources: [play]
+
+  security:
+    protocols:
+      value: [other]
+      note: VLESS and Shadowsocks. The Android app runs them on Xray.
+      sources: [play, android]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+      sources: [play]
+    kill_switch:
+      value: null
+      note: Google Play only mentions Android's own Always-on VPN setting.
+      sources: [play]
+    dns:
+      value: null
+      note: It advertises "private DNS servers", but the Android app also lets you pick public ones like Cloudflare's.
+      sources: [iran, android]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: null
+      note: It doesn't say whether it owns its servers.
+    virtual_locations:
+      value: null
+      note: It lists "physical and virtual servers" without saying whether any locations are virtual.
+      sources: [iran]
+    countries:
+      value: 30
+      evidence: claimed
+      note: Google Play says 30+. The website says 80, and its Android TV listing 40+.
+      sources: [play, home, play-tv]
+
+  features:
+    connections:
+      value: 10
+      note: The website still says 5.
+      sources: [play, home]
+    multihop: false
+    obfuscation:
+      value: [v2ray, shadowsocks]
+      note: VLESS counts as V2Ray here.
+      sources: [play]
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: By app on Android and by website on iOS, and only what you pick goes through the VPN unless you change it.
+      sources: [play, telegram-update]
+    blocking: []
+    data_cap:
+      value: unlimited
+      note: Fair use applies, and it can suspend anyone well above average for long periods.
+      sources: [home, terms]
+    censorship:
+      value: [RU, IR]
+      note: In Russia the free plan doesn't work for everyone.
+      sources: [telegram, iran]
+
+  clients:
+    platforms:
+      value: [windows, macos, ios, android]
+      sources: [windows, mac, app-store, play]
+    open_source: none
+    telemetry:
+      value: null
+      note: >-
+        The policy collects usage and device data for analytics, and the Android app includes Firebase Analytics,
+        AppsFlyer and Sentry. Neither says whether you can turn it off.
+      sources: [privacy, android]
+    trackers:
+      value: 9
+      evidence: tested
+      note: >-
+        Counted in version 6.2, the APK on its own site in December 2026, against Exodus Privacy's tracker list. Google
+        Play is on 13.2.
+      sources: [android, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-25
+          source: play
+        - platform: ios
+          date: 2026-12-24
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      note: Paid plan only.
+      sources: [play-tv]
+
+  pricing:
+    monthly:
+      value: { amount: 11.99, currency: USD }
+      note: On the US App Store. Google Play is cheaper, from $4.99 to $39.99 a plan.
+      sources: [app-store, play]
+    best:
+      value: { amount: 5.83, currency: USD }
+      note: $69.99 a year on the US App Store.
+      sources: [app-store]
+    best_term:
+      value: 12
+      sources: [app-store]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+    free_tier:
+      value: true
+      note: Slower, in fewer countries and with an ad before you connect. Google Play says it isn't offered everywhere.
+      sources: [home, play]
+    refund_days:
+      value: null
+      note: Its terms don't mention refunds, so app purchases follow Google's and Apple's processes.
+      sources: [terms]
+    cancel:
+      value: self
+      note: Through Google Play's or Apple's subscription settings.
+      sources: [play, app-store]
+    free_data:
+      value: unlimited
+      note: Capped at 20 Mbit/s.
+      sources: [home]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        The website says it never stores connection logs or IP addresses and calls that "100% privacy", while the policy
+        collects when, how long and how much you use it.
+      sources: [home, privacy]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      note: There's a Telegram account too.
+      sources: [home, play]
+
+refs:
+  home:
+    url: https://splitvpn.io/
+    title: SplitVPN homepage
+  privacy:
+    url: https://splitvpn.io/privacy-policy
+    title: SplitVPN Privacy Policy (last updated 1 December 2026)
+  terms:
+    url: https://splitvpn.io/terms-of-use
+    title: SplitVPN Terms of Use (last updated 1 December 2026)
+  android:
+    url: https://splitvpn.io/download-for-android
+    title: SplitVPN for Android, with its APK
+  windows:
+    url: https://splitvpn.io/download-for-windows
+    title: SplitVPN for Windows
+  mac:
+    url: https://splitvpn.io/download-for-mac
+    title: SplitVPN for macOS
+  iran:
+    url: https://splitvpn.io/vpn-for/Iran
+    title: SplitVPN for Iran
+  play:
+    url: https://play.google.com/store/apps/details?id=com.notvpn2
+    title: 'SplitVPN: Secure VPN for Apps on Google Play (developer AppWizard LLC)'
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.notvpn2
+    title: SplitVPN data safety on Google Play
+  play-tv:
+    url: https://play.google.com/store/apps/details?id=com.splitvpn.tv
+    title: 'SplitVPN: VPN for Android TV on Google Play'
+  play-notvpn:
+    url: https://play.google.com/store/apps/details?id=com.notvpn
+    title: 'NotVPN: Smart VPN for Websites on Google Play (developer AppWizard LLC)'
+  notvpn-privacy:
+    url: https://notvpn.io/about/privacy
+    title: NotVPN Privacy Policy, naming FUM Company Ltd
+  app-store:
+    url: https://apps.apple.com/us/app/splitvpn-fast-secure-vpn/id6755629713
+    title: 'SplitVPN: Fast & Secure VPN on the App Store (US), by SplitVPN Technologies LLC'
+  trademark:
+    url: https://tsdr.uspto.gov/statusview/sn99539037
+    title: SPLITVPN trademark application 99539037, US Patent and Trademark Office
+  telegram:
+    url: https://t.me/s/notvpn_ru/158
+    title: SplitVPN/NotVPN on Telegram, service update of 27 August 2026 (Russian)
+  telegram-update:
+    url: https://t.me/s/notvpn_ru/207
+    title: SplitVPN/NotVPN on Telegram, app update of 17 October 2026 (Russian)
+  hibp:
+    url: https://haveibeenpwned.com/Breach/SplitVPN
+    title: SplitVPN breach, Have I Been Pwned
+  techradar:
+    url: https://www.techradar.com/vpn/vpn-privacy-security/this-russian-vpn-has-been-accused-of-breaching-its-no-log-policy-heres-what-we-know
+    title: "TechRadar, This Russian VPN has been accused of breaching its no-log policy (7 August 2026)"
+  securityaffairs:
+    url: https://securityaffairs.com/196197/security/vpn-breach-exposes-58-million-connection-logs-despite-no-logs-claims.html
+    title: Security Affairs on Mysterium's analysis of the stolen SplitVPN database (29 July 2026)
+  ndss-2026:
+    url: https://www.ndss-symposium.org/wp-content/uploads/2026-s1573-paper.pdf
+    title: 'Wang et al., MVPNalyzer: Auditing the Security & Privacy of Mobile VPNs (NDSS 2026), Table VI'
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
