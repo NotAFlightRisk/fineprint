@@ -64,7 +64,9 @@ criteria:
       sources: [privacy]
     source_ip:
       value: null
-      note: On IP addresses, the policy only says its website doesn't tie them to accounts.
+      note: >-
+        The policy only says its website doesn't tie IP addresses to accounts, and that a third party could record yours
+        when the app takes another route to get past a block.
       sources: [privacy]
     proven: []
     policy: https://netvpn.app/privacy-policy/
@@ -127,8 +129,10 @@ criteria:
       note: The homepage says hundreds, and the features page says dozens.
       sources: [home, features]
     countries:
-      value: null
-      note: It doesn't say.
+      value: 16
+      evidence: claimed
+      note: The App Store listing says more than 16, but it was last updated in January 2024.
+      sources: [app-store]
 
   features:
     connections:
