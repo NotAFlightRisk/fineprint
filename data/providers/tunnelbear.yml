@@ -89,6 +89,10 @@ criteria:
         logging policy.
       sources: [audit-2024-post, cure53-2023]
     policy: https://www.tunnelbear.com/privacy-policy
+    shared:
+      value: partners
+      note: Through cookies on its website, from Google Ads, Bing Ads, LinkedIn and Hotjar.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -168,6 +172,10 @@ criteria:
       value: [card, app_store]
       note: Cards through Stripe on the website. It dropped PayPal, except through the app stores.
       sources: [help-payment, help-paypal, transparency-2023]
+    retention:
+      value: set_period
+      note: Deleted 30 days after you cancel, or sooner if you ask.
+      sources: [privacy-policy]
     deletion:
       value: self
       note: Only once paid time has run out, unless you ask support.
@@ -217,6 +225,9 @@ criteria:
       value: 47
       note: Its country lists name 47, though it advertises 46+.
       sources: [features, help-locations]
+    server_countries:
+      value: [AR, AU, AT, BE, BR, BG, CA, CL, CO, CY, CZ, DK, FI, FR, DE, GR, HU, ID, IE, IT, JP, KE, LV, LT, MY, MX, MD, NL, NZ, NG, 'NO', PE, PH, PL, PT, RO, RS, SG, SI, ZA, KR, ES, SE, CH, TW, GB, US]
+      sources: [features]
 
   features:
     connections:
@@ -245,6 +256,14 @@ criteria:
     dedicated_ip:
       value: false
       sources: [static-ip]
+    data_cap:
+      value: unlimited
+      note: The free plan gets 2 GB.
+      sources: [pricing]
+    torrenting:
+      value: some
+      note: It says it has servers that suit P2P, without saying which.
+      sources: [features]
     streaming:
       value: []
       note: It says streaming services often block it, and it focuses on privacy instead.
@@ -276,6 +295,9 @@ criteria:
         - platform: ios
           date: 2026-12-17
           source: app-store
+        - platform: android
+          date: 2026-12-07
+          source: play
     store_label:
       value: linked
       sources: [app-store]
@@ -323,8 +345,8 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        Its pricing page says it's "the only consumer VPN provider to perform annual security audits",
-        which others also do.
+        Its pricing page says it's "the only consumer VPN provider to perform annual security audits (and publish the
+        results)". Others do too, and it hasn't published its 2025 one or the full 2024 report.
       sources: [pricing]
     affiliates:
       value: true
@@ -339,6 +361,9 @@ criteria:
       sources: [freedom-hub, bandwidth-program]
 
 refs:
+  play:
+    url: https://play.google.com/store/apps/details?id=com.tunnelbear.android
+    title: TunnelBear on Google Play
   help-cancel:
     url: https://help.tunnelbear.com/hc/en-us/articles/360007372431-How-do-I-cancel-my-subscription
     title: How do I cancel my subscription?
@@ -439,8 +464,8 @@ refs:
     url: https://www.parl.ca/legisinfo/en/bill/45-1/c-22
     title: LEGISinfo - C-22, Lawful Access Act, 2026
   c22-text:
-    url: https://www.parl.ca/DocumentViewer/en/45-1/bill/C-22/third-reading
-    title: Bill C-22 as passed by the House of Commons, 18 June 2026
+    url: https://www.parl.ca/DocumentViewer/en/45-1/bill/C-22/royal-assent
+    title: Bill C-22, An Act respecting lawful access, as assented to on 16 December 2026
   transparency-2018:
     url: https://www.tunnelbear.com/blog/tunnelbear-transparency-report/
     title: TunnelBear transparency report (2018)
