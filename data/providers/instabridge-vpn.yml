@@ -1,0 +1,312 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Instabridge VPN
+icon: instabridge-vpn.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://instabridge.com
+      sources: [home]
+    legal_entity:
+      value: Instabridge Sweden AB
+      note: A Stockholm company (559246-0538), registered in 2020.
+      sources: [terms, register]
+    owner:
+      value: Degoo Backup AB
+      note: The Stockholm company behind the Degoo cloud storage app.
+      sources: [register, register-degoo]
+    founded:
+      value: 2020
+      note: Instabridge started in 2012 as a WiFi sharing app, and had added the VPN by November 2020.
+      sources: [policy-2020, about]
+    team:
+      value: public
+      note: Its About page names the chief executive, Carl Hasselskog, three other managers and the board.
+      sources: [about, register]
+    sister_brands:
+      value: [Eyecon VPN]
+      note: >-
+        A separate app from the same company, on PureVPN's network and with its own privacy policy. It isn't
+        currently on Google Play.
+      sources: [terms, eyecon-policy, eyecon-dev]
+    acquisitions:
+      value:
+        - date: 2019-03-27
+          acquirer: Degoo Backup AB
+          source: degoo-deal
+      note: Degoo bought the app after the first Instabridge company went bankrupt, before it had a VPN.
+    funding:
+      value: [subscriptions, ads]
+      sources: [pro, play]
+
+  jurisdiction:
+    hq:
+      value: SE
+      sources: [register]
+    entities:
+      value: [SE, IL]
+      note: The Israeli company is Eyecon Global, its caller ID subsidiary.
+      sources: [register, eyecon-policy, eyecon-play]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      note: That's for the VPN. The app's own browser separately uses your browsing history to suggest sites.
+      sources: [policy, vw-logging]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [policy, vw-logging]
+    timestamps:
+      value: null
+      evidence: claimed
+      note: >-
+        Instabridge says it only keeps the time you were last active. VPNWholesaler, whose network it runs on,
+        says it logs when you connect and disconnect for up to 12 months.
+      sources: [policy, vw-logging, apk]
+    bandwidth:
+      value: null
+      evidence: claimed
+      note: >-
+        Instabridge says it only keeps a 30-day total for each account. VPNWholesaler, whose network it runs on,
+        says it logs data use for each session for up to 12 months.
+      sources: [policy, vw-logging]
+    source_ip:
+      value: null
+      evidence: claimed
+      note: >-
+        Instabridge says it doesn't store it. VPNWholesaler, whose network it runs on, says it logs the IP you
+        connect from for up to 12 months.
+      sources: [policy, vw-logging]
+    proven: []
+    policy: https://instabridge.com/privacy-policy/
+    shared:
+      value: partners
+      note: >-
+        Ad and analytics companies get your device ID and location, which its policy counts as selling data
+        under California law.
+      sources: [policy, play-data-safety]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt and no page on reporting security bugs.
+      sources: [home]
+
+  account:
+    email:
+      value: optional
+      note: The app works without an account, but buying Pro on the web needs an email.
+      sources: [policy, checkout]
+    personal_data: []
+    payment:
+      value: [app_store, card, paypal]
+      note: The web checkout only offers cards and Klarna. The terms also list PayPal and Alipay.
+      sources: [terms, checkout]
+    deletion:
+      value: self
+      sources: [delete-account]
+
+  security:
+    protocols:
+      value: [openvpn]
+      note: The policy also mentions IKEv2, but the app only connects over OpenVPN.
+      sources: [apk]
+    post_quantum: none
+    kill_switch:
+      value: none
+      sources: [apk]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers answer inside the tunnel.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: null
+      note: It runs on VPNWholesaler's network. Neither company says who owns the servers.
+      sources: [apk, vpngn]
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+
+  features:
+    connections:
+      value: null
+      note: Its policy says it counts devices connected at once to stop account sharing, but gives no limit.
+      sources: [policy]
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel: false
+    blocking: []
+    data_cap:
+      value: unlimited
+      note: Subject to a fair use limit, which the terms say you'll be told before you buy.
+      sources: [pro, terms]
+
+  clients:
+    platforms:
+      value: [android]
+      note: The VPN is one feature of the Android app. The iPhone app's listing doesn't mention it.
+      sources: [play, app-store]
+    open_source:
+      value: none
+    telemetry:
+      value: forced
+      note: >-
+        Google's Firebase gets an event for each VPN connection attempt, with your location if the app has it.
+        The setting for sending usage data only covers the app's WiFi logs.
+      sources: [apk]
+    trackers:
+      value: 18
+      evidence: tested
+      note: >-
+        Adjoe, Amplitude, AppLovin, Branch, Facebook's SDK, Pangle, Singular and Unity Ads among them, found by
+        checking version 26.12.23.1 against Exodus Privacy's tracker list.
+      sources: [apk, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-23
+          source: play
+
+  pricing:
+    monthly:
+      value: null
+      note: >-
+        The site only sells a yearly plan. A 2025 help article lists Pro at $19.99 a month before tax, without
+        saying whether it includes the VPN.
+      sources: [pro, plan-prices]
+    best:
+      value: { amount: 15, currency: USD }
+      note: >-
+        $180 a year for Instabridge Pro, which also includes US mobile data, calls and texts. Taxes and fees
+        bring it to $242.15 at the checkout.
+      sources: [pro, checkout]
+    best_term:
+      value: 12
+      sources: [pro]
+    renewal_increase:
+      value: null
+      note: The $180 is sold as half off $360 for a limited time, and it doesn't say what a second year costs.
+      sources: [pro]
+    free_tier:
+      value: true
+      note: You unlock VPN time by watching ads, 30 minutes for each video.
+      sources: [apk]
+    refund_days:
+      value: 2
+      note: >-
+        The terms give you 48 hours, or 30 days if it's Instabridge's fault you can't use it. Its Pro page promises a
+        30-day money-back guarantee.
+      sources: [terms, pro]
+    refund_terms:
+      value: [usage_limit]
+      note: You can't have used any of the plan's mobile data, minutes or texts.
+      sources: [terms]
+    trial_days:
+      value: 7
+      note: On the app's monthly Premium plan.
+      sources: [apk]
+    cancel:
+      value: self
+      note: In Google Play or your account settings, depending on where you bought it.
+      sources: [terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its Pro page promises "No hidden fees" and a 30-day money-back guarantee, but the checkout adds 34.53%
+        in taxes and fees and the terms only give you 48 hours to change your mind.
+      sources: [pro, checkout, terms]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [help]
+
+refs:
+  home:
+    url: https://instabridge.com/
+    title: Instabridge
+  about:
+    url: https://www2.instabridge.com/about
+    title: About Instabridge
+  policy:
+    url: https://instabridge.com/privacy-policy/
+    title: Instabridge privacy policy
+  policy-2020:
+    url: https://web.archive.org/web/20201124043303/https://instabridge.com/privacy-policy/
+    title: Instabridge privacy policy (archived November 2020)
+  terms:
+    url: https://instabridge.com/terms-of-service/
+    title: Instabridge terms of service
+  register:
+    url: https://www.allabolag.se/foretag/instabridge-sweden-ab/stockholm/informationskonsulter-kommunikationskonsulter/2KHLU62I5YFD4
+    title: Instabridge Sweden AB (559246-0538) on Allabolag
+  register-degoo:
+    url: https://www.allabolag.se/foretag/degoo-backup-ab/stockholm/datacenters/2K3K0FTI5YDLG
+    title: Degoo Backup AB (556886-0729) on Allabolag
+  degoo-deal:
+    url: https://nordic9.com/news/degoo-acquired-the-assets-of-instabridge-news2626740184/
+    title: Nordic9, Degoo acquired the assets of Instabridge (2019)
+  eyecon-policy:
+    url: https://www.eyecon-app.com/privacy-policy/
+    title: Eyecon privacy policy
+  eyecon-play:
+    url: https://play.google.com/store/apps/details?id=com.eyecon.global
+    title: Eyecon on Google Play (Eyecon Global LTD)
+  eyecon-dev:
+    url: https://play.google.com/store/apps/dev?id=5892064210267994756
+    title: Eyecon's apps on Google Play
+  vw-logging:
+    url: https://docs.vpnwholesaler.com/docs/Legal/Logging%20Policy
+    title: VPNWholesaler logging policy
+  vpngn:
+    url: https://support.vpngn.com/article/31-what-is-vpngn
+    title: What is VPNGN? (VPNWholesaler's platform)
+  play:
+    url: https://play.google.com/store/apps/details?id=com.instabridge.android
+    title: Instabridge on Google Play
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.instabridge.android
+    title: Instabridge data safety on Google Play
+  app-store:
+    url: https://apps.apple.com/us/app/instabridge-esim-internet/id971679641
+    title: Instabridge on the App Store (US)
+  apk:
+    url: https://apkpure.com/wifi-passwords-map-instabridge-app/com.instabridge.android
+    title: Instabridge for Android 26.12.23.1, whose APK holds VPNWholesaler's SDK
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  pro:
+    url: https://pro.instabridge.com/
+    title: Instabridge Pro
+  checkout:
+    url: https://pay.instabridge.com/b/bJe5kDeIn0df3Ov7FzbMQ0s
+    title: Instabridge Annual Plan checkout
+  plan-prices:
+    url: https://help.instabridge.com/en/article/how-much-do-instabridge-data-plans-cost-1doazl4/
+    title: How much do Instabridge data plans cost?
+  help:
+    url: https://help.instabridge.com/en/
+    title: Instabridge help centre
+  delete-account:
+    url: https://help.instabridge.com/en/article/how-to-delete-your-instabridge-account-lybafj/
+    title: How to delete your Instabridge account
