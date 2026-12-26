@@ -107,7 +107,8 @@ criteria:
       sources: [crx, apk]
     dns:
       value: null
-      note: It doesn't say whose DNS servers answer your lookups.
+      note: It doesn't say whose DNS servers answer your lookups. Its FAQ has a guide to dealing with DNS leaks on Android.
+      sources: [site]
 
   infra:
     ram_only: null
@@ -134,6 +135,10 @@ criteria:
     data_cap:
       value: unlimited
       sources: [site]
+    custom_dns:
+      value: true
+      note: In the Android app's settings.
+      sources: [apk]
 
   clients:
     platforms:
@@ -165,7 +170,9 @@ criteria:
   pricing:
     monthly:
       value: null
-      note: Astar only shows its prices inside its apps.
+      note: >-
+        Astar only shows its prices inside its apps. Its Chinese homepage has a "Black Friday" deal that runs from November
+        2025 to January 2027, with a free year for each one you buy, from US$2 a month.
       sources: [site, terms]
     best: null
     best_term: null
