@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Windscribe
 icon: windscribe.png
-checked: 2026-12-14
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -222,8 +222,11 @@ criteria:
       value: 70
       note: >-
         Leaves out the virtual Russia and Antarctica locations. Its own pages say over 69
-        countries, and its server status page over 85.
-      sources: [server-list-pro, features, vpn-servers, upgrade]
+        countries.
+      sources: [upgrade, features, vpn-servers]
+    server_countries:
+      value: [US, CA, AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IS, IE, IL, IT, LV, LT, LU, MD, NL, MK, 'NO', PL, PT, RO, SK, ES, SE, CH, GB, AL, BA, GE, IN, KE, NG, RS, SI, ZA, TR, UA, AU, NZ, HK, ID, JP, MY, PH, SG, KR, TW, TH, AE, VN, AR, BR, CL, CO, EC, SV, GT, MX, PA, PY, PE, UY]
+      sources: [upgrade]
 
   features:
     connections:
@@ -254,7 +257,9 @@ criteria:
       sources: [robert]
     torrenting:
       value: some
-      note: Blocked on its locations in 11 countries where P2P is restricted, and on a few North American ones.
+      note: >-
+        Not on the free plan. Also blocked on its locations in 11 countries where P2P is restricted,
+        and on a few North American ones.
       sources: [p2p]
     dedicated_ip:
       value: false
@@ -290,7 +295,7 @@ criteria:
       note: >-
         Version 4.4.2412 from November 2026, the Google Play build Windscribe also posts on GitHub, checked
         against Exodus Privacy's tracker list. Play has since moved on to 4.5.
-      sources: [github-android, exodus-signatures]
+      sources: [github-android, exodus-signatures, play]
     fdroid:
       value: true
       sources: [fdroid]
@@ -300,22 +305,22 @@ criteria:
     releases:
       value:
         - platform: windows
-          date: 2026-11-10
+          date: 2026-12-23
           source: desktop-release
         - platform: macos
-          date: 2026-11-10
+          date: 2026-12-23
           source: desktop-release
         - platform: linux_gui
-          date: 2026-11-10
+          date: 2026-12-23
           source: desktop-release
         - platform: linux_cli
-          date: 2026-11-10
+          date: 2026-12-23
           source: desktop-release
         - platform: android
-          date: 2026-11-03
-          source: github-android
+          date: 2026-11-16
+          source: play
         - platform: ios
-          date: 2026-11-29
+          date: 2026-12-22
           source: app-store
     store_label:
       value: not_collected
@@ -323,6 +328,10 @@ criteria:
     tv:
       value: [android_tv, apple_tv, fire_tv]
       sources: [download]
+    verifiable:
+      value: [signed]
+      note: SHA-256 checksums for every desktop download.
+      sources: [desktop-release]
 
   pricing:
     monthly:
@@ -579,8 +588,11 @@ refs:
     url: https://windscribe.com/knowledge-base/articles/how-to-use-custom-dns-in-the-windscribe-app
     title: How to use custom DNS in the Windscribe app
   desktop-release:
-    url: https://github.com/Windscribe/Desktop-App/releases/tag/v2.25.8
-    title: Windscribe desktop v2.25.8 release
+    url: https://github.com/Windscribe/Desktop-App/releases/tag/v2.26.9
+    title: Windscribe desktop v2.26.9 release
+  play:
+    url: https://play.google.com/store/apps/details?id=com.windscribe.vpn
+    title: Windscribe on Google Play
   app-store:
     url: https://apps.apple.com/us/app/private-vpn-proxy-windscribe/id1129435228
     title: Windscribe on the App Store
