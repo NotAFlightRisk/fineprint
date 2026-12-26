@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Norton VPN
 icon: norton-vpn.png
-checked: 2026-12-02
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -149,9 +149,9 @@ criteria:
       note: Mimic is Norton's own protocol. It names IPsec rather than IKEv2, and says which protocols you get varies by platform.
       sources: [locations]
     post_quantum:
-      value: optional
-      note: On by default over Mimic, Norton's own protocol, and a setting for WireGuard.
-      sources: [pq-blog, pq-help, ios-26-12]
+      value: default
+      note: On by default over Mimic, and over WireGuard in the phone apps. OpenVPN and IPsec don't have it.
+      sources: [pq-blog, pq-help, app-store, play]
     kill_switch:
       value: app
       note: Doesn't work over IPsec on iPhone and iPad.
@@ -357,9 +357,6 @@ refs:
   pq-help:
     url: https://support.norton.com/sp/en/us/home/current/solutions/v20260617235055760
     title: Learn more about Post-Quantum Encryption in Norton VPN
-  ios-26-12:
-    url: https://web.archive.org/web/20260819153328/https://community.norton.com/t/norton-vpn-standard-plus-ultimate-26-12-0-for-ios/526238
-    title: Norton VPN 26.12.0 for iOS release notes (archived August 2026)
   kill-switch-help:
     url: https://support.norton.com/sp/en/us/home/current/solutions/v138204009
     title: Enable Kill Switch in Norton VPN
