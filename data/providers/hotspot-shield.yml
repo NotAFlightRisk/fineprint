@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Hotspot Shield
 icon: hotspot-shield.png
-checked: 2026-12-19
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -45,8 +45,8 @@ criteria:
       sources: [aura-pango-2020, aura-split-2024, point-wild-merger, comparitech-disclosure]
     funding:
       value: [subscriptions, ads]
-      note: Ads pay for the free version.
-      sources: [privacy-policy]
+      note: Ads pay for the free version. It's also paid by partners who use the connections of people on Connection Sharing.
+      sources: [privacy-policy, connection-sharing]
 
   jurisdiction:
     hq:
@@ -167,6 +167,10 @@ criteria:
     payment:
       value: [card, paypal, app_store]
       sources: [paypal, app-store, privacy-policy]
+    retention:
+      value: no_limit
+      note: Kept for as long as you have an account or it says it needs it, with no set time after that.
+      sources: [privacy-policy]
     deletion:
       value: self
       note: From the iOS and Android apps.
@@ -297,8 +301,9 @@ criteria:
       value: true
       note: >-
         Basic is ad-supported and limited to one device and the US location, with a daily data cap on
-        iOS and Android that watching ads can lift.
-      sources: [pricing, basic-premium]
+        iOS and Android that watching ads can lift. You can also get Premium for free by turning on Connection
+        Sharing, which lets other companies use your internet connection.
+      sources: [pricing, basic-premium, connection-sharing]
     refund_days:
       value: 45
       note: For purchases made directly or through Google Play.
@@ -313,8 +318,10 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: It promises "military-grade encryption" and that you can "browse anonymously".
-      sources: [pricing, security-audit]
+      note: >-
+        It says it will "never track, log, or store" your IP address, but its privacy notice says it keeps it until your
+        session ends. It also promises "military-grade encryption" and that you can "browse anonymously".
+      sources: [security-audit, privacy-vpn, pricing]
     affiliates:
       value: true
       sources: [affiliates]
@@ -325,12 +332,27 @@ criteria:
     activism: false
 
   other:
+    concerns:
+      value:
+        - title: Free Premium for lending out your connection
+          summary: >-
+            Connection Sharing lets other companies, and their AI agents, send web requests out through your internet
+            connection and IP address, in return for Premium. It's off unless you turn it on, but sites and the police
+            could take that traffic for yours. Hotspot Shield logs where it goes.
+          severity: minor
+          source: connection-sharing
     support:
-      value: [live_chat]
-      note: Chat is for Premium accounts.
-      sources: [chat-support]
+      value: [live_chat, email]
+      note: For Premium accounts.
+      sources: [chat-support, premium-benefits]
 
 refs:
+  connection-sharing:
+    url: https://legal.hotspotshield.com/documents/connection-sharing-program-terms
+    title: Connection Sharing terms for Hotspot Shield (22 December 2026)
+  premium-benefits:
+    url: https://support.hotspotshield.com/en/payments-subscriptions/purchase-and-activate-premium-subscription/what-are-the-benefits-of-a-premium-subscription
+    title: What are the benefits of a Premium subscription?
   pango-transparency-2023:
     url: https://www.pointwild.com/wp-content/uploads/2026/01/pango_transparency_report_2023.pdf
     title: Pango transparency report 2023
