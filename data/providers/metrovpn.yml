@@ -1,0 +1,362 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: MetroVPN
+icon: metrovpn.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://www.metrovpn.xyz
+      sources: [home]
+    legal_entity:
+      value: Sailfish Pte. Ltd.
+      note: >-
+        It's named in the terms and publishes the iPhone app. The Android app comes from NetDotCom Technology Limited,
+        and the policy on metrovpn.io names Bluebyte Technology Limited, both in Hong Kong.
+      sources: [terms, register, play, io-privacy]
+    owner:
+      value: null
+      note: None of its three companies says who owns it.
+      sources: [terms, android-privacy, io-privacy]
+    founded:
+      value: 2021
+      note: The terms on metrovpn.io are from October 2021, and the iPhone app came out in January 2022.
+      sources: [io-terms, app-store-lookup]
+    team:
+      value: anonymous
+      note: Nobody is named on its site, in its policies or on its store pages.
+      sources: [home, terms, privacy]
+    sister_brands:
+      value: [LineVPN]
+      note: An iPhone VPN from Sailfish, which also makes a speed test and a PDF app.
+      sources: [app-store-developer, linevpn]
+    funding:
+      value: [subscriptions]
+      sources: [subscription-info]
+
+  jurisdiction:
+    hq:
+      value: SG
+      sources: [terms, register]
+    entities:
+      value: [SG, HK]
+      sources: [register, hk-netdotcom, hk-bluebyte]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy, android-privacy]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [privacy, android-privacy]
+    timestamps:
+      value: none
+      evidence: claimed
+      note: The policy also says it collects the "date and time of access", without saying access to what.
+      sources: [privacy, android-privacy]
+    bandwidth:
+      value: aggregate
+      evidence: claimed
+      note: The policy says it doesn't log bandwidth, but also that it tracks how much each customer uses, including a monthly total.
+      sources: [privacy]
+    source_ip:
+      value: none
+      evidence: claimed
+      note: >-
+        That's for connection logs. It collects the address you pay from, and its Android policy lists your IP address
+        among the technical details it may collect.
+      sources: [privacy, android-privacy]
+    proven: []
+    policy: https://www.metrovpn.xyz/privacy-policy.html
+    shared:
+      value: partners
+      note: Google Analytics, Firebase Analytics and Kochava, which tracks where installs come from. Its Google Play form says no data is shared.
+      sources: [privacy, android-privacy, play-data-safety]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
+
+  account:
+    email:
+      value: required
+      sources: [checkout, android-privacy]
+    personal_data: []
+    payment:
+      value: [card, paypal, app_store, bitcoin, other_crypto]
+      note: Also local options such as Pix, SBP, Doku and GCash.
+      sources: [checkout, payments]
+    deletion:
+      value: self
+      note: In the Android app. The policy says to email support.
+      sources: [android, privacy]
+
+  security:
+    protocols:
+      value: [other]
+      note: The Android app uses Shadowsocks. It doesn't say what any of its apps use.
+      sources: [android]
+    post_quantum:
+      value: none
+      note: Nothing is published about its encryption.
+    kill_switch:
+      value: null
+      note: The Android app's Kill Switch option only opens Android's own VPN settings. Nothing is said about one in the other apps.
+      sources: [android]
+    dns:
+      value: third_party
+      note: The Android app uses Google's unless a server sets another. The App Store listing in some countries says it's MetroVPN's own.
+      sources: [android, app-store-ie]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers store data.
+    hosting:
+      value: null
+      note: It doesn't say who owns or hosts its servers.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    servers:
+      value: 6500
+      evidence: claimed
+      sources: [home]
+    countries:
+      value: 44
+      evidence: claimed
+      note: It lists 44, but says it has more than 50.
+      sources: [deal, home]
+    server_countries:
+      value:
+        [US, CA, MX, BR, AR, PE, UY, GB, IE, FR, DE, NL, ES, IT, MC, CH, DK, SE, PL, RO, UA, RU, TR, IL, AE, SA, BH, KZ,
+         IN, BD, TH, VN, KH, MY, SG, PH, HK, TW, KR, JP, AU, NZ, ZA, NG]
+      sources: [deal]
+
+  features:
+    connections:
+      value: 5
+      note: Up to 20 with a paid add-on, from $4.99 a month for five more.
+      sources: [devices, more-devices]
+    multihop: false
+    obfuscation:
+      value: [shadowsocks]
+      note: In the Android app.
+      sources: [android]
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: By app, on Android.
+      sources: [android]
+    blocking:
+      value: [ads, trackers, malware]
+      note: Not in the current Android app, which hides the setting.
+      sources: [home, feature-guide, android]
+    torrenting:
+      value: some
+      note: The Android app has a BitTorrent server group, and says others block it.
+      sources: [android]
+    data_cap:
+      value: unlimited
+      sources: [privacy]
+    streaming:
+      value: [netflix, disney_plus, prime_video, max, hulu]
+      note: The Android app labels servers for each of these.
+      sources: [netflix, android]
+    censorship:
+      value: [AE]
+      sources: [uae]
+
+  clients:
+    platforms:
+      value: [windows, macos, ios, android]
+      sources: [home]
+    open_source:
+      value: none
+      note: The Android app is built on the open source shadowsocks-libev, but its own code isn't published.
+      sources: [android]
+    telemetry:
+      value: forced
+      note: >-
+        The policy says it collects your advertising ID and which apps you have installed, and doesn't offer a way to
+        turn that off.
+      sources: [privacy]
+    trackers:
+      value: 1
+      evidence: tested
+      note: >-
+        Firebase Analytics, found by checking version 2.5.9 from September 2026 against Exodus Privacy's tracker list.
+        The app also has a newer Kochava SDK, which that list doesn't pick up.
+      sources: [android, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-09-16
+          source: play
+        - platform: ios
+          date: 2026-09-21
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 9.99, currency: USD }
+      sources: [checkout]
+    best:
+      value: { amount: 4.00, currency: USD }
+      note: $59.99 for the first 15 months. There's also a Christmas deal, $65.99 for 30 months, which is $2.20 a month.
+      sources: [checkout, deal-checkout]
+    best_term:
+      value: 15
+      sources: [checkout]
+    renewal_increase:
+      value: 25
+      note: It renews at $59.99 every 12 months, which is $5.00 a month.
+      sources: [checkout]
+    free_tier:
+      value: false
+      sources: [subscription-info]
+    refund_days:
+      value: 30
+      note: The refund policy and checkout promise this, but the terms say all payments are non-refundable.
+      sources: [refund, checkout, terms]
+    refund_terms:
+      value: [once_only]
+      note: Paying by Doku rules out a refund, and so does deleting your account first.
+      sources: [refund]
+    trial_days:
+      value: 7
+      note: In the phone apps only. Its refund policy mentions a 3-day one too.
+      sources: [android, trial, refund]
+    cancel:
+      value: self
+      sources: [manage-subscription]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        It sells an "anonymous VPN", but you need an account, and its Android policy says the tracking firm Kochava may
+        get your IP address.
+      sources: [home, android-privacy]
+    affiliates:
+      value: true
+      note: The policy says partners earn commission for sending it customers.
+      sources: [privacy]
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      sources: [support]
+
+refs:
+  home:
+    url: https://www.metrovpn.xyz/
+    title: MetroVPN homepage
+  terms:
+    url: https://www.metrovpn.xyz/terms-of-service.html
+    title: MetroVPN Terms of Service (28 October 2025)
+  privacy:
+    url: https://www.metrovpn.xyz/privacy-policy.html
+    title: MetroVPN Privacy Policy (13 August 2024)
+  refund:
+    url: https://www.metrovpn.xyz/refund-policy.html
+    title: MetroVPN Refund Policy (13 June 2024)
+  uae:
+    url: https://www.metrovpn.xyz/servers/ae.html
+    title: MetroVPN's UAE VPN page
+  android-privacy:
+    url: https://betterapp.biz/privacy.html
+    title: MetroVPN Privacy Policy for Android (NetDotCom Technology Limited, 17 September 2026)
+  io-privacy:
+    url: https://metrovpn.io/privacy.html
+    title: MetroVPN Privacy Policy on metrovpn.io (Bluebyte Technology Limited, 13 August 2024)
+  io-terms:
+    url: https://metrovpn.io/tos.html
+    title: MetroVPN Terms of Service on metrovpn.io (18 October 2021)
+  subscription-info:
+    url: https://metrovpn.io/subscription-info.html
+    title: MetroVPN subscription information
+  checkout:
+    url: https://metrovpn.co/payment
+    title: MetroVPN checkout
+  deal:
+    url: https://metrovpn.net/
+    title: MetroVPN's Christmas deal and server list
+  deal-checkout:
+    url: https://metrovpn.co/payment?utm_medium=cm
+    title: MetroVPN Christmas deal checkout
+  support:
+    url: https://support.metrovpn.net/
+    title: MetroVPN Support Center
+  devices:
+    url: https://support.metrovpn.net/account/device/how-many-devices-can-login-to-metrovpn-simultaneously/
+    title: How many devices can login to MetroVPN simultaneously? (MetroVPN support)
+  more-devices:
+    url: https://support.metrovpn.net/account/device/how-do-i-add-more-devices-for-simultaneous-logins/
+    title: How do I add more devices for simultaneous logins? (MetroVPN support)
+  payments:
+    url: https://support.metrovpn.net/billing/payment/what-payment-methods-does-your-product-support/
+    title: What payment methods does your product support? (MetroVPN support)
+  trial:
+    url: https://support.metrovpn.net/billing/policy/does-metrovpn-offer-a-free-trial-for-your-products/
+    title: Does MetroVPN offer a free trial? (MetroVPN support)
+  manage-subscription:
+    url: https://support.metrovpn.net/billing/subscription/how-to-manage-metrovpn-subscription/
+    title: How to manage MetroVPN subscription? (MetroVPN support)
+  feature-guide:
+    url: https://support.metrovpn.net/general-info/feature/what-is-your-product-feature/
+    title: What is your product feature? (MetroVPN support)
+  netflix:
+    url: https://support.metrovpn.net/troubleshoot/android/how-to-securely-watch-netflix-with-metrovpn/
+    title: How to securely watch Netflix with MetroVPN? (MetroVPN support)
+  play:
+    url: https://play.google.com/store/apps/details?id=xyz.security.vpn.android.metro
+    title: MetroVPN on Google Play
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=xyz.security.vpn.android.metro
+    title: MetroVPN data safety on Google Play
+  android:
+    url: https://apkpure.com/metrovpn-%E2%80%94-fast-private-vpn/xyz.security.vpn.android.metro
+    title: MetroVPN for Android 2.5.9
+  app-store:
+    url: https://apps.apple.com/us/app/metrovpn-fast-private-vpn/id1593348413
+    title: MetroVPN on the App Store (US)
+  app-store-ie:
+    url: https://apps.apple.com/ie/app/metrovpn-fast-private-vpn/id1593348413
+    title: MetroVPN on the App Store (Ireland)
+  app-store-lookup:
+    url: https://itunes.apple.com/lookup?id=1593348413
+    title: App Store lookup for MetroVPN, with its release date
+  app-store-developer:
+    url: https://apps.apple.com/us/developer/sailfish-pte-ltd/id1593348415
+    title: Apps by Sailfish Pte. Ltd. on the App Store
+  linevpn:
+    url: https://linevpn.net/
+    title: LineVPN homepage
+  register:
+    url: https://data.gov.sg/api/action/datastore_search?resource_id=d_3f960c10fed6145404ca7b821f263b87&q=201928089D
+    title: Sailfish Pte. Ltd. (UEN 201928089D), ACRA corporate entities dataset
+  hk-netdotcom:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Brn&query[0][key2]=equal&query[0][key3]=76305464
+    title: NetDotCom Technology Limited (BRN 76305464), Hong Kong Companies Registry
+  hk-bluebyte:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Brn&query[0][key2]=equal&query[0][key3]=76709961
+    title: Bluebyte Technology Limited (BRN 76709961), Hong Kong Companies Registry
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
