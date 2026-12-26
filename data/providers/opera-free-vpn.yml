@@ -1,0 +1,407 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Opera Free VPN
+icon: opera-free-vpn.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://www.opera.com/features/free-vpn
+      sources: [free-vpn]
+    legal_entity:
+      value: Opera Norway AS
+      sources: [privacy-policy, register]
+    owner:
+      value: Kunlun Tech
+      note: >-
+        Listed in Shenzhen, it indirectly owns about 68% of Opera Limited. Its controlling
+        shareholder is Yahui Zhou, Opera's executive chairman.
+      sources: [annual-report]
+    founded:
+      value: 2016
+      note: It reached developer builds of Opera in April 2016 and everyone else that September.
+      sources: [launch, launch-stable]
+    team:
+      value: partial
+      note: Opera's directors and executives are named, but no one running the VPN is.
+      sources: [annual-report]
+    sister_brands:
+      value: [Opera VPN Pro]
+      note: The paid one covers the whole device, on servers run by another company.
+      sources: [terms, vpn-pro]
+    acquisitions:
+      value:
+        - date: 2016-11-04
+          acquirer: Golden Brick Capital
+          source: sale
+      note: The $575 million sale of Opera's browsers to the Chinese group behind today's owner, Kunlun.
+      sources: [sale, sale-backers]
+    funding:
+      value: [ads, subscriptions]
+      note: Opera says search deals, ads and paid products such as VPN Pro cover the cost.
+      sources: [free-vpn, safe]
+
+  jurisdiction:
+    hq:
+      value: 'NO'
+      sources: [privacy-policy, register]
+    entities:
+      value: ['NO']
+      note: The terms only name Opera Norway AS. Its parent, Opera Limited, is a Cayman Islands company.
+      sources: [terms, annual-report]
+
+  logging:
+    traffic:
+      value: none
+      evidence: verified
+      note: Deloitte checked in 2024 that the VPN collects nothing about your browsing.
+      sources: [privacy-policy, audit-2024]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [free-vpn]
+    timestamps:
+      value: none
+      evidence: claimed
+      note: Opera says the VPN logs no data at all, without naming connection times.
+      sources: [safe, privacy-policy]
+    bandwidth:
+      value: none
+      evidence: claimed
+      note: Opera says the VPN logs no data at all, without naming data use. The browser shows you your own total.
+      sources: [safe, help]
+    source_ip:
+      value: none
+      evidence: verified
+      note: Your IP address was part of the no-logs statement Deloitte checked in 2024.
+      sources: [privacy-policy, audit-2024]
+    proven:
+      value: [audit]
+      sources: [audit-2024]
+    policy: https://www.opera.com/legal/privacy
+    shared:
+      value: partners
+      note: The VPN isn't part of it, but the Opera browser it's built into shares data with ad partners if you agree.
+      sources: [privacy-policy]
+
+  transparency:
+    audits:
+      value:
+        - date: 2024-08-10
+          auditor: Deloitte
+          scope: no_logs
+          source: audit-2024
+        - date: 2021-09-17
+          auditor: Cure53
+          scope: full
+          source: audit-2021
+      note: >-
+        Opera quotes Deloitte's conclusion but doesn't publish the report. Cure53 tested the apps and servers in
+        2021, and called its 14 findings "a rather mixed result". Opera had fixed all six in the VPN's servers by
+        March 2022.
+      sources: [audit-2024, audit-2021]
+    report:
+      value: regular
+      note: A half-yearly count of law enforcement requests. No user data was handed over in any of them since 2023.
+      sources: [transparency]
+    canary: none
+    bug_bounty:
+      value: true
+      note: Opera's Bugcrowd programme covers the browsers the VPN is built into.
+      sources: [bug-bounty, bugcrowd]
+    incidents:
+      value:
+        - date: 2016-08-26
+          summary: >-
+            Attackers got into the server that syncs Opera browsers, and some logins and passwords may have been
+            taken. Opera told users within days and reset every sync password. The VPN itself needs no account.
+          handled: well
+          source: sync-breach
+    disclosure:
+      value: true
+      sources: [security-txt, bug-bounty]
+
+  account:
+    email:
+      value: none
+      note: There's no account to make, on desktop or mobile.
+      sources: [free-vpn]
+    personal_data:
+      value: []
+      sources: [free-vpn]
+    payment:
+      value: []
+      note: It's free, with no paid plan. VPN Pro is a separate service.
+      sources: [free-vpn]
+
+  security:
+    protocols:
+      value: [other]
+      note: >-
+        An encrypted proxy for the browser's own traffic rather than a full VPN, going by outsiders who took it
+        apart. Opera only mentions its AES-256 encryption.
+      sources: [teardown, opera-proxy, safe]
+    post_quantum:
+      value: null
+      note: Opera's browsers support it, but it doesn't say whether the VPN's servers do.
+      sources: [post-quantum]
+    kill_switch:
+      value: null
+      note: Opera doesn't say what happens to your browsing if the VPN drops.
+      sources: [free-vpn, help]
+    dns:
+      value: null
+      note: Opera promises DNS leak protection, without saying whose servers answer.
+      sources: [myths]
+
+  infra:
+    ram_only:
+      value: null
+      note: Opera doesn't say whether the servers run from RAM.
+      sources: [free-vpn, safe]
+    hosting:
+      value: owned
+      evidence: claimed
+      note: Opera moved the VPN to its own data centres from late 2017.
+      sources: [audit-2024, own-servers]
+    virtual_locations:
+      value: none
+      sources: [free-vpn]
+    countries:
+      value: 3
+      note: You pick Americas, Asia or Europe, with one location in each.
+      sources: [free-vpn]
+    server_countries:
+      value: [NL, SG, US]
+      sources: [free-vpn]
+
+  features:
+    connections:
+      value: unlimited
+      note: There are no accounts, so nothing limits devices.
+      sources: [free-vpn]
+    multihop:
+      value: false
+      sources: [free-vpn, help]
+    obfuscation:
+      value: []
+      note: Russia blocked it in June 2021, and Opera switched it off there.
+      sources: [russia]
+    port_forwarding:
+      value: false
+      sources: [free-vpn, help]
+    split_tunnel:
+      value: true
+      note: By site rather than by app, on desktop.
+      sources: [bypass-rules, help]
+    blocking:
+      value: []
+      note: The browser has its own ad and tracker blockers, separate from the VPN.
+      sources: [free-vpn]
+    auto_connect:
+      value: true
+      note: On public networks only, off until you turn it on, and out in the US and France first.
+      sources: [auto-connect, free-vpn]
+
+  clients:
+    platforms:
+      value: [windows, macos, linux_gui, ios, android]
+      note: It's part of the Opera browser on each, and covers nothing outside it.
+      sources: [free-vpn, safe]
+    open_source:
+      value: none
+      note: Opera is built on open source Chromium, but its own browsers and the VPN in them aren't open.
+      sources: [post-quantum, terms]
+    telemetry:
+      value: opt_out
+      evidence: claimed
+      note: Opera's browsers send usage statistics and crash reports unless you turn them off in settings.
+      sources: [privacy-policy]
+    trackers:
+      value: 8
+      evidence: tested
+      note: >-
+        In Opera for Android (com.opera.browser). AdMob, AppsFlyer, Firebase Analytics, IAB Open Measurement,
+        Leanplum, Mintegral, Pangle and Sentry, found by checking version 105.1.5290.92006 and its Pangle ads
+        module against Exodus Privacy's tracker list.
+      sources: [play-android, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: windows
+          date: 2026-12-22
+          source: desktop-release
+        - platform: macos
+          date: 2026-12-22
+          source: desktop-release
+        - platform: linux_gui
+          date: 2026-12-22
+          source: desktop-release
+        - platform: ios
+          date: 2026-12-20
+          source: app-store
+        - platform: android
+          date: 2026-12-17
+          source: play-android
+    store_label:
+      value: not_linked
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 0, currency: USD }
+      sources: [free-vpn]
+    best:
+      value: { amount: 0, currency: USD }
+      sources: [free-vpn]
+    best_term:
+      value: null
+      grade: na
+      note: It's free.
+      sources: [free-vpn]
+    renewal_increase:
+      value: 0
+      note: Nothing renews.
+      sources: [free-vpn]
+    free_tier:
+      value: true
+      sources: [free-vpn]
+    refund_days:
+      value: null
+      grade: na
+      note: It's free.
+      sources: [free-vpn]
+    free_data:
+      value: unlimited
+      sources: [free-vpn]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Opera says "your browsing is completely anonymous" with it on, while a 2026 post on the same blog calls that a
+        myth about VPNs.
+      sources: [audit-2024, myths]
+    affiliates:
+      value: true
+      note: Opera pays websites a commission for each browser download.
+      sources: [affiliate]
+    review_sites:
+      value: false
+      sources: [annual-report]
+    activism: false
+
+  other:
+    concerns:
+      value:
+        - title: Searches skip the VPN by default
+          summary: >-
+            On desktop, Opera's built-in search engines, such as Google and Bing, bypass the VPN and see your real IP
+            address, unless you turn that setting off or use a private window.
+          severity: serious
+          source: own-servers
+      sources: [own-servers, help]
+    support:
+      value: [forum]
+      sources: [support]
+
+refs:
+  free-vpn:
+    url: https://www.opera.com/features/free-vpn
+    title: Opera Free VPN
+  vpn-pro:
+    url: https://www.opera.com/features/vpn-pro
+    title: Opera VPN Pro
+  privacy-policy:
+    url: https://www.opera.com/legal/privacy
+    title: Opera Privacy Statement, Free VPN sections (November 2026)
+  terms:
+    url: https://www.opera.com/legal/terms
+    title: Opera Terms of Service
+  register:
+    url: https://virksomhet.brreg.no/nb/oppslag/enheter/916368127
+    title: Opera Norway AS in the Brønnøysund Register Centre
+  annual-report:
+    url: https://www.sec.gov/Archives/edgar/data/1737450/000173745026000005/opra-20251231.htm
+    title: Opera Limited annual report on Form 20-F for 2025
+  launch:
+    url: https://blogs.opera.com/desktop/2016/04/free-vpn-integrated-opera-for-windows-mac/
+    title: Free VPN integrated in Opera for better online privacy (April 2016)
+  launch-stable:
+    url: https://blogs.opera.com/desktop/2016/09/free-vpn-in-opera-browser-40/
+    title: Opera 40 with free browser VPN (September 2016)
+  sale:
+    url: https://news.cision.com/otello-corporation-asa/r/successful-closing-of-the-transaction,c2115901
+    title: Successful closing of the Transaction, Opera Software ASA (November 2016)
+  sale-backers:
+    url: https://news.cision.com/otello-corporation-asa/r/opera-software-asa---update-on-and-amended-terms-for-the-consumer-transaction,c2059655
+    title: Update on the consumer transaction and Kunlun's approval, Opera Software ASA (2016)
+  safe:
+    url: https://blogs.opera.com/security/2026/05/opera-vpn-is-safe/
+    title: Why browsing with Opera's VPN is safer (May 2026)
+  myths:
+    url: https://blogs.opera.com/security/2026/03/busting-vpn-myths/
+    title: Busting VPN myths (March 2026)
+  auto-connect:
+    url: https://blogs.opera.com/security/2026/09/opera-free-vpn-auto-connection-public-networks-how-it-works/
+    title: Opera Free VPN will now protect you automatically on public networks (September 2026)
+  audit-2024:
+    url: https://blogs.opera.com/security/2024/09/opera-free-browser-vpn-no-log-audit-deloitte/
+    title: Opera has completed an independent no-log audit of its free browser VPN (September 2024)
+  audit-2021:
+    url: https://cure53.de/summary-report_opera-vpn.pdf
+    title: Cure53, Security Assessment of Opera VPN Server & Clients, Management Summary (March 2022)
+  transparency:
+    url: https://security.opera.com/en/opera-transparency-report/
+    title: Opera transparency report
+  bug-bounty:
+    url: https://security.opera.com/en/bug-bounty/
+    title: Opera bug bounty
+  bugcrowd:
+    url: https://bugcrowd.com/engagements/opera
+    title: Opera bug bounty programme on Bugcrowd
+  security-txt:
+    url: https://opera.com/.well-known/security.txt
+    title: Opera security.txt
+  sync-breach:
+    url: https://blogs.opera.com/security/2016/08/opera-server-breach-incident/
+    title: Opera server breach incident (August 2016)
+  own-servers:
+    url: https://blogs.opera.com/desktop/2017/11/opera-51-0-2791-0-developer-update-renewed-vpn/
+    title: Opera 51 developer update with renewed VPN, its own data centres and local search (November 2017)
+  help:
+    url: https://help.opera.com/en/latest/features/
+    title: Opera help, features, with bypassing the VPN for default search engines
+  bypass-rules:
+    url: https://forums.opera.com/topic/31628/add-custom-bypass-url-s-for-vpn/25
+    title: Opera forums, setting sites that skip the VPN
+  teardown:
+    url: https://gist.github.com/spaze/558b7c4cd81afa7c857381254ae7bd10
+    title: Opera VPN behind the curtains is just a proxy, by Michal Špaček (2016)
+  opera-proxy:
+    url: https://pkg.go.dev/github.com/Snawoot/opera-proxy
+    title: opera-proxy, an unofficial client for Opera's VPN servers (March 2026)
+  post-quantum:
+    url: https://blogs.opera.com/security/2026/12/has-encryption-been-broken-what-we-know-and-why-browsers-like-opera-are-still-secure/
+    title: Has encryption been broken? (December 2026)
+  russia:
+    url: https://meduza.io/news/2021/06/17/roskomnadzor-ob-yavil-o-blokirovke-opera-vpn
+    title: Roskomnadzor announces it has blocked Opera VPN, Meduza, in Russian (June 2021)
+  affiliate:
+    url: https://www.opera.com/opera/affiliate
+    title: Opera affiliate programme
+  play-android:
+    url: https://play.google.com/store/apps/details?id=com.opera.browser
+    title: Opera browser on Google Play
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  app-store:
+    url: https://apps.apple.com/us/app/opera-browser-with-vpn/id1411869974
+    title: Opera Browser with VPN on the App Store
+  desktop-release:
+    url: https://blogs.opera.com/desktop/2026/12/opera-142-0-6098-63-stable-update/
+    title: Opera 142.0.6098.63 stable update (December 2026)
+  support:
+    url: https://www.opera.com/help
+    title: Opera help and support
