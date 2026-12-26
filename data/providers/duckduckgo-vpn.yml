@@ -196,6 +196,14 @@ criteria:
       value: []
       note: Its help pages mention no way to disguise VPN traffic, and say TCP isn't supported yet.
       sources: [protocols]
+    data_cap:
+      value: unlimited
+      note: No set limits, though it keeps the right to add some to stop abuse.
+      sources: [troubleshooting]
+    torrenting:
+      value: banned
+      note: It blocks the ports that torrents usually use.
+      sources: [port-forwarding]
     port_forwarding:
       value: false
       note: Not allowed, and torrent ports 6881 to 6889 are blocked.
@@ -280,8 +288,9 @@ criteria:
       value: 0
       note: >-
         No refunds in the US. Website subscribers in Canada, the UK and the EU can withdraw within 14 days
-        of each new or yearly charge, and get the unused months back if they cancel a yearly plan later.
-      sources: [privacy-terms, refunds-intl]
+        of each new or yearly charge, and get the unused months back if they cancel a yearly plan later. App store
+        subscribers there get 14 days from the start, through Apple or Google.
+      sources: [privacy-terms, privacy-terms-intl, refunds-intl]
     trial_days:
       value: 7
       sources: [pro, free-trials]
