@@ -1,0 +1,246 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Xiashi VPN
+icon: xiashi-vpn.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://xiashinet.com
+      sources: [home]
+    legal_entity:
+      value: XIASHI LIMITED
+      note: Registered in Hong Kong in March 2022 as 夏時有限公司, after the app had already launched.
+      sources: [terms, register]
+    owner:
+      value: null
+      note: Nothing public names who owns XIASHI LIMITED.
+      sources: [register]
+    founded:
+      value: 2020
+      note: Its iOS app came out in December 2020, though the Hong Kong company behind it was only registered in 2022.
+      sources: [app-store, register]
+    team:
+      value: anonymous
+      note: Its site and apps name nobody, and Hong Kong's open register doesn't list the company's directors.
+      sources: [home, register]
+    sister_brands:
+      value: []
+      sources: [developer]
+    funding:
+      value: [subscriptions, ads]
+      sources: [shop, privacy]
+
+  jurisdiction:
+    hq:
+      value: HK
+      note: Its terms are governed by Hong Kong law and name its courts.
+      sources: [terms, register]
+    entities:
+      value: [HK]
+      sources: [register]
+
+  logging:
+    traffic:
+      value: null
+      note: Neither its policy nor its site says whether it records the sites you visit.
+      sources: [privacy]
+    dns:
+      value: null
+      note: It doesn't say whether it logs your DNS lookups.
+      sources: [privacy]
+    timestamps:
+      value: null
+      note: >-
+        Its policy keeps server request logs with timestamps for troubleshooting, without saying whether that covers your
+        VPN connections. Its homepage says the free servers clear their data every hour.
+      sources: [privacy, home]
+    bandwidth:
+      value: null
+      note: Its policy doesn't mention how much data you use.
+      sources: [privacy]
+    source_ip:
+      value: null
+      note: Its advertising partners collect your IP address, and the policy doesn't say whether its servers log the one you connect from.
+      sources: [privacy]
+    proven: []
+    policy: https://xiashinet.com/policy/
+    shared:
+      value: partners
+      note: Its advertising partners' SDKs collect your advertising ID, IP address and device details. The policy says it doesn't sell personal information.
+      sources: [privacy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
+
+  account:
+    email:
+      value: required
+      note: An account, made with a code emailed to you, is needed to buy VIP and to sign in.
+      sources: [shop]
+    personal_data: []
+    payment:
+      value: [card, app_store]
+      note: Card payments on its website go through Stripe.
+      sources: [shop, app-store]
+
+  security:
+    protocols:
+      value: [other]
+      note: Shadowsocks and Trojan over WebSocket and TLS, run through the open source leaf core. Its site and listings name no protocol.
+      sources: [apk, home]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      note: The Android app has no kill switch, and its site doesn't mention one.
+      sources: [apk]
+    dns:
+      value: third_party
+      note: The Android app sends DNS lookups to Google's 8.8.8.8.
+      sources: [apk]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It publishes no server list, so there's no way to tell whether any locations are virtual.
+      sources: [home]
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices a plan covers.
+    multihop: false
+    obfuscation:
+      value: [shadowsocks]
+      note: Shadowsocks, and Trojan disguised as TLS web traffic.
+      sources: [apk]
+    port_forwarding: false
+    split_tunnel:
+      value: false
+      note: You can't pick apps. By default it sends mainland Chinese sites, and Apple's servers, around the tunnel unless you turn on Global Mode.
+      sources: [apk]
+    blocking: []
+
+  clients:
+    platforms:
+      value: [windows, ios, android]
+      note: There's no Mac app of its own; its download page points Mac users to a separate Shadowsocks client. The Android app needs a paid VIP to connect.
+      sources: [app-store, apps]
+    open_source:
+      value: none
+      note: Its apps' source code isn't published.
+      sources: [home]
+    telemetry:
+      value: null
+      note: The App Store label says it collects usage and crash data, and its policy says advertising SDKs collect usage data. Nothing says whether you can turn it off.
+      sources: [app-store, privacy]
+    trackers:
+      value: 2
+      evidence: tested
+      note: Google AdMob and Firebase Analytics, found by checking version 1.0.1 against Exodus Privacy's tracker list.
+      sources: [apk, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-14
+          source: app-store
+        - platform: android
+          date: 2026-11-14
+          source: apps
+        - platform: windows
+          date: 2026-11-23
+          source: apps
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 4.99, currency: USD }
+      note: A 30-day time card on its website.
+      sources: [shop]
+    best:
+      value: { amount: 3.75, currency: USD }
+      note: $44.99 for 365 days on its website. The App Store plan is $43.99 a year.
+      sources: [shop, app-store]
+    best_term:
+      value: 12
+      sources: [shop]
+    renewal_increase:
+      value: 0
+      note: There's no intro deal; App Store plans auto-renew at the same price and the website time cards don't renew.
+      sources: [terms]
+    free_tier:
+      value: true
+      note: The iOS app has free servers with ads.
+      sources: [home]
+    refund_days:
+      value: 0
+      note: Its refund policy calls the plans non-refundable digital goods, bar narrow exceptions for its own technical faults. App Store purchases follow Apple's rules.
+      sources: [refund]
+
+  ethics:
+    misleading_claims: false
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    concerns:
+      value:
+        - title: App fetches server config over plain HTTP
+          summary: The Android app pulls its server list and each server's address over unencrypted HTTP, so someone on your network could point you at a different server.
+          severity: minor
+          source: apk
+    support:
+      value: [email]
+      sources: [home]
+
+refs:
+  home:
+    url: https://xiashinet.com/
+    title: Xiashi VPN homepage
+  privacy:
+    url: https://xiashinet.com/policy/
+    title: Xiashi VPN Privacy Policy (Chinese)
+  terms:
+    url: https://xiashinet.com/terms/
+    title: Xiashi VPN Terms of Service (Chinese)
+  refund:
+    url: https://xiashinet.com/refund/
+    title: Xiashi VPN Refund Policy (Chinese)
+  apps:
+    url: https://xiashinet.com/apps/
+    title: Xiashi VPN downloads page
+  shop:
+    url: https://xiashinet.com/shop/
+    title: Xiashi VPN VIP plans (Chinese)
+  apk:
+    url: https://xiashinet.com/assets/files/xiashijsq.apk
+    title: Xiashi VPN Android app 1.0.1, direct download from its site
+  app-store:
+    url: https://apps.apple.com/us/app/id1544742935
+    title: VPN - 夏时国际加速器 VPN on the App Store (US)
+  developer:
+    url: https://apps.apple.com/us/developer/xiashi-limited/id1636072843
+    title: Apps by XIASHI LIMITED on the App Store
+  register:
+    url: 'https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Brn&query[0][key2]=equal&query[0][key3]=73879204'
+    title: Hong Kong Companies Registry, XIASHI LIMITED (BRN 73879204)
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
