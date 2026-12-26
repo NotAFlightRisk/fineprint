@@ -70,9 +70,10 @@ criteria:
       value: none
       evidence: claimed
       note: >-
-        Its no-logs page says so. The policy only rules out keeping the VPN addresses you're given, and says your "IP
-        location" may be collected when you buy Premium.
-      sources: [no-logs, privacy]
+        Its no-logs page says so, but the terms say it logs attempts to access its servers, without saying what's in
+        them. The policy only rules out keeping the VPN addresses you're given, and says your "IP location" may be
+        collected when you buy Premium.
+      sources: [no-logs, terms, privacy]
     proven: []
     policy: https://vpnwave.app/privacy-policy
     shared:
@@ -188,9 +189,9 @@ criteria:
       note: It can suspend you for using far more than the average user for long periods.
       sources: [terms]
     streaming:
-      value: [netflix, disney_plus, prime_video, max, hulu]
-      note: Its main streaming page says a VPN doesn't guarantee access.
-      sources: [netflix, disney-plus, prime-video, hbo-max, hulu, streaming]
+      value: [netflix, iplayer, disney_plus, prime_video, max, hulu]
+      note: Its main streaming page says a VPN doesn't guarantee access, and its iPlayer page says it hasn't published a test.
+      sources: [features, netflix, disney-plus, prime-video, hbo-max, hulu, streaming, iplayer]
     censorship:
       value: [RU]
       note: It says it can't promise to work in mainland China.
@@ -266,7 +267,8 @@ criteria:
       sources: [about]
     free_data:
       value: unlimited
-      sources: [terms]
+      note: The terms say data isn't capped, though the features page sells unlimited bandwidth as part of Premium.
+      sources: [terms, features]
 
   ethics:
     misleading_claims:
@@ -327,6 +329,9 @@ refs:
   streaming:
     url: https://vpnwave.app/vpn/streaming
     title: VPN Wave streaming guides
+  iplayer:
+    url: https://vpnwave.app/vpn/streaming/bbc-iplayer
+    title: VPN Wave's BBC iPlayer page
   netflix:
     url: https://vpnwave.app/vpn/streaming/netflix
     title: VPN Wave for Netflix
