@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: BTGuard
 icon: btguard.png
-checked: 2026-12-01
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -183,7 +183,7 @@ criteria:
   clients:
     platforms:
       value: [windows, macos, linux_gui, ios, android, browser]
-      note: The Android app was updated on Google Play in October 2026.
+      note: The Android app was updated on Google Play in December 2026.
       sources: [windows-app, macos-app, linux-app, ios-app, appstore, play, install-browser]
     open_source:
       value: none
@@ -209,7 +209,7 @@ criteria:
           date: 2026-10-29
           source: appstore
         - platform: android
-          date: 2026-10-26
+          date: 2026-12-21
           source: play
     store_label:
       value: linked
