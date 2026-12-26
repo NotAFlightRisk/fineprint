@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: hide.me VPN
 icon: hide-me.svg
-checked: 2026-12-19
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -73,7 +73,7 @@ criteria:
     policy: https://hide.me/en/privacy
     shared:
       value: service_providers
-      note: Only its payment and email providers.
+      note: Its payment, email and support companies. Zendesk gets your name and email address if you contact support.
       sources: [privacy-policy]
 
   transparency:
@@ -83,7 +83,7 @@ criteria:
           auditor: Securitum
           scope: no_logs
           source: securitum-2024
-        - date: 2023-12-01
+        - date: 2023-12-29
           auditor: MASA lab, not named
           scope: apps
           source: masa-2023
@@ -300,8 +300,9 @@ criteria:
       note: >-
         Its network page says you'll be "completely invisible on the internet" and "no one can track
         your digital footprint". A help centre page says it doesn't record bandwidth use, which its
-        privacy policy says it totals monthly.
-      sources: [network, company-overview, privacy-policy]
+        privacy policy says it totals monthly. The same page says its apps have no third-party trackers, but
+        the Android app has Sentry in it.
+      sources: [network, company-overview, privacy-policy, android-app]
     affiliates:
       value: true
       sources: [affiliates]
