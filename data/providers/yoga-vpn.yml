@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Yoga VPN
 icon: yoga-vpn.png
-checked: 2026-12-11
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -9,9 +9,9 @@ criteria:
     legal_entity:
       value: Smile Code Technology Limited
       note: >-
-        The Google Play developer, registered in Hong Kong in December 2024. The policy names "Yoga Net
-        Ltd.", which Hong Kong's register doesn't list, and until 2025 it named "Yolo Net Ltd.".
-      sources: [play, register-smile, policy, policy-2025]
+        The Google Play developer, registered in Hong Kong in December 2024. The terms name "Yoga Net
+        Ltd.", which Hong Kong's register doesn't list, and until 2025 the policy named "Yolo Net Ltd.".
+      sources: [play, register-smile, terms, policy-2025]
     owner:
       value: null
       note: It doesn't say who owns Smile Code Technology Limited.
@@ -55,7 +55,7 @@ criteria:
     dns:
       value: none
       evidence: claimed
-      note: The policy rules out logging the websites you visit, without mentioning DNS separately.
+      note: The policy rules out logging the websites you visit, and only mentions DNS to say it isn't shared with advertisers.
       sources: [policy]
     timestamps:
       value: none
@@ -73,11 +73,13 @@ criteria:
         says the app shares your approximate location with third parties for analytics and advertising.
       sources: [policy, play-data-safety]
     proven: []
-    policy: https://yogavpn.com
+    policy: https://yogavpn.com/privacy_policy
     shared:
       value: partners
-      note: The policy shares data with analytics partners, and the app carries AdMob and Firebase Analytics.
-      sources: [policy, apk]
+      note: >-
+        The policy shares data with analytics partners, and says ad partners such as Google AdMob may collect
+        your advertising ID and device details.
+      sources: [policy]
 
   transparency:
     audits: []
@@ -229,8 +231,11 @@ criteria:
 
 refs:
   policy:
-    url: https://yogavpn.com/
-    title: Yoga VPN Privacy Policy & Terms of Service (last updated 26 October 2025)
+    url: https://yogavpn.com/privacy_policy
+    title: Yoga VPN Privacy Policy (last updated 21 December 2026)
+  terms:
+    url: https://yogavpn.com/terms_of_use
+    title: Yoga VPN Terms of Service (last updated 21 December 2026)
   policy-2025:
     url: https://web.archive.org/web/20250515025017/https://yogavpn.com/
     title: Yoga VPN privacy policy (archived May 2025)
