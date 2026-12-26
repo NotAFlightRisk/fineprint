@@ -71,6 +71,7 @@ criteria:
     source_ip:
       value: none
       evidence: claimed
+      note: If you add an IP address to its Control Tower feature, that's kept until you remove it.
       sources: [privacy-policy, no-log-kb]
     proven:
       value: []
@@ -117,8 +118,9 @@ criteria:
       note: Account details go within 30 days of asking, but payment records stay seven years and support tickets up to two.
       sources: [privacy-policy]
     deletion:
-      value: on_request
-      sources: [privacy-policy, cancel-kb]
+      value: self
+      note: In your account settings, or by emailing support.
+      sources: [terms]
 
   security:
     protocols:
