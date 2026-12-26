@@ -1,0 +1,340 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: KekVPN
+icon: kekvpn.svg
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://kekvpn.com
+      sources: [home]
+    legal_entity:
+      value: Stix LLC
+      note: Registered in Yerevan in March 2025 (278.110.1445669).
+      sources: [privacy, register]
+    owner:
+      value: null
+      grade: na
+      note: Armenia's company register lists Andrey Kozodoy, a Russian citizen, as holding all of it.
+      sources: [register-owner]
+    founded:
+      value: 2026
+      note: The Android app came out in February 2026 and the iPhone one in March.
+      sources: [play, app-store]
+    team:
+      value: partial
+      note: Its site names nobody, but Armenia's company register names the owner, who also runs the company.
+      sources: [home, register-owner]
+    sister_brands:
+      value: []
+      note: Its other apps, TikBoost and HashBoost, promise more followers and likes on TikTok and Instagram.
+      sources: [stix, play-developer]
+    funding:
+      value: [subscriptions]
+      sources: [pricing, terms]
+
+  jurisdiction:
+    hq:
+      value: AM
+      sources: [privacy, register]
+    entities:
+      value: [AM]
+      sources: [register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy-data]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [privacy-data]
+    timestamps:
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        The app reports each connection, timed to the hour, with how long it lasted. That's kept for up to 30 days, and
+        the policy says it isn't linked to your account.
+      sources: [privacy-data]
+    bandwidth:
+      value: 'yes'
+      evidence: claimed
+      note: How much data each connection used is part of the same 30-day statistics.
+      sources: [privacy-data]
+    source_ip:
+      value: null
+      note: >-
+        The connection statistics leave it out, but the policy says its backend uses your IP address for security and
+        doesn't say whether its 30-day server logs include it.
+      sources: [privacy-data, privacy-retention]
+    proven: []
+    policy: https://kekvpn.com/privacy
+    shared:
+      value: service_providers
+      note: RevenueCat handles subscriptions, and the policy rules out selling data or sharing it for advertising.
+      sources: [privacy-sharing]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
+
+  account:
+    email:
+      value: optional
+      note: The apps don't need an account. Buying on its site needs an email address.
+      sources: [app-store, checkout]
+    personal_data: []
+    payment:
+      value: [bank, app_store, bitcoin, other_crypto]
+      note: >-
+        Its own checkout takes Russia's SBP bank transfers or crypto, including Ethereum and USDT. The policy mentions
+        cards too, but they aren't on offer there.
+      sources: [checkout, pricing, privacy-data]
+    retention:
+      value: null
+      note: Saved payment tokens go within 90 days of cancelling, but it doesn't say how long it keeps your email address.
+      sources: [privacy-retention]
+    deletion:
+      value: on_request
+      note: By email.
+      sources: [privacy, data-safety]
+
+  security:
+    protocols:
+      value: [other]
+      note: The Android app runs on Xray and takes VLESS, VMess, Trojan and Shadowsocks links. Its site doesn't name a protocol.
+      sources: [android, home]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: none
+      note: >-
+        None is advertised. The Android app doesn't support Android's always-on setting either, and asks you to turn it
+        off.
+      sources: [home, android]
+    dns:
+      value: null
+      note: >-
+        The Android app lets you pick Cloudflare, Google, Quad9 or AdGuard, but doesn't say whose servers its automatic
+        setting uses.
+      sources: [android]
+    ipv6:
+      value: blocked
+      note: On Android. It doesn't say what the iPhone app does.
+      sources: [android, android-vpn]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    countries:
+      value: 10
+      note: It says "10+", without listing them.
+      sources: [app-store, play]
+
+  features:
+    connections:
+      value: 5
+      note: With Premium.
+      sources: [pricing]
+    multihop: false
+    obfuscation:
+      value: [v2ray]
+      note: V2Ray here is Xray, which the Android app is built on.
+      sources: [android]
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: By app on Android, or with rules for particular sites and countries.
+      sources: [home, app-store, android]
+    blocking:
+      value: [ads]
+      note: Through a routing rule you set up in the app.
+      sources: [android, app-store]
+    data_cap:
+      value: unlimited
+      note: Its terms let it suspend accounts that use far more than average for long periods.
+      sources: [play, terms]
+    streaming:
+      value: [netflix, disney_plus, prime_video, max, hulu]
+      sources: [play]
+    censorship:
+      value: [RU]
+      note: >-
+        Its Russian Google Play listing offers servers for the whitelists on Russia's mobile networks, though its site
+        says no VPN can promise access everywhere.
+      sources: [play-ru, faq]
+
+  clients:
+    platforms:
+      value: [ios, android]
+      note: >-
+        The iPhone app was removed from the Russian App Store, and its site has a guide to switching your region to
+        Kazakhstan.
+      sources: [home, telegram, region-guide]
+    open_source:
+      value: none
+      note: The Android app is built on the open source Xray, but its own code isn't published.
+      sources: [android, github]
+    telemetry:
+      value: opt_out
+      evidence: claimed
+      note: The apps send statistics on each connection unless you turn that off in the settings.
+      sources: [privacy-data]
+    trackers:
+      value: 0
+      evidence: tested
+      note: Version 2.2.1, checked against Exodus Privacy's tracker list.
+      sources: [play, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-22
+          source: app-store
+        - platform: android
+          date: 2026-12-09
+          source: play
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv]
+      sources: [faq]
+
+  pricing:
+    monthly:
+      value: { amount: 4.99, currency: USD }
+      note: Its own checkout charges in roubles, at 449 a month. The app stores also have a weekly plan at $1.99.
+      sources: [pricing, checkout]
+    best:
+      value: { amount: 4.17, currency: USD }
+      note: $49.99 a year.
+      sources: [pricing]
+    best_term:
+      value: 12
+      sources: [pricing]
+    renewal_increase:
+      value: 0
+      note: Plans renew at whatever the price is at the time.
+      sources: [pricing, terms]
+    free_tier:
+      value: true
+      note: On a server it picks for you.
+      sources: [faq]
+    refund_days:
+      value: 3
+      note: 72 hours, for plans bought on its site. After that it refunds the days you haven't used.
+      sources: [terms]
+    refund_terms:
+      value: [app_store_excluded, once_only]
+      sources: [terms]
+    trial_days:
+      value: 3
+      note: On the yearly plan in the app stores.
+      sources: [pricing]
+    cancel:
+      value: self
+      note: In the app store you subscribed through, or from your account on its site.
+      sources: [faq, terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: Its store listings promise "military-grade encryption", and the App Store one that you'll "stay anonymous online".
+      sources: [app-store, play]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      note: Also a Telegram bot.
+      sources: [support, telegram]
+
+refs:
+  home:
+    url: https://kekvpn.com/
+    title: KekVPN homepage
+  pricing:
+    url: https://kekvpn.com/#pricing
+    title: KekVPN plans and pricing
+  faq:
+    url: https://kekvpn.com/#faq
+    title: KekVPN FAQ
+  privacy:
+    url: https://kekvpn.com/privacy
+    title: KekVPN Privacy Policy (updated 1 December 2026)
+  privacy-data:
+    url: https://kekvpn.com/privacy#section-1
+    title: KekVPN Privacy Policy, what it collects
+  privacy-sharing:
+    url: https://kekvpn.com/privacy#section-3
+    title: KekVPN Privacy Policy, who it shares data with
+  privacy-retention:
+    url: https://kekvpn.com/privacy#section-7
+    title: KekVPN Privacy Policy, data retention
+  terms:
+    url: https://kekvpn.com/terms
+    title: KekVPN Terms of Use (updated 14 December 2026)
+  checkout:
+    url: https://pay.kekvpn.com/checkout?lang=en
+    title: KekVPN checkout
+  region-guide:
+    url: https://kekvpn.com/help/app-store-region/
+    title: How to change your App Store region
+  support:
+    url: https://kekvpn.com/support
+    title: KekVPN support
+  telegram:
+    url: https://t.me/s/kekvpnapp
+    title: KekVPN's Telegram channel (Russian)
+  github:
+    url: https://github.com/KekVPN
+    title: KekVPN on GitHub
+  stix:
+    url: https://stix.cc/
+    title: Stix homepage
+  register:
+    url: https://e-register.moj.am/en/companies/55330919
+    title: Armenia's company register, STIX LLC (278.110.1445669)
+  register-owner:
+    url: https://e-register.moj.am/en/companies/55330919/declarations/aaea4168-85f5-44b6-896c-4078f89a6d02
+    title: Armenia's company register, real owners declaration for STIX LLC (16 February 2026)
+  app-store:
+    url: https://apps.apple.com/us/app/kekvpn-fast-secure-vpn/id6758721368
+    title: KekVPN on the App Store (US)
+  play:
+    url: https://play.google.com/store/apps/details?id=com.kekvpn.app
+    title: KekVPN - Fast & Secure Proxy on Google Play
+  play-ru:
+    url: https://play.google.com/store/apps/details?id=com.kekvpn.app&hl=ru&gl=RU
+    title: KekVPN on Google Play (Russian listing)
+  data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.kekvpn.app
+    title: KekVPN data safety on Google Play
+  play-developer:
+    url: https://play.google.com/store/apps/developer?id=Stix+LLC
+    title: Apps by Stix LLC on Google Play
+  android:
+    url: https://play.google.com/store/apps/details?id=com.kekvpn.app
+    title: KekVPN for Android 2.2.1, on Xray-core
+  android-vpn:
+    url: https://developer.android.com/reference/android/net/VpnService.Builder#allowFamily(int)
+    title: Android's VPN API, which blocks IPv6 unless an app sets it up
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
