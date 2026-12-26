@@ -1,0 +1,269 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: friGate (f3 vpn)
+icon: frigate.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://f3cdn.org
+      note: friGate started in 2013 as a browser extension for opening blocked websites. Its current VPN app is called f3 vpn.
+      sources: [home, frigate-2013, app-store]
+    legal_entity:
+      value: Frigate Inc
+      note: >-
+        A Virginia corporation. The Russian terms are with a different company, CIT, in Almaty, Kazakhstan, and come
+        under Russian law.
+      sources: [terms, trademark, terms-ru]
+    owner:
+      value: null
+      note: It doesn't say who owns Frigate Inc or CIT.
+      sources: [terms, terms-ru]
+    founded:
+      value: 2021
+      note: The first friGate VPN app came out in January 2021, and f3 vpn in February 2023.
+      sources: [apps-lookup]
+    team:
+      value: partial
+      note: Its site names nobody, but Kazakhstan's register names the director of CIT.
+      sources: [home, kz-register]
+    sister_brands:
+      value: [friGate VPN]
+      note: The company's older iOS app. It's still sold, but hasn't been updated since September 2022.
+      sources: [app-store-frigate]
+    funding:
+      value: [subscriptions]
+      sources: [home, app-store]
+
+  jurisdiction:
+    hq:
+      value: US
+      sources: [terms, trademark]
+    entities:
+      value: [US, KZ]
+      sources: [trademark, terms-ru, kz-register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    dns:
+      value: none
+      evidence: claimed
+      note: The policy says it doesn't collect any data on your internet use through the VPN, without mentioning DNS by name.
+      sources: [privacy]
+    timestamps:
+      value: null
+      note: The policy says it may keep "account login related details" when you use the VPN, without saying what they are.
+      sources: [privacy]
+    bandwidth:
+      value: null
+      note: The policy doesn't mention how much data you use, though free accounts have a monthly allowance.
+      sources: [privacy, app-store]
+    source_ip:
+      value: 'yes'
+      evidence: claimed
+      note: The policy collects your IP address automatically when you use the app, and keeps it for its own analysis without saying how long.
+      sources: [privacy]
+    proven: []
+    policy: https://f3cdn.org/privacy-policy.html
+    shared:
+      value: partners
+      note: >-
+        The policy says it may have sold identifiers, purchase records and network activity in the past year, by
+        California's wide definition of a sale. It says what you browse through the VPN is never shared.
+      sources: [privacy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents:
+      value:
+        - date: 2020-12-24
+          summary: >-
+            Yandex and Kaspersky found friGate's Chrome extensions fetching hidden code that played video ads out of
+            sight and could steal VK login tokens, and Yandex Browser switched them off. friGate blamed a
+            monetisation partner ten days later and said it had removed the code.
+          handled: poorly
+          source: yandex
+      sources: [yandex, kaspersky, telegram-2021]
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
+
+  account:
+    email:
+      value: null
+      note: The Russian terms mention signing in with Apple, and the App Store label says it may collect your email address.
+      sources: [terms-ru, app-store]
+    personal_data: []
+    payment:
+      value: [card, bank, app_store]
+      note: Its website takes Visa, Mastercard and Mir cards, and Russia's SBP bank transfers.
+      sources: [home, app-store]
+    deletion:
+      value: on_request
+      sources: [privacy]
+
+  security:
+    protocols:
+      value: null
+      note: It doesn't name the protocol it uses.
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      note: It doesn't mention one.
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers the app uses.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+
+  features:
+    connections:
+      value: null
+      note: Each plan covers "1 Account", without saying how many devices that is.
+      sources: [home]
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel: false
+    blocking: []
+    data_cap:
+      value: unlimited
+      sources: [home, app-store]
+
+  clients:
+    platforms:
+      value: [ios]
+      note: It isn't on the Russian App Store.
+      sources: [app-store, ru-lookup]
+    open_source: none
+    telemetry:
+      value: null
+      note: The policy says diagnostic data is collected automatically, without mentioning a way to turn it off.
+      sources: [privacy]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [home]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-08-26
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 3.90, currency: USD }
+      note: On its website. The US App Store charges $4.99.
+      sources: [home, app-store]
+    best:
+      value: { amount: 3.25, currency: USD }
+      note: $39 a year, or $9.75 for three months. The US App Store charges $49.99 a year.
+      sources: [home, app-store]
+    best_term:
+      value: 3
+      note: The yearly plan costs the same per month.
+      sources: [home]
+    renewal_increase:
+      value: 0
+      sources: [terms]
+    free_tier:
+      value: true
+      sources: [app-store]
+    refund_days:
+      value: 0
+      note: Fees aren't refundable unless the law says so, though it may make exceptions. App Store refunds go through Apple.
+      sources: [terms]
+    cancel:
+      value: self
+      sources: [terms]
+    free_data:
+      value: 15
+      note: Going by the app's 2024 release notes. Its App Store screenshots show a 50 GB allowance.
+      sources: [app-store]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its App Store listing says "We do not store or transfer your data to anyone", but the policy collects your IP
+        address and says it may sell identifiers.
+      sources: [app-store, privacy]
+    affiliates: false
+    review_sites: false
+    activism:
+      value: false
+      note: In 2024 it shared a petition asking Apple to stop blocking VPN apps in Russia.
+      sources: [telegram-2024]
+
+  other:
+    support:
+      value: [email]
+      note: The support portal its website links to no longer exists.
+      sources: [app-store, home]
+
+refs:
+  home:
+    url: https://f3cdn.org/
+    title: f3 app homepage and prices
+  privacy:
+    url: https://f3cdn.org/privacy-policy.html
+    title: Privacy Policy for f3 app (last updated 20 January 2024)
+  terms:
+    url: https://f3cdn.org/terms-and-conditions.html
+    title: Terms and Conditions for f3 app (last updated 1 January 2024)
+  terms-ru:
+    url: https://f3cdn.org/terms-and-conditions-ru.html
+    title: Пользовательское соглашение приложений f3 (user agreement, last updated 1 January 2025, Russian)
+  app-store:
+    url: https://apps.apple.com/us/app/f3-vpn-simple-vpn/id1633624637
+    title: f3 vpn - simple VPN on the App Store (US)
+  app-store-frigate:
+    url: https://apps.apple.com/us/app/frigate-vpn-top-fast-proxy/id1548483030
+    title: friGate VPN - top Fast Proxy on the App Store (US)
+  apps-lookup:
+    url: https://itunes.apple.com/lookup?id=1548483032&entity=software&country=us
+    title: Frigate Inc's apps in Apple's lookup data, with release dates
+  ru-lookup:
+    url: https://itunes.apple.com/lookup?id=1633624637&country=ru
+    title: f3 vpn in Apple's lookup data for Russia (no results)
+  trademark:
+    url: https://tsdr.uspto.gov/statusview/sn99774810
+    title: F3 VPN, US trademark 8549933, owned by Frigate Inc. of Virginia
+  kz-register:
+    url: https://pk.uchet.kz/search/bin/220440014920
+    title: ТОО CIT (BIN 220440014920), Kazakh tax authority data via Uchet.kz (Russian)
+  frigate-2013:
+    url: https://web.archive.org/web/20130801141517/http://fri-gate.org/
+    title: friGate homepage (archived 2013-08-01)
+  yandex:
+    url: https://habr.com/ru/companies/yandex/articles/534586/
+    title: Yandex on why it switched off SaveFrom.net, Frigate Light and Frigate CDN (24 December 2020, Russian)
+  kaspersky:
+    url: https://www.kaspersky.ru/about/press-releases/laboratoriya-kasperskogo-i-yandeks-obnaruzhili-potentsialno-vredonosnii-kod-v-populyarnih-rasshireniyah-dlya-brauzera
+    title: Kaspersky and Yandex find potentially malicious code in browser extensions (24 December 2020, Russian)
+  telegram-2021:
+    url: https://t.me/fri_gate/23
+    title: friGate's statement on its Telegram channel (3 January 2021, Russian)
+  telegram-2024:
+    url: https://t.me/fri_gate/30
+    title: friGate's Telegram channel shares a petition to Apple (8 July 2024)
