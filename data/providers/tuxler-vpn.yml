@@ -42,7 +42,7 @@ criteria:
   logging:
     traffic:
       value: null
-      note: Beyond domain filtering and diagnostic logs it doesn't describe, the privacy policy says nothing about what the VPN keeps.
+      note: Its proxies see the destinations you visit so they can route and filter them. The policy doesn't say whether that's kept against your account.
       sources: [privacy-policy]
     dns:
       value: aggregate
@@ -52,14 +52,17 @@ criteria:
     timestamps: null
     bandwidth: null
     source_ip:
-      value: null
-      note: On the free version your IP address is put in the shared pool that others connect through.
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        Your account record can keep the public IP addresses you've used until the account is deleted or expires. On
+        the free version your IP address is also put in the shared pool that others connect through.
       sources: [privacy-policy, faq]
     proven: []
     policy: https://www.tuxlervpn.com/privacy-policy/
     shared:
       value: partners
-      note: The policy says it shares browsing and device data from its cookies and tracking pixels with advertising companies.
+      note: Its website's cookies and tracking pixels share data with advertising companies. The policy says that leaves out your VPN destinations and account data.
       sources: [privacy-policy]
 
   transparency:
@@ -83,11 +86,14 @@ criteria:
       note: Card and PayPal go through PayPal, and crypto (Bitcoin, Ethereum, USDC) through CoinPayments.
       sources: [pricing]
     retention:
-      value: no_limit
-      note: Account details stay until you ask for them to be deleted, and billing records are kept for 7 to 10 years.
+      value: set_period
+      note: >-
+        Your email, name and login are wiped at least 30 days after Premium expires, though older backup snapshots can
+        keep them longer. Billing records stay for as long as tax rules need, usually three or four years.
       sources: [privacy-policy]
     deletion:
-      value: on_request
+      value: self
+      note: Through the account panel. It doesn't cancel a PayPal subscription.
       sources: [privacy-policy]
 
   security:
@@ -137,15 +143,20 @@ criteria:
       value: null
       note: The browser extensions send the whole browser through, and the site doesn't say whether the Windows app can leave apps out.
       sources: [faq, chrome]
-    blocking: []
+    blocking:
+      value: [malware]
+      evidence: claimed
+      note: An AI filter blocks malware and phishing sites, and more categories on residential connections.
+      sources: [firefox, privacy-policy]
 
   clients:
     platforms:
       value: [windows, browser]
       note: >-
-        The free version and residential locations are Windows only. The Chrome and Firefox extensions need
-        Premium and only reach data-center locations, and the Firefox one hasn't been updated since 2022.
-      sources: [faq, chrome, firefox]
+        Browser means Chrome and Firefox extensions, which offer residential and data-center locations. The free
+        residential ones need its Windows helper installed, while the FAQ still says the extensions are Premium and
+        data-center only.
+      sources: [firefox, privacy-policy, chrome, faq]
     open_source:
       value: none
       note: The licence forbids reverse engineering the apps or trying to discover their protocol.
@@ -160,8 +171,8 @@ criteria:
     releases:
       value:
         - platform: browser
-          date: 2025-10-13
-          source: chrome
+          date: 2026-12-21
+          source: firefox
 
   pricing:
     monthly:
@@ -224,7 +235,7 @@ refs:
     title: About TuxlerVPN
   privacy-policy:
     url: https://www.tuxlervpn.com/privacy-policy/
-    title: Privacy Policy (last updated 25 November 2026)
+    title: Privacy Policy (last updated 21 December 2026)
   eula:
     url: https://www.tuxlervpn.com/end-user-license-agreement/
     title: End-User License Agreement (November 2026)
@@ -248,7 +259,7 @@ refs:
     title: Residential VPN | Tuxler, Chrome Web Store
   firefox:
     url: https://addons.mozilla.org/en-US/firefox/addon/free-residential-tuxler-vpn/
-    title: Free Residential VPN | Tuxler, Firefox Add-ons
+    title: TuxlerVPN - Residential VPN & AI-Assisted Security, Firefox Add-ons
   contact:
     url: https://www.tuxlervpn.com/contact/
     title: Contact TuxlerVPN Support
