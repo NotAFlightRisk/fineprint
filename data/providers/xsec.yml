@@ -66,13 +66,15 @@ criteria:
       value: null
       note: >-
         The policy says connection data is only handled while you're using it, to enforce connection limits, but
-        the terms ban using one code in two countries at once.
+        the terms ban using one code in two countries at once. Its website does log your IP address, for a "limited time".
       sources: [policy, terms]
     proven: []
     policy: https://x-guards.com/policy
     shared:
-      value: service_providers
-      note: XSec's older policy also hands data to Russian authorities on official request.
+      value: partners
+      note: >-
+        Its website uses Google Analytics, which the policy says doesn't cover the apps. XSec's older policy also hands
+        data to Russian authorities on official request.
       sources: [policy, xsec-policy]
 
   transparency:
@@ -98,7 +100,7 @@ criteria:
       sources: [premium]
     deletion:
       value: on_request
-      sources: [xsec-policy]
+      sources: [policy, xsec-policy]
 
   security:
     protocols:
@@ -174,7 +176,7 @@ criteria:
     open_source: none
     telemetry:
       value: none
-      note: The extension has no analytics, though each connection request sends your browser's name and version.
+      note: The extension has no analytics, though each connection request sends your browser's name and version, and your premium code.
       sources: [crx]
     trackers:
       value: null
