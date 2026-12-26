@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Lagom VPN
 icon: lagom-vpn.png
-checked: 2026-12-11
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -173,11 +173,12 @@ criteria:
     port_forwarding:
       value: null
     split_tunnel:
-      value: null
+      value: true
+      evidence: claimed
       note: >-
-        Its Play listing says you can pick which apps use the VPN, while its own site calls that coming soon. It can
-        send Russian apps and sites around the VPN automatically.
-      sources: [play, pricing, channel-routing]
+        By app on Android, though its own site still calls it coming soon. It can also send Russian apps and sites
+        around the VPN automatically.
+      sources: [channel-december, play, pricing, channel-routing]
     blocking:
       value: null
     torrenting:
@@ -218,8 +219,8 @@ criteria:
       note: >-
         Adjust, Crashlytics, Facebook Login, Facebook Share, Firebase Analytics and Sentry, found by checking
         version 0.25.1 from September 2026, its newest GitHub release, against Exodus Privacy's tracker list.
-        Google Play has 0.27. It also carries AppMetrica 6, whose new package name the list doesn't catch yet.
-      sources: [apk, exodus-signatures]
+        Google Play has 0.29. It also carries AppMetrica 6, whose new package name the list doesn't catch yet.
+      sources: [apk, exodus-signatures, channel-december]
     fdroid: false
     manual_config:
       value: []
@@ -228,7 +229,7 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-11-29
+          date: 2026-12-19
           source: play
         - platform: ios
           date: 2026-02-04
@@ -252,8 +253,8 @@ criteria:
       sources: [pricing]
     free_tier:
       value: true
-      note: With a monthly data limit, 5 GB per its App Store listing, on one device.
-      sources: [play, app-store, apk]
+      note: Ends on 1 January 2027. Until then it has a monthly data limit, 5 GB per its App Store listing, on one device.
+      sources: [channel-december, play, app-store, apk]
     refund_days:
       value: 30
       note: Pro rata for the unused days, and only until half the paid period has gone, which is about 15 days into a monthly plan.
@@ -346,6 +347,9 @@ refs:
   channel-appstore:
     url: https://t.me/LagomVPN/185
     title: Lagom on Telegram, on the App Store only opening in Russia through a VPN, July 2026 (Russian)
+  channel-december:
+    url: https://t.me/LagomVPN/197
+    title: Lagom on Telegram, on ending the free plan and Android 0.29, December 2026 (Russian)
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
