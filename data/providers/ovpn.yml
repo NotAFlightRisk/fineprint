@@ -153,6 +153,10 @@ criteria:
         Checkout only offers card or PayPal, as a help article updated in November 2026 says. An older article
         still lists Bitcoin and Ethereum, and the security page still offers cash, which went in February 2024.
       sources: [payment-methods, crypto-payment, payment-change, app-store, security]
+    retention:
+      value: no_limit
+      note: Kept while you have an account and for "a reasonable time" after that.
+      sources: [privacy]
     deletion:
       value: on_request
       note: Through support, with a one-time code from your profile.
@@ -276,6 +280,9 @@ criteria:
         - platform: ios
           date: 2024-01-18
           source: app-store
+        - platform: android
+          date: 2025-08-22
+          source: play-store
     store_label:
       value: linked
       sources: [app-store]
