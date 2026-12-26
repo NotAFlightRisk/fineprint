@@ -96,9 +96,9 @@ criteria:
     payment:
       value: [card, other_crypto]
       note: >-
-        Cards through Stripe, USDT on TRC20, and Alipay and WeChat Pay, going by its Android app's checkouts. Which of
-        them are on offer is set by its server, and the site doesn't say.
-      sources: [android]
+        Cards and WeChat Pay through Stripe, USDT on TRC20, and Alipay, going by the checkouts in its Android app and
+        account site. Which of them are on offer is set by its server.
+      sources: [android, account-site]
 
   security:
     protocols:
@@ -125,13 +125,15 @@ criteria:
       note: It publishes no server list.
       sources: [home]
     servers:
-      value: null
-      note: It publishes no server list or count.
-      sources: [home]
+      value: 30
+      evidence: claimed
+      note: Its account site says 30+, without a list.
+      sources: [account-site]
     countries:
-      value: null
-      note: It publishes no server list, and only says it has lines in several regions.
-      sources: [home]
+      value: 10
+      evidence: claimed
+      note: Its account site says 10 countries and regions, without naming them.
+      sources: [account-site]
 
   features:
     connections:
@@ -218,6 +220,9 @@ refs:
   home:
     url: https://hhgit.top/
     title: 越域加速器VPN (Breakout) homepage, downloads and plans (Chinese)
+  account-site:
+    url: https://eryul.com/
+    title: BREAKOUT account site, with server numbers and plans (Chinese)
   plans:
     url: https://hhgit.top/plans/
     title: 越域加速器一个月多少钱？怎么选套餐？ (plans and prices)
