@@ -1,0 +1,235 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: VPN Proxy Master (Alar Invest)
+icon: alar-vpn-proxy-master.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://mobdev-alar.com
+      note: >-
+        Its developer's site, which doesn't mention the VPN. The app is called VPN Proxy Master・Super Browser on the
+        App Store, but Shadow Shield VPN in its own description.
+      sources: [home, app-store]
+    legal_entity:
+      value: ALAR INVEST Sp. z o.o.
+      note: >-
+        Its App Store developer name is Phone Cleaner Tools, and Poland's register gives its main business as
+        hairdressing and beauty treatments. The older VPN Proxy Master comes from a different company, Secureguard
+        Group in Singapore.
+      sources: [app-store, krs, secureguard]
+    owner:
+      value: null
+      grade: na
+      note: Two people own it, with 85% and 15% of the shares, going by Poland's register.
+      sources: [krs]
+    founded:
+      value: 2026
+      note: The app came out in August 2026.
+      sources: [app-store]
+    team:
+      value: partial
+      note: Its site names nobody, but Poland's register names the company's president.
+      sources: [home, northdata]
+    sister_brands:
+      value: []
+      note: Its only other App Store app cleans up phone storage.
+      sources: [developer]
+    funding:
+      value: [subscriptions, ads]
+      sources: [app-store]
+
+  jurisdiction:
+    hq:
+      value: PL
+      sources: [krs, policy]
+    entities:
+      value: [PL]
+      sources: [krs]
+
+  logging:
+    traffic:
+      value: null
+      note: One policy covers all the company's apps, and it never mentions a VPN or what you browse.
+      sources: [policy]
+    dns:
+      value: null
+      note: The policy doesn't mention DNS.
+      sources: [policy]
+    timestamps:
+      value: null
+      note: The policy collects how long you spend in the app, without saying whether that covers VPN connections.
+      sources: [policy]
+    bandwidth:
+      value: null
+      note: The app counts your data against the free plan's daily allowance. The policy doesn't say whether it's kept.
+      sources: [app-store, policy]
+    source_ip:
+      value: null
+      note: The policy says other companies' analytics tools may collect your IP address, anonymised, and keep it by their own rules.
+      sources: [policy]
+    proven: []
+    policy: https://mobdev-alar.com/policy.html
+    shared:
+      value: partners
+      note: The policy names Firebase, Google Analytics, AdMob and AppsFlyer, and says the data may support personalised advertising.
+      sources: [policy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
+
+  account:
+    email:
+      value: none
+      note: The policy says it only gets your email address if you give it, for example by contacting support.
+      sources: [policy]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [policy, app-store]
+    deletion:
+      value: on_request
+      sources: [policy]
+
+  security:
+    protocols:
+      value: [wireguard]
+      note: Shown in its App Store screenshots.
+      sources: [app-store]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      note: It reconnects by itself, but nothing says it blocks traffic while the VPN is down.
+      sources: [app-store]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers the app uses.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices a subscription covers.
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel: false
+    blocking:
+      value: [ads, trackers]
+      note: Through a content blocker in Safari, so it doesn't work in other apps.
+      sources: [app-store]
+    data_cap:
+      value: unlimited
+      sources: [app-store]
+
+  clients:
+    platforms:
+      value: [ios]
+      sources: [app-store]
+    open_source: none
+    telemetry:
+      value: null
+      note: The policy says other companies' analytics tools collect how you use the app, without mentioning a way to turn them off.
+      sources: [policy]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [developer]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-19
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: null
+      note: >-
+        The US App Store lists purchases at $7.99, $12.99, $39.99 and $49.99, without saying how long each one lasts.
+        There's also a lifetime one at $14.99 and $29.99, called "VPN Ads Blocker Lifetime".
+      sources: [app-store]
+    best:
+      value: null
+      note: It doesn't say how long its plans last.
+      sources: [app-store]
+    best_term:
+      value: null
+      note: It doesn't say how long its plans last.
+      sources: [app-store]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+    free_tier:
+      value: true
+      note: With a daily data allowance. The listing doesn't say how much.
+      sources: [app-store]
+    refund_days:
+      value: null
+      note: Its terms don't mention refunds. It sends people who ask to Apple.
+      sources: [terms, app-store]
+    cancel:
+      value: self
+      note: In your Apple account's subscription settings.
+      sources: [app-store, terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: It's named "Super Browser", but its listing only describes a VPN and an ad blocker for Safari.
+      sources: [app-store]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [app-store, home]
+
+refs:
+  home:
+    url: https://mobdev-alar.com/
+    title: ALAR INVEST homepage
+  policy:
+    url: https://mobdev-alar.com/policy.html
+    title: ALAR INVEST Privacy Policy (effective 20 September 2025)
+  terms:
+    url: https://mobdev-alar.com/terms.html
+    title: ALAR INVEST Terms of Use (effective 20 September 2025)
+  app-store:
+    url: https://apps.apple.com/us/app/vpn-proxy-master-super-browser/id6795529595
+    title: VPN Proxy Master・Super Browser on the App Store (US)
+  developer:
+    url: https://apps.apple.com/us/developer/phone-cleaner-tools/id1874891556
+    title: Apps by Phone Cleaner Tools on the App Store
+  krs:
+    url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0001047751?rejestr=P&format=json
+    title: ALAR INVEST sp. z o.o., KRS 0001047751, Polish National Court Register extract (names masked)
+  northdata:
+    url: https://www.northdata.com/Alar+Invest+sp.+z+o.o.,+Warszawa/KRS0001047751
+    title: Alar Invest sp. z o.o., Polish register data via North Data
+  secureguard:
+    url: https://vpnproxymaster.com/privacy-policy
+    title: VPN Proxy Master Privacy Policy, from Secureguard Group Pte. Ltd.
