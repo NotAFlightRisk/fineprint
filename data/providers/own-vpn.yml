@@ -1,0 +1,233 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: OwnVPN
+icon: own-vpn.svg
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://own-vpn.com
+      sources: [home]
+    legal_entity:
+      value: S.T. MOSTRA MEZE LIMITED
+      note: Registered in Cyprus in December 2022 as Σ.Τ. ΜΟΣΤΡΑ ΜΕΖΕ ΛΙΜΙΤΕΔ (HE442178).
+      sources: [privacy, contact, register]
+    owner:
+      value: null
+      note: It doesn't say who owns the company.
+      sources: [contact, company]
+    founded:
+      value: 2026
+      note: The app came out in August 2026.
+      sources: [app-store]
+    team:
+      value: partial
+      note: Its sites name nobody, but Cyprus's register names the company's two directors.
+      sources: [contact, company, register]
+    sister_brands:
+      value: []
+      sources: [developer]
+    funding:
+      value: [subscriptions, ads]
+      sources: [privacy, app-store]
+
+  jurisdiction:
+    hq:
+      value: CY
+      sources: [privacy, register]
+    entities:
+      value: [CY]
+      sources: [register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    timestamps:
+      value: 'yes'
+      evidence: claimed
+      note: The policy keeps a record of each connection attempt, with timings, for 30 days, tied to a code for your iPhone.
+      sources: [privacy]
+    bandwidth:
+      value: null
+      note: The policy doesn't mention how much data you use.
+      sources: [privacy]
+    source_ip:
+      value: null
+      note: The policy lists what its servers keep without mentioning your IP address.
+      sources: [privacy]
+    proven: []
+    policy: https://own-vpn.com/privacy.html
+    shared:
+      value: partners
+      note: >-
+        AppsFlyer passes installs and subscriptions on to its advertising partners, and Google AdMob shows ads in the
+        free version. The policy says VPN traffic data is never used for either.
+      sources: [privacy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [contact]
+
+  account:
+    email:
+      value: none
+      note: There's no sign-up.
+      sources: [privacy]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [privacy]
+    retention:
+      value: no_limit
+      note: Your iPhone's registration stays on its server until you ask for it to be removed, even if you delete the app.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      note: By email from the app's settings.
+      sources: [privacy]
+
+  security:
+    protocols:
+      value: null
+      note: It doesn't name the protocol it uses.
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: app
+      evidence: claimed
+      sources: [app-store, privacy]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers the app uses.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices a subscription covers.
+    multihop: false
+    obfuscation:
+      value: [proprietary]
+      note: The policy mentions a Stealth mode, which isn't explained anywhere.
+      sources: [privacy]
+    port_forwarding: false
+    split_tunnel: false
+    blocking: []
+
+  clients:
+    platforms:
+      value: [ios]
+      note: iPhone only.
+      sources: [app-store, privacy]
+    open_source: none
+    telemetry:
+      value: null
+      note: >-
+        The app sends usage events and crash reports to Google Firebase. The policy explains how to refuse tracking and
+        personalised ads, but not how to turn these off.
+      sources: [privacy]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [privacy]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-03
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 24.99, currency: USD }
+      note: On the US App Store. There are also weekly plans at $9.99 and $12.99.
+      sources: [app-store]
+    best:
+      value: { amount: 6.67, currency: USD }
+      note: $79.99 a year on the US App Store.
+      sources: [app-store]
+    best_term:
+      value: 12
+      sources: [app-store]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+    free_tier:
+      value: true
+      note: With full-screen ads and fewer servers.
+      sources: [privacy, app-store]
+    refund_days:
+      value: null
+      note: Its terms don't mention refunds.
+      sources: [terms]
+    cancel:
+      value: self
+      note: Through the App Store, which bills for it.
+      sources: [privacy]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its homepage says it has no "connection logs" and "doesn't collect, store, or share your data. Ever." The policy
+        keeps connection records for 30 days and sends data to AppsFlyer, Firebase and AdMob.
+      sources: [home, privacy]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [contact]
+
+refs:
+  home:
+    url: https://own-vpn.com/
+    title: OwnVPN homepage
+  privacy:
+    url: https://own-vpn.com/privacy.html
+    title: OwnVPN Privacy Policy (effective 10 November 2026)
+  terms:
+    url: https://own-vpn.com/terms.html
+    title: OwnVPN Terms of Use (effective 1 September 2026)
+  contact:
+    url: https://own-vpn.com/contact.html
+    title: OwnVPN contact page
+  company:
+    url: https://mostra-meze.com/
+    title: S.T. MOSTRA MEZE LIMITED homepage
+  app-store:
+    url: https://apps.apple.com/us/app/ownvpn/id6803554471
+    title: OwnVPN on the App Store (US)
+  developer:
+    url: https://apps.apple.com/us/developer/s-t-mostra-meze-limited/id6803554653
+    title: Apps by S.T. MOSTRA MEZE LIMITED on the App Store
+  register:
+    url: https://companiesregistry.cy/company-details/s-t-mostra-meze-limited-442178/
+    title: S.T. MOSTRA MEZE LIMITED (HE442178), Cyprus register data via CompaniesRegistry.cy
