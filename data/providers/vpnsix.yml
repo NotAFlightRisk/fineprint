@@ -1,14 +1,16 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPNSix
 icon: vpnsix.png
-checked: 2026-12-14
+checked: 2026-12-26
 
 criteria:
   identity:
     website: https://ivpnsix.wunderbhr.com
     legal_entity:
       value: Wunderbau Projektentwicklungs GmbH
-      note: The App Store's seller. Its policy and terms only name "Intensive Apps", the developer name on the listing.
+      note: >-
+        The App Store's seller, in liquidation since December 2026. Its policy and terms only name "Intensive Apps",
+        the developer name on the listing.
       sources: [app-store-at, register, terms]
     owner:
       value: null
