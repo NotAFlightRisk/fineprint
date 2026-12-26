@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Generator
 icon: vpn-generator.png
-checked: 2026-12-11
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -10,8 +10,8 @@ criteria:
       sources: [home]
     legal_entity:
       value: IEDN Privatinstitut zur Förderung und Entwicklung öffentlicher digitaler Netze gGmbH
-      note: A Berlin non-profit research institute. The service is free and asks for donations.
-      sources: [policy, imprint, register, home]
+      note: A Berlin non-profit research institute, which is rebranding as Freedom Forge.
+      sources: [policy, imprint, register]
     owner:
       value: null
       note: The institute says a group of internet experts set it up in 2021, and names no parent company.
@@ -24,7 +24,10 @@ criteria:
       value: partial
       note: Mikhail Klimarev is the managing director and Mikhail Yakushev holds power of attorney.
       sources: [imprint, register]
-    sister_brands: []
+    sister_brands:
+      value: [GenVPN]
+      note: A personal VPN plan its team sells through a separate Telegram bot.
+      sources: [channel-genvpn]
     acquisitions:
       value: []
       sources: [register]
@@ -42,23 +45,20 @@ criteria:
       value: 'yes'
       evidence: claimed
       note: >-
-        Its published server setup logs the destination address and port of each connection, with the time,
-        and ships it to log storage encrypted so at least two key holders are needed to read it. The policy lists
-        destination IPs and sets no deletion date.
-      sources: [policy, wg-template, ep-syslog, encrypted-logger, lea-commit]
+        Records which access key connected to which destination and when, and deletes it after 10 weeks. The logs
+        are encrypted so at least two key holders are needed to read them.
+      sources: [policy, guide, wg-template, ep-syslog, encrypted-logger, lea-commit]
     dns:
-      value: null
-      note: >-
-        Each server's dnsmasq cache forwards lookups to Cloudflare, with no query logging switched on,
-        but the policy doesn't rule it out.
-      sources: [dnsmasq, policy]
+      value: none
+      evidence: claimed
+      sources: [policy, dnsmasq]
     timestamps:
       value: 'yes'
       evidence: claimed
       note: >-
-        The connection log is timestamped, a cron job logs users' real IPs every minute, and the
-        brigadier's dashboard shows each user's last visit to the hour.
-      sources: [wg-lea-rev, ep-syslog, last-visit]
+        The connection log is timestamped and kept for 10 weeks, a cron job logs users' real IPs every minute, and
+        the brigadier's dashboard shows each user's last visit to the hour.
+      sources: [policy, wg-lea-rev, ep-syslog, last-visit]
     bandwidth:
       value: aggregate
       evidence: verified
@@ -68,19 +68,19 @@ criteria:
       value: 'yes'
       evidence: claimed
       note: >-
-        Every minute each server logs every connected user's real IP address against their tunnel address,
-        into the same encrypted log. The user stats also keep your /24 network for 12 hours.
-      sources: [policy, wg-lea-rev, encrypted-logger, endpoint-prefix, stats-ttl]
+        Its guide says the 10-week logs hold the IP address you connect from, and its server code writes it every
+        minute, though the privacy policy leaves it out. The user stats also keep your /24 network for 12 hours.
+      sources: [guide, wg-lea-rev, encrypted-logger, policy, endpoint-prefix, stats-ttl]
     proven:
       value: [audit]
       note: >-
         The 2023 audit reviewed the server code and a staging setup, and found no traffic or real IPs logged,
         though that code already logged destinations.
       sources: [audit-2023, lea-commit]
-    policy: https://vpngen.org/IEDN_Privacy_Policy.pdf
+    policy: https://vpngen.org/privacy/
     shared:
-      value: partners
-      note: The policy says it shares nothing, but that data may be handed to Google Analytics for statistics.
+      value: service_providers
+      note: Hosting companies, Telegram for the bots, and Cloudflare for DNS lookups without your IP address.
       sources: [policy]
 
   transparency:
@@ -114,9 +114,9 @@ criteria:
       note: The bot asks for any picture to prove you're a person, and a team member approves it.
       sources: [bot-texts, audit-2023]
     payment:
-      value: []
-      note: It's free.
-      sources: [iedn-project]
+      value: null
+      note: VIP is paid through Tribute, a Telegram payment service, and it doesn't say which methods that takes.
+      sources: [bot-terms]
     deletion:
       value: on_request
       note: An erasure request by email, under GDPR.
@@ -149,24 +149,26 @@ criteria:
       note: Servers are ordinary disk-based virtual machines, and each brigade's database is a file on its control server.
       sources: [stats-doc, disk-fix]
     hosting:
-      value: null
+      value: rented
+      evidence: claimed
       note: >-
-        It runs the servers itself as virtual machines, and its deployment scripts target Wolkee's VMware
-        cloud, but it doesn't say where the live ones run.
-      sources: [audit-2023, deploy-providers]
+        It won't name its hosting companies, as that could help censors block it, but its deployment scripts
+        target Wolkee's VMware cloud.
+      sources: [policy, deploy-providers]
     virtual_locations:
       value: null
-      grade: na
-      note: You can't pick a location and it doesn't claim any, so there's nothing to fake.
-      sources: [profile, audit-2023]
+      note: The VIP key can pick a country, and it doesn't say whether any are virtual.
+      sources: [channel-dec]
     servers:
       value: null
       note: Brigades share pairs of virtual servers in its data centres, and no total is published.
       sources: [audit-2023, profile]
     countries:
-      value: null
-      note: It doesn't say which countries its servers are in.
-      sources: [profile]
+      value: 5
+      sources: [policy]
+    server_countries:
+      value: [NL, FI, ES, CH, DE]
+      sources: [policy]
 
   features:
     connections:
@@ -193,7 +195,11 @@ criteria:
     torrenting:
       value: banned
       note: Its server setup spots BitTorrent traffic and drops it.
-      sources: [wg-template]
+      sources: [bot-terms, wg-template]
+    data_cap:
+      value: unlimited
+      note: That's the brigadier's own VIP key. Ordinary keys get 100 GB a month each.
+      sources: [channel-vip, guide]
     censorship:
       value: [RU]
       note: Its site says it's built to slip past Roskomnadzor's blocking.
@@ -203,9 +209,9 @@ criteria:
     platforms:
       value: []
       note: >-
-        Configs come from a Telegram bot and go into WireGuard, Outline, AmneziaVPN or a Reality client.
-        Brigadiers manage users through a web page reached over the VPN.
-      sources: [bot-texts]
+        Configs come from a Telegram bot and go into WireGuard, Outline, AmneziaVPN or a Reality client. The
+        policy treats Gate 19, an Android app from a Polish foundation that takes its keys, as separate software.
+      sources: [bot-texts, policy, gate19]
     open_source:
       value: null
       grade: na
@@ -214,7 +220,7 @@ criteria:
     telemetry:
       value: null
       grade: na
-      note: It has no apps of its own, though the privacy policy lists app usage metrics and Google Analytics.
+      note: It has no apps of its own.
       sources: [policy]
     trackers:
       value: null
@@ -229,37 +235,43 @@ criteria:
 
   pricing:
     monthly:
-      value: { amount: 0, currency: EUR }
-      note: Free, with no paid plan.
-      sources: [iedn-project]
+      value: { amount: 10, currency: EUR }
+      note: For a VIP brigade of up to 250 people.
+      sources: [bot-terms, channel-vip]
     best:
-      value: { amount: 0, currency: EUR }
-      sources: [iedn-project]
+      value: { amount: 8.33, currency: EUR }
+      note: VIP for a year, at €100.
+      sources: [bot-terms]
     best_term:
-      value: null
-      grade: na
-      note: It's free.
-      sources: [iedn-project]
+      value: 12
+      sources: [bot-terms]
     renewal_increase:
       value: 0
-      note: Nothing renews.
-      sources: [iedn-project]
+      sources: [bot-terms]
     free_tier:
       value: true
-      sources: [iedn-project, bot-texts]
+      note: A free brigade needs at least five active users. New ones were on hold in December 2026.
+      sources: [iedn-project, guide, channel-dec]
     refund_days:
       value: null
-      grade: na
-      note: It's free.
-      sources: [iedn-project]
+      note: You can ask for a refund at any time during the subscription, and each request is decided individually.
+      sources: [bot-terms]
+    cancel:
+      value: self
+      note: In your Tribute account.
+      sources: [bot-terms]
+    free_data:
+      value: 100
+      note: For each user, at up to 10 Mbps.
+      sources: [guide, user-limits]
 
   ethics:
     misleading_claims:
       value: true
       note: >-
-        The institute's site says no logging and that it stores zero, while its own server code logs
-        destinations and real IP addresses, and the privacy policy lists both.
-      sources: [iedn-project, iedn-home, wg-template, wg-lea-rev, policy]
+        The institute's site says no logging and that it stores zero logs, while its privacy policy keeps a record
+        of where each key connects and when for 10 weeks, and its server code logs real IP addresses.
+      sources: [iedn-project, iedn-home, policy, wg-lea-rev]
     affiliates: false
     review_sites: false
     activism:
@@ -285,8 +297,26 @@ refs:
     url: https://vpngen.org/
     title: VPN Generator
   policy:
-    url: https://vpngen.org/IEDN_Privacy_Policy.pdf
-    title: IEDN privacy policy (PDF)
+    url: https://vpngen.org/privacy/
+    title: VPN Generator privacy policy (20 October 2026)
+  bot-terms:
+    url: https://cryptpad.fr/doc/#/2/doc/view/bhEQJpTotU+sMxbpB7VtxMwaQpUyBF0zETtW+oZQokI/
+    title: VPN Generator bot's privacy summary and terms (Russian)
+  guide:
+    url: https://docs.google.com/document/d/12qFYFk9SQaPrg32bf-2JZYIPSax2453jE3YGOblThHk/
+    title: VPN Generator brigadier's guide (Russian)
+  channel-vip:
+    url: https://t.me/vpngen/516
+    title: VPN Generator on Telegram, what a VIP brigade gets (Russian)
+  channel-genvpn:
+    url: https://t.me/vpngen/667
+    title: VPN Generator on Telegram, GenVPN's plans (23 December 2026, Russian)
+  channel-dec:
+    url: https://t.me/vpngen/669
+    title: VPN Generator on Telegram, state of free and VIP brigades (23 December 2026, Russian)
+  gate19:
+    url: https://play.google.com/store/apps/details?id=org.stayconnected.gate19&hl=en
+    title: Gate 19 on Google Play (Fundacja Stay Connected)
   imprint:
     url: https://iedn.net/en/imprint
     title: IEDN imprint
