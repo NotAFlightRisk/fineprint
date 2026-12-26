@@ -7,19 +7,25 @@ criteria:
   identity:
     website: https://www.ipunblock.com
     legal_entity:
-      value: null
+      value: CMO Ltd.
+      evidence: claimed
       note: >-
-        The terms only mention an unnamed parent company. The Chrome listing's only contact is an email at
-        phoenixsoftsol.com, the same as FreeVPN.One's, whose terms name CMO Ltd.
-      sources: [terms, cws, freevpn-terms]
-    owner: null
+        Its Chrome listing named the company and its London address in 2024, and now links FreeVPN.One's privacy policy,
+        which names it too. It was struck off the UK's company register in October 2025 (14985712).
+      sources: [cws-2024, freevpn-policy, companies-house]
+    owner:
+      value: null
+      grade: na
+      note: Companies House names one person, Panayiotis Kalogeropoulos, with at least 75% of CMO Ltd's shares.
+      sources: [companies-house-owner]
     founded:
       value: 2014
       note: The year its domain was registered.
       sources: [rdap]
     team:
-      value: anonymous
-      sources: [terms]
+      value: partial
+      note: Its site names nobody. Companies House names CMO Ltd's owner, who was also its only director.
+      sources: [terms, companies-house-owner]
     sister_brands:
       value: [FreeVPN.One]
       note: Its Chrome listing gives the same developer email as FreeVPN.One's, and both use the same North Carolina server.
@@ -31,14 +37,13 @@ criteria:
 
   jurisdiction:
     hq:
-      value: BZ
-      evidence: claimed
-      note: The terms are governed by Belize law, but don't name the company or say where it's registered.
-      sources: [terms]
+      value: GB
+      note: CMO Ltd. was registered in London until it was struck off. The terms are governed by Belize law.
+      sources: [companies-house, terms]
     entities:
-      value: null
-      note: The company behind it isn't named.
-      sources: [terms]
+      value: [GB]
+      note: Struck off in October 2025, and no other company is named.
+      sources: [companies-house]
 
   logging:
     traffic:
@@ -55,9 +60,10 @@ criteria:
       value: 'yes'
       evidence: claimed
       note: >-
-        The policy says your IP address may be kept in server logs, usually for 7 days but as long as it needs,
-        though another line says it's never logged or stored.
-      sources: [policy]
+        The policy on its site says your IP address may be kept in server logs, usually for 7 days but as long as it
+        needs, though another line says it's never logged or stored. The Chrome listing links FreeVPN.One's policy
+        instead, which also says never.
+      sources: [policy, cws, freevpn-policy]
     proven: []
     policy: https://www.ipunblock.com/privacy.html
     shared:
@@ -218,9 +224,18 @@ refs:
   cws-freevpn:
     url: https://chromewebstore.google.com/detail/free-vpn/jcbiifklmgnkppebelchllpdbnibihel
     title: FreeVPN.One on the Chrome Web Store
-  freevpn-terms:
-    url: https://www.freevpn.one/terms.html
-    title: FreeVPN.One Terms of Service
+  cws-2024:
+    url: https://web.archive.org/web/20240810043125/https://chromewebstore.google.com/detail/ip-unblock-free-vpn-to-un/lochiccbgeohimldjooaakjllnafhaid
+    title: IP Unblock on the Chrome Web Store (archived 10 August 2024)
+  freevpn-policy:
+    url: https://www.freevpn.one/privacy.html
+    title: FreeVPN.One Privacy Policy, linked from IP Unblock's Chrome listing
+  companies-house:
+    url: https://find-and-update.company-information.service.gov.uk/company/14985712
+    title: Companies House, CMO LTD (14985712), dissolved 21 October 2025
+  companies-house-owner:
+    url: https://find-and-update.company-information.service.gov.uk/company/14985712/persons-with-significant-control
+    title: Companies House, who controlled CMO LTD
   crx:
     url: https://clients2.google.com/service/update2/crx?response=redirect&prodversion=131.0&acceptformat=crx2,crx3&x=id%3Dlochiccbgeohimldjooaakjllnafhaid%26uc
     title: IP Unblock Chrome extension 4.0.9 (CRX package)
