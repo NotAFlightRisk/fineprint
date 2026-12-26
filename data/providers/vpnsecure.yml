@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPNSecure
 icon: vpnsecure.svg
-checked: 2026-12-07
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -108,7 +108,8 @@ criteria:
             about them, and offered discounted plans until 31 May 2025 instead of refunds.
           handled: poorly
           source: ars-2025
-      sources: [ars-2025, register-2025, techspot-2025]
+      note: Former lifetime customers can ask for free access to four of its servers, with no ads.
+      sources: [ars-2025, register-2025, techspot-2025, app-store]
     disclosure:
       value: false
       note: There's no security.txt or disclosure policy on its site.
@@ -135,8 +136,8 @@ criteria:
   security:
     protocols:
       value: [wireguard, openvpn, other]
-      note: Other is an HTTP proxy, used by the browser extensions.
-      sources: [download, locations]
+      note: Other is VLESS in the iPhone, iPad and Mac apps, and an HTTP proxy used by the browser extensions.
+      sources: [download, locations, app-store]
     post_quantum:
       value: none
       sources: [how-vpn-works]
@@ -181,21 +182,24 @@ criteria:
       sources: [pricing]
     multihop: false
     obfuscation:
-      value: [proprietary, amneziawg]
+      value: [proprietary, amneziawg, v2ray]
       note: >-
         Stealth VPN in the desktop apps, which it says makes traffic look like ordinary web traffic, and AmneziaWG on
-        ten of its servers.
-      sources: [features, locations]
+        ten of its servers. V2Ray here is VLESS with Reality, in the iPhone, iPad and Mac apps.
+      sources: [features, locations, app-store]
     port_forwarding:
       value: false
       sources: [features]
     split_tunnel:
-      value: false
-      sources: [features]
+      value: true
+      note: By website or IP address in the iPhone, iPad and Mac apps, not by app.
+      sources: [app-store]
     blocking:
-      value: [ads, trackers]
-      note: Done by picking an ad-blocking server location.
-      sources: [home, google-play]
+      value: [ads, trackers, malware]
+      note: >-
+        A Premium setting covers all three on every server in the iPhone, iPad and Mac apps. Elsewhere you pick an
+        ad-blocking server location, which covers ads and trackers.
+      sources: [app-store, features]
     torrenting:
       value: all
       sources: [locations]
@@ -231,7 +235,7 @@ criteria:
       note: >-
         20 ad SDKs (AppLovin, ironSource, Unity Ads, Yandex's and more), plus AppsFlyer, Facebook Analytics,
         Firebase Analytics, myTracker, ACRA and Sentry, found by checking version 9.9.14 from its own site against
-        Exodus Privacy's tracker list. Google Play lists an older 8.0.7.
+        Exodus Privacy's tracker list. Its site and Google Play have since moved on to 9.9.17.
       sources: [download, exodus-signatures]
     fdroid: false
     manual_config:
@@ -241,13 +245,13 @@ criteria:
     releases:
       value:
         - platform: windows
-          date: 2026-12-15
+          date: 2026-12-24
           source: ms-store
         - platform: ios
-          date: 2026-12-09
+          date: 2026-12-24
           source: app-store
         - platform: android
-          date: 2026-10-27
+          date: 2026-12-23
           source: google-play
     store_label:
       value: tracking
@@ -333,7 +337,7 @@ refs:
     title: Terms of service (17 November 2026)
   privacy-policy:
     url: https://www.vpnsecure.me/privacy-policy
-    title: Privacy policy (14 December 2026)
+    title: Privacy policy (20 December 2026)
   no-logging:
     url: https://www.vpnsecure.me/no-logging
     title: No logging policy
