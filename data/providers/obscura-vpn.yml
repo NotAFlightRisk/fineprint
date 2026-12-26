@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Obscura VPN
 icon: obscura-vpn.svg
-checked: 2026-12-19
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -22,8 +22,8 @@ criteria:
       sources: [bootstrapping-trust, launch-snapshot]
     team:
       value: partial
-      note: Carl Dong signs the site off as head of Obscura and wrote its design post. The rest of the team isn't named.
-      sources: [home, bootstrapping-trust]
+      note: Carl Dong signs the site off as head of Obscura and wrote its design post. A few of the team sign its blog posts.
+      sources: [home, bootstrapping-trust, blog]
     sister_brands:
       value: []
       note: The exit servers are Mullvad's, under a partnership. Mullvad doesn't own Obscura.
@@ -113,6 +113,9 @@ criteria:
     deletion:
       value: self
       note: App Store subscriptions still need cancelling with Apple.
+      sources: [deleting-account]
+    retention:
+      value: on_close
       sources: [deleting-account]
 
   security:
@@ -241,8 +244,12 @@ criteria:
       value: false
       sources: [pricing]
     refund_days:
-      value: 0
-      note: The terms say payments aren't refundable unless the law requires it.
+      value: 14
+      note: Only for your first payment, and only if it's by card on its website.
+      sources: [legal]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      note: Bitcoin and Monero payments aren't refunded either.
       sources: [legal]
 
   ethics:
@@ -268,11 +275,17 @@ criteria:
     support:
       value: [email]
       sources: [home]
+    onion:
+      value: ngmmbxlzfpptluh4tbdt57prk3zxmq4ztew7l2whmg7hkqaof2nzf7id.onion
+      sources: [legal]
 
 refs:
   home:
     url: https://obscura.com/
     title: Obscura VPN
+  blog:
+    url: https://obscura.com/blog/
+    title: Obscura blog
   legal:
     url: https://obscura.com/legal/
     title: Obscura privacy policy (updated 2024-11-14) and terms of service (updated 2026-11-24)
