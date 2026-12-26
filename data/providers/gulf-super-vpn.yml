@@ -17,8 +17,9 @@ criteria:
       value: null
       note: >-
         Nobody is named as owning it. The Google ad account that its site lists for the app is in another company's
-        name, Secure Socket Inc.
-      sources: [home, app-ads, seller]
+        name, Secure Socket Inc., and the app checks purchases on the domain of Code Testing Labs, a software company in
+        Dhaka.
+      sources: [home, app-ads, seller, apk, code-testing-labs]
     founded:
       value: 2022
       note: The year its domain was registered.
@@ -27,10 +28,15 @@ criteria:
       value: anonymous
       note: Nobody is named on its site or its Play listing.
       sources: [home]
-    sister_brands: []
+    sister_brands:
+      value: [Volt VPN, Gulf VPN, Secure Web VPN]
+      note: >-
+        Volt VPN and Gulf VPN, from Nano Cyber OÜ in Estonia, share its code and its purchase server. Secure Web VPN is
+        from Secure Socket Inc., and its terms are mostly the same. Nothing says that they share an owner.
+      sources: [apk, volt-vpn, gulf-vpn, secure-web-vpn, secure-web-vpn-terms, terms, seller]
     funding:
-      value: [subscriptions, ads]
-      note: Free with ads, and its app has a Premium plan without them.
+      value: [ads]
+      note: There's a Premium plan without ads in the app's code, but its Google Play listing shows nothing to buy.
       sources: [play, apk]
 
   jurisdiction:
@@ -98,9 +104,9 @@ criteria:
       sources: [faq]
     personal_data: []
     payment:
-      value: [app_store]
-      note: Through Google Play, for the Premium plan in its app. The website says there are no payments at all.
-      sources: [apk, home]
+      value: []
+      note: It's free, though there's a Premium plan in the app's code.
+      sources: [home, play, apk]
     deletion:
       value: none
       note: There's no account, and its Play data-safety form says data can't be deleted.
@@ -192,8 +198,8 @@ criteria:
     monthly:
       value: null
       note: >-
-        The website says that it's free with no payments, but version 1.6.1 of the app has a Premium plan, for 1 to 12
-        months. No prices are published.
+        The website says that it's free with no payments. Version 1.6.1 of the app has a Premium plan in its code, for 1
+        to 12 months, but no prices are published.
       sources: [home, play, apk]
     best:
       value: null
@@ -221,7 +227,7 @@ criteria:
       value: true
       note: >-
         Its site claims "10+ years of experience", though its domain dates from 2022. It also promises free servers with
-        "no restrictions, subscriptions, or hidden limitations", while the app has coins, a time limit and a Premium plan.
+        "no restrictions, subscriptions, or hidden limitations", while the app has coins and a time limit.
       sources: [home, whois, apk]
     affiliates: false
     review_sites: false
@@ -273,3 +279,18 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  volt-vpn:
+    url: https://play.google.com/store/apps/details?id=net.voltvpn
+    title: Volt VPN on Google Play
+  gulf-vpn:
+    url: https://play.google.com/store/apps/details?id=net.gulfvpn
+    title: Gulf VPN on Google Play
+  secure-web-vpn:
+    url: https://apps.apple.com/us/app/secure-web-vpn/id6444183395
+    title: Secure Web VPN on the App Store (US)
+  secure-web-vpn-terms:
+    url: https://securewebvpn.net/tos/
+    title: Secure Web VPN Terms of Service
+  code-testing-labs:
+    url: https://codetestinglabs.com/
+    title: Code Testing Labs homepage
