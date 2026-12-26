@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Defyx VPN
 icon: defyx-vpn.png
-checked: 2026-12-08
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -67,7 +67,7 @@ criteria:
       sources: [policy]
     source_ip:
       value: null
-      note: The policy says what it keeps "includes" connection times and bandwidth, without saying whether your IP address is part of it.
+      note: The policy says it collects connection data "including" times and bandwidth, without saying whether your IP address is part of it.
       sources: [policy]
     proven:
       value: []
@@ -91,9 +91,9 @@ criteria:
     incidents:
       value: []
     disclosure:
-      value: false
-      note: There's no security.txt or disclosure policy on its sites or GitHub, so bugs go to its contact page.
-      sources: [contact]
+      value: true
+      note: The README for DXcore, its closed core, gives a security address and says what to put in a report.
+      sources: [dxcore]
 
   account:
     email:
@@ -165,6 +165,10 @@ criteria:
       evidence: claimed
       note: Through Outline, Xray, Psiphon and its own closed core.
       sources: [github, dxcore]
+    split_tunnel:
+      value: true
+      note: By app, website, IP address or country.
+      sources: [app-store, split-tunnel-source]
     data_cap:
       value: 60
       note: For one device. Each extra device adds 60 GB, up to 300 GB a month with five.
@@ -197,20 +201,20 @@ criteria:
     releases:
       value:
         - platform: windows
-          date: 2026-12-20
+          date: 2026-12-25
           source: ms-store
         - platform: android
-          date: 2026-12-20
+          date: 2026-12-25
           source: play
         - platform: ios
-          date: 2026-12-16
+          date: 2026-12-22
           source: app-store
         - platform: macos
-          date: 2026-12-16
+          date: 2026-12-21
           source: app-store
         - platform: linux_gui
-          date: 2026-12-14
-          source: release-621
+          date: 2026-12-20
+          source: release-662
     store_label:
       value: tracking
       sources: [app-store]
@@ -320,6 +324,9 @@ refs:
   kill-switch-source:
     url: https://github.com/UnboundTechCo/defyxVPN/blob/v5.16.4/lib/modules/core/vpn.dart
     title: Defyx VPN's tunnel code, with the kill switch (v5.16.4)
+  split-tunnel-source:
+    url: https://github.com/UnboundTechCo/defyxVPN/blob/v6.6.2/lib/features/split_tunnel/domain/split_tunnel_config.dart
+    title: Defyx VPN's split tunnelling settings, by app, domain and IP address or country (v6.6.2)
   delete-account:
     url: https://unboundtech.de/defyx/delete-account
     title: Delete your Defyx VPN account
@@ -329,6 +336,6 @@ refs:
   ms-store:
     url: https://apps.microsoft.com/detail/9n0qtbzz4kx4
     title: Defyx VPN on the Microsoft Store
-  release-621:
-    url: https://github.com/UnboundTechCo/defyxVPN/releases/tag/v6.2.1
-    title: Defyx 6.2.1 for Android, Windows and Linux, GitHub release
+  release-662:
+    url: https://github.com/UnboundTechCo/defyxVPN/releases/tag/v6.6.2
+    title: Defyx 6.6.2 for Android, Windows and Linux, GitHub release
