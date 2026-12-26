@@ -88,7 +88,13 @@ criteria:
     report: none
     canary: none
     bug_bounty: false
-    incidents: []
+    incidents:
+      value: []
+      grade: ok
+      note: >-
+        A 2026 study of 281 free Android VPNs found it let DNS lookups out of the tunnel, so your network could
+        see which sites you visit. No response or fix is on record, so it's graded ok rather than good.
+      sources: [ndss-2026]
 
   account:
     email:
@@ -288,3 +294,6 @@ refs:
   ttp-2025:
     url: https://www.techtransparencyproject.org/articles/apple-offers-apps-with-ties-to-chinese-military
     title: Tech Transparency Project, Apple Offers Apps With Ties to Chinese Military (1 April 2025)
+  ndss-2026:
+    url: https://www.ndss-symposium.org/wp-content/uploads/2026-s1573-paper.pdf
+    title: 'Wang et al., MVPNalyzer: Auditing the Security & Privacy of Mobile VPNs (NDSS 2026), Table III'
