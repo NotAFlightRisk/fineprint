@@ -145,6 +145,10 @@ criteria:
     payment:
       value: [card, paypal, app_store]
       sources: [billing-faq]
+    retention:
+      value: no_limit
+      note: Kept for as long as it needs to run the service, follow the law and settle disputes.
+      sources: [policy]
     deletion:
       value: on_request
       sources: [help-remove-account]
@@ -235,7 +239,7 @@ criteria:
           date: 2026-12-09
           source: play
         - platform: browser
-          date: 2026-12-03
+          date: 2026-12-21
           source: chrome-store
         - platform: ios
           date: 2026-09-14
@@ -278,8 +282,8 @@ criteria:
       sources: [refunds, terms]
     refund_terms:
       value: [usage_limit, app_store_excluded]
-      note: Only if you haven't used Premium at all. Apple and Amazon in-app purchases aren't refunded.
-      sources: [help-refund]
+      note: Only if you haven't used Premium at all. Apple, Google and Amazon in-app purchases aren't refunded.
+      sources: [help-refund, faq]
     cancel:
       value: self
       sources: [help-cancel]
