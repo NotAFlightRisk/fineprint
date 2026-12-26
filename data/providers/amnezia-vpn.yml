@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Amnezia VPN
 icon: amnezia-vpn.svg
-checked: 2026-12-19
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -17,16 +17,16 @@ criteria:
       sources: [policy, terms, play, app-store, ee-register]
     owner:
       value: null
-      note: No parent company is named over the four companies behind the service.
-      sources: [terms, play, app-store]
+      note: No parent company is named over the four companies behind the service. Stanislav Shakirov owns the Estonian one.
+      sources: [terms, play, app-store, ee-register]
     founded:
       value: 2022
       note: The self-hosted app came out of a 2020 hackathon. The free hosted service opened in March 2022.
       sources: [about, wikipedia]
     team:
       value: partial
-      note: Only the founder is named in the press, as Mazay Banzaev.
-      sources: [wired]
+      note: The press names its founder as Mazay Banzaev, and Estonia's register names Stanislav Shakirov as a director.
+      sources: [wired, ee-register]
     sister_brands: []
     acquisitions:
       value: []
@@ -65,8 +65,8 @@ criteria:
       value: 'yes'
       evidence: claimed
       note: >-
-        Processed on every connection, and kept with no stated limit for connections from places that
-        need extra measures to stay reachable.
+        Processed on every connection. It can be kept, with no stated limit, for places that need extra measures to
+        stay reachable and in security records used to stop abuse.
       sources: [policy]
     proven:
       value: []
@@ -95,8 +95,9 @@ criteria:
       evidence: verified
       note: >-
         The reports only give the month testing ended. The 2025 one also covered the supply chain and
-        a threat model, and found a critical flaw in the Premium admin API, since fixed.
-      sources: [otf-summary]
+        a threat model, and found two critical flaws, in the Premium admin API and in importing OpenVPN configs. Both
+        were fixed.
+      sources: [otf-summary, audit-2025]
     report: none
     canary: none
     bug_bounty:
@@ -136,7 +137,10 @@ criteria:
       value: [wireguard, other]
       note: AmneziaWG, its own obfuscated fork of WireGuard, and Xray VLESS Reality.
       sources: [premium]
-    post_quantum: none
+    post_quantum:
+      value: none
+      note: It says its pre-shared keys already help, and that it'll add post-quantum key exchange once WireGuard has it.
+      sources: [pq-post]
     kill_switch:
       value: app
       note: Off by default and desktop only. Android relies on the system's block connections setting, and iOS has none.
@@ -164,8 +168,12 @@ criteria:
       note: Only locations are listed.
       sources: [downloads]
     countries:
-      value: 50
-      sources: [downloads, release-5-1]
+      value: 60
+      note: From its own list of locations. The downloads page says over 50.
+      sources: [docs-faq, downloads]
+    server_countries:
+      value: [AU, AT, AL, AR, BE, BO, BR, GB, VN, DE, HK, GL, GE, DK, EG, IN, ID, ES, IT, KZ, CA, CY, CO, CR, LU, MY, MX, MD, NG, NL, NZ, 'NO', AE, PE, PL, PT, RU, RO, RS, SG, SK, US, TH, TW, TR, UZ, UA, PH, FI, FR, HR, CZ, CL, CH, SE, EC, EE, ZA, KR, JP]
+      sources: [docs-faq]
 
   features:
     connections:
@@ -251,8 +259,10 @@ criteria:
     monthly:
       value: null
       grade: na
-      note: The website only sells 6, 12 and 24 month plans.
-      sources: [pay]
+      note: >-
+        The website only sells 6, 12 and 24 month plans. The iPhone and Android apps have a monthly one too, and the
+        cheapest price in the App Store is $7.49.
+      sources: [pay, docs-faq, app-store]
     best:
       value: { amount: 3.5, currency: USD }
       note: $84 for two years.
@@ -278,7 +288,7 @@ criteria:
       sources: [terms, docs-faq]
     trial_days:
       value: 7
-      note: On request, by email or through its Telegram support bot.
+      note: On request, by email or through its Telegram support bot. App store subscriptions start with one too.
       sources: [docs-faq]
     cancel:
       value: self
@@ -292,9 +302,9 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        The Premium page says connection IP addresses aren't available to it and asks you to trust it
-        100%, while the policy keeps connection IPs in some cases.
-      sources: [premium, policy]
+        The Premium page says its audits found no critical issues, but the 2022 and 2025 reports list five between
+        them. It also says connection IP addresses aren't available to it, while the policy keeps them in some cases.
+      sources: [premium, audit-2022, audit-2025, policy]
     affiliates:
       value: true
       sources: [partners]
@@ -317,6 +327,9 @@ refs:
   about:
     url: https://amnezia.org/about
     title: About us
+  pq-post:
+    url: https://amnezia.org/blog/anthropic-lattice-postquantum-cryptography-attack-explained
+    title: Amnezia on post-quantum cryptography (December 2026)
   policy:
     url: https://amnezia.org/policy
     title: Privacy and Acceptable Use Policy
