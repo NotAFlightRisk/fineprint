@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: IVPN
 icon: ivpn.png
-checked: 2026-12-19
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -86,7 +86,7 @@ criteria:
       value:
         - date: 2024-04-08
           auditor: Cure53
-          scope: infra
+          scope: apps
           source: audit-2024
         - date: 2023-03-13
           auditor: Cure53
@@ -284,16 +284,16 @@ criteria:
     releases:
       value:
         - platform: windows
-          date: 2026-10-08
+          date: 2026-12-22
           source: desktop-release
         - platform: macos
-          date: 2026-10-08
+          date: 2026-12-22
           source: desktop-release
         - platform: linux_gui
-          date: 2026-10-08
+          date: 2026-12-22
           source: desktop-release
         - platform: linux_cli
-          date: 2026-10-08
+          date: 2026-12-22
           source: desktop-release
         - platform: android
           date: 2026-12-18
@@ -547,8 +547,8 @@ refs:
     url: https://www.ivpn.net/knowledgebase/general/do-you-offer-openvpn-wireguard-config-files/
     title: Do you offer OpenVPN, WireGuard config files? - IVPN Help
   desktop-release:
-    url: https://github.com/ivpn/desktop-app/releases/tag/v3.16.1
-    title: IVPN desktop app v3.16.1 release
+    url: https://github.com/ivpn/desktop-app/releases/tag/v3.17.1
+    title: IVPN desktop app v3.17.1 release
   android-release:
     url: https://github.com/ivpn/android-app/releases/tag/v2.13.3
     title: IVPN Android app v2.13.3 release
