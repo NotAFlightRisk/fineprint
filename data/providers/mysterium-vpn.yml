@@ -116,9 +116,9 @@ criteria:
 
   security:
     protocols:
-      value: [wireguard, openvpn]
-      note: OpenVPN isn't on Android.
-      sources: [protocols]
+      value: [wireguard, openvpn, other]
+      note: Other is VLESS, added in December 2026 on Windows, macOS, Android and iOS.
+      sources: [features, protocols, vless]
     post_quantum:
       value: none
       sources: [features, protocols]
@@ -165,9 +165,9 @@ criteria:
       note: Every connection goes through two nodes.
       sources: [double-vpn]
     obfuscation:
-      value: []
-      note: Residential IPs are sold as harder for sites to block, but there's no traffic obfuscation.
-      sources: [features, protocols]
+      value: [v2ray]
+      note: V2Ray here is VLESS, which makes VPN traffic look like ordinary web traffic. Mysterium says some networks may still block it.
+      sources: [vless, features]
     port_forwarding:
       value: false
       sources: [features]
@@ -207,7 +207,7 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-12-08
+          date: 2026-12-25
           source: app-store
     store_label:
       value: linked
@@ -251,8 +251,8 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        It promises "genuine anonymity online", "military-grade encryption" and that you'll "never get
-        identified or caught", and says there's no central server to seize while selling data-centre servers.
+        It promises "genuine anonymity online" and that you'll "never get identified or caught", and says
+        there's no central server to seize while selling data-centre servers.
       sources: [locations, residential-servers, nologs]
     affiliates:
       value: true
@@ -330,6 +330,9 @@ refs:
   protocols:
     url: https://help.mysteriumvpn.com/en/articles/8954864-what-vpn-protocols-does-the-app-support
     title: What VPN protocols does the app support?
+  vless:
+    url: https://news.marketersmedia.com/mysterium-vpn-expands-anti-blocking-capabilities-with-vless-protocol/89213613
+    title: Mysterium VPN expands anti-blocking capabilities with VLESS protocol (press release, December 2026)
   payment-methods:
     url: https://help.mysteriumvpn.com/en/articles/8954751-what-payment-methods-does-mysterium-vpn-accept
     title: What payment methods does Mysterium VPN accept?
