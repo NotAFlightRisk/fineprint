@@ -11,9 +11,9 @@ criteria:
     legal_entity:
       value: Halo Online Technology Co., Ltd.
       note: >-
-        Based in Guangzhou, China. Google Play gives its Chinese name, 广州介个火科技有限公司 (Guangzhou
-        Jiegehuo Technology), at the same Nansha District address the App Store lists.
-      sources: [policy, play, app-store-eu]
+        Based in Guangzhou, China. It's in the policy and sells the iOS apps, but since December 2026 HaloVPN Pro's
+        Google Play listing names East Fence Limited, a Hong Kong company registered that September.
+      sources: [policy, app-store-eu, play, hk-register]
     owner:
       value: null
       note: It doesn't say who owns Halo Online Technology.
@@ -34,8 +34,9 @@ criteria:
         hostnames, labelled "halovpn". TTP listed HulaVPN among China-linked VPN apps in 2025.
       sources: [hula-play, hula-app-store-eu, hula-apk, apk, ttp-2025]
     acquisitions:
-      value: []
-      sources: [app-store-2020, play-2022, app-store-eu]
+      value: null
+      note: Nothing public says whether East Fence bought HaloVPN Pro's Android app or is part of the same group.
+      sources: [play, play-2022, app-store-2020, policy, app-store-eu]
     funding:
       value: [subscriptions, ads]
       sources: [features, policy]
@@ -43,10 +44,10 @@ criteria:
   jurisdiction:
     hq:
       value: CN
-      sources: [app-store-eu, play]
-    entities:
-      value: [CN]
       sources: [app-store-eu]
+    entities:
+      value: [CN, HK]
+      sources: [app-store-eu, play, hk-register]
 
   logging:
     traffic:
@@ -180,9 +181,9 @@ criteria:
     platforms:
       value: [ios, android]
       note: >-
-        Each store has two apps from the same developer, HaloVPN and HaloVPN Pro, and the site links to the
-        Pro ones.
-      sources: [download, play-dev, app-store]
+        Each store has two apps, HaloVPN and HaloVPN Pro, and the site links to the Pro ones. On Google Play
+        they're now under different developers.
+      sources: [download, play, play-dev, app-store]
     open_source:
       value: none
       note: The Android app is built on open source Xray and strongSwan, but its own code isn't published.
@@ -199,17 +200,17 @@ criteria:
       evidence: tested
       note: >-
         Ad SDKs from AdMob, Chartboost, Facebook Ads, IAB Open Measurement, InMobi, ironSource and Unity Ads,
-        plus Crashlytics and Firebase Analytics, found by checking version 17.8.11 against Exodus Privacy's
+        plus Crashlytics and Firebase Analytics, found by checking version 17.8.12 against Exodus Privacy's
         tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
     releases:
       value:
         - platform: ios
-          date: 2026-12-15
+          date: 2026-12-22
           source: app-store
         - platform: android
-          date: 2026-12-16
+          date: 2026-12-23
           source: play
     store_label:
       value: tracking
@@ -326,6 +327,9 @@ refs:
   play:
     url: https://play.google.com/store/apps/details?id=com.thehot.halovpnpro
     title: 'HaloVPN Pro: Fast VPN Proxy on Google Play'
+  hk-register:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Brn&query[0][key2]=equal&query[0][key3]=81154187
+    title: Hong Kong Companies Registry, East Fence Limited (81154187), registered 3 September 2026
   play-data-safety:
     url: https://play.google.com/store/apps/datasafety?id=com.thehot.halovpnpro
     title: HaloVPN Pro data safety on Google Play
