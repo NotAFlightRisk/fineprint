@@ -1,0 +1,310 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Rapid VPN
+icon: rapid-vpn.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://rapidvpn.app
+      sources: [home]
+    legal_entity:
+      value: DuoPeak Inc
+      note: A mobile games publisher, formed in Delaware and based in Palo Alto, California. The iOS privacy policy calls it DuoPeak LLC.
+      sources: [play, ca-register, duopeak, privacy-ios]
+    owner:
+      value: null
+      note: >-
+        DuoPeak doesn't say who owns it. Its Android app has code under the names Excelliance and Excean, which two
+        Shanghai companies also use for their apps, but shared code doesn't show who owns what.
+      sources: [duopeak-company, android, excelliance, excean]
+    founded:
+      value: 2022
+      note: The Android app came out in January 2023, and its privacy policy is dated the month before.
+      sources: [privacy, play]
+    team:
+      value: partial
+      note: DuoPeak's site says it was started by four colleagues without naming them, but its state filings name Jialing Chen as chief executive.
+      sources: [duopeak-company, ca-register]
+    sister_brands:
+      value: []
+      note: DuoPeak's other apps are mostly puzzle games.
+      sources: [play-developer]
+    funding:
+      value: [subscriptions, ads]
+      note: Free users see ads.
+      sources: [play, help-ads]
+
+  jurisdiction:
+    hq:
+      value: US
+      sources: [play, privacy]
+    entities:
+      value: [US]
+      sources: [ca-register, privacy]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      note: >-
+        The policy says it keeps no record of what you browse, but also that the contents of your online
+        communications "may be accessed and monitored as necessary to provide the Service".
+      sources: [privacy]
+    dns:
+      value: none
+      evidence: claimed
+      note: The policy says it keeps no record of what you access through the VPN, without mentioning DNS separately.
+      sources: [privacy]
+    timestamps:
+      value: 'yes'
+      evidence: claimed
+      note: The policy collects when and for how long you use it, and keeps your information for as long as your account's active.
+      sources: [privacy]
+    bandwidth:
+      value: 'yes'
+      evidence: claimed
+      note: The policy collects how much bandwidth you use.
+      sources: [privacy]
+    source_ip:
+      value: 'yes'
+      evidence: claimed
+      note: The policy lists IP addresses among what its log files collect when you use the service.
+      sources: [privacy]
+    proven: []
+    policy: https://rapidvpn.app/privacy/
+    shared:
+      value: partners
+      note: >-
+        The policy says it may collect your contact list and pass it to a third party for marketing, and its Google
+        Play form lists contacts and precise location as shared. The Android app doesn't currently ask for
+        permission to read either.
+      sources: [privacy, play-data-safety, android]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
+
+  account:
+    email:
+      value: optional
+      note: You can use it without an account, or link a Google one to move your subscription between devices.
+      sources: [privacy, play]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [privacy, play, app-store]
+    deletion:
+      value: on_request
+      note: By email, and it answers within 30 days. Its Google Play form says your data can't be deleted.
+      sources: [privacy, play-data-safety]
+
+  security:
+    protocols:
+      value: [other]
+      note: Shadowsocks, going by the Android app's code. It doesn't name its protocol anywhere.
+      sources: [android]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+      sources: [play]
+    kill_switch:
+      value: null
+      note: Neither app listing mentions one.
+      sources: [play, app-store]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers the apps use.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: null
+      note: It doesn't say whether it owns its servers.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    servers:
+      value: 5000
+      evidence: claimed
+      note: The Android app says 5,000+.
+      sources: [android]
+    countries:
+      value: null
+      note: It only says America, Europe, Asia "and more".
+      sources: [play]
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices a subscription covers.
+    multihop: false
+    obfuscation:
+      value: [shadowsocks]
+      note: A 2026 study could still tell it was a VPN with simple checks.
+      sources: [android, ndss-2026]
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: By app. The Android app can also send only blocked websites through the VPN.
+      sources: [play, app-store, android]
+    blocking: []
+    data_cap:
+      value: unlimited
+      sources: [play, app-store]
+    streaming:
+      value: [netflix]
+      note: On its paid servers.
+      sources: [help-vip]
+
+  clients:
+    platforms:
+      value: [ios, android]
+      note: The policy also mentions Amazon and Windows apps, but it only links to Google Play and the App Store.
+      sources: [play, app-store, home, privacy]
+    open_source:
+      value: none
+      note: The Android app uses the open source Shadowsocks for Android, but its own code isn't published.
+      sources: [android]
+    telemetry:
+      value: forced
+      note: The policy says data about your device, including which apps you've installed, is sent to its servers automatically.
+      sources: [privacy, play-data-safety]
+    trackers:
+      value: 16
+      evidence: tested
+      note: >-
+        Counted in version 2.6.4, the one on Google Play in December 2026, against Exodus Privacy's tracker list. Most
+        are ad networks. It also has AppMetrica, which the list misses.
+      sources: [android, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-10-30
+          source: play
+        - platform: ios
+          date: 2026-11-20
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 9.99, currency: USD }
+      note: The cheaper of two monthly plans on the US App Store. The other is $11.99.
+      sources: [app-store]
+    best:
+      value: { amount: 2.08, currency: USD }
+      note: $24.99 a year on the US App Store, which also lists yearly plans at $39.99 and $59.99.
+      sources: [app-store]
+    best_term:
+      value: 12
+      sources: [app-store]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+    free_tier:
+      value: true
+      note: Slower, with ads and fewer servers.
+      sources: [play, help-vip, help-ads]
+    refund_days:
+      value: null
+      note: Its terms don't mention refunds, but it takes requests through a form and decides case by case.
+      sources: [terms, play]
+    trial_days:
+      value: 3
+      note: In the Android app, through Google Play.
+      sources: [android]
+    cancel:
+      value: self
+      note: Through Google Play's or Apple's subscription settings.
+      sources: [app-store]
+    free_data:
+      value: unlimited
+      sources: [play]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        The App Store listing promises "Zero logs, zero tracking", next to a label saying it tracks you.
+        Its help centre says it never shares your personal data, and its policy says it does.
+      sources: [app-store, help-safe, privacy]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [privacy]
+
+refs:
+  home:
+    url: https://rapidvpn.app/
+    title: Rapid VPN homepage
+  privacy:
+    url: https://rapidvpn.app/privacy/
+    title: Rapid VPN Privacy Policy (last revised 28 December 2022)
+  privacy-ios:
+    url: https://rapidvpn.app/ios_privacy/
+    title: Rapid VPN Privacy Policy for iOS (last revised 22 March 2023)
+  terms:
+    url: https://rapidvpn.app/terms/
+    title: Rapid VPN Terms of Service
+  help-safe:
+    url: https://rapid-vpn.zendesk.com/hc/en-us/articles/5224848573210-Is-Rapid-VPN-safe
+    title: Is Rapid VPN safe?
+  help-vip:
+    url: https://rapid-vpn.zendesk.com/hc/en-us/articles/5224851651994-What-do-I-get-with-my-VIP-Membership
+    title: What do I get with my VIP Membership?
+  help-ads:
+    url: https://rapid-vpn.zendesk.com/hc/en-us/articles/5224850543514-Why-does-Rapid-VPN-have-advertisements
+    title: Why does Rapid VPN have advertisements?
+  duopeak:
+    url: https://duopeak.com/
+    title: DuoPeak homepage
+  duopeak-company:
+    url: https://duopeak.com/company
+    title: About DuoPeak
+  play:
+    url: https://play.google.com/store/apps/details?id=com.rapidconn.android
+    title: Rapid VPN - Safe Secure Proxy on Google Play
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.rapidconn.android
+    title: Rapid VPN data safety on Google Play
+  play-developer:
+    url: https://play.google.com/store/apps/developer?id=DuoPeak+Inc.
+    title: Android apps by DuoPeak Inc. on Google Play
+  android:
+    url: https://apkpure.com/rapid-vpn-safe-secure-proxy/com.rapidconn.android
+    title: Rapid VPN for Android 2.6.4
+  app-store:
+    url: https://apps.apple.com/us/app/rapid-vpn-safe-fast-proxy/id6446419380
+    title: Rapid VPN - Safe & Fast Proxy on the App Store (US)
+  ca-register:
+    url: https://www.bizprofile.net/ca/palo-alto/duopeak-inc
+    title: Duopeak Inc, California Secretary of State filing 4218816 (via BizProfile)
+  excelliance:
+    url: https://sj.qq.com/appdetail/com.excelliance.dualaid
+    title: 双开助手 (com.excelliance.dualaid) by 上海卓盟信息科技有限公司, on Tencent's app store (Chinese)
+  excean:
+    url: https://sj.qq.com/appdetail/com.excean.dualaid
+    title: 微双开分身 (com.excean.dualaid) by 上海熠强网络科技有限公司, on Tencent's app store (Chinese)
+  ndss-2026:
+    url: https://www.ndss-symposium.org/wp-content/uploads/2026-s1573-paper.pdf
+    title: 'Wang et al., MVPNalyzer: Auditing the Security & Privacy of Mobile VPNs (NDSS 2026), Table VI'
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
