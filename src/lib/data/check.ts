@@ -49,6 +49,13 @@ export function check(
 
     for (const { line, message } of source.errors)
       problems.push({ file: source.file, line, path: '', message: `isn't valid YAML: ${message}` });
+    for (const line of source.escaped)
+      problems.push({
+        file: source.file,
+        line,
+        path: '',
+        message: 'has escaped HTML in it - type the character itself, like & or >'
+      });
     if (source.errors.length) continue;
 
     const raw = source.raw;
