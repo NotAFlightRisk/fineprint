@@ -1,0 +1,261 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: YoyoVPN
+icon: yoyovpn.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://www.yoyovpn.com
+      sources: [home]
+    legal_entity:
+      value: 悠遊國際服務有限公司
+      note: Its site gives the name in English, as Yoyo VPN International Service LLC.
+      sources: [play, tw-register, home]
+    owner:
+      value: null
+      grade: na
+      note: Taiwan's company register lists one person as holding all of its capital.
+      sources: [tw-directors, tw-register]
+    founded:
+      value: 2018
+      note: The company was registered in March 2018, and the site was selling plans by that August.
+      sources: [tw-register, home-2018]
+    team:
+      value: partial
+      note: Its site names nobody, but Taiwan's company register names its only director.
+      sources: [home, tw-directors]
+    sister_brands: []
+    funding:
+      value: [subscriptions, ads]
+      note: Free users see ads.
+      sources: [play, android]
+
+  jurisdiction:
+    hq:
+      value: TW
+      note: Its site only says it's "an overseas company that complies with local laws". Its sign-up page also says you have to follow Chinese law.
+      sources: [play, tw-register, home, signup]
+    entities:
+      value: [TW]
+      sources: [tw-register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [tos]
+    dns:
+      value: none
+      evidence: claimed
+      note: The policy says it doesn't record your browsing or access data, without mentioning DNS separately.
+      sources: [tos]
+    timestamps:
+      value: null
+      note: The policy doesn't mention connection times, but the app's account page shows when you last used it.
+      sources: [tos, android]
+    bandwidth:
+      value: aggregate
+      evidence: claimed
+      note: The app shows your totals for the day and the month.
+      sources: [android, tos]
+    source_ip:
+      value: 'yes'
+      evidence: claimed
+      note: The policy says it needs your email and login IP address to run the VPN, and doesn't say how long it keeps the address.
+      sources: [tos]
+    proven: []
+    policy: https://www.yoyovpn.com/tos
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
+
+  account:
+    email:
+      value: optional
+      note: The Android app lets you skip linking one. Signing up on the site needs it.
+      sources: [android, signup]
+    personal_data: []
+    payment:
+      value: [card, app_store]
+      note: Also Alipay.
+      sources: [home, tos]
+    retention:
+      value: set_period
+      note: Accounts are deleted six months after your plan runs out.
+      sources: [tos]
+    deletion:
+      value: self
+      note: In the Android app's settings.
+      sources: [android, tos]
+
+  security:
+    protocols:
+      value: [other]
+      note: ShadowsocksR, a variant of Shadowsocks. Its site only says AES.
+      sources: [faq, android, home]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+      sources: [home]
+    kill_switch:
+      value: none
+      note: The Android app has no kill switch of its own.
+      sources: [android]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers it uses.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+
+  features:
+    connections:
+      value: 5
+      note: For one person's own use. It cuts off accounts it thinks are shared.
+      sources: [home, tos]
+    multihop: false
+    obfuscation:
+      value: [shadowsocks]
+      note: The terms say it isn't guaranteed to work in mainland China.
+      sources: [faq, android, tos]
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: By website rather than by app, in the Android app.
+      sources: [android]
+    blocking: []
+    torrenting:
+      value: banned
+      note: The terms say accounts caught using P2P are banned without a refund.
+      sources: [home, tos]
+    data_cap:
+      value: 200
+      note: It slows you down past 200 GB in a month rather than cutting you off.
+      sources: [tos]
+
+  clients:
+    platforms:
+      value: [android]
+      note: >-
+        Its site lists iOS, Windows, macOS and Linux too, but its guides have you use someone else's app for iOS and
+        Windows. The iOS one, Shadowrocket, costs extra.
+      sources: [play, home, faq]
+    open_source:
+      value: none
+      note: The Android app is built on the open source ShadowsocksR client, but its own code isn't published.
+      sources: [android, ssr]
+    telemetry:
+      value: forced
+      note: The Android app has Firebase Analytics and Crashlytics, and no setting to turn them off.
+      sources: [android]
+    trackers:
+      value: 3
+      evidence: tested
+      note: >-
+        Google AdMob, Crashlytics and Firebase Analytics, found by checking version 3.6.3.5 against Exodus Privacy's
+        tracker list.
+      sources: [android, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-01-15
+          source: play
+
+  pricing:
+    monthly:
+      value: { amount: 3.32, currency: USD }
+      sources: [home]
+    best:
+      value: { amount: 1.66, currency: USD }
+      sources: [home]
+    best_term:
+      value: 12
+      sources: [home]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+      sources: [tos]
+    free_tier:
+      value: true
+      note: In the Android app, with ads and only on its free servers.
+      sources: [android, play]
+    refund_days:
+      value: 0
+      note: It doesn't give refunds, and tells you to use the free trial first.
+      sources: [tos, home]
+    trial_days:
+      value: 3
+      note: Only through Google Play.
+      sources: [home, android]
+    cancel:
+      value: self
+      note: Through Google Play's subscription settings, if you subscribed there.
+      sources: [android]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: It says "even the supercomputer cannot crack" its encryption, and promises "military encryption standards".
+      sources: [home, tos]
+    affiliates:
+      value: false
+      note: Only a referral scheme that pays users in free days.
+      sources: [android]
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      note: Also Telegram, WeChat, Facebook and LINE.
+      sources: [home, tos]
+
+refs:
+  home:
+    url: https://www.yoyovpn.com/
+    title: YoyoVPN homepage
+  tos:
+    url: https://www.yoyovpn.com/tos
+    title: YoyoVPN Terms of Service & Privacy Policy (last updated 15 January 2024)
+  faq:
+    url: https://web.archive.org/web/20260420160557/https://www.yoyovpn.com/faq
+    title: YoyoVPN installation guide (archived 2026-04-20, Chinese)
+  signup:
+    url: https://web.archive.org/web/20260317120949/https://www.yoyovpn.com/auth/register
+    title: YoyoVPN sign-up page (archived 2026-03-17, terms in Chinese)
+  home-2018:
+    url: https://web.archive.org/web/20180817032442/https://www.yoyovpn.com/
+    title: YoyoVPN homepage (archived 2018-08-17, Chinese)
+  tw-register:
+    url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2069327109&$skip=0&$top=50
+    title: Taiwan company register, 悠遊國際服務有限公司 (69327109)
+  tw-directors:
+    url: https://data.gcis.nat.gov.tw/od/data/api/4E5F7653-1B91-4DDC-99D5-468530FAE396?$format=json&$filter=Business_Accounting_NO%20eq%2069327109&$skip=0&$top=50
+    title: Taiwan company register, directors of 悠遊國際服務有限公司 (69327109)
+  play:
+    url: https://play.google.com/store/apps/details?id=com.yoyovpn.android
+    title: YoyoVPN - Affordable Fast VPN on Google Play
+  android:
+    url: https://apkpure.net/yoyovpn-affordable-fast-vpn/com.yoyovpn.android
+    title: YoyoVPN for Android 3.6.3.5
+  ssr:
+    url: https://github.com/shadowsocksrr/shadowsocksr-android
+    title: ShadowsocksR for Android on GitHub
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
