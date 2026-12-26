@@ -9,26 +9,28 @@ criteria:
     legal_entity:
       value: Wunderbau Projektentwicklungs GmbH
       note: >-
-        The App Store's seller, in liquidation since December 2026. Its policy and terms only name "Intensive Apps",
-        the developer name on the listing.
-      sources: [app-store-at, register, terms]
+        The seller on both app stores, in liquidation since December 2026. The website's policy and terms only name
+        "Intensive Apps", the developer name on the App Store.
+      sources: [app-store-at, play, register, terms]
     owner:
       value: null
       grade: na
       note: The Austrian register names one person, Seyed Roham Sadigh Loghmani, as its sole shareholder.
       sources: [register]
     founded:
-      value: 2025
-      note: Version 1.0 came out in June 2025. Wunderbau was registered in Vienna in August 2024 as a property developer.
-      sources: [lookup, register]
+      value: 2023
+      note: >-
+        The Android app came out in November 2023 and the iPhone one in June 2025. Wunderbau was registered in Vienna
+        in August 2024 as a property developer.
+      sources: [play, lookup, register]
     team:
       value: partial
       note: Neither the app nor its site names anyone. The register names Wunderbau's sole shareholder.
       sources: [register, home]
     sister_brands:
-      value: []
-      note: Intensive Apps has no other apps on the App Store.
-      sources: [developer-apps]
+      value: [VPN Drop]
+      note: Another free Android VPN from Wunderbau, out since August 2021.
+      sources: [vpn-drop]
     funding:
       value: [subscriptions, ads]
       sources: [terms, app-store]
@@ -45,28 +47,32 @@ criteria:
     traffic:
       value: none
       evidence: claimed
-      note: The policy only says it doesn't "intentionally" keep browsing history or traffic content.
-      sources: [privacy]
+      note: >-
+        The website's policy only says it doesn't "intentionally" keep browsing history or traffic content, and the
+        Android app's policy doesn't mention them.
+      sources: [privacy, privacy-android]
     dns:
       value: none
       evidence: claimed
-      sources: [privacy]
+      note: The Android app's own policy doesn't mention DNS.
+      sources: [privacy, privacy-android]
     timestamps:
-      value: null
+      value: 'yes'
+      evidence: claimed
       note: >-
-        Says it keeps no VPN connection logs "for user tracking", which doesn't rule out ones kept for anything
-        else.
-      sources: [privacy]
+        The Android app's policy keeps your last 20 connections, with the time, length, country and phone model, "for a
+        certain limited time". The website's says there are no connection logs "for user tracking".
+      sources: [privacy-android, privacy]
     bandwidth:
       value: null
-      note: The privacy policy doesn't mention data use.
-      sources: [privacy]
+      note: Neither of its policies mentions data use.
+      sources: [privacy, privacy-android]
     source_ip:
       value: null
       note: >-
-        The policy doesn't say whether your IP address is kept when you connect, only that network information may
-        be processed by the VPN and by its ad and analytics services.
-      sources: [privacy]
+        The Android app's policy says it collects your IP address, then says it doesn't keep it. The website's doesn't
+        say whether it's kept when you connect.
+      sources: [privacy-android, privacy]
     proven:
       value: []
     policy: https://ivpnsix.wunderbhr.com/privacy.html
@@ -97,21 +103,23 @@ criteria:
   account:
     email:
       value: none
-      note: Neither the free app nor a subscription needs an account.
-      sources: [privacy, app-store]
+      note: Neither the free apps nor a subscription needs an account.
+      sources: [privacy, app-store, play]
     personal_data:
       value: []
       sources: [privacy]
     payment:
       value: [app_store]
-      note: Only sold through in-app purchases on the App Store.
-      sources: [privacy, app-store]
+      note: Only sold through in-app purchases on the App Store. The Android app has nothing to buy.
+      sources: [privacy, app-store, play]
 
   security:
     protocols:
-      value: null
-      note: The listing and site only mention its own "VPNCore", without naming a protocol.
-      sources: [app-store, home]
+      value: [other]
+      note: >-
+        The Android app runs on Xray, and can also connect through Cloudflare's WARP or Psiphon's network. The App Store
+        listing only mentions its own "VPNCore".
+      sources: [android, app-store]
     post_quantum:
       value: null
     kill_switch:
@@ -137,7 +145,9 @@ criteria:
     multihop:
       value: null
     obfuscation:
-      value: null
+      value: [v2ray]
+      note: V2Ray here is Xray, in the Android app.
+      sources: [android]
     port_forwarding:
       value: null
     split_tunnel:
@@ -150,9 +160,9 @@ criteria:
 
   clients:
     platforms:
-      value: [ios]
-      note: iPhone and iPad, and the same app runs on Apple silicon Macs and Vision Pro.
-      sources: [app-store]
+      value: [ios, android]
+      note: The iPhone app also runs on iPad, Apple silicon Macs and Vision Pro.
+      sources: [app-store, play]
     open_source:
       value: none
       note: The app's source code isn't published.
@@ -163,13 +173,18 @@ criteria:
         data used to track you across other companies' apps. Nothing says whether the analytics can be turned off.
       sources: [privacy, app-store]
     trackers:
-      value: null
-      grade: na
-      note: There's no Android app.
-      sources: [developer-apps]
+      value: 3
+      evidence: tested
+      note: >-
+        AdMob, Crashlytics and Firebase Analytics, found by checking Android version 2.3.2 against Exodus Privacy's
+        signatures in December 2026.
+      sources: [android, exodus-signatures]
     fdroid: false
     releases:
       value:
+        - platform: android
+          date: 2026-12-16
+          source: play
         - platform: ios
           date: 2026-11-25
           source: app-store
@@ -194,8 +209,8 @@ criteria:
       sources: [app-store]
     free_tier:
       value: true
-      note: With ads, and without an account.
-      sources: [app-store]
+      note: With ads, and without an account. The Android app only comes as a free one.
+      sources: [app-store, play]
     refund_days:
       value: null
       note: >-
@@ -209,8 +224,9 @@ criteria:
 
   ethics:
     misleading_claims:
-      value: false
-      sources: [app-store, home]
+      value: true
+      note: The Google Play listing says "No Log is saved from any users", while that app's policy keeps your last 20 connections.
+      sources: [play, privacy-android]
     affiliates:
       value: null
       note: Doesn't say whether it pays anyone for installs.
@@ -245,9 +261,18 @@ refs:
   lookup:
     url: https://itunes.apple.com/lookup?id=6745017073
     title: App Store lookup for VPNSix (seller, release date, version)
-  developer-apps:
-    url: https://apps.apple.com/us/developer/intensive-apps/id1810426143
-    title: Intensive Apps on the App Store
+  play:
+    url: https://play.google.com/store/apps/details?id=com.highsecapps.vpnsix
+    title: VPNSix on Google Play (developer, description and data safety)
+  android:
+    url: https://play.google.com/store/apps/details?id=com.highsecapps.vpnsix
+    title: VPNSix for Android 2.3.2, on Xray-core with Cloudflare WARP and Psiphon built in
+  privacy-android:
+    url: https://app-herosoft.com/vpnsix/vpnsix_privacy.html
+    title: VPNSix's privacy policy for Android, linked from Google Play
+  vpn-drop:
+    url: https://play.google.com/store/apps/details?id=com.herosoftteam.vpndrop
+    title: VPN Drop on Google Play, by the same company
   register:
     url: https://www.evi.gv.at/f/633806v
     title: Wunderbau Projektentwicklungs GmbH, FN 633806v, Austrian company register (EVI)
@@ -257,3 +282,6 @@ refs:
   apple-refund:
     url: https://support.apple.com/en-us/118223
     title: Request a refund for apps or content that you bought from Apple
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
