@@ -1,0 +1,244 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Banana VPN
+icon: banana-vpn.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://bav.x-aitech.ai
+      sources: [home, play]
+    legal_entity:
+      value: X-AI TECHNOLOGY PTE. LTD.
+      sources: [play, register]
+    owner:
+      value: null
+      note: It doesn't say who owns it.
+      sources: [company]
+    founded:
+      value: 2024
+      sources: [play, privacy]
+    team:
+      value: anonymous
+      sources: [company, home]
+    sister_brands:
+      value: [Banana VPN Lite, OraVPN]
+      sources: [developer]
+    funding:
+      value: [subscriptions, ads]
+      note: Free users watch ads for more connection time.
+      sources: [play, privacy, android]
+
+  jurisdiction:
+    hq:
+      value: SG
+      sources: [play, register]
+    entities:
+      value: [SG]
+      sources: [register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      note: Its Google Play listing says it never tracks or stores what you do online. The privacy policy is a generated template that doesn't mention VPN traffic.
+      sources: [play, privacy]
+    dns:
+      value: null
+      note: The privacy policy doesn't mention DNS.
+      sources: [privacy]
+    timestamps:
+      value: 'yes'
+      evidence: claimed
+      note: The policy's error logs include when you used it. The Android app also reports each connection, and the server you used, to its own analytics server and Google's.
+      sources: [privacy, android]
+    bandwidth:
+      value: null
+      note: The privacy policy doesn't mention how much data you use.
+      sources: [privacy]
+    source_ip:
+      value: 'yes'
+      evidence: claimed
+      note: The policy's error logs include your IP address. The Android app also passes the IP address recorded at first use to Google's Firebase Analytics.
+      sources: [privacy, android]
+    proven: []
+    policy: https://bav.x-aitech.ai/privacy-policy
+    shared:
+      value: partners
+      note: The policy names Google's ad and analytics services, and the Android app also has Meta, AppsFlyer and ironSource in it. Its Google Play form says nothing is shared.
+      sources: [privacy, android, play-data-safety]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+
+  account:
+    email:
+      value: none
+      note: The app has no sign-up.
+      sources: [android]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [play]
+
+  security:
+    protocols:
+      value: [other]
+      note: Shadowsocks, through Xray. The homepage says WireGuard, but there's none in the Android app.
+      sources: [android, home]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+      sources: [home]
+    kill_switch:
+      value: none
+      note: The homepage lists an automatic kill switch, but the Android app doesn't have one.
+      sources: [home, android]
+    dns:
+      value: third_party
+      note: The Android app uses Google's.
+      sources: [android]
+
+  infra:
+    ram_only:
+      value: all
+      evidence: claimed
+      sources: [home]
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    servers:
+      value: 200
+      evidence: claimed
+      note: The homepage says 200+.
+      sources: [home]
+    countries:
+      value: 50
+      evidence: claimed
+      note: The homepage says 50+, without listing them.
+      sources: [home]
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices a subscription covers.
+    multihop: false
+    obfuscation:
+      value: [shadowsocks]
+      sources: [android]
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: By app.
+      sources: [home, android]
+    blocking:
+      value: []
+      note: The homepage says an ad and tracker blocker is included, but the Android app doesn't have one.
+      sources: [home, android]
+    streaming:
+      value: [netflix, disney_plus, hulu]
+      sources: [home]
+
+  clients:
+    platforms:
+      value: [android]
+      sources: [play, terms]
+    open_source:
+      value: none
+      note: The Android app uses the open source Xray, but its own code isn't published.
+      sources: [android]
+    telemetry:
+      value: forced
+      note: The Android app sends analytics to X-AI, Google, Meta and AppsFlyer, with no setting to turn it off. Its Google Play form only mentions crash logs and diagnostics.
+      sources: [android, play-data-safety]
+    trackers:
+      value: 10
+      evidence: tested
+      note: Counted in version 1.6.2 against Exodus Privacy's tracker list. Four are Meta's and three are Google's.
+      sources: [android, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-03
+          source: play
+
+  pricing:
+    monthly:
+      value: null
+      note: There's a monthly plan, but it doesn't publish the price. Google Play only gives a range of $1.49 to $25.99 for everything it sells.
+      sources: [android, play]
+    best:
+      value: { amount: 0.83, currency: USD }
+      note: $10 a year, through an offer on its homepage. The usual price is given as $19.99.
+      sources: [home]
+    best_term:
+      value: 12
+      sources: [home]
+    renewal_increase:
+      value: 0
+      evidence: claimed
+      note: The homepage says the offer price is locked forever.
+      sources: [home]
+    free_tier:
+      value: true
+      note: Connection time is limited, and you watch ads to add more.
+      sources: [android]
+    refund_days:
+      value: null
+      note: Its terms don't mention refunds.
+      sources: [terms]
+    trial_days:
+      value: 14
+      note: No card needed.
+      sources: [home]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: The homepage's count of spots left is a script that starts at 128 for every visitor and drops at random. It also promises WireGuard, a kill switch and an ad blocker that aren't in the app.
+      sources: [home, android]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [play, privacy]
+
+refs:
+  home:
+    url: https://bav.x-aitech.ai/
+    title: Banana VPN homepage
+  privacy:
+    url: https://bav.x-aitech.ai/privacy-policy
+    title: Banana VPN Privacy Policy (effective 6 June 2024)
+  terms:
+    url: https://bav.x-aitech.ai/terms-of-service
+    title: Banana VPN Terms & Conditions (effective 6 June 2024)
+  company:
+    url: https://www.x-aitech.ai/
+    title: X-AI homepage
+  play:
+    url: https://play.google.com/store/apps/details?id=com.xaitech.bav
+    title: Banana VPN on Google Play
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.xaitech.bav
+    title: Banana VPN data safety on Google Play
+  developer:
+    url: https://play.google.com/store/apps/developer?id=X-AI
+    title: Android apps by X-AI on Google Play
+  android:
+    url: https://apkpure.com/banana-vpn/com.xaitech.bav
+    title: Banana VPN for Android 1.6.2
+  register:
+    url: https://data.gov.sg/api/action/datastore_search?resource_id=d_1cd970d8351b42be4a308d628a6dd9d3&q=202350565N
+    title: X-AI Technology Pte. Ltd. (UEN 202350565N), ACRA corporate entities data on data.gov.sg
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
