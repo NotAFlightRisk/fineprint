@@ -52,10 +52,11 @@ criteria:
       evidence: claimed
       sources: [privacy]
     timestamps:
-      value: null
+      value: 'yes'
+      evidence: claimed
       note: >-
         It records that a device connected and deletes those records "on a fixed schedule" without saying when,
-        and notes whether you've used it in the last 30 days.
+        and notes whether you've used it in the last 30 days. The policy also says it can't link you to a connection time.
       sources: [privacy]
     bandwidth:
       value: null
@@ -94,9 +95,9 @@ criteria:
 
   account:
     email:
-      value: null
-      note: Buying on its website needs an email. Nothing says whether the apps do.
-      sources: [order, download]
+      value: optional
+      note: The app treats signing in as optional, though the terms say you must set up an account. Buying on its website needs an email.
+      sources: [apk, terms, order]
     personal_data:
       value: []
       sources: [privacy]
@@ -105,15 +106,16 @@ criteria:
       note: The website's checkout is PayPal's, which also takes cards.
       sources: [order, app-store, play]
     deletion:
-      value: on_request
-      sources: [privacy]
+      value: self
+      note: In the app.
+      sources: [apk, privacy]
 
   security:
     protocols:
-      value: [openvpn, other]
+      value: [wireguard, openvpn, other]
       note: >-
-        Its Android app bundles OpenVPN 3 and Xray-core. The app's protocol list also names IKEv2 and IKEv1, which
-        the Android build has no code for.
+        Its Android app has OpenVPN, AmneziaWG, which is an obfuscated fork of WireGuard, and Xray. The app's protocol
+        list also names IKEv2 and IKEv1, which the Android build has no code for.
       sources: [apk]
     post_quantum:
       value: null
@@ -146,8 +148,8 @@ criteria:
     multihop:
       value: null
     obfuscation:
-      value: [v2ray]
-      note: Two "obfuscated" protocol options, over TCP or UDP, which run on Xray-core in the Android app.
+      value: [amneziawg, v2ray]
+      note: AmneziaWG and Xray are in its Android app. The options it labels "obfuscated" are its OpenVPN ones.
       sources: [apk]
     port_forwarding:
       value: null
@@ -172,8 +174,10 @@ criteria:
       note: The apps' source code isn't published.
     telemetry:
       value: opt_out
-      note: Crash reports and in-app usage events, both on until you turn them off in the app's settings.
-      sources: [privacy]
+      note: >-
+        The policy says you can turn off crash reports and usage events in the app's settings, but the Android app has no
+        text for a switch.
+      sources: [privacy, apk]
     trackers:
       value: 2
       evidence: tested
@@ -221,8 +225,12 @@ criteria:
       sources: [terms, order]
     refund_terms:
       value: [app_store_excluded]
-      note: It also refunds you twice at most.
+      note: It also refunds you twice at most, and not for payments by prepaid or gift card.
       sources: [terms]
+    cancel:
+      value: support
+      note: Website subscriptions are cancelled by emailing support. App store ones cancel in the store.
+      sources: [contact]
 
   ethics:
     misleading_claims:
@@ -286,7 +294,7 @@ refs:
     title: VPN Prime - Unlimited Proxy on Google Play (AVATARA LTD, TOV, Odesa)
   apk:
     url: https://apkpure.com/vpn-prime-unlimited-proxy/com.aegis.android
-    title: VPN Prime 26.23.0 for Android on APKPure, a React Native app with OpenVPN 3 and Xray cores
+    title: VPN Prime 26.23.0 for Android on APKPure, a React Native app with OpenVPN 3, AmneziaWG and Xray cores
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
