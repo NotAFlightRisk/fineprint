@@ -56,8 +56,7 @@ criteria:
     dns:
       value: none
       evidence: claimed
-      note: Stated on the CLI page, which uses the same network as the apps.
-      sources: [cli, privacy]
+      sources: [privacy, cli]
     timestamps:
       value: 'yes'
       evidence: claimed
@@ -72,8 +71,8 @@ criteria:
       value: 'yes'
       evidence: claimed
       note: >-
-        IP addresses stay out of its databases, but each VPN server's fault logs can hold yours, with your device ID
-        and Wi-Fi network name, for up to 5 days. A 2021 database a researcher attributed to the network's operator
+        IP addresses stay out of its databases, but each VPN server's technical logs can hold yours, with your device ID
+        and Wi-Fi network name, for as long as it needs them. A 2021 database a researcher attributed to the network's operator
         held users' IP addresses while the policy of the day said nothing at all was collected.
       sources: [privacy, org-privacy, hibp]
     proven: []
@@ -142,8 +141,8 @@ criteria:
       sources: [play-2026-09]
     dns:
       value: third_party
-      note: The VPN servers pass lookups to Cloudflare, or to Google on some servers. The CLI and desktop app use Cloudflare's 1.1.1.1 by default.
-      sources: [privacy, cli-skill]
+      note: The VPN servers pass lookups to a public DNS provider, which the policy doesn't name. The CLI uses Cloudflare's 1.1.1.1 by default.
+      sources: [privacy, cli, cli-skill]
 
   infra:
     ram_only:
@@ -152,8 +151,8 @@ criteria:
     hosting:
       value: null
       note: >-
-        The network is run by ActMobile Networks. The policy puts its central systems with DigitalOcean and velia.net
-        and its VPN servers in data centres, without saying whether it owns or rents them.
+        The network is run by ActMobile Networks. The policy says it uses hosting and data centre providers, without
+        naming them or saying whether it owns any servers.
       sources: [actmobile, privacy]
     virtual_locations:
       value: null
@@ -217,7 +216,7 @@ criteria:
           source: app-store
     store_label:
       value: not_collected
-      note: Though the policy says the free tier's ad SDKs may process device and location data.
+      note: Though the policy says the free tier's ad SDKs get your IP address and device details.
       sources: [app-store, privacy]
     tv:
       value: [apple_tv]
@@ -282,13 +281,13 @@ refs:
     title: About Free VPN LLC
   trust:
     url: https://freevpnapp.org/trust/
-    title: Free VPN Trust Center (last reviewed 17 December 2026)
+    title: Free VPN Trust Center (last reviewed 22 December 2026)
   security-txt:
     url: https://freevpnapp.org/.well-known/security.txt
     title: Free VPN security.txt
   privacy:
     url: https://freevpnapp.org/privacy-policy/
-    title: Free VPN Privacy Policy (last updated 17 December 2026)
+    title: Free VPN Privacy Policy (last updated 22 December 2026)
   org-privacy:
     url: https://www.freevpn.org/privacy-policy/
     title: Free VPN .org Privacy Policy (last updated 9 August 2019)
