@@ -1,0 +1,288 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: NetVPN
+icon: netvpn.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://netvpn.app
+      sources: [home]
+    legal_entity:
+      value: Smart Golden City
+      note: The developer on both app stores. Its own site never names a company.
+      sources: [play, app-store, home]
+    owner:
+      value: null
+      note: >-
+        It doesn't say. The Android app's package name and in-app promotions point to SkinPacks, a Windows theme site
+        that doesn't name its owner either.
+      sources: [play, android, skinpacks]
+    founded:
+      value: 2019
+      sources: [about, play]
+    team:
+      value: anonymous
+      note: Its About page says two friends started it, without naming them.
+      sources: [about]
+    sister_brands:
+      value: [NextVPN, V2rayNet]
+      note: Both are free Android VPNs from the same developer.
+      sources: [nextvpn, v2raynet]
+    funding:
+      value: [ads]
+      note: The only thing it asks of you is to watch ads.
+      sources: [play, android]
+
+  jurisdiction:
+    hq:
+      value: OM
+      note: Google Play gives an address in Bousher, Oman. Its site says "Made in Germany" and gives a German street, with no house number or company name.
+      sources: [play, contact]
+    entities:
+      value: [OM]
+      sources: [play]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      note: The policy says so, but much of it is Proton VPN's policy with the name changed. It even says requests for data go through Swiss authorities.
+      sources: [privacy, proton-privacy-2022]
+    dns:
+      value: null
+      note: The policy doesn't mention DNS.
+      sources: [privacy]
+    timestamps:
+      value: none
+      evidence: claimed
+      note: The policy says it doesn't log session data, in a sentence taken from Proton VPN's.
+      sources: [privacy, proton-privacy-2022]
+    bandwidth:
+      value: null
+      note: The policy doesn't mention how much data you use.
+      sources: [privacy]
+    source_ip:
+      value: null
+      note: On IP addresses, the policy only says its website doesn't tie them to accounts.
+      sources: [privacy]
+    proven: []
+    policy: https://netvpn.app/privacy-policy/
+    shared:
+      value: partners
+      note: Its Google Play form says it shares device and user IDs and how you use the app, for ads and analytics. Its homepage says it shares nothing with third parties.
+      sources: [play-data-safety, home]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
+
+  account:
+    email:
+      value: none
+      note: There are no accounts, though the policy describes signing up with an email address.
+      sources: [features, android, privacy]
+    personal_data: []
+    payment:
+      value: []
+      note: It's free.
+      sources: [play]
+
+  security:
+    protocols:
+      value: [other]
+      note: VMess, VLESS and Shadowsocks, through Xray. The Google Play listing also names OpenVPN, but the current Android app doesn't include it.
+      sources: [play, android]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+      sources: [home]
+    kill_switch:
+      value: none
+      note: The Android app has no kill switch of its own.
+      sources: [android]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers the apps use.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: null
+      note: It doesn't say whether it owns its servers.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    servers:
+      value: null
+      note: The homepage says hundreds, and the features page says dozens.
+      sources: [home, features]
+    countries:
+      value: null
+      note: It doesn't say.
+
+  features:
+    connections:
+      value: unlimited
+      note: There are no accounts, so nothing ties it to a number of devices.
+      sources: [features]
+    multihop:
+      value: false
+      note: The homepage describes Proton VPN's Secure Core, which goes through two servers, but the Android app has no such option.
+      sources: [home, proton-home-2022, android]
+    obfuscation:
+      value: [v2ray, shadowsocks]
+      note: V2Ray here is Xray's VMess and VLESS.
+      sources: [play, android]
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: By app, on Android.
+      sources: [android]
+    blocking: []
+    data_cap:
+      value: unlimited
+      note: There's a time limit instead, and you watch ads to extend it.
+      sources: [play, android]
+
+  clients:
+    platforms:
+      value: [ios, android]
+      note: The iOS app hasn't been updated since January 2024.
+      sources: [play, app-store]
+    open_source:
+      value: none
+      note: The Android app is built on the open source v2rayNG, but its own code isn't published.
+      sources: [android, v2rayng]
+    telemetry:
+      value: forced
+      note: >-
+        The Android app has Firebase Analytics and no setting to turn it off. Its Google Play form also says the data
+        it sends "isn't transferred over a secure connection".
+      sources: [android, play-data-safety]
+    trackers:
+      value: 3
+      evidence: tested
+      note: >-
+        Google AdMob, Crashlytics and Firebase Analytics, found by checking version 4.6.0.5 against Exodus Privacy's
+        tracker list.
+      sources: [android, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-09
+          source: play
+        - platform: ios
+          date: 2024-01-13
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 0, currency: USD }
+      note: Free and ad-supported, with no paid plan.
+      sources: [play]
+    best: { amount: 0, currency: USD }
+    best_term:
+      value: null
+      grade: na
+      note: It's free.
+    renewal_increase:
+      value: 0
+      note: Nothing renews.
+    free_tier:
+      value: true
+      note: You watch ads for more connection time.
+      sources: [play, android]
+    refund_days:
+      value: null
+      grade: na
+      note: It's free.
+    free_data:
+      value: unlimited
+      sources: [play]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its homepage is Proton VPN's from 2022 with the name swapped, so it describes Proton's Secure Core servers, and
+        leaves out Proton's line about not serving ads. It also promises "no session restrictions", while the app makes
+        you watch ads to stay connected.
+      sources: [home, proton-home-2022, features, android]
+    affiliates: false
+    review_sites: false
+    activism:
+      value: false
+      note: Its About page says it supports human rights defenders and journalists, in a passage that matches NordVPN's.
+      sources: [about, nordvpn-about]
+
+  other:
+    support:
+      value: [email]
+      sources: [contact]
+
+refs:
+  home:
+    url: https://netvpn.app/
+    title: NET VPN homepage
+  about:
+    url: https://netvpn.app/about/
+    title: About NetVPN
+  features:
+    url: https://netvpn.app/features/
+    title: NET VPN features
+  contact:
+    url: https://netvpn.app/contact/
+    title: NET VPN contact page
+  privacy:
+    url: https://netvpn.app/privacy-policy/
+    title: NET VPN Privacy Policy
+  play:
+    url: https://play.google.com/store/apps/details?id=com.skinpacks.vpn
+    title: NetVPN - Unlimited VPN Proxy on Google Play
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.skinpacks.vpn
+    title: NetVPN data safety on Google Play
+  nextvpn:
+    url: https://play.google.com/store/apps/details?id=app.nextvpn.free
+    title: NextVPN on Google Play (developer Smart Golden City)
+  v2raynet:
+    url: https://play.google.com/store/apps/details?id=app.secretvpn.free
+    title: V2rayNet on Google Play (developer Smart Golden City)
+  android:
+    url: https://apkpure.com/netvpn-unlimited-vpn-proxy/com.skinpacks.vpn
+    title: NetVPN for Android 4.6.0.5
+  app-store:
+    url: https://apps.apple.com/us/app/netvpn-unlimited-vpn-proxy/id6473748049
+    title: NetVPN - Unlimited VPN Proxy on the App Store
+  skinpacks:
+    url: https://skinpacks.com/about/
+    title: About SkinPacks
+  v2rayng:
+    url: https://github.com/2dust/v2rayNG
+    title: v2rayNG on GitHub
+  proton-privacy-2022:
+    url: https://web.archive.org/web/20221104195319/https://protonvpn.com/privacy-policy
+    title: Proton VPN Privacy Policy (archived 2022-11-04)
+  proton-home-2022:
+    url: https://web.archive.org/web/20221102041828/https://protonvpn.com/
+    title: Proton VPN homepage (archived 2022-11-02)
+  nordvpn-about:
+    url: https://nordvpn.com/about-us/
+    title: About NordVPN
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
