@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: NymVPN
 icon: nymvpn.svg
-checked: 2026-12-19
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -118,9 +118,9 @@ criteria:
       note: Other crypto includes Zcash, Litecoin, Ether, USDT and its own NYM token, which takes 50% off. It also takes GNU Taler.
       sources: [pricing, refund]
     deletion:
-      value: none
-      note: The account ID is kept on a blockchain for good, though it holds no personal details.
-      sources: [delete-account]
+      value: self
+      note: From the app. The account ID stays on a blockchain for good, though it holds no personal details.
+      sources: [v2026-15, delete-account]
 
   security:
     protocols:
@@ -137,8 +137,8 @@ criteria:
       sources: [kill-switch]
     dns:
       value: third_party
-      note: Cloudflare and Quad9 by default, queried from the exit server. You can set your own.
-      sources: [dns-help]
+      note: Cloudflare and Quad9 by default (not Quad9 in France), queried from the exit server. You can set your own.
+      sources: [dns-help, v2026-17]
     ipv6:
       value: blocked
       note: Some platforms carry IPv6 through the tunnel, and the rest block it.
@@ -188,17 +188,19 @@ criteria:
       note: Android and desktop, in Fast mode only. Not on iOS.
       sources: [split-tunnel, v2026-12]
     blocking:
-      value: [ads]
-      note: An ad blocker based on Brave's. Nym says it doesn't block malware.
-      sources: [pricing, malware]
+      value: [ads, trackers]
+      note: Based on Brave's ad blocker. Nym's launch post says it blocks malicious domains too, but its help page says it doesn't block malware.
+      sources: [ad-blocker, pricing, malware]
     torrenting:
       value: all
       note: Exit operators in countries that restrict it may block P2P.
       sources: [torrenting]
     data_cap:
       value: 2000
-      note: A 2 TB fair use limit, used up faster by connecting from lots of devices or servers.
-      sources: [bandwidth-reset, data-limit]
+      note: >-
+        The terms set a fair use limit of 2 TB a month. In July 2026 Nym said the app had moved to a larger allowance
+        that resets daily, but not how big it is.
+      sources: [bandwidth-reset, data-limit, v2026-11]
     custom_dns:
       value: true
       sources: [dns-help]
@@ -432,6 +434,12 @@ refs:
   release-2026-18:
     url: https://github.com/nymtech/nym-vpn-client/releases/tag/nym-vpn-v2026.18.0
     title: NymVPN v2026.18.0 release notes
+  v2026-15:
+    url: https://nym.com/blog/nymvpn-v2026.15
+    title: NymVPN v2026.15 (November 2026)
+  ad-blocker:
+    url: https://nym.com/blog/nymvpn-adblocker-brave
+    title: Introducing NymVPN ad blocker powered by Brave's adblock engine
   v2026-17:
     url: https://nym.com/blog/nymvpn-v2026.17
     title: NymVPN v2026.17 is live
