@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Private Internet Access
 icon: private-internet-access.png
-checked: 2026-12-19
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -245,7 +245,7 @@ criteria:
       sources: [multi-hop]
     obfuscation:
       value: [shadowsocks, amneziawg]
-      note: Shadowsocks on desktop, plus AmneziaWG on Linux, macOS and Android since October 2026.
+      note: Shadowsocks on desktop, plus AmneziaWG on Android since September 2026, and on Linux and macOS since October.
       sources: [multi-hop, desktop-changelog, android-changelog]
     port_forwarding:
       value: true
@@ -358,9 +358,9 @@ criteria:
     refund_days:
       value: 30
       note: >-
-        The pricing page limits it to new subscribers, while the terms also allow it on renewals. App
-        store and gift card purchases are refunded by whoever sold them.
-      sources: [tos, pricing]
+        On your first purchase, not on renewals. App store and gift card purchases are refunded by whoever
+        sold them.
+      sources: [tos, refund-eligibility]
     refund_terms:
       value: [once_only, app_store_excluded]
       note: New subscribers only.
