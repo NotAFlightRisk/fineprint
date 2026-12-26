@@ -15,9 +15,9 @@ criteria:
     owner:
       value: TCP IP Inc
       note: >-
-        TCP IP Inc owned VP.NET LLC and its pending patents at launch. It doesn't say who owns TCP IP
-        Inc.
-      sources: [torrentfreak]
+        TCP IP Inc owned VP.NET LLC and its pending patents at launch. VP.NET told TorrentFreak that its founders
+        own it, naming Matt Kim, Mark Karpeles, Roger Ver and Andrew Lee.
+      sources: [torrentfreak, torrentfreak-answers]
     founded:
       value: 2025
       note: The company was registered in Wyoming in March 2025 and the service launched that June.
@@ -127,9 +127,9 @@ criteria:
       value: [wireguard]
       sources: [technical, server-list]
     post_quantum:
-      value: none
-      note: It says it's still researching post-quantum cryptography.
-      sources: [security]
+      value: optional
+      note: Only in Dissent, its separate app for getting past blocks. It's still researching it for the rest.
+      sources: [dissent, security]
     kill_switch:
       value: system
       note: The desktop app's advanced kill switch blocks traffic even when the VPN is off.
@@ -152,8 +152,8 @@ criteria:
       sources: [technical]
     hosting:
       value: null
-      note: It doesn't say whether it owns or rents its servers.
-      sources: [faq]
+      note: Its servers are in other companies' data centres, but it doesn't say whether it owns or rents them.
+      sources: [torrentfreak-answers]
     virtual_locations:
       value: none
       evidence: claimed
@@ -227,9 +227,9 @@ criteria:
       value: false
       sources: [download]
     manual_config:
-      value: []
-      note: The apps check the server's enclave before connecting, so there are no WireGuard configs for other apps or routers yet.
-      sources: [faq]
+      value: [wireguard]
+      note: Its command line app makes configs for a key of your own. There's nothing for routers yet.
+      sources: [cli, faq]
     releases:
       value:
         - platform: android
@@ -282,8 +282,7 @@ criteria:
       sources: [home, wiretap]
     affiliates:
       value: true
-      note: Affiliates get 20% of every payment for the life of the subscription.
-      sources: [affiliates]
+      sources: [privacy-policy]
     review_sites:
       value: false
       sources: [about]
@@ -297,6 +296,9 @@ criteria:
       sources: [faq]
 
 refs:
+  torrentfreak-answers:
+    url: https://torrentfreak.com/best-vpn-anonymous-no-logging/
+    title: TorrentFreak, which VPN providers really take privacy seriously? (2026)
   home:
     url: https://vp.net/l/en-US/
     title: vp.net homepage
@@ -330,9 +332,6 @@ refs:
   changelog:
     url: https://github.com/vpdotnet/vpnet-desktop/blob/main/CHANGELOG.md
     title: VP.NET desktop client changelog
-  affiliates:
-    url: https://vp.net/l/en-US/affiliates
-    title: vp.net affiliate program
   server-list:
     url: https://serverlist.vp.net/vpninfo/servers/v6
     title: vp.net server list (JSON)
