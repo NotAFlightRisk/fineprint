@@ -98,7 +98,7 @@ criteria:
       note: >-
         Opera quotes Deloitte's conclusion but doesn't publish the report. Cure53 tested the apps and servers in
         2021, and called its 14 findings "a rather mixed result". Opera had fixed all six in the VPN's servers by
-        March 2022.
+        March 2022, and Cure53 then called it "well-protected".
       sources: [audit-2024, audit-2021]
     report:
       value: regular
@@ -296,11 +296,11 @@ criteria:
       value:
         - title: Searches skip the VPN by default
           summary: >-
-            On desktop, Opera's built-in search engines, such as Google and Bing, bypass the VPN and see your real IP
-            address, unless you turn that setting off or use a private window.
+            Opera's built-in search engines, such as Google and Bing, bypass the VPN on desktop and Android, so they see
+            your real IP address unless you turn that setting off.
           severity: serious
           source: own-servers
-      sources: [own-servers, help]
+      sources: [own-servers, help, android-build]
     support:
       value: [forum]
       sources: [support]
@@ -390,6 +390,9 @@ refs:
   affiliate:
     url: https://www.opera.com/opera/affiliate
     title: Opera affiliate programme
+  android-build:
+    url: https://get.opera.com/pub/opera/android/10500/
+    title: Opera for Android 105, with the search engine setting in the app
   play-android:
     url: https://play.google.com/store/apps/details?id=com.opera.browser
     title: Opera browser on Google Play
