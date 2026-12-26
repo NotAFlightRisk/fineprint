@@ -1,0 +1,386 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: VPN Wave
+icon: vpn-wave.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://vpnwave.app
+      sources: [home]
+    legal_entity:
+      value: Wergames OÜ
+      note: Named on its About page and both app stores. Its privacy policy and terms only say "VPN Wave".
+      sources: [about, register]
+    owner:
+      value: null
+      grade: na
+      note: No parent company. Olga Roždestvenskaja is its only shareholder.
+      sources: [register]
+    founded:
+      value: 2020
+      note: The iPhone app came out in November 2020, and the Android one in October 2026.
+      sources: [about, android-compared]
+    team:
+      value: partial
+      note: Its site names nobody, but Estonia's register names Olga Roždestvenskaja as the company's owner and only board member.
+      sources: [register, about]
+    sister_brands:
+      value: []
+      note: Wergames' other apps are photo editors, an AI chatbot and small utilities.
+      sources: [app-store-developer]
+    funding:
+      value: [subscriptions, ads]
+      note: The policy says the free version shows ads, while its iPhone page says it never does.
+      sources: [privacy, iphone-guide]
+
+  jurisdiction:
+    hq:
+      value: EE
+      sources: [register]
+    entities:
+      value: [EE]
+      sources: [register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      note: >-
+        The policy says it doesn't collect the websites you visit. Its Google Play form says the Android app collects
+        your web browsing history and shares it with other companies, for "App functionality".
+      sources: [privacy, play-data-safety]
+    dns:
+      value: none
+      evidence: claimed
+      note: The terms say so. The privacy policy doesn't mention DNS.
+      sources: [terms, privacy]
+    timestamps:
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        The policy collects "session start/stop times", with no set limit on how long it keeps them. Its no-logs page
+        says it never stores connection times.
+      sources: [privacy, no-logs]
+    bandwidth:
+      value: null
+      note: The policy doesn't mention how much data you use.
+      sources: [privacy]
+    source_ip:
+      value: none
+      evidence: claimed
+      note: >-
+        Its no-logs page says so. The policy only rules out keeping the VPN addresses you're given, and says your "IP
+        location" may be collected when you buy Premium.
+      sources: [no-logs, privacy]
+    proven: []
+    policy: https://vpnwave.app/privacy-policy
+    shared:
+      value: partners
+      note: Facebook, AppsFlyer and Firebase, plus ad partners on the free version. Its terms say it doesn't give your personal information to any third parties.
+      sources: [privacy, terms]
+
+  transparency:
+    audits:
+      value: []
+      note: Its own ranking of iPhone VPNs says it has a no-logs audit, but it hasn't published one or named an auditor.
+      sources: [iphone-compared]
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
+
+  account:
+    email:
+      value: optional
+      note: There are no accounts, but the policy says it may collect your email address when you buy Premium.
+      sources: [about, privacy]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [about]
+    deletion:
+      value: on_request
+      note: By email. Its Google Play form says your data can't be deleted.
+      sources: [privacy, play-data-safety]
+
+  security:
+    protocols:
+      value: [wireguard, ikev2, other]
+      evidence: claimed
+      note: It says the iPhone app uses WireGuard, while its App Store listing says IKEv2. The Android app only uses VLESS and Shadowsocks.
+      sources: [iphone-guide, app-store, android-compared, android]
+    post_quantum:
+      value: none
+      note: Nothing is published about it.
+      sources: [encryption]
+    kill_switch:
+      value: system
+      evidence: claimed
+      note: On iPhone, where it says it's always on. The Android app has none of its own, only Android's setting.
+      sources: [kill-switch, android-guide, android]
+    dns:
+      value: third_party
+      note: The Android app uses Cloudflare's, through the VPN. Its site says it runs its own.
+      sources: [android, leak-protection]
+    ipv6:
+      value: tunnelled
+      evidence: claimed
+      note: That's for the iPhone app.
+      sources: [iphone-guide]
+
+  infra:
+    ram_only:
+      value: partial
+      evidence: claimed
+      note: It says "where possible" in one place and all of them in others.
+      sources: [no-logs, iphone-guide]
+    hosting:
+      value: null
+      note: It says it uses bare-metal servers, but not whether it owns them.
+      sources: [features]
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    servers:
+      value: 45
+      evidence: claimed
+      note: Its locations page says 45+, and other pages say 50+.
+      sources: [locations, no-logs]
+    countries:
+      value: 45
+      evidence: claimed
+      note: It lists 45, though other pages say more than 50.
+      sources: [locations, location-feature]
+    server_countries:
+      value:
+        [US, CA, BR, AR, MX, CO, PE, GB, DE, FR, NL, SE, NO, DK, FI, CH, AT, BE, IE, ES, PT, IT, PL, CZ, HU, RO, BG, GR,
+         EE, RS, UA, RU, TR, JP, KR, SG, HK, MY, ID, TH, PH, KZ, AE, AU, NZ]
+      sources: [locations]
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices a subscription covers.
+    multihop: false
+    obfuscation:
+      value: [v2ray, shadowsocks]
+      note: On Android. V2Ray here is VLESS with Reality.
+      sources: [android-compared, android]
+    port_forwarding: false
+    split_tunnel:
+      value: false
+      note: The Android app has no such setting, and its site doesn't mention one on iPhone.
+      sources: [android, iphone-guide]
+    blocking:
+      value: [ads, trackers, malware]
+      note: Ads and trackers, going by its site. On Android it's trackers and malicious sites, not ads.
+      sources: [home, android]
+    dedicated_ip:
+      value: false
+      sources: [location-feature]
+    data_cap:
+      value: unlimited
+      note: It can suspend you for using far more than the average user for long periods.
+      sources: [terms]
+    streaming:
+      value: [netflix, disney_plus, prime_video, max, hulu]
+      note: Its main streaming page says a VPN doesn't guarantee access.
+      sources: [netflix, disney-plus, prime-video, hbo-max, hulu, streaming]
+    censorship:
+      value: [RU]
+      note: It says it can't promise to work in mainland China.
+      sources: [russia, china]
+    auto_connect:
+      value: true
+      note: On iPhone.
+      sources: [public-wifi]
+
+  clients:
+    platforms:
+      value: [macos, ios, android]
+      note: The Mac version is the iPad app, on Apple silicon Macs only.
+      sources: [download, app-store, play]
+    open_source:
+      value: none
+      note: The Android app is built on the open source sing-box, but its own code isn't published.
+      sources: [android]
+    telemetry:
+      value: forced
+      note: The policy lists what the app sends without offering a way to turn it off, and the Android app has no setting for it.
+      sources: [privacy, android]
+    trackers:
+      value: 2
+      evidence: tested
+      note: >-
+        Crashlytics and Firebase Analytics, found by checking version 1.1 from October 2026 against Exodus Privacy's
+        tracker list.
+      sources: [android, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-19
+          source: play
+        - platform: ios
+          date: 2026-12-08
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 7.99, currency: USD }
+      note: The cheapest of three monthly plans on the US App Store, which go up to $11.99.
+      sources: [app-store]
+    best:
+      value: { amount: 2.92, currency: USD }
+      note: $34.99 a year on the US App Store, which also lists a yearly plan at $45.99.
+      sources: [app-store, iphone-compared]
+    best_term:
+      value: 12
+      sources: [app-store]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+    free_tier:
+      value: true
+      note: Only on Apple devices, and slower with fewer servers. On Android you need Premium to connect.
+      sources: [iphone-compared, android-guide]
+    refund_days:
+      value: null
+      note: It sends refund requests to Apple and Google, which have their own rules.
+      sources: [about]
+    trial_days:
+      value: 3
+      note: On one of its weekly plans.
+      sources: [app-store]
+    cancel:
+      value: self
+      note: Through Apple's or Google Play's subscription settings.
+      sources: [about]
+    free_data:
+      value: unlimited
+      sources: [terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        It ranks itself first among iPhone VPNs, on a no-logs audit nobody can check. Its no-logs page says it doesn't
+        store connection times, and its policy says it collects them.
+      sources: [iphone-compared, no-logs, privacy]
+    affiliates: false
+    review_sites:
+      value: false
+      note: It has no separate review site, but it runs "best VPN" lists on its own, saying who wrote them.
+      sources: [iphone-compared, android-compared]
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [about]
+
+refs:
+  home:
+    url: https://vpnwave.app/
+    title: VPN Wave homepage
+  about:
+    url: https://vpnwave.app/about
+    title: About VPN Wave
+  privacy:
+    url: https://vpnwave.app/privacy-policy
+    title: VPN Wave Privacy Policy (February 2026)
+  terms:
+    url: https://vpnwave.app/terms-conditions
+    title: VPN Wave Terms & Conditions (February 2026)
+  features:
+    url: https://vpnwave.app/features/
+    title: VPN Wave features
+  no-logs:
+    url: https://vpnwave.app/features/no-logs
+    title: VPN Wave's Zero-Log Policy page
+  kill-switch:
+    url: https://vpnwave.app/features/kill-switch
+    title: VPN Wave's Kill Switch page
+  encryption:
+    url: https://vpnwave.app/features/encryption
+    title: VPN Wave's AES-256 Encryption page
+  leak-protection:
+    url: https://vpnwave.app/features/privacy
+    title: VPN Wave's IP & DNS Leak Protection page
+  public-wifi:
+    url: https://vpnwave.app/features/public-wifi
+    title: VPN Wave's Public Wi-Fi Protection page
+  location-feature:
+    url: https://vpnwave.app/features/locations
+    title: VPN Wave's 50+ Server Locations page
+  locations:
+    url: https://vpnwave.app/vpn/
+    title: VPN Wave server locations
+  streaming:
+    url: https://vpnwave.app/vpn/streaming
+    title: VPN Wave streaming guides
+  netflix:
+    url: https://vpnwave.app/vpn/streaming/netflix
+    title: VPN Wave for Netflix
+  disney-plus:
+    url: https://vpnwave.app/vpn/streaming/disney-plus
+    title: VPN Wave for Disney+
+  prime-video:
+    url: https://vpnwave.app/vpn/streaming/amazon-prime
+    title: VPN Wave for Prime Video
+  hbo-max:
+    url: https://vpnwave.app/vpn/streaming/hbo-max
+    title: VPN Wave for HBO Max
+  hulu:
+    url: https://vpnwave.app/vpn/streaming/hulu
+    title: VPN Wave for Hulu
+  iphone-guide:
+    url: https://vpnwave.app/vpn-for-iphone
+    title: VPN Wave for iPhone and iPad
+  android-guide:
+    url: https://vpnwave.app/vpn-for-android
+    title: VPN Wave for Android
+  iphone-compared:
+    url: https://vpnwave.app/best-vpn-for-iphone-2026
+    title: VPN Wave's "Best Free VPN for iPhone in 2026"
+  android-compared:
+    url: https://vpnwave.app/best-vpn-for-android
+    title: VPN Wave's "Best VPN for Android in 2026"
+  russia:
+    url: https://vpnwave.app/ru/vpn/russia
+    title: VPN Wave for Russia (Russian)
+  china:
+    url: https://vpnwave.app/zh/iphone-free-vpn
+    title: VPN Wave's free iPhone VPN guide (Chinese)
+  download:
+    url: https://vpnwave.app/download
+    title: Download VPN Wave
+  play:
+    url: https://play.google.com/store/apps/details?id=app.vpnwave.unlimitedsecurityproxy
+    title: VPN Wave on Google Play
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=app.vpnwave.unlimitedsecurityproxy
+    title: VPN Wave data safety on Google Play
+  android:
+    url: https://apkpure.com/vpn-wave/app.vpnwave.unlimitedsecurityproxy
+    title: VPN Wave for Android 1.1
+  app-store:
+    url: https://apps.apple.com/us/app/vpn-wave-proxy-adblock-pro/id1534882403
+    title: VPN Wave Proxy & AdBlock Pro on the App Store (US)
+  app-store-developer:
+    url: https://apps.apple.com/us/developer/wergames-ou/id1504542503
+    title: Apps by Wergames OU on the App Store
+  register:
+    url: https://ariregister.rik.ee/eng/company/14924570/Wergames-O%C3%9C
+    title: Wergames OÜ, Estonian e-Business Register (14924570)
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
