@@ -118,7 +118,8 @@ criteria:
   account:
     email:
       value: required
-      sources: [eula, privacy-policy]
+      note: Unless you subscribe in the iPhone app, which has worked without an account since December 2026.
+      sources: [eula, privacy-policy, versions-ios]
     personal_data:
       value: []
       sources: [android-privacy]
@@ -138,15 +139,15 @@ criteria:
     protocols:
       value: [proprietary, ikev2]
       note: Its own protocol, TrustTunnel, has been open source since January 2026. IKEv2/IPsec is only for routers and the iOS mode that runs alongside AdGuard's ad blocker.
-      sources: [trusttunnel-blog, trusttunnel-repo, routers, ios-kb]
+      sources: [trusttunnel-blog, trusttunnel-repo, routers, ios-settings]
     post_quantum:
       value: optional
       note: A setting in the Windows, macOS, Android and iOS apps.
-      sources: [pq-blog, windows-kb, android-kb]
+      sources: [pq-blog, android-settings]
     kill_switch:
       value: app
       note: Off by default, and unavailable in the Android mode that runs alongside AdGuard's ad blocker.
-      sources: [windows-kb, android-kb, ios-kb]
+      sources: [windows-settings, android-settings, ios-kb]
     dns:
       value: first_party
       note: AdGuard DNS by default, changeable in the apps.
@@ -195,8 +196,8 @@ criteria:
       sources: [windows-kb, android-kb]
     split_tunnel:
       value: true
-      note: By app and by website, with a mode that only tunnels the ones you pick.
-      sources: [android-kb, ios-kb]
+      note: By app and by website, with a mode that only tunnels the ones you pick. The iPhone app only does websites.
+      sources: [android-exclusions, ios-automation]
     blocking:
       value: [ads, trackers, malware]
       note: By picking one of AdGuard's filtering DNS servers in the app.
@@ -211,6 +212,10 @@ criteria:
     custom_dns:
       value: true
       sources: [why-adguard]
+    auto_connect:
+      value: true
+      note: On iPhone and Android.
+      sources: [why-adguard]
 
   clients:
     platforms:
@@ -223,8 +228,10 @@ criteria:
     telemetry:
       value: opt_in
       evidence: claimed
-      note: Crash reports and usage metrics are only sent if you turn them on.
-      sources: [privacy-policy, android-privacy]
+      note: >-
+        Crash reports and usage metrics are only sent if you turn them on. Each app always sends an ID, its version and
+        your OS the first time you open it, to count installs, and the iPhone one adds a token for Apple's search ads.
+      sources: [privacy-policy, android-privacy, ios-privacy]
     trackers:
       value: 1
       evidence: tested
@@ -245,6 +252,12 @@ criteria:
         - platform: ios
           date: 2026-12-21
           source: app-store
+        - platform: linux_cli
+          date: 2026-12-23
+          source: versions-linux
+        - platform: browser
+          date: 2026-12-15
+          source: versions-extension
     store_label:
       value: linked
       sources: [app-store]
@@ -269,8 +282,8 @@ criteria:
       sources: [terms-of-sale, pricing-us]
     free_tier:
       value: true
-      note: 3 GB a month on two devices, with fewer locations.
-      sources: [home]
+      note: 3 GB a month on two devices, at up to 20 Mbps and with fewer locations.
+      sources: [home, free-limits]
     refund_days:
       value: 30
       note: Only on 1- and 2-year plans bought direct. Monthly plans aren't refundable.
@@ -322,6 +335,9 @@ refs:
   android-privacy:
     url: https://adguard-vpn.com/en/privacy/android.html
     title: AdGuard VPN for Android privacy notice
+  ios-privacy:
+    url: https://adguard-vpn.com/en/privacy/ios.html
+    title: AdGuard VPN for iOS privacy notice
   eula:
     url: https://adguard-vpn.com/en/eula.html
     title: AdGuard VPN EULA
@@ -370,6 +386,24 @@ refs:
   ios-kb:
     url: https://adguard-vpn.com/kb/adguard-vpn-for-ios/overview/
     title: AdGuard VPN for iOS overview
+  free-limits:
+    url: https://adguard-vpn.com/kb/general/free-vs-unlimited/
+    title: AdGuard VPN Free vs Unlimited
+  ios-settings:
+    url: https://adguard-vpn.com/kb/adguard-vpn-for-ios/features/advanced-settings/
+    title: AdGuard VPN for iOS advanced settings
+  ios-automation:
+    url: https://adguard-vpn.com/kb/adguard-vpn-for-ios/features/automation/
+    title: AdGuard VPN for iOS automation
+  windows-settings:
+    url: https://adguard-vpn.com/kb/adguard-vpn-for-windows/features/app-settings/
+    title: AdGuard VPN for Windows app settings
+  android-settings:
+    url: https://adguard-vpn.com/kb/adguard-vpn-for-android/features/advanced-settings/
+    title: AdGuard VPN for Android advanced settings
+  android-exclusions:
+    url: https://adguard-vpn.com/kb/adguard-vpn-for-android/features/exclusions/
+    title: AdGuard VPN for Android exclusions
   windows-kb:
     url: https://adguard-vpn.com/kb/adguard-vpn-for-windows/overview/
     title: AdGuard VPN for Windows overview
@@ -421,6 +455,15 @@ refs:
   versions-mac:
     url: https://adguard-vpn.com/en/versions/mac/release.html
     title: AdGuard VPN for macOS release versions
+  versions-ios:
+    url: https://adguard-vpn.com/en/versions/ios/release.html
+    title: AdGuard VPN for iOS release versions
+  versions-linux:
+    url: https://adguard-vpn.com/en/versions/linux/release.html
+    title: AdGuard VPN for Linux release versions
+  versions-extension:
+    url: https://adguard-vpn.com/en/versions/browser-extension/release.html
+    title: AdGuard VPN Browser Extension release versions
   versions-android:
     url: https://adguard-vpn.com/en/versions/android/release.html
     title: AdGuard VPN for Android release versions
