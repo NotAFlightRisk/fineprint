@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: BlancVPN
 icon: blancvpn.png
-checked: 2026-12-19
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -112,8 +112,8 @@ criteria:
 
   security:
     protocols:
-      value: [wireguard, openvpn, other]
-      note: Other is V2Ray and Shadowsocks through Outline. It drops OpenVPN and Outline on 24 December 2026.
+      value: [wireguard, other]
+      note: Other is V2Ray. It stopped supporting OpenVPN and Outline on 24 December 2026.
       sources: [protocols, windows]
     post_quantum:
       value: none
@@ -164,7 +164,7 @@ criteria:
         server, without saying which or offering it as a setting.
       sources: [policy]
     obfuscation:
-      value: [v2ray, shadowsocks]
+      value: [v2ray]
       note: Its open source page also says it uses AmneziaWG in its apps.
       sources: [protocols, open-source]
     port_forwarding: false
@@ -198,7 +198,6 @@ criteria:
     fdroid: false
     manual_config:
       value: [wireguard]
-      note: OpenVPN configs too, until it drops OpenVPN on 24 December 2026.
       sources: [wireguard-windows, router]
     releases:
       value:
