@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: ExpressVPN
 icon: expressvpn.png
-checked: 2026-12-19
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -43,11 +43,11 @@ criteria:
       value: VG
       sources: [privacy-policy, tos]
     entities:
-      value: [VG]
+      value: [VG, US]
       note: >-
-        Express Technologies Ltd. is the only ExpressVPN company named. Its parent, Kape, is
-        incorporated in the Isle of Man with a branch in London.
-      sources: [tos, companies-house]
+        The terms name Express Technologies Ltd., and the app stores name Expressco Services, LLC in Colorado. Its
+        parent, Kape, is incorporated in the Isle of Man with a branch in London.
+      sources: [tos, play-store, companies-house]
 
   logging:
     traffic:
@@ -201,6 +201,13 @@ criteria:
       sources: [bug-bounty]
     incidents:
       value:
+        - date: 2025-06-13
+          summary: >-
+            A California class action said ExpressVPN didn't make its auto-renewal terms clear. ExpressVPN denied it, but
+            has since changed how it sets them out, and agreed to put $3.9 million into a fund for subscribers there. A court
+            is due to decide on the settlement in February 2027.
+          handled: well
+          source: renewal-settlement
         - date: 2025-04-25
           summary: >-
             A researcher found the Windows app sent anything on TCP port 3389, mostly Remote Desktop,
@@ -289,11 +296,11 @@ criteria:
       sources: [server-list, virtual-locations]
     servers:
       value: null
-      note: ExpressVPN lists 227 locations in 126 countries, but no server count.
+      note: ExpressVPN lists 246 locations in 145 countries, but no server count.
       sources: [server-list]
     countries:
-      value: 126
-      note: ExpressVPN's own list names 75 of them as virtual locations, served from another country.
+      value: 145
+      note: ExpressVPN's own list names 95 of them as virtual locations, served from another country.
       sources: [server-list, virtual-locations]
 
   features:
@@ -372,10 +379,10 @@ criteria:
           date: 2026-12-10
           source: linux-notes
         - platform: android
-          date: 2026-12-17
+          date: 2026-12-22
           source: android-notes
         - platform: ios
-          date: 2026-12-16
+          date: 2026-12-22
           source: app-store
     store_label:
       value: linked
@@ -442,8 +449,8 @@ criteria:
 
   other:
     support:
-      value: [live_chat]
-      sources: [live-chat]
+      value: [live_chat, email]
+      sources: [live-chat, privacy-policy]
 
 refs:
   home:
@@ -566,6 +573,9 @@ refs:
   audit-cure53-extension-2018:
     url: https://cure53.de/pentest-report_expressvpn.pdf
     title: Cure53, Chrome extension pentest (2018)
+  renewal-settlement:
+    url: https://www.marinvpnsettlement.com/documents/settlement-agreement.pdf
+    title: Settlement agreement, Marin v. Express Technologies (July 2026)
   rdp-leak:
     url: https://www.expressvpn.com/news-pr/expressvpn-rdp-leak-fixed
     title: After a tip, ExpressVPN updates its Windows app to strengthen protections
@@ -704,6 +714,9 @@ refs:
   android-notes:
     url: https://www.expressvpn.com/support/vpn-setup/release-notes/android-app/
     title: Release notes for the Android app
+  play-store:
+    url: https://play.google.com/store/apps/details?id=com.expressvpn.vpn
+    title: ExpressVPN on Google Play
   app-store:
     url: https://apps.apple.com/us/app/expressvpn-secure-fast-vpn/id886492891
     title: ExpressVPN on the App Store
