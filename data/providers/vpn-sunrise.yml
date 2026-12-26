@@ -1,0 +1,242 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: VPN Sunrise
+icon: vpn-sunrise.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://sunrise-vpn.com
+      sources: [home]
+    legal_entity:
+      value: Blue Desert Technologies Group Limited
+      note: Registered in Cyprus in January 2021 (HE417149).
+      sources: [privacy, contact, register]
+    owner:
+      value: null
+      note: It doesn't say who owns the company.
+      sources: [company]
+    founded:
+      value: 2021
+      note: The app came out in July 2021. The company dates its own story back to 2019.
+      sources: [app-store, company]
+    team:
+      value: partial
+      note: Its sites name nobody, but Cyprus's register names the company's director.
+      sources: [company, contact, register]
+    sister_brands:
+      value: [EVPN]
+      note: >-
+        Neither names an owner, but both companies give the same Nicosia office as their address, and EVPN's 2023
+        privacy policy still called the service Sunrise VPN in one place.
+      sources: [contact, evpn-contacts, evpn-privacy-2023]
+    funding:
+      value: [subscriptions, ads]
+      sources: [app-store, privacy]
+
+  jurisdiction:
+    hq:
+      value: CY
+      sources: [privacy, register]
+    entities:
+      value: [CY]
+      sources: [register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      note: Only its homepage says so. The privacy policy doesn't mention VPN traffic.
+      sources: [home, privacy]
+    dns:
+      value: null
+      note: The policy doesn't mention DNS.
+      sources: [privacy]
+    timestamps:
+      value: null
+      note: The policy doesn't mention connection times.
+      sources: [privacy]
+    bandwidth:
+      value: null
+      note: The policy doesn't mention how much data you use.
+      sources: [privacy]
+    source_ip:
+      value: null
+      note: The policy says crash logs leave out your IP address, and nothing about the VPN itself.
+      sources: [privacy]
+    proven: []
+    policy: https://sunrise-vpn.com/privacy-policy.html
+    shared:
+      value: partners
+      note: The policy names Google AdMob, Google Analytics for Firebase, Crashlytics and OneSignal.
+      sources: [privacy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [contact]
+
+  account:
+    email:
+      value: none
+      note: There's no sign-up.
+      sources: [app-store]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [eula]
+
+  security:
+    protocols:
+      value: [ikev2]
+      sources: [home]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      note: Neither its site nor its App Store listing mentions one.
+      sources: [home, app-store]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers the app uses.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    servers:
+      value: 5300
+      note: It gave the same number in 2024, when it claimed 59 countries.
+      sources: [home, home-2024]
+    countries:
+      value: 10
+      note: The site says "10+", while its App Store screenshots say 95.
+      sources: [home, app-store]
+
+  features:
+    connections:
+      value: 6
+      note: The homepage says six, but the licence agreement only covers a single Apple device.
+      sources: [home, eula]
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel: false
+    blocking: []
+    data_cap:
+      value: unlimited
+      sources: [app-store]
+
+  clients:
+    platforms:
+      value: [ios]
+      note: Its terms still mention an Android app, but the site only offers the iPhone and iPad one.
+      sources: [app-store, home, terms]
+    open_source: none
+    telemetry:
+      value: null
+      note: The policy says the app uses Google Analytics for Firebase and Crashlytics, with nothing on turning them off.
+      sources: [privacy]
+    trackers:
+      value: null
+      grade: na
+      note: Its site no longer offers an Android app.
+      sources: [home]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-09-23
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 19.99, currency: USD }
+      note: On the US App Store. There's also a weekly plan at $12.99.
+      sources: [app-store]
+    best:
+      value: { amount: 6.67, currency: USD }
+      note: $79.99 a year on the US App Store.
+      sources: [app-store]
+    best_term:
+      value: 12
+      sources: [app-store]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+    free_tier:
+      value: true
+      note: With ads, and only some of the servers.
+      sources: [app-store]
+    refund_days:
+      value: null
+      note: Its terms don't give a refund window.
+      sources: [terms, eula]
+    cancel:
+      value: self
+      note: In your Apple account's settings.
+      sources: [eula]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its contact page says "We never share your data with third parties", but its privacy policy gives them access to
+        personal information, and its App Store label covers tracking.
+      sources: [contact, privacy, app-store]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [contact]
+
+refs:
+  home:
+    url: https://sunrise-vpn.com/
+    title: Sunrise VPN homepage
+  home-2024:
+    url: https://web.archive.org/web/20240715045956/https://sunrise-vpn.com/
+    title: Sunrise VPN homepage (archived July 2024)
+  privacy:
+    url: https://sunrise-vpn.com/privacy-policy.html
+    title: Sunrise VPN Privacy Policy (effective 26 May 2021)
+  terms:
+    url: https://sunrise-vpn.com/terms.html
+    title: Sunrise VPN Terms & Conditions (effective 26 May 2021)
+  eula:
+    url: https://sunrise-vpn.com/eula.html
+    title: Sunrise VPN End User License Agreement (effective 26 May 2021)
+  contact:
+    url: https://sunrise-vpn.com/contact.html
+    title: Sunrise VPN contact page
+  company:
+    url: https://bluedesertltd.com/
+    title: Blue Desert Technologies homepage
+  app-store:
+    url: https://apps.apple.com/us/app/vpn-sunrise/id1575180748
+    title: VPN Sunrise on the App Store (US)
+  register:
+    url: https://companiesregistry.cy/company-details/blue-desert-technologies-group-limited-417149/
+    title: BLUE DESERT TECHNOLOGIES GROUP LIMITED (HE417149), Cyprus register data via CompaniesRegistry.cy
+  evpn-contacts:
+    url: https://evpn.club/contacts/
+    title: EVPN contact page
+  evpn-privacy-2023:
+    url: https://web.archive.org/web/20230329221543/https://evpn.club/privacy-policy
+    title: EVPN Privacy Policy (archived March 2023)
