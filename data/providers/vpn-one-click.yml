@@ -96,8 +96,8 @@ criteria:
       sources: [signup]
     payment:
       value: [card, app_store, other_crypto]
-      note: Crypto has to be arranged by email, and it doesn't say which coins it takes.
-      sources: [billing]
+      note: Crypto has to be arranged by email, and it doesn't say which coins it takes. Its policy also mentions PayPal, which the billing page doesn't.
+      sources: [billing, privacy]
     deletion:
       value: on_request
       note: By email or chat.
@@ -106,7 +106,7 @@ criteria:
   security:
     protocols:
       value: [wireguard, openvpn]
-      note: Both are in its Mac app. It doesn't say what the other apps use.
+      note: Both are in its Mac and Windows apps. It doesn't say what the mobile ones use.
       sources: [download]
     post_quantum:
       value: none
@@ -164,9 +164,10 @@ criteria:
     platforms:
       value: [windows, macos, ios, android]
       note: >-
-        The Windows and Mac downloads date from October 2024. There's also an older Mac App Store version, last updated
-        in 2020.
-      sources: [download, app-store-ie, play, mac-app-store]
+        The Windows and Mac downloads date from October 2024. The Windows one names Kolpolok Limited in its code, the
+        company behind Symlex VPN, which also builds VPN apps for other brands. There's an older Mac App Store version too,
+        last updated in 2020.
+      sources: [download, app-store-ie, play, mac-app-store, symlex-white-label]
     open_source: none
     telemetry:
       value: null
@@ -310,3 +311,6 @@ refs:
   landi:
     url: https://www.thestar.com.my/news/focus/2025/01/27/done-in-by-one-lawhe-couldnt-dodge
     title: Done in by one law he couldn't dodge, The New York Times via The Star (January 2025)
+  symlex-white-label:
+    url: https://symlexvpn.com/white-label-vpn/
+    title: Symlex's white label VPN apps
