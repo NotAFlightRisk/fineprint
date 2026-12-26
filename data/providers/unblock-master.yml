@@ -71,7 +71,10 @@ criteria:
       value: []
     policy:
       value: https://www.unblockmaster.com/en/privacy-policy/
-      sources: [policy]
+      note: >-
+        Its Google Play listing links SecureShark VPN's policy instead, which is under Bangladeshi law, doesn't mention
+        Unblock Master, and says it may collect IP addresses, connection times and the amount of data transferred.
+      sources: [policy, play, secureshark-policy]
     shared:
       value: service_providers
       note: It says it shares nothing, though it does ask Apple which Search Ads campaign brought an iPhone install.
@@ -301,3 +304,6 @@ refs:
   play-refund:
     url: https://support.google.com/googleplay/answer/2479637
     title: Google Play refund policies
+  secureshark-policy:
+    url: https://web.archive.org/web/20251206191247/https://securesharkvpn.com/privacy-policy/
+    title: SecureShark VPN's privacy policy, which Unblock Master's Google Play listing links (archived December 2025)
