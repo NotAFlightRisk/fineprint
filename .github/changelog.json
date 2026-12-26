@@ -1,6 +1,7 @@
 {
-  "commit": "e7802032a2d74eddd6dbaab2fa421e7c5eb8c940",
+  "commit": "9cb9f455184e7449b76beb0191910aac71ed7235",
   "entries": [
+    {"date":"2026-12-26","commit":"9cb9f45","pr":1596,"id":"unblock-master","name":"Unblock Master VPN","changes":[{"key":"logging.policy"}]},
     {"date":"2026-12-26","commit":"e780203","pr":1595,"id":"astar-vpn","name":"Astar VPN","changes":[{"key":"security.dns"},{"key":"features.custom_dns","from":"Not checked","to":"Yes"},{"key":"pricing.monthly"}]},
     {"date":"2026-12-26","commit":"40dbea9","pr":1594,"id":"troywell-vpn","name":"Troywell VPN","changes":[{"key":"logging.source_ip"},{"key":"features.split_tunnel"},{"key":"features.censorship"},{"key":"clients.platforms"},{"key":"ethics.misleading_claims","grade":"bad"}]},
     {"date":"2026-12-26","commit":"45196b1","pr":1593,"id":"sandvpn","name":"SandVPN","changes":[{"key":"logging.traffic","grade":"bad"},{"key":"logging.timestamps","from":"Unknown","to":"Logged (claimed)","grade":"bad"},{"key":"logging.shared","grade":"bad"},{"key":"security.kill_switch","grade":"good"},{"key":"features.blocking","removed":["Trackers"]},{"key":"clients.telemetry","grade":"bad"},{"key":"clients.tv","from":"Not checked","to":"Android TV"},{"key":"ethics.misleading_claims","grade":"bad"}]},
