@@ -58,15 +58,20 @@ criteria:
     timestamps:
       value: none
       evidence: claimed
-      sources: [privacy-policy]
+      note: >-
+        Its list of what it keeps leaves out connection times. If you allow analytics, the apps report when you
+        connect and disconnect, the server and how long the session lasted, under an anonymous ID.
+      sources: [no-log, privacy-policy]
     bandwidth:
-      value: none
+      value: aggregate
       evidence: claimed
-      sources: [privacy-policy]
+      note: A running total for your account, which support staff can see, as can the reseller if you bought through one.
+      sources: [privacy-policy, no-log]
     source_ip:
       value: none
       evidence: claimed
-      sources: [privacy-policy]
+      note: It says it doesn't keep your IP address "in a way that is tied to your identity or your activity".
+      sources: [privacy-policy, no-log]
     proven:
       value: []
       note: No audit, court case or raid has tested the no-logs claim that we could find.
@@ -196,17 +201,18 @@ criteria:
 
   clients:
     platforms:
-      value: [windows, macos, ios, android]
-      note: Linux and routers use manual OpenVPN or WireGuard setups rather than an app. Chromebooks run the Android app.
-      sources: [download, faq, linux-guides, chromeos-app]
+      value: [windows, macos, ios, android, browser]
+      note: Browser means a Chrome extension. Linux and routers use manual OpenVPN or WireGuard setups rather than an app. Chromebooks run the Android app.
+      sources: [download, privacy-policy, faq, linux-guides, chromeos-app]
     open_source:
       value: none
       note: The terms forbid modifying or reverse engineering the apps, and no source is published.
       sources: [terms]
     telemetry:
-      value: null
-      note: Neither the privacy policy nor the help centre says whether the apps send usage or crash data.
-      sources: [privacy-policy, help-centre]
+      value: opt_in
+      evidence: claimed
+      note: The apps ask about analytics and crash reports the first time you open them. Crash reports are tied to your account.
+      sources: [privacy-policy, no-log]
     trackers:
       value: 1
       evidence: tested
@@ -227,9 +233,9 @@ criteria:
       value: not_linked
       sources: [app-store]
     tv:
-      value: [apple_tv, fire_tv]
+      value: [apple_tv, android_tv, fire_tv]
       note: The Fire TV app is sideloaded.
-      sources: [apple-tv, fire-tv]
+      sources: [apple-tv, google-play, fire-tv]
 
   pricing:
     monthly:
@@ -265,8 +271,8 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: Promises to make you "100% anonymous" and "guarantee you the 100% privacy you deserve".
-      sources: [apps, no-log]
+      note: Promises to make you "100% anonymous", and that your activity "can never be seized by governments or hacked by cyber criminals".
+      sources: [apps, download]
     affiliates:
       value: true
       note: Runs its own affiliate programme, plus a referral scheme that pays in free days.
@@ -297,7 +303,7 @@ refs:
     title: VPN apps
   privacy-policy:
     url: https://privatevpn.com/privacy-policy/
-    title: Privacy Policy (last updated 16 October 2023)
+    title: Privacy Policy (last updated 23 November 2026)
   terms:
     url: https://privatevpn.com/terms-of-use/
     title: Terms of Use
