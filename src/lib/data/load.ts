@@ -5,11 +5,14 @@ import type { Category } from '#lib/data/types.ts';
 
 export const dataDir = resolve('data');
 
+const htmlEntity = /&(amp|lt|gt|quot|#\d+);/;
+
 export interface Source {
   id: string;
   file: string;
   raw: unknown;
   errors: { line: number; message: string }[];
+  escaped: number[];
   lineOf: (path: (string | number)[]) => number;
 }
 
@@ -30,7 +33,8 @@ export function parseCriteria(text: string): Category[] {
 
 export function readProvider(file: string): Source {
   const lines = new LineCounter();
-  const doc = parseDocument(readFileSync(file, 'utf8'), { lineCounter: lines });
+  const text = readFileSync(file, 'utf8');
+  const doc = parseDocument(text, { lineCounter: lines });
 
   const lineOf = (path: (string | number)[]) => {
     let node: unknown = doc.contents;
@@ -56,6 +60,7 @@ export function readProvider(file: string): Source {
       line: linePos?.[0].line ?? 1,
       message: message.split('\n')[0]
     })),
+    escaped: text.split('\n').flatMap((line, index) => (htmlEntity.test(line) ? index + 1 : [])),
     lineOf
   };
 }

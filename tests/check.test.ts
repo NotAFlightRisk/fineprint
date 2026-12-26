@@ -42,6 +42,10 @@ describe('validator', () => {
     expect(said('refs.unused')[0].warning).toBe(true);
   });
 
+  it('catches escaped HTML', () => {
+    expect(said('')[0].message).toMatch(/escaped HTML/);
+  });
+
   it('points at the line the problem is on', () => {
     expect(said('jurisdiction.hq')[0].line).toBe(10);
   });
