@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: BLOKK
 icon: blokk.svg
-checked: 2026-12-07
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -38,9 +38,9 @@ criteria:
     acquisitions:
       value: null
       note: >-
-        Nothing was announced, but the Play developer changed from Revoke Limited to MyPA Limited between 20 April 2026
-        and now. Whether that's a sale or a reshuffle isn't clear.
-      sources: [play-2026-04, play, jfsc-mypa]
+        The Play developer changed from Revoke Limited to MyPA Limited after 20 April 2026. BLOKK says it's the same
+        team on both stores, but not who owns MyPA.
+      sources: [play-2026-04, play, jfsc-mypa, is-blokk-safe]
     funding:
       value: [subscriptions]
       sources: [play]
@@ -321,6 +321,9 @@ refs:
   blog-free-vpns:
     url: https://blokkapp.com/are-free-vpns-safe-the-truth-behind-free-vpns/
     title: "Are Free VPNs Safe? The Truth Behind Free VPNs (2025-10-08)"
+  is-blokk-safe:
+    url: https://blokkapp.com/is-blokk-safe/
+    title: Is BLOKK safe? Who makes it and how it works (2026-11-11)
   play:
     url: https://play.google.com/store/apps/details?id=com.revokevpnapp
     title: "BLOKK: Scam Protection & VPN on Google Play (developer MyPA Limited)"
