@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: AdGuard VPN
 icon: adguard-vpn.svg
-checked: 2026-12-11
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -124,7 +124,7 @@ criteria:
       sources: [android-privacy]
     payment:
       value: [card, paypal, app_store, bitcoin, other_crypto]
-      note: Crypto runs through Cryptomus and covers ETH, LTC, USDT and about 15 more.
+      note: Crypto runs through CryptoCloud and covers BTC, ETH, LTC and USDT, among others.
       sources: [pricing, pricing-us, play]
     deletion:
       value: self
@@ -234,13 +234,13 @@ criteria:
     releases:
       value:
         - platform: windows
-          date: 2026-12-08
+          date: 2026-12-23
           source: versions-windows
         - platform: macos
-          date: 2026-12-07
+          date: 2026-12-23
           source: versions-mac
         - platform: android
-          date: 2026-12-17
+          date: 2026-12-25
           source: versions-android
         - platform: ios
           date: 2026-12-21
@@ -353,8 +353,8 @@ refs:
     url: https://adguard-vpn.com/en/license.html
     title: Purchase AdGuard VPN
   pricing-us:
-    url: https://web.archive.org/web/20261009084219/https://adguard-vpn.com/en/license.html
-    title: Purchase AdGuard VPN, USD prices (archived 2026-10-09)
+    url: https://web.archive.org/web/20261204144954/https://adguard-vpn.com/en/license.html
+    title: Purchase AdGuard VPN, USD prices (archived 2026-12-04)
   trusttunnel-blog:
     url: https://adguard-vpn.com/en/blog/adguard-vpn-protocol-goes-open-source-meet-trusttunnel.html
     title: 'We’ve kept our promise: AdGuard VPN protocol goes open-source, meet TrustTunnel'
