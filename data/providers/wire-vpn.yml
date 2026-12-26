@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: WireVPN
 icon: wire-vpn.png
-checked: 2026-12-11
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -101,6 +101,7 @@ criteria:
             the files Infoblox examined aren't official WireVPN software.
           handled: poorly
           source: infoblox
+      sources: [infoblox, hacker-news]
     disclosure:
       value: false
       note: There's no security.txt or disclosure policy on its site.
@@ -329,6 +330,9 @@ refs:
   infoblox:
     url: https://www.infoblox.com/blog/threat-intelligence/fake-installers-fake-reviews-fake-services-real-proxies-real-victims/
     title: Infoblox, Fake installers, fake reviews, fake services, real proxies, real victims (July 2026)
+  hacker-news:
+    url: https://thehackernews.com/2026/07/fake-7-zip-installers-turn-devices-into.html
+    title: The Hacker News on Infoblox's report, with WireVPN's response (updated 12 July 2026)
   agreement:
     url: https://api.wirevpn.app/files/user_agreement.html
     title: WireVPN user agreement
