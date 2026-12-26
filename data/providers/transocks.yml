@@ -1,0 +1,341 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Transocks
+icon: transocks.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://www.transocks.com.cn
+      sources: [home]
+    legal_entity:
+      value: 成都飞欧比网络科技有限公司
+      note: The app stores give it in English as Chengdu Fobwifi Networks Technology LLC. It holds a Chinese VPN business licence.
+      sources: [policy-android, register, play, home]
+    owner:
+      value: null
+      grade: na
+      note: Two private individuals held all of it in March 2024, one of them with 80.8%.
+      sources: [shareholders]
+    founded:
+      value: 2017
+      note: The company was registered in August 2016, and its apps were out by April 2017.
+      sources: [home-2017, register]
+    team:
+      value: partial
+      note: Its site names nobody, but the company's registration details name its legal representative.
+      sources: [home, register]
+    sister_brands:
+      value: [TikVPN, Nippon VPN]
+      note: Both come from TAPCOM Technology in Hong Kong, whose phone number is the same as the one Transocks gives.
+      sources: [app-store-ie, play-tikvpn]
+    funding:
+      value: [subscriptions, ads]
+      note: Free users see ads.
+      sources: [help, play]
+
+  jurisdiction:
+    hq:
+      value: CN
+      note: >-
+        It's a VPN for people outside China to reach apps and sites inside it, so your traffic comes out in mainland
+        China. Its App Store listing says you have to follow Chinese law, and that social and government sites won't work.
+      sources: [register, play, app-store]
+    entities:
+      value: [CN]
+      sources: [register]
+
+  logging:
+    traffic:
+      value: null
+      note: The policy doesn't say whether it records the sites you visit.
+      sources: [policy]
+    dns:
+      value: null
+      note: The policy doesn't mention DNS.
+      sources: [policy]
+    timestamps:
+      value: 'yes'
+      evidence: claimed
+      note: The policy lists session start and stop times, with no set time limit.
+      sources: [policy, policy-android]
+    bandwidth:
+      value: null
+      note: The policy lists usage logs without saying whether they cover how much data you use.
+      sources: [policy]
+    source_ip:
+      value: 'yes'
+      evidence: claimed
+      note: The app collects your IP address when you connect, and the policy doesn't say how long it's kept.
+      sources: [policy-android]
+    proven: []
+    policy: https://www.transocks.com.cn/privacy.html
+    shared:
+      value: partners
+      evidence: claimed
+      note: >-
+        Ad partners get device details and profile tags that don't name you. Sharing for national security or criminal
+        cases needs no consent.
+      sources: [policy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents:
+      value:
+        - date: 2023-11-30
+          summary: >-
+            Regulators in Sichuan and Chongqing named the Android app for breaking the rules on collecting personal
+            information. It missed the deadline to fix that, so on 28 December Sichuan's told app stores to remove it.
+          handled: poorly
+          source: regulator-2023
+      sources: [regulator-2023, shareholders]
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
+
+  account:
+    email:
+      value: optional
+      note: You can add one to share a plan between devices.
+      sources: [help]
+    personal_data:
+      value: [phone]
+      note: >-
+        The policy says you have to verify a mobile number to register, though the help centre also mentions email
+        accounts. Its face recognition agreement wants your name, ID number and a face scan before social apps will work.
+      sources: [policy, help, face-check]
+    payment:
+      value: [card, paypal, app_store]
+      note: Also Alipay and WeChat Pay.
+      sources: [help, membership]
+    retention:
+      value: on_close
+      note: Unless the law says to keep it.
+      sources: [policy-android]
+    deletion:
+      value: self
+      note: In the app's settings.
+      sources: [policy-android]
+
+  security:
+    protocols:
+      value: [other]
+      note: >-
+        It only advertises its own private protocol. The Android app is built on the Clash core, with settings for
+        Trojan.
+      sources: [app-store, android]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+      sources: [home]
+    kill_switch:
+      value: none
+      note: It only mentions one for its router.
+      sources: [play, android]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers it uses.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    server_countries:
+      value: [CN]
+      note: Some connections go through relay servers elsewhere first.
+      sources: [play]
+
+  features:
+    connections:
+      value: 3
+      sources: [help]
+    multihop: false
+    obfuscation:
+      value: null
+      note: It doesn't say whether it disguises its traffic.
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: Smart mode only sends Chinese traffic through the VPN, and the Android app lets you pick which apps use it.
+      sources: [help, policy-android]
+    blocking: []
+    data_cap:
+      value: unlimited
+      evidence: claimed
+      note: Filling the line with long downloads or P2P loses you the right to a refund.
+      sources: [play, terms]
+
+  clients:
+    platforms:
+      value: [windows, macos, ios, android, router, browser]
+      note: Also HarmonyOS. The router is one it sells itself.
+      sources: [home, chrome, router-guide]
+    open_source:
+      value: none
+      note: The Android app is built on the open source Clash core, but its own code isn't published.
+      sources: [android]
+    telemetry:
+      value: forced
+      note: >-
+        The policy covers your IMEI, SIM ID, nearby Wi-Fi, cell towers and installed or running apps. The only way to
+        turn any of it off is through your phone's own permissions.
+      sources: [policy, policy-android]
+    trackers:
+      value: 4
+      evidence: tested
+      note: >-
+        Google AdMob, Crashlytics, Firebase Analytics and IAB Open Measurement, found by checking version 4.4.6 against
+        Exodus Privacy's tracker list.
+      sources: [android, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-13
+          source: app-store
+        - platform: android
+          date: 2026-10-22
+          source: play
+        - platform: macos
+          date: 2026-10-14
+          source: mac-app-store
+        - platform: browser
+          date: 2026-12-04
+          source: chrome
+    store_label:
+      value: tracking
+      note: Google Play's data safety form says it collects and shares nothing, which its own policy contradicts.
+      sources: [app-store, play]
+    tv:
+      value: [android_tv]
+      sources: [play-tv]
+
+  pricing:
+    monthly:
+      value: { amount: 4.49, currency: USD }
+      note: The App Store subscription. A one-off 30 days is $4.99.
+      sources: [app-store]
+    best:
+      value: { amount: 3.42, currency: USD }
+      note: Billed as $40.99 a year.
+      sources: [app-store]
+    best_term: 12
+    renewal_increase:
+      value: null
+      note: The membership terms say it'll ask first if a renewal costs more than you first paid.
+      sources: [membership]
+    free_tier:
+      value: true
+      note: On phones, with ads and no choice of server.
+      sources: [help]
+    refund_days:
+      value: 3
+      note: Only if support agrees it can't fix your problem. After that you get 90% of the unused days back.
+      sources: [terms]
+    refund_terms:
+      value: [app_store_excluded]
+      note: You're meant to ask the app store. If its own support has to do it, the store's cut comes off what you get back.
+      sources: [terms]
+    cancel:
+      value: self
+      note: Through the app store, Alipay or WeChat, wherever you subscribed.
+      sources: [cancel, membership]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        It says "bank and military-grade" encryption means your data can't be stolen or cracked, and its App Store
+        listing says it keeps no private user data, which its policy contradicts.
+      sources: [home, app-store, policy]
+    affiliates:
+      value: true
+      note: Pays commission of up to 90%.
+      sources: [affiliate]
+    review_sites: false
+    activism: false
+
+  other:
+    concerns: []
+    support:
+      value: [live_chat, email]
+      note: Also QQ and WeChat.
+      sources: [help, home]
+
+refs:
+  home:
+    url: https://www.transocks.com.cn/
+    title: Transocks homepage (Chinese)
+  home-2017:
+    url: https://web.archive.org/web/20170413034708/http://www.transocks.com/
+    title: Transocks homepage (archived 2017-04-13, Chinese)
+  policy:
+    url: https://www.transocks.com.cn/privacy.html
+    title: Transocks privacy policy (Chinese)
+  policy-android:
+    url: https://www.transocks.com.cn/privacy-android.html
+    title: Transocks privacy policy for Android (updated 6 February 2024, Chinese)
+  terms:
+    url: https://www.transocks.com.cn/terms.html
+    title: Transocks terms of service (updated 4 September 2024, Chinese)
+  membership:
+    url: https://www.transocks.com.cn/membership.html
+    title: Transocks membership agreement (Chinese)
+  face-check:
+    url: https://www.transocks.com.cn/protocol/FaceRecognitionProtocol.html
+    title: Transocks face recognition agreement (Chinese)
+  cancel:
+    url: https://www.transocks.com.cn/protocol/CancelProcess_en.html
+    title: Transocks automatic renewal cancellation process
+  help:
+    url: https://www.transocks.com.cn/information.html?item=use-help
+    title: Transocks help centre (Chinese)
+  router-guide:
+    url: https://www.transocks.com.cn/routerguide/
+    title: Transocks router guide (Chinese)
+  affiliate:
+    url: https://www.transocks.com.cn/affiliate.html
+    title: Transocks affiliate programme (Chinese)
+  register:
+    url: https://www.liepin.com/company/gs32021033/
+    title: Business registration of 成都飞欧比网络科技有限公司, on Liepin (Chinese)
+  shareholders:
+    url: https://blog.bgme.me/posts/2024/demystifying-the-vpn-app-transocks/
+    title: Facts about Transocks, with its company records and regulator notices (12 March 2024, Chinese)
+  regulator-2023:
+    url: https://m.cqn.com.cn/ms/content/2023-11/30/content_9005289.htm
+    title: Sichuan and Chongqing regulators' notice on apps infringing users' rights (30 November 2023, Chinese)
+  app-store:
+    url: https://apps.apple.com/us/app/id1171836473
+    title: Transocks on the App Store (US, Chinese)
+  app-store-ie:
+    url: https://apps.apple.com/ie/app/id1171836473
+    title: Transocks on the App Store (Ireland), with its seller's contact details
+  mac-app-store:
+    url: https://apps.apple.com/us/app/id1345035954
+    title: Transocks for Mac on the App Store (US)
+  play:
+    url: https://play.google.com/store/apps/details?id=com.fobwifi.normal
+    title: Transocks on Google Play
+  play-tv:
+    url: https://play.google.com/store/apps/details?id=com.fobwifi.transocks.tv
+    title: TransocksTV on Google Play
+  play-tikvpn:
+    url: https://play.google.com/store/apps/details?id=com.speed.svpn
+    title: TikVPN on Google Play, with its developer's contact details
+  chrome:
+    url: https://chromewebstore.google.com/detail/ikobbjiomdcedikdmkfhlhoagpailcbh
+    title: Transocks on the Chrome Web Store
+  android:
+    url: https://d.apkpure.net/b/APK/com.fobwifi.normal?versionCode=1056
+    title: Transocks 4.4.6 for Android (APKPure)
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
