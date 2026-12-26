@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: bVPN
 icon: bvpn.png
-checked: 2026-12-21
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -17,25 +17,24 @@ criteria:
       note: It doesn't say who owns iElement B.V.
     founded:
       value: 2014
-      note: Its earliest setup guides date from January 2015, and the iOS app from February 2015.
-      sources: [home, faq, app-store]
+      note: Its old homepage was copyrighted from 2014, and the oldest news post is from January 2015.
+      sources: [home-2026, news]
     team:
       value: anonymous
       note: No one is named as running it.
       sources: [terms]
     sister_brands:
       value: [iWASEL, WASEL Pro]
-      note: >-
-        Both are sold by iElement B.V. from the same Breda address and send Android users to the bVPN
-        app, whose listing says their accounts and servers were being merged into bVPN by mid 2022.
-      sources: [iwasel-contact, iwasel-download, waselpro-contact, play]
+      note: Both sites now sell the same app, called WASEL, and its terms name iElement B.V. as the provider.
+      sources: [iwasel-agreement, waselpro-agreement, iwasel-download, waselpro-download]
     acquisitions:
       value: null
       note: Google Play named the developer as iSpire in 2016 and as iElement B.V. by 2019. Whether that was a sale isn't public.
       sources: [play-2016, play-2019]
     funding:
       value: [subscriptions, ads]
-      sources: [pricing, terms]
+      note: Google Play says it contains ads, but the current Android app has no ad network's code in it.
+      sources: [pricing, play, download]
 
   jurisdiction:
     hq:
@@ -49,33 +48,43 @@ criteria:
     traffic:
       value: none
       evidence: claimed
+      note: Except traffic it blocks as attacks or spam, where it records details like the destination address and port.
       sources: [privacy]
     dns:
       value: none
       evidence: claimed
-      note: The policy rules out logging what you browse, without mentioning DNS separately.
       sources: [privacy]
     timestamps:
-      value: null
-      note: The policy lists timestamps among the technical data it collects, without saying what they record or how long they're kept.
+      value: 'yes'
+      evidence: claimed
+      note: When each connection starts and ends, the server used and an internal tunnel address are kept for up to 30 days.
       sources: [privacy]
     bandwidth:
-      value: null
-      note: The policy lists bandwidth usage among the technical data it collects, without saying how long it's kept or in what form.
+      value: aggregate
+      evidence: claimed
+      note: Totals per access key are kept for up to 30 days, and what counts against your data allowance stays with your plan.
       sources: [privacy]
     source_ip:
-      value: null
-      note: The policy collects your approximate location to pick a nearby server, without saying whether your IP address is stored.
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        Recorded when your account is created and with each sign-in session, and kept after you delete the account for
+        as long as it says security needs.
       sources: [privacy]
     proven: []
     policy: https://www.bvpn.com/en/privacypolicy/
     shared:
       value: partners
-      note: The policy uses third parties for app analytics and for ads and marketing, and the iOS app's label lists data used for third-party advertising.
+      note: >-
+        Google Firebase gets usage events, crash reports and, on Android, your advertising ID. The policy says it
+        doesn't share your data for advertising, but the iOS app's label lists data used for third-party advertising.
       sources: [privacy, app-store]
 
   transparency:
-    audits: []
+    audits:
+      value: []
+      note: Its site calls its no-logs policy "independently audited", but it hasn't published an audit or named an auditor.
+      sources: [home, pricing]
     report: none
     canary: none
     bug_bounty: false
@@ -94,36 +103,35 @@ criteria:
 
   account:
     email:
-      value: required
-      note: The apps' limited free time works without an account.
-      sources: [register, app-store]
+      value: optional
+      note: The app makes an account for you the first time you open it, and adding an email is up to you.
+      sources: [terms, privacy]
     personal_data:
       value: []
-      note: Sign-up asks for an email address, a password and your country.
-      sources: [register]
+      note: It records your country, but doesn't ask for a name.
+      sources: [privacy, terms]
     payment:
-      value: [card, paypal, bitcoin, app_store, gift_card]
-      note: Also Alipay, WebMoney and other local methods. Vouchers and premium tokens are sold through resellers.
-      sources: [play, faq-bitcoin, faq-vouchers, news-tokens, affiliates]
+      value: [card, paypal, app_store, gift_card]
+      note: The pricing page lists crypto too, but the checkout doesn't offer it. Resellers sell vouchers and premium tokens.
+      sources: [pricing, checkout, terms, news-tokens]
     deletion:
-      value: on_request
-      sources: [privacy]
+      value: self
+      note: Your email address stays in the account's history unless you ask support to remove it.
+      sources: [privacy, terms]
 
   security:
     protocols:
-      value: [openvpn, proprietary]
-      note: >-
-        Its own protocol is SmokeV2, and OpenVPN runs inside its older Smoke tunnel. L2TP, SSH and
-        Shadowsocks have all been dropped.
-      sources: [home, play, apk, news-ssh-l2tp, news-shadowsocks]
+      value: [proprietary]
+      note: The pricing page also lists OpenVPN and WireGuard, but the current Android and Linux apps only have its own Smoke protocol.
+      sources: [pricing, download]
     post_quantum:
       value: none
-      note: Its SmokeV2 library uses ordinary X25519 key exchange, and nothing post-quantum is published.
-      sources: [apk]
+      note: Its Smoke library uses ordinary X25519 key exchange, and nothing post-quantum is published.
+      sources: [download]
     kill_switch:
-      value: null
-      note: The Play listing promises a kill switch, but the Android app has no setting for one.
-      sources: [play, apk]
+      value: app
+      note: In the Android and Linux apps. Nothing says whether the others have one.
+      sources: [play, download]
     dns:
       value: null
       note: It claims DNS leak protection without saying whose DNS servers answer.
@@ -134,120 +142,126 @@ criteria:
       value: null
       note: It doesn't say how its servers are run.
     hosting:
-      value: null
-      note: It calls its servers "Tier 4 Hosted" without saying whether it owns any of them.
-      sources: [home]
+      value: rented
+      note: The policy says hosting and network providers run its servers.
+      sources: [privacy]
     virtual_locations:
       value: null
       note: It doesn't say whether any locations are virtual.
     servers:
-      value: null
-      note: It doesn't publish a server count.
+      value: 700
+      sources: [home]
     countries:
-      value: null
-      note: It doesn't publish a country count.
+      value: 90
+      sources: [home, pricing]
 
   features:
     connections:
-      value: 6
-      note: Three on OpenVPN over Smoke and three on SmokeV2.
-      sources: [home, play]
+      value: 5
+      note: The app store listings still say 6.
+      sources: [pricing, home, play, app-store]
     multihop: false
     obfuscation:
       value: [proprietary]
-      note: Its Smoke tunnel wraps OpenVPN to get past VPN blocking, and SmokeV2 is built to be harder to block.
-      sources: [play, news-l2tp]
+      note: Its Smoke protocol disguises traffic as ordinary web browsing.
+      sources: [home, download]
     port_forwarding: false
     split_tunnel:
       value: true
-      note: By app, on Android.
-      sources: [play, apk]
+      note: By app, on Android and Linux.
+      sources: [play, download]
     blocking: []
     data_cap:
       value: unlimited
-      note: The terms let it restrict anyone whose use it judges unreasonable, with no figure given.
+      note: The terms let it limit or suspend accounts whose use slows the service for others, with no figure given.
       sources: [pricing, terms]
     streaming:
       value: [netflix, iplayer, hulu]
-      sources: [home, play]
+      note: The terms don't promise that any streaming service will work.
+      sources: [play, terms]
     censorship:
-      value: [CN, IR, RU]
-      note: It has pages for Iran and Russia saying it really works there, and calls itself the only VPN working in China.
-      sources: [works-iran, works-russia, affiliates]
+      value: [CN, IR, RU, AE, TR, SA, EG, BY, VN, TM]
+      note: The terms don't promise it works in every country.
+      sources: [home, terms]
 
   clients:
     platforms:
       value: [windows, macos, linux_gui, ios, android]
-      note: The Linux app is a beta last built for Ubuntu 20.04.
-      sources: [download, faq-linux, app-store]
+      sources: [download, app-store]
     open_source:
       value: none
       sources: [home]
     telemetry:
-      value: null
-      note: >-
-        The policy collects app diagnostics and analytics through third parties, and the Android app carries
-        Firebase Analytics, Crashlytics and Facebook's SDK. Neither says whether you can opt out.
-      sources: [privacy, apk]
+      value: forced
+      evidence: claimed
+      note: The Android app sends usage events and crash reports to Google Firebase, and the policy says there's no switch for it.
+      sources: [privacy, download]
     trackers:
-      value: 5
+      value: 2
       evidence: tested
-      note: >-
-        Crashlytics, Facebook Analytics, Facebook Login, Facebook Share and Firebase Analytics, found by
-        checking version 3.1.18 against Exodus Privacy's tracker list.
-      sources: [play, exodus-signatures]
+      note: Crashlytics and Firebase Analytics, found by checking version 5.0.8 against Exodus Privacy's tracker list.
+      sources: [download, exodus-signatures]
     fdroid: false
     releases:
       value:
         - platform: android
-          date: 2026-11-02
+          date: 2026-12-21
           source: play
         - platform: ios
-          date: 2024-03-02
+          date: 2026-12-23
           source: app-store
     store_label:
       value: linked
       sources: [app-store]
     tv:
       value: [android_tv]
-      sources: [play, faq-tv-box]
+      sources: [play, download]
+    verifiable:
+      value: [signed]
+      note: SHA-256 checksums for the Windows, Linux and direct Android downloads.
+      sources: [download]
 
   pricing:
     monthly:
-      value: { amount: 9.99, currency: USD }
-      sources: [pricing]
+      value: { amount: 4.99, currency: EUR }
+      note: Before VAT.
+      sources: [pricing, checkout]
     best:
-      value: { amount: 7.5, currency: USD }
-      note: $90 a year.
-      sources: [pricing]
+      value: { amount: 2.5, currency: EUR }
+      note: €59.99 every two years, before VAT.
+      sources: [pricing, checkout]
     best_term:
-      value: 12
+      value: 24
       sources: [pricing]
     renewal_increase:
       value: 0
-      sources: [pricing, terms]
+      sources: [pricing]
     free_tier:
       value: true
-      note: A limited amount of time a day on OpenVPN over Smoke, one device per network, with ads to watch for more.
-      sources: [app-store, apk, terms]
+      note: On phones only. The terms limit the servers, devices and monthly data, with the figures only shown in the app.
+      sources: [terms, app-store, download]
     refund_days:
       value: 0
       note: >-
-        Purchases aren't refundable once you've used any data. It may give a pro-rata refund, at its
-        discretion, for time the service didn't work.
-      sources: [terms, news-refunds]
+        The pricing page promises a full refund within 30 days, but the terms only let EU and UK buyers withdraw
+        within 14 days, less any days used, and take other requests case by case. App stores handle their own.
+      sources: [terms, pricing]
     trial_days:
-      value: 30
-      note: Only for subscriptions through Google Play or the App Store.
-      sources: [play, app-store]
+      value: 7
+      note: Not on computers. The app store listings still promise 30 days.
+      sources: [download, play, app-store]
+    cancel:
+      value: self
+      note: Subscriptions from the old site are cancelled by emailing support, and app store ones in the store.
+      sources: [pricing, terms]
 
   ethics:
     misleading_claims:
       value: true
       note: >-
-        It says there's "no chance" your connection could be traced by anyone, and calls itself "the Only VPN
-        Working in China".
-      sources: [discount, affiliates]
+        It calls its no-logs policy "independently audited" without publishing an audit, says there's "no chance"
+        your connection could be traced by anyone, and calls itself "the Only VPN Working in China".
+      sources: [home, discount, affiliates]
     affiliates:
       value: true
       note: Affiliates get 30% of every sale.
@@ -257,67 +271,41 @@ criteria:
 
   other:
     support:
-      value: [live_chat, email]
-      sources: [terms, play]
+      value: [email]
+      note: The Play listing still promises live chat, but the policy says that's only in earlier app versions.
+      sources: [terms, privacy, play]
 
 refs:
   home:
     url: https://www.bvpn.com/en/
     title: bVPN homepage
   pricing:
-    url: https://www.bvpn.com/en/#pricing
+    url: https://www.bvpn.com/en/pricing/
     title: bVPN pricing
   download:
-    url: https://www.bvpn.com/en/#download
-    title: Download bVPN
+    url: https://www.bvpn.com/en/download/
+    title: bVPN downloads, with the Android 5.0.8 and Linux 5.0.6 apps
+  checkout:
+    url: https://app.bvpn.com/checkout?plan=2year&lang=en
+    title: bVPN checkout, 2 years subscription
+  home-2026:
+    url: https://web.archive.org/web/20260907130420/https://www.bvpn.com/en/
+    title: bVPN homepage (archived September 2026)
+  news:
+    url: https://www.bvpn.com/en/news/
+    title: bVPN news
   privacy:
     url: https://www.bvpn.com/en/privacypolicy/
-    title: bVPN Privacy Policy
+    title: bVPN Privacy Policy (last updated 20 December 2026)
   terms:
     url: https://www.bvpn.com/en/termsofservice/
-    title: bVPN Terms of Service
-  register:
-    url: https://www.bvpn.com/en/accounts/register/
-    title: bVPN account registration
-  faq:
-    url: https://www.bvpn.com/en/faq/
-    title: bVPN FAQ
-  faq-linux:
-    url: https://www.bvpn.com/en/faq/1047/
-    title: How to Use b.VPN - OpenVPN Client for Linux
-  faq-bitcoin:
-    url: https://www.bvpn.com/en/faq/18/
-    title: How to Purchase b.VPN Account Using Bitcoin
-  faq-vouchers:
-    url: https://www.bvpn.com/en/faq/11/
-    title: How to Purchase b.VPN Account Using b.VPN Vouchers
-  faq-tv-box:
-    url: https://www.bvpn.com/en/faq/1041/
-    title: How to Setup VPN on a TV Box
-  works-iran:
-    url: https://www.bvpn.com/en/vpn_works_in_Iran/
-    title: bVPN, VPN that really works in Iran
-  works-russia:
-    url: https://www.bvpn.com/en/vpn_works_in_Russia/
-    title: bVPN, VPN that really works in Russia
+    title: bVPN Terms of Use (last updated 20 December 2026)
   discount:
     url: https://www.bvpn.com/en/discount/
     title: b.VPN Discount
   affiliates:
     url: https://www.bvpn.com/en/affiliatesandresellers/
     title: bVPN Affiliates and Resellers
-  news-refunds:
-    url: https://www.bvpn.com/en/news/1033/
-    title: Changes to refund policy due to abuse
-  news-l2tp:
-    url: https://www.bvpn.com/en/news/1038/
-    title: L2TP is No Longer Supported Over Serious Security Concerns!
-  news-ssh-l2tp:
-    url: https://www.bvpn.com/en/news/1042/
-    title: SSH & L2TP are No Longer Supported!
-  news-shadowsocks:
-    url: https://www.bvpn.com/en/news/1049/
-    title: 'Important Announcement: Discontinuation of Shadowsocks on bVPN Network (November 2023)'
   news-tokens:
     url: https://www.bvpn.com/en/news/1048/
     title: 'Simpler, Safer, Better: Activate Premium Tokens Within bVPN App! (July 2023)'
@@ -333,18 +321,18 @@ refs:
   app-store:
     url: https://apps.apple.com/us/app/b-vpn-fast-vpn-tunnel-smoke/id955436453
     title: 'B VPN: Fast VPN Tunnel Smoke on the App Store (US)'
-  apk:
-    url: https://ws75.aptoide.com/api/7/app/getMeta?package_name=com.steelkiwi.bvpn
-    title: bVPN for Android 3.1.18 on Aptoide, whose APK holds OpenVPN and SmokeV2 libraries with Firebase Analytics, Crashlytics and Facebook's SDK
-  iwasel-contact:
-    url: https://www.iwasel.com/en/contact/
-    title: iWASEL contact page
+  iwasel-agreement:
+    url: https://www.iwasel.com/en/agreement/
+    title: WASEL User agreement on iwasel.com
   iwasel-download:
     url: https://www.iwasel.com/en/download/
     title: iWASEL downloads
-  waselpro-contact:
-    url: https://www.waselpro.com/en/contact/
-    title: WASEL Pro contact page
+  waselpro-agreement:
+    url: https://www.waselpro.com/en/agreement/
+    title: WASEL User agreement on waselpro.com
+  waselpro-download:
+    url: https://www.waselpro.com/en/download/
+    title: WASEL Pro downloads
   cve-2021-43457:
     url: https://nvd.nist.gov/vuln/detail/CVE-2021-43457
     title: CVE-2021-43457, unquoted service path in bVPN 2.5.1 for Windows (NVD)
