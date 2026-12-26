@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Mullvad VPN
 icon: mullvad.svg
-checked: 2026-12-21
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -76,23 +76,23 @@ criteria:
   transparency:
     audits:
       value:
-        - date: 2026-04-10
+        - date: 2026-02-17
           auditor: Leviathan Security Group
           scope: apps
           source: audit-leviathan-2026
-        - date: 2026-02-17
+        - date: 2026-02-15
           auditor: Assured
           scope: apps
           source: audit-assured-gotatun-2026
-        - date: 2026-01-20
+        - date: 2025-10-31
           auditor: X41 D-Sec
           scope: apps
           source: audit-x41-2026
-        - date: 2025-10-13
+        - date: 2025-09-26
           auditor: Assured
           scope: apps
           source: audit-assured-webapp-2025
-        - date: 2025-03-20
+        - date: 2025-03-17
           auditor: Assured
           scope: apps
           source: audit-assured-loader-2025
@@ -100,11 +100,11 @@ criteria:
           auditor: NCC Group
           scope: apps
           source: audit-ncc-2025
-        - date: 2024-12-10
+        - date: 2024-11-28
           auditor: X41 D-Sec
           scope: apps
           source: audit-x41-2024
-        - date: 2024-06-27
+        - date: 2024-06-14
           auditor: Cure53
           scope: infra
           source: audit-cure53-2024
@@ -112,19 +112,19 @@ criteria:
           auditor: Radically Open Security
           scope: infra
           source: audit-ros-2023
-        - date: 2022-12-20
+        - date: 2022-11-29
           auditor: Assured
           scope: apps
           source: audit-assured-api-2022
-        - date: 2022-10-14
+        - date: 2022-10-06
           auditor: Atredis Partners
           scope: apps
           source: audit-atredis-2022
-        - date: 2022-09-13
+        - date: 2022-05-13
           auditor: Assured
           scope: infra
           source: audit-assured-dns-2022
-        - date: 2022-06-21
+        - date: 2022-05-13
           auditor: Assured
           scope: infra
           source: audit-assured-relay-2022
@@ -141,7 +141,7 @@ criteria:
           scope: apps
           source: audit-cure53-2018
       evidence: verified
-      note: The VPN servers were last audited by Cure53 in June 2024, just over two years ago. Everything since covers the apps, website and account and payment systems.
+      note: The VPN servers were last audited by Cure53 in June 2024. Everything since covers the apps, website and account and payment systems.
       sources: [audits-page]
     report:
       value: none
@@ -190,6 +190,10 @@ criteria:
       value: set_period
       note: Some payment records are kept for seven years under Swedish accounting law. Support emails are deleted after 70 days.
       sources: [privacy-policy]
+    deletion:
+      value: self
+      note: In the Android and iOS apps.
+      sources: [masa-2026, ios-changelog]
     two_factor:
       value: false
       note: There's no password either. You log in with just the account number.
@@ -336,9 +340,9 @@ criteria:
       value: [android_tv]
       sources: [android-changelog]
     verifiable:
-      value: [signed]
-      note: Desktop downloads come with GPG signatures.
-      sources: [verify]
+      value: [reproducible, signed]
+      note: Only the Android app has reproducible builds. Desktop downloads come with GPG signatures.
+      sources: [review-2025, android-build, verify]
 
   pricing:
     monthly:
@@ -507,6 +511,12 @@ refs:
   pq-desktop:
     url: https://mullvad.net/en/blog/quantum-resistant-tunnels-are-now-the-default-on-desktop
     title: Quantum-resistant tunnels are now the default on desktop
+  android-build:
+    url: https://github.com/mullvad/mullvadvpn-app/blob/main/android/docs/BuildInstructions.md
+    title: Mullvad VPN Android build instructions
+  masa-2026:
+    url: https://mullvad.net/en/blog/2026-security-assessment-of-our-android-app
+    title: 2026 security assessment of our Android app
   review-2025:
     url: https://mullvad.net/en/blog/mullvad-review-of-2025
     title: Mullvad Review of 2025
