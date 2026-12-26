@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: AirVPN
 icon: airvpn.png
-checked: 2026-12-19
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -153,11 +153,11 @@ criteria:
       value: [wireguard, openvpn]
       sources: [specs, home]
     post_quantum:
-      value: none
+      value: optional
       note: >-
-        WireGuard configs carry a pre-shared key that AirVPN calls post-quantum resistant, but it doesn't
-        claim the key reaches you over a quantum-safe channel. OpenVPN has nothing similar.
-      sources: [specs]
+        OpenVPN uses it when your app supports it. WireGuard only does if you download the config in a browser that
+        supports it, as AirVPN's own apps still fetch their keys without it.
+      sources: [post-quantum]
     kill_switch:
       value: system
       note: >-
@@ -190,14 +190,14 @@ criteria:
       evidence: claimed
       sources: [home, faq-locations]
     servers:
-      value: 251
+      value: 252
       note: Leaves out the separate geo-unblocking routing servers.
       sources: [status, status-api]
     countries:
-      value: 23
+      value: 24
       sources: [status, status-api]
     server_countries:
-      value: [AT, BE, BR, BG, CA, CZ, EE, DE, IE, JP, LV, NL, NZ, NO, RO, RS, SG, ES, SE, CH, TW, GB, US]
+      value: [AT, BE, BR, BG, CA, CZ, EE, FI, DE, IE, JP, LV, NL, NZ, NO, RO, RS, SG, ES, SE, CH, TW, GB, US]
       note: The geo-unblocking routing servers in Australia and France don't take VPN connections.
       sources: [status]
 
@@ -275,7 +275,7 @@ criteria:
           source: eddie-release
     tv:
       value: [android_tv, fire_tv]
-      note: Sideloaded, as the app isn't in either TV store.
+      note: It's in Amazon's app store, and AirVPN has a guide for sideloading it on both.
       sources: [android-eddie]
 
   pricing:
@@ -353,6 +353,9 @@ refs:
   specs:
     url: https://airvpn.org/specs/
     title: Technical specs
+  post-quantum:
+    url: https://airvpn.org/forums/topic/82723-rsa-elliptic-curves-and-the-recent-claims-of-an-ai-breakthrough-where-we-stand/
+    title: AirVPN staff on its post-quantum encryption (December 2026)
   status:
     url: https://airvpn.org/status/
     title: Servers status
