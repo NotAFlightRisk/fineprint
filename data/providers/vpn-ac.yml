@@ -219,8 +219,8 @@ criteria:
       sources: [tos]
     telemetry:
       value: null
-      note: The Play Store listing declares no data collected, but VPN.ac doesn't say whether its apps send anything home.
-      sources: [play-data-safety]
+      note: The iOS listing says no analytics and no tracking, and Play's form declares no data collected, but VPN.ac doesn't say the same of its desktop apps.
+      sources: [app-store, play-data-safety]
     trackers:
       value: 0
       evidence: tested
@@ -239,11 +239,11 @@ criteria:
           date: 2026-12-10
           source: app-store
         - platform: android
-          date: 2026-12-08
+          date: 2026-12-19
           source: play
         - platform: windows
-          date: 2026-12-11
-          source: changelog
+          date: 2026-12-19
+          source: checksums
         - platform: macos
           date: 2026-12-11
           source: changelog
