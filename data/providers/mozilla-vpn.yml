@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Mozilla VPN
 icon: mozilla-vpn.png
-checked: 2026-12-07
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -99,8 +99,10 @@ criteria:
       sources: [transparency]
     bug_bounty:
       value: true
-      note: Mozilla's HackerOne bounty covers the VPN's backend at vpn.mozilla.org. The apps aren't in its client bounty, which only covers Firefox.
-      sources: [hackerone, client-bounty]
+      note: >-
+        The apps moved to Mozilla's client bounty in July 2026, though its page still only names Firefox. The one for
+        its websites is paused until early 2027.
+      sources: [hackerone, hackerone-updates, client-bounty]
     incidents:
       value:
         - date: 2025-05-30
@@ -211,6 +213,9 @@ criteria:
     data_cap:
       value: unlimited
       sources: [features]
+    custom_dns:
+      value: true
+      sources: [features, dns-help]
 
   clients:
     platforms:
@@ -225,7 +230,7 @@ criteria:
       value: opt_in
       evidence: claimed
       note: >-
-        Crash and error reports to Sentry only go if you agree when setting it up, which is off by default.
+        Usage data, crash reports and error reports are only sent if you agree, and that's off by default.
         The policy also says mobile installs send campaign data that Mozilla shares with Adjust.
       sources: [privacy-notice, onboarding-src, data-help]
     trackers:
@@ -392,7 +397,10 @@ refs:
     title: Mozilla transparency report, July to December 2024
   hackerone:
     url: https://hackerone.com/mozilla
-    title: Mozilla bug bounty on HackerOne (scope lists vpn.mozilla.org)
+    title: Mozilla's web bug bounty on HackerOne
+  hackerone-updates:
+    url: https://hackerone.com/mozilla/updates?type=team
+    title: Updates to Mozilla's web bug bounty (July and September 2026)
   client-bounty:
     url: https://www.mozilla.org/en-US/security/client-bug-bounty/
     title: Mozilla Client Bug Bounty Program
