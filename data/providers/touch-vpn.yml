@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Touch VPN
 icon: touch-vpn.png
-checked: 2026-12-11
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -16,10 +16,10 @@ criteria:
     owner:
       value: Point Wild
       note: >-
-        AnchorFree, Hotspot Shield's maker, took over Touch VPN from its developer Northghost in 2019. Aura
-        bought AnchorFree, by then called Pango, in 2020 and spun Pango off in 2024, and Pango Group then
-        merged with Total Security to form Point Wild.
-      sources: [policy-2018, policy-2019, aura-pango-2020, aura-split-2024, point-wild-merger, comparitech-disclosure]
+        AnchorFree, Hotspot Shield's maker, bought Touch VPN in 2015. Aura bought AnchorFree, by then called
+        Pango, in 2020 and spun Pango off in 2024, and Pango Group then merged with Total Security to form
+        Point Wild.
+      sources: [anchorfree-2015, aura-pango-2020, aura-split-2024, point-wild-merger, comparitech-disclosure]
     founded:
       value: null
       note: >-
@@ -45,14 +45,11 @@ criteria:
         - date: 2020-07-07
           acquirer: Aura
           source: aura-pango-2020
-        - date: 2019-01-01
+        - date: 2015-02-05
           acquirer: AnchorFree, now Pango
-          source: policy-2019
-      note: >-
-        Only the year of the AnchorFree takeover is known: Touch VPN's privacy policy named Northghost in
-        December 2018 and AnchorFree by April 2019. Point Wild was formed when Pango Group merged with Total
-        Security in December 2024.
-      sources: [policy-2018, policy-2019, aura-pango-2020, aura-split-2024, point-wild-merger]
+          source: anchorfree-2015
+      note: Point Wild was formed when Pango Group merged with Total Security in December 2024.
+      sources: [anchorfree-2015, aura-pango-2020, aura-split-2024, point-wild-merger]
     funding:
       value: [subscriptions, ads]
       note: The free app is paid for by ads.
@@ -208,15 +205,15 @@ criteria:
   clients:
     platforms:
       value: [windows, macos, ios, android, browser]
-      note: The Chrome, Firefox and Edge extensions only cover the browser. There's no Linux or router app.
-      sources: [devices, chrome, firefox]
+      note: The Chrome and Edge extensions only cover the browser. There's no Linux or router app.
+      sources: [devices, chrome, edge]
     open_source: none
     telemetry:
       value: forced
       evidence: claimed
       note: >-
         The policy says it records which app features you use and can tie that to a random device ID. The
-        Chrome extension sends usage events to Google Analytics, and only the Firefox add-on asks first.
+        Chrome extension sends usage events to Google Analytics without asking.
       sources: [privacy-policy, chrome-crx]
     trackers:
       value: 14
@@ -230,7 +227,7 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-11-27
+          date: 2026-12-23
           source: play
         - platform: ios
           date: 2026-11-16
@@ -313,12 +310,9 @@ refs:
   privacy-vpn:
     url: https://www.pango.co/legal/vpn-products-privacy-notice
     title: Pango VPN products privacy notice (Hotspot Shield, Betternet, VPN360, Ultra VPN)
-  policy-2018:
-    url: https://web.archive.org/web/20181217215358/https://touchvpn.net/static/privacy
-    title: Touch VPN privacy policy naming Northghost, December 2018 (archived)
-  policy-2019:
-    url: https://web.archive.org/web/20190413071416/https://touchvpn.net/privacy.html
-    title: Touch VPN privacy policy naming AnchorFree, April 2019 (archived)
+  anchorfree-2015:
+    url: https://web.archive.org/web/20150208084854/http://www.businesswire.com:80/news/home/20150205006297/en/AnchorFree-Acquires-JustVPN-TouchVPN
+    title: AnchorFree acquires JustVPN and TouchVPN, February 2015 (archived)
   play-2015:
     url: https://web.archive.org/web/20150315103221/https://play.google.com/store/apps/details?id=com.northghost.touchvpn
     title: Touch VPN on Google Play, March 2015 (archived)
@@ -337,9 +331,9 @@ refs:
   chrome-crx:
     url: https://clients2.google.com/service/update2/crx?response=redirect&prodversion=140.0&acceptformat=crx2,crx3&x=id%3Dbihmplhobchoageeokmgbdihknkjbknd%26uc
     title: Touch VPN Chrome extension 5.0.23 (CRX package)
-  firefox:
-    url: https://addons.mozilla.org/firefox/addon/touch-vpn/
-    title: Touch VPN on Firefox Add-ons
+  edge:
+    url: https://microsoftedge.microsoft.com/addons/detail/ighhnpmaabelnfcbbkijikgghajbiaml
+    title: Touch VPN on Edge Add-ons
   devices:
     url: https://support.touchvpn.net/hc/en-us/articles/55228363532051-What-devices-does-Touch-VPN-support
     title: What devices does Touch VPN support?
