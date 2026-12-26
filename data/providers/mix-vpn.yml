@@ -1,0 +1,272 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Mix VPN
+icon: mix-vpn.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://mixvpn.consiliora.org
+      sources: [home]
+    legal_entity:
+      value: CONSILIORA NEXUS CONSULTING LTD
+      note: >-
+        A marketing agency in Nicosia that promotes mobile apps. The Android app called Mix VPN isn't theirs, it's from
+        the previous owner of this one, Guava Bravo Technology in Georgia.
+      sources: [terms, register, consiliora, play]
+    owner:
+      value: null
+      note: It doesn't say who owns it.
+      sources: [consiliora]
+    founded:
+      value: 2023
+      sources: [app-store]
+    team:
+      value: partial
+      note: Its sites name nobody, but Cyprus's register names the company's director.
+      sources: [consiliora, contact, register-officers]
+    sister_brands:
+      value: []
+      sources: [developer]
+    acquisitions:
+      value:
+        - date: 2026-05-01
+          acquirer: CONSILIORA NEXUS CONSULTING LTD
+          source: app-store-may-2026
+      note: >-
+        The App Store listing moved from Guava Bravo Technology, LLC some time between 9 March and 1 May 2026. Neither
+        company says how they're connected, and Guava Bravo kept its Android app.
+      sources: [app-store-march-2026, app-store-may-2026, play]
+    funding:
+      value: [subscriptions, ads]
+      note: The free version shows full-screen ads.
+      sources: [privacy]
+
+  jurisdiction:
+    hq:
+      value: CY
+      sources: [terms, register]
+    entities:
+      value: [CY]
+      sources: [register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    timestamps:
+      value: 'yes'
+      evidence: claimed
+      note: The app reports when each connection starts and stops, and which server it used, under a random device ID. It's kept "as long as it is useful".
+      sources: [privacy]
+    bandwidth:
+      value: 'yes'
+      evidence: claimed
+      note: The same reports include how much data went each way.
+      sources: [privacy]
+    source_ip:
+      value: none
+      evidence: claimed
+      note: The policy says its servers see your IP address but don't record it. Google gets it too when the free version loads an ad outside the VPN.
+      sources: [privacy]
+    proven: []
+    policy: https://mixvpn.consiliora.org/privacy
+    shared:
+      value: partners
+      note: Google, AppMetrica and AppsFlyer get what you do in the app, and Meta gets installs and launches. They only get your advertising ID if you allow tracking.
+      sources: [privacy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+
+  account:
+    email:
+      value: none
+      note: There are no accounts.
+      sources: [privacy]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [terms]
+    retention:
+      value: no_limit
+      note: The policy doesn't give a time limit for its connection reports.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      sources: [privacy]
+
+  security:
+    protocols:
+      value: [ikev2]
+      evidence: claimed
+      note: That's from the App Store listing. The newer privacy policy describes how it connects without naming a protocol.
+      sources: [app-store, privacy]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+      sources: [privacy]
+    kill_switch:
+      value: app
+      evidence: claimed
+      note: Only the App Store listing mentions it.
+      sources: [app-store]
+    dns:
+      value: third_party
+      note: Its servers pass lookups on to Cloudflare and Quad9.
+      sources: [privacy]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    servers:
+      value: 150
+      evidence: claimed
+      note: The App Store screenshots say over 150.
+      sources: [app-store]
+    countries:
+      value: 7
+      note: That's the policy's own list. The App Store listing says over 10.
+      sources: [privacy, app-store]
+    server_countries:
+      value: [NL, GB, CA, DE, US, SG, AU]
+      sources: [privacy]
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices a subscription covers.
+    multihop:
+      value: true
+      evidence: claimed
+      note: Only the App Store listing mentions it. The policy says your traffic goes through the server you choose.
+      sources: [app-store, privacy]
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel: false
+    blocking: []
+
+  clients:
+    platforms:
+      value: [ios]
+      note: There's a Mix VPN on Google Play too, but it's Guava Bravo's, and this company's site doesn't mention it.
+      sources: [home, app-store, play]
+    open_source: none
+    telemetry:
+      value: forced
+      note: What you tap in the app goes to Firebase, AppMetrica and AppsFlyer, and connection reports go to Mix VPN. You can only refuse ad tracking.
+      sources: [privacy]
+    trackers:
+      value: null
+      grade: na
+      note: It doesn't have an Android app of its own.
+      sources: [home, play]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-04
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 24.99, currency: USD }
+      note: On the US App Store. Its own site doesn't give any prices.
+      sources: [app-store, home]
+    best:
+      value: { amount: 3.33, currency: USD }
+      note: $39.99 a year on the US App Store, which also lists yearly plans at $79.99 and weekly ones from $1.99 to $12.99.
+      sources: [app-store]
+    best_term:
+      value: 12
+      sources: [app-store]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+      sources: [terms]
+    free_tier:
+      value: true
+      note: Two of the seven countries, with ads and a limit on connection time.
+      sources: [home, terms]
+    refund_days:
+      value: null
+      note: Its terms leave refunds to Apple.
+      sources: [terms]
+    trial_days:
+      value: 3
+      note: It turns into a paid subscription unless you cancel.
+      sources: [app-store]
+    cancel:
+      value: self
+      note: Through Apple's subscription settings.
+      sources: [terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        The App Store listing says your personal data is "never logged or collected", but the policy lists connection
+        reports, four analytics and ad services and an ad network.
+      sources: [app-store, privacy]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [contact]
+
+refs:
+  home:
+    url: https://mixvpn.consiliora.org/
+    title: Mix VPN homepage
+  privacy:
+    url: https://mixvpn.consiliora.org/privacy
+    title: Mix VPN Privacy Policy (in force from 30 November 2026)
+  terms:
+    url: https://mixvpn.consiliora.org/terms
+    title: Mix VPN Terms of Use (in force from 30 November 2026)
+  contact:
+    url: https://mixvpn.consiliora.org/contact
+    title: Mix VPN contact page
+  consiliora:
+    url: https://consiliora.org/
+    title: Consiliora Nexus homepage
+  register:
+    url: https://companieshousecyprus.com/company/C468919
+    title: Consiliora Nexus Consulting Ltd (HE 468919), Cyprus registry record
+  app-store:
+    url: https://apps.apple.com/us/app/mix-vpn-fast-unlimited/id6463403383
+    title: Mix VPN - Fast & Unlimited on the App Store (US)
+  play:
+    url: https://play.google.com/store/apps/details?id=com.mix.vpn
+    title: Mix VPN - safe & secure on Google Play, from LLC Guava Bravo Technology
+  app-store-march-2026:
+    url: https://web.archive.org/web/20260309063048/https://apps.apple.com/us/app/mix-vpn-fast-unlimited/id6463403383
+    title: Mix VPN on the App Store, sold by Guava Bravo Technology, LLC (archived 2026-03-09)
+  app-store-may-2026:
+    url: https://web.archive.org/web/20260501063411/https://apps.apple.com/us/app/mix-vpn-fast-unlimited/id6463403383
+    title: Mix VPN on the App Store, sold by Consiliora Nexus Consulting LTD (archived 2026-05-01)
+  developer:
+    url: https://apps.apple.com/us/developer/consiliora-nexus-consulting-ltd/id1894864969
+    title: Apps by Consiliora Nexus Consulting LTD on the App Store
+  register-officers:
+    url: https://companiesregistry.cy/company-details/consiliora-nexus-consulting-ltd-468919/
+    title: Consiliora Nexus Consulting Ltd (HE468919), register data with its director via CompaniesRegistry.cy
