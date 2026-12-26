@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: RiseupVPN
 icon: riseupvpn.svg
-checked: 2026-12-19
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -146,8 +146,8 @@ criteria:
       sources: [vpn-windows, audit-srl-2025]
     dns:
       value: null
-      note: Riseup doesn't say which resolver the tunnel uses.
-      sources: [gateways]
+      note: Lookups go to an address inside the tunnel, but Riseup doesn't say who answers them.
+      sources: [desktop-source]
 
   infra:
     ram_only:
@@ -200,8 +200,9 @@ criteria:
   clients:
     platforms:
       value: [windows, macos, linux_gui, android]
-      note: There's no iOS app.
-      sources: [vpn-windows, vpn-macos, vpn-linux, vpn-android]
+      note: >-
+        There's no iOS app. RiseupVPN went down in November 2026, and only the Android app has been fixed so far.
+      sources: [vpn-windows, vpn-macos, vpn-linux, vpn-android, outage-2026]
     open_source:
       value: all
       note: All the apps are builds of LEAP's open source Bitmask code.
@@ -260,8 +261,11 @@ criteria:
 
   ethics:
     misleading_claims:
-      value: false
-      sources: [vpn, limitations]
+      value: true
+      note: >-
+        It says it "can entirely bypass all government censorship", and that it blocks most tracking companies, though
+        its own gateway list has blocking turned off. Its limitations page is clearer about what a VPN can't do.
+      sources: [why-vpn, gateways, limitations]
     affiliates: false
     review_sites: false
     activism:
@@ -335,6 +339,12 @@ refs:
   leap:
     url: https://web.archive.org/web/20261031175621/https://leap.se/
     title: LEAP Encryption Access Project (Wayback Machine)
+  outage-2026:
+    url: https://riseupstatus.net/issues/2026-11-04-vpn-outage/
+    title: RiseupVPN outage, Riseup status (November 2026)
+  desktop-source:
+    url: https://github.com/leapcode/bitmask-vpn/blob/main/pkg/pickle/helpers/bitmask-root
+    title: bitmask-root, the Linux app's firewall and DNS helper
   tenable-2021:
     url: https://www.tenable.com/security/research/tra-2021-58
     title: 'Tenable TRA-2021-58: Riseup local privilege escalation (CVE-2021-44466)'
