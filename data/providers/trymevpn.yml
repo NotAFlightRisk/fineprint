@@ -1,0 +1,260 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: TrymeVPN
+icon: trymevpn.png
+checked: 2026-12-26
+
+criteria:
+  identity:
+    website:
+      value: https://trymevpn.com
+      sources: [home]
+    legal_entity:
+      value: Globid Inc
+      note: A small app studio in Montréal. Its Google Play developer name is mobiledevca.
+      sources: [privacy, play, register]
+    owner:
+      value: null
+      grade: na
+      note: Canada's register lists Mikalai Tsiukau, its director, as the only person with significant control of the company.
+      sources: [register]
+    founded:
+      value: 2019
+      note: The year the app came out. Globid has been around since 2014.
+      sources: [play, register]
+    team:
+      value: partial
+      note: Neither its site nor Globid's names anyone, but the company register names the director.
+      sources: [home, globid, register]
+    sister_brands:
+      value: [Unblock site VPN proxy browser, VPN Proxy Browser & Downloader]
+      note: Both are Android browsers with a built-in proxy.
+      sources: [sister-unblock, sister-downloader]
+    funding:
+      value: [subscriptions, ads]
+      note: Free users see ads.
+      sources: [play, privacy]
+
+  jurisdiction:
+    hq:
+      value: CA
+      sources: [play, globid]
+    entities:
+      value: [CA]
+      sources: [play]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      note: Its Google Play listing says no activity logs. The privacy policy doesn't mention VPN logs at all.
+      sources: [play, privacy]
+    dns:
+      value: null
+      note: The policy doesn't mention DNS.
+      sources: [privacy]
+    timestamps:
+      value: null
+      note: The policy only says crash reports include when you used the app, not what the servers keep.
+      sources: [privacy]
+    bandwidth:
+      value: null
+      note: The policy doesn't mention how much data you use.
+      sources: [privacy]
+    source_ip:
+      value: null
+      note: The policy only says crash reports can include your IP address, not what the servers keep.
+      sources: [privacy]
+    proven: []
+    policy: https://trymevpn.com/pp/privacy.html
+    shared:
+      value: partners
+      note: >-
+        The policy names Google, AdMob, Firebase and Facebook, but not Tenjin and OneSignal, which are also in the app.
+        Its Google Play form says it shares your email address for analytics.
+      sources: [privacy, play-data-safety, android]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
+
+  account:
+    email:
+      value: none
+      note: There are no accounts.
+      sources: [play, android]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [play]
+
+  security:
+    protocols:
+      value: [openvpn]
+      note: Taken from the Android app, since neither the site nor the listing names one.
+      sources: [android]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+      sources: [home]
+    kill_switch:
+      value: none
+      note: The Android app has no kill switch of its own.
+      sources: [android]
+    dns:
+      value: null
+      note: It says its DNS is encrypted, but not whose servers answer.
+      sources: [home]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: null
+      note: It doesn't say whether it owns its servers.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    servers:
+      value: null
+      note: It only says "global servers".
+      sources: [home]
+    countries:
+      value: null
+      note: It only says "global servers".
+      sources: [home]
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices a subscription covers.
+    multihop: false
+    obfuscation:
+      value: []
+      note: A 2026 study could tell it was a VPN with simple checks.
+      sources: [ndss-2026]
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: By app.
+      sources: [android]
+    blocking: []
+    data_cap:
+      value: unlimited
+      sources: [play, home]
+
+  clients:
+    platforms:
+      value: [android]
+      sources: [home, play]
+    open_source:
+      value: none
+      note: The app uses the open source OpenVPN 3 library, but its own code isn't published.
+      sources: [android]
+    telemetry:
+      value: forced
+      note: The policy says the app uses Firebase Analytics, and the app has no setting to turn it off.
+      sources: [privacy, android]
+    trackers:
+      value: 9
+      evidence: tested
+      note: >-
+        Counted in version 1.1.343, the one on Google Play in December 2026, against Exodus Privacy's tracker list.
+        They're from Google, Facebook, OneSignal and Tenjin.
+      sources: [android, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-25
+          source: play
+
+  pricing:
+    monthly:
+      value: null
+      note: VIP is only sold in the app. Google Play lists purchases from $1.49 to $39.99, without saying which is which.
+      sources: [play]
+    best:
+      value: null
+      note: It doesn't publish its prices.
+    best_term:
+      value: null
+      note: The app has plans for 1, 6 and 12 months, but the prices aren't published.
+      sources: [android]
+    renewal_increase:
+      value: null
+      note: It doesn't publish its prices.
+    free_tier:
+      value: true
+      note: With ads. Some servers are only for VIP.
+      sources: [play, android]
+    refund_days:
+      value: null
+      note: It doesn't mention refunds, so purchases follow Google Play's process.
+      sources: [play]
+    trial_days:
+      value: 3
+      sources: [android]
+    cancel:
+      value: self
+      note: Through Google Play's subscription settings.
+      sources: [android]
+    free_data:
+      value: unlimited
+      sources: [play]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: Its Google Play listing says you can "hide from trackers", while the app carries nine of its own.
+      sources: [play, android, exodus-signatures]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [play]
+
+refs:
+  home:
+    url: https://trymevpn.com/
+    title: TrymeVPN homepage
+  privacy:
+    url: https://trymevpn.com/pp/privacy.html
+    title: TrymeVPN Privacy Policy
+  register:
+    url: https://ised-isde.canada.ca/cc/lgcy/fdrlCrpDtls.html?corpId=8984972
+    title: Globid Inc., Corporations Canada (898497-2)
+  globid:
+    url: https://globidinc.com/
+    title: Globid Inc homepage
+  play:
+    url: https://play.google.com/store/apps/details?id=com.slvrprojects.simpleovpncon
+    title: TrymeVPN - private VPN & proxy on Google Play
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.slvrprojects.simpleovpncon
+    title: TrymeVPN data safety on Google Play
+  sister-unblock:
+    url: https://play.google.com/store/apps/details?id=com.getfilefrom.browserproxy
+    title: Unblock site VPN proxy browser on Google Play
+  sister-downloader:
+    url: https://play.google.com/store/apps/details?id=com.proxyvpn.downloader
+    title: VPN Proxy Browser & Downloader on Google Play
+  android:
+    url: https://apkpure.com/trymevpn-private-vpn-proxy/com.slvrprojects.simpleovpncon
+    title: TrymeVPN for Android 1.1.343
+  ndss-2026:
+    url: https://www.ndss-symposium.org/wp-content/uploads/2026-s1573-paper.pdf
+    title: 'Wang et al., MVPNalyzer: Auditing the Security & Privacy of Mobile VPNs (NDSS 2026), Table VI'
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
