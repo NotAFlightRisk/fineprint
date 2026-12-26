@@ -62,7 +62,7 @@ criteria:
     bandwidth:
       value: aggregate
       evidence: claimed
-      note: Only for free accounts, as how much of their data allowance they've used. Its connection records hold no traffic counts.
+      note: It counts how much of your data allowance you've used, including through the Chrome extension. Its connection records hold no traffic counts.
       sources: [privacy]
     source_ip:
       value: 'yes'
@@ -75,7 +75,7 @@ criteria:
     policy: https://runvpn.app/privacy/
     shared:
       value: partners
-      note: Usage, install and purchase data go to Firebase Analytics, Tenjin and AppsFlyer to measure its ads.
+      note: Usage, install and purchase data go to Firebase Analytics, Tenjin and AppsFlyer to measure its ads, and first purchases on its website are reported to Google Ads.
       sources: [privacy]
 
   transparency:
@@ -170,9 +170,9 @@ criteria:
     platforms:
       value: [windows, android, browser]
       note: >-
-        The Chrome extension needs Premium, and the Android app also runs on Android TV. An iOS app is still
-        coming soon, the policy also covers Mac and Apple TV apps that aren't available yet, and an FAQ mentions
-        routers without any app or guide for them.
+        The Chrome extension shares your account's data allowance, and the Android app also runs on Android TV. An
+        iOS app is still coming soon, the policy also covers Mac and Apple TV apps that aren't available yet, and an
+        FAQ mentions routers without any app or guide for them.
       sources: [download, home, privacy]
     open_source:
       value: none
@@ -181,9 +181,9 @@ criteria:
     telemetry:
       value: null
       note: >-
-        On Android the policy says Firebase crash and performance diagnostics and an advertising ID for
-        campaign measurement are disclosed before use and controlled through device settings, without saying
-        whether you can turn them off. On iOS it promises they're opt-in.
+        On Android the policy says Firebase crash and performance diagnostics and campaign measurement are
+        disclosed before use and controlled through device settings, without saying whether you can turn them
+        off. Its server only gets your advertising ID if you allow it. On iOS it promises they're all opt-in.
       sources: [privacy, play-data-safety]
     trackers:
       value: 3
@@ -227,9 +227,9 @@ criteria:
       note: Website payments don't renew, and it doesn't say what app store subscriptions renew at.
       sources: [terms, pay]
     free_tier:
-      value: null
-      note: The free plan works on one device with a data allowance, but it doesn't say how much or whether it renews.
-      sources: [download, android]
+      value: false
+      note: New accounts get 1 GB to use on one device, but it runs out and doesn't renew.
+      sources: [chrome]
     refund_days:
       value: 7
       note: >-
@@ -267,13 +267,16 @@ refs:
     title: RunVPN, fast, private VPN for every device
   privacy:
     url: https://runvpn.app/privacy/
-    title: RunVPN Privacy Policy (last updated 15 December 2026)
+    title: RunVPN Privacy Policy (last updated 22 December 2026)
   terms:
     url: https://runvpn.app/terms/
     title: RunVPN Terms of Service (last updated 15 December 2026)
   download:
     url: https://runvpn.app/download/
     title: Download RunVPN
+  chrome:
+    url: https://runvpn.app/chrome/
+    title: RunVPN for Chrome, with 1 GB free
   android:
     url: https://runvpn.app/android/
     title: 'RunVPN for Android: one-tap VPN on Google Play'
