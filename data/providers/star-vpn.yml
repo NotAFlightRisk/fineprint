@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Star VPN
 icon: star-vpn.png
-checked: 2026-12-14
+checked: 2026-12-26
 
 criteria:
   identity:
@@ -139,9 +139,9 @@ criteria:
 
   features:
     connections:
-      value: 6
-      note: Both app store listings say 6. Its website says 8.
-      sources: [play, app-store, home]
+      value: 8
+      note: Its Google Play listing says 6.
+      sources: [app-store, home, play]
     multihop:
       value: null
     obfuscation:
@@ -153,7 +153,9 @@ criteria:
     split_tunnel:
       value: null
     blocking:
-      value: null
+      value: [malware]
+      note: Known malware and phishing sites, going by its site.
+      sources: [home]
     data_cap:
       value: unlimited
       sources: [home, play]
@@ -175,7 +177,7 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-12-04
+          date: 2026-12-19
           source: app-store
         - platform: android
           date: 2026-11-03
@@ -192,8 +194,8 @@ criteria:
       value: { amount: 9.99, currency: USD }
       sources: [home]
     best:
-      value: { amount: 4.17, currency: USD }
-      note: $49.99 a year.
+      value: { amount: 5.83, currency: USD }
+      note: $69.99 a year.
       sources: [home]
     best_term:
       value: 12
