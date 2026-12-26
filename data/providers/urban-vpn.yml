@@ -47,9 +47,10 @@ criteria:
       evidence: claimed
       note: >-
         The policy collects the "URLs viewed or visited", search results and ads seen, plus "AI Inputs
-        and Outputs" from ChatGPT, Gemini, Claude and others, and sells de-identified versions for
-        "market intelligence". Raw data is tied to your Panelist ID for up to 90 days.
-      sources: [policy]
+        and Outputs" from ChatGPT, Gemini, Claude and others, and sells it for "market intelligence",
+        mostly de-identified. Raw data is tied to your Panelist ID for up to 90 days. The Premium apps
+        have their own policy, which says they don't sell your data.
+      sources: [policy, premium-policy]
     dns:
       value: 'yes'
       evidence: claimed
@@ -73,7 +74,7 @@ criteria:
     policy: https://www.urban-vpn.com/about-us/privacy/
     shared:
       value: sold
-      note: Browsing, shopping and AI chat data goes to its parent company, which sells de-identified insights from it.
+      note: Browsing, shopping and AI chat data goes to its parent company, sometimes raw. Most clients get de-identified insights, but some get data tied to your Panelist ID.
       sources: [policy]
 
   transparency:
@@ -86,19 +87,21 @@ criteria:
         - date: 2026-05-27
           summary: >-
             Researchers showed any website could tell the Chrome extension to disconnect or reroute the
-            VPN, turn off its leak protection and force data collection on. Urban acknowledged the report
-            within minutes, went quiet for over a month, then fixed it in version 5.12.5 before publication.
-          handled: well
+            VPN, turn off its leak protection and force data collection on. The switch for opting out of
+            that also worked backwards. Urban replied within minutes, then took 11 weeks and two reminders
+            to ship a fix.
+          handled: poorly
           source: pwned-2026
         - date: 2025-12-15
           summary: >-
             Koi Security found Urban VPN Proxy, and other extensions from the same group, capturing
             full conversations from ChatGPT, Claude, Gemini and other AI chats since a July 2025
-            update, on by default and whether or not the VPN was connected.
+            update, on by default and whether or not the VPN was connected. The extensions vanished from
+            the Chrome and Edge stores that month, though Urban's is back on Chrome's.
           handled: poorly
           source: koi-2025
-      note: Urban disputed Koi's findings three days later, saying AI processing needs explicit opt-in. Its current policy lists AI prompts and replies among the data it collects and sells in de-identified form.
-      sources: [koi-2025, urban-response, policy]
+      note: Urban disputed Koi's findings three days later, saying AI processing needs explicit opt-in. Its current policy lists AI prompts and replies among the data it collects and sells in de-identified form. Urban, its parent BIScience and Google were sued in California in December 2026, and that case is still open.
+      sources: [koi-2025, hackernews-2025, urban-response, policy, rapoport-2026]
 
   account:
     email:
@@ -206,7 +209,7 @@ criteria:
           date: 2026-12-14
           source: cws
         - platform: ios
-          date: 2026-12-07
+          date: 2026-12-24
           source: app-store
         - platform: android
           date: 2026-11-27
@@ -272,6 +275,15 @@ criteria:
       sources: [faq]
 
 refs:
+  hackernews-2025:
+    url: https://thehackernews.com/2025/12/featured-chrome-browser-extension.html
+    title: The Hacker News, Featured Chrome browser extension caught intercepting millions of users' AI chats (December 2025)
+  rapoport-2026:
+    url: https://www.pacermonitor.com/public/case/68200126/Rapoport_v_Urban_Cyber_Security_Inc_et_al
+    title: Rapoport v. Urban Cyber Security Inc. et al, 3:26-cv-15246 (N.D. Cal.)
+  premium-policy:
+    url: https://www.urban-vpn.com/about-us/privacy-policy-urban-premium/
+    title: Urban VPN Premium apps privacy policy (September 7, 2026)
   policy:
     url: https://www.urban-vpn.com/about-us/privacy/
     title: Urban Privacy Policy (September 4, 2026)
