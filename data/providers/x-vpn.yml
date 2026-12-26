@@ -120,6 +120,13 @@ criteria:
       sources: [bug-bounty]
     incidents:
       value:
+        - date: 2026-12-10
+          summary: >-
+            It spotted sign-ins on Windows and Android that looked like passwords leaked elsewhere being tried on
+            its accounts. It found no sign of a breach of its own, but couldn't tell if any accounts were hit, so
+            it told everyone to change their password.
+          handled: well
+          source: stuffing-statement
         - date: 2026-06-07
           summary: >-
             A local privilege escalation bug (CVE-2026-2638) in the Mac app from its website, reported by
@@ -139,9 +146,11 @@ criteria:
 
   account:
     email:
-      value: required
-      note: The free apps need no account. Premium needs one, and the address isn't verified, so a disposable one works.
-      sources: [create-account, audit-2026]
+      value: optional
+      note: >-
+        You can sign up with just a username and password. The free apps need no account, and nor does Premium if
+        you buy it in the iOS or Android app.
+      sources: [account-system, sign-in]
     personal_data: []
     payment:
       value: [card, paypal, app_store, bitcoin, other_crypto]
@@ -152,9 +161,9 @@ criteria:
       note: In the iOS, Android and Mac App Store apps. Everyone else emails support.
       sources: [delete-account]
     two_factor:
-      value: true
-      note: Two-step verification by email code, passkey or authenticator app.
-      sources: [passkey]
+      value: false
+      note: Its two-step verification covers changes like a new password or removing a device, but not signing in.
+      sources: [account-system]
 
   security:
     protocols:
@@ -205,8 +214,8 @@ criteria:
 
   features:
     connections:
-      value: 5
-      note: The terms also cap an account at three devices of the same platform.
+      value: 10
+      note: Raised from 5 in December 2026. The terms still cap an account at three devices of the same platform.
       sources: [devices, terms]
     multihop:
       value: true
@@ -409,9 +418,15 @@ refs:
   stx-rat:
     url: https://www.cyderes.com/howler-cell/cpuid-hwmonitor-xvpn-dll-sideloading-stx-rat
     title: Cyderes Howler Cell, CPUID HWMonitor and X-VPN DLL sideloading spreads STX RAT
-  create-account:
-    url: https://xvpn.io/help-center/how-to-create-a-vpn-account
-    title: How to create an X-VPN account?
+  stuffing-statement:
+    url: https://xvpn.io/resources/statement-on-credential-stuffing-risks
+    title: Official Statement from X-VPN Regarding Credential Stuffing Risks (10 December 2026)
+  account-system:
+    url: https://xvpn.io/resources/xvpn-new-account-system
+    title: 'Introducing the New X-VPN Account System: Simpler, Safer, More Private (9 December 2026)'
+  sign-in:
+    url: https://xvpn.io/help-center/how-to-sign-in-to-xvpn
+    title: How to Sign in to X-VPN?
   payment-methods:
     url: https://xvpn.io/help-center/methods-to-pay-for-a-vpn
     title: What payment methods does X-VPN accept?
@@ -443,8 +458,8 @@ refs:
     url: https://xvpn.io/vpn-server
     title: X-VPN server locations
   devices:
-    url: https://xvpn.io/help-center/one-subscription-for-all-devices
-    title: How many devices can be connected to one subscription?
+    url: https://xvpn.io/resources/xvpn-multi-device-upgrade
+    title: X-VPN VIP Now Supports 10 Devices with Easier & Safer Management (24 December 2026)
   features:
     url: https://xvpn.io/features
     title: X-VPN Features
@@ -478,9 +493,6 @@ refs:
   delete-account:
     url: https://xvpn.io/help-center/how-to-delete-a-vpn-account
     title: How to delete an X-VPN account?
-  passkey:
-    url: https://xvpn.io/help-center/what-is-a-passkey-and-how-to-use-it-with-x-vpn
-    title: What is a passkey and how to use it with X-VPN?
   static-ip:
     url: https://xvpn.io/help-center/how-to-enable-static-ip-with-x-vpn
     title: How to Enable Static IP with X-VPN?
