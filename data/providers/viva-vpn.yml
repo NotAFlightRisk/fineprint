@@ -51,28 +51,33 @@ criteria:
 
   logging:
     traffic:
-      value: null
-      note: The policy doesn't say whether it keeps what you do over the VPN.
+      value: none
+      evidence: claimed
       sources: [policy]
     dns: null
     timestamps:
       value: null
       note: >-
-        The policy's log data, collected through third parties when the app errors, includes the time and
-        date you used it. It doesn't say what the VPN servers keep.
+        The app reports which servers you tried and whether they worked, and that's kept for 2 days. The policy
+        doesn't say whether those reports include times.
       sources: [policy]
-    bandwidth: null
+    bandwidth:
+      value: temporary
+      evidence: claimed
+      note: Counted for the current session only, to apply its limits.
+      sources: [policy]
     source_ip:
-      value: null
+      value: temporary
+      evidence: claimed
       note: >-
-        The policy says it may collect your IP address while you use the VPN, "for a short amount of time",
-        without saying how long.
+        Used when you connect to find your internet provider, which is kept for 2 days instead of the address. A
+        scrambled code made from it is kept for an hour when the app first registers.
       sources: [policy]
     proven: []
     policy: https://vivavpn.pro/vpn/static/privacy-policy.html
     shared:
       value: partners
-      note: AdMob and Google Analytics for Firebase in the app may collect information that identifies you.
+      note: Google AdMob in the app may collect your advertising ID, your IP address and which ads you saw or tapped.
       sources: [policy]
 
   transparency:
@@ -88,11 +93,9 @@ criteria:
 
   account:
     email:
-      value: null
-      note: >-
-        The policy says it may ask for your email, but the Play data safety form lists only device IDs as
-        collected.
-      sources: [policy, play-data-safety]
+      value: none
+      note: There are no accounts to sign in to.
+      sources: [policy]
     personal_data:
       value: []
       sources: [play-data-safety]
@@ -112,7 +115,10 @@ criteria:
 
   infra:
     ram_only: null
-    hosting: null
+    hosting:
+      value: rented
+      evidence: claimed
+      sources: [policy]
     virtual_locations: null
     servers: null
     countries: null
@@ -142,8 +148,8 @@ criteria:
     telemetry:
       value: null
       note: >-
-        The policy lists Google Analytics for Firebase and Crashlytics in the app, without saying whether
-        you can turn them off.
+        The app sends reports on whether its connections worked, which its servers can switch off. The policy doesn't
+        say whether you can.
       sources: [policy]
     trackers:
       value: 3
@@ -186,7 +192,7 @@ criteria:
       value: true
       note: >-
         It sells "military-grade encryption". Its Play form says no data is shared with third parties, while
-        its policy says AdMob and Firebase in the app may collect information that identifies you.
+        its policy says AdMob in the app may collect your advertising ID and IP address.
       sources: [home, play-data-safety, policy]
     affiliates: false
     review_sites: false
@@ -203,7 +209,7 @@ refs:
     title: Viva VPN homepage
   policy:
     url: https://vivavpn.pro/vpn/static/privacy-policy.html
-    title: Viva VPN privacy policy (effective 7 October 2023)
+    title: Viva VPN privacy policy (effective 21 December 2026)
   terms:
     url: https://vivavpn.pro/vpn/static/tos.html
     title: Viva VPN terms and conditions (effective 7 October 2023)
