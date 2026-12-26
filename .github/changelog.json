@@ -1,6 +1,8 @@
 {
-  "commit": "d1d05569513561558f3112b4c1d6f3277f59ba2f",
+  "commit": "1cd52529e6837cf0d21e658b171b862cd9b517eb",
   "entries": [
+    {"date":"2026-12-26","commit":"1cd5252","pr":1617,"id":"firefox-vpn","name":"Firefox VPN","added":true},
+    {"date":"2026-12-26","commit":"1cd5252","pr":1617,"id":"mozilla-vpn","name":"Mozilla VPN","changes":[{"key":"identity.sister_brands","added":["Firefox VPN"]},{"key":"account.deletion","from":"Not checked","to":"Delete it yourself","grade":"good"},{"key":"account.two_factor","grade":"good"}]},
     {"date":"2026-12-26","commit":"d1d0556","pr":1607,"id":"proton-vpn","name":"Proton VPN","checked":true,"changes":[{"key":"logging.shared","grade":"good"},{"key":"transparency.audits","from":"11 audits, latest May 2026 (verified)","to":"12 audits, latest May 2026 (verified)","grade":"good"},{"key":"infra.servers","from":"22,340","to":"23,111"},{"key":"features.split_tunnel"}]},
     {"date":"2026-12-26","commit":"123be5d","pr":1615,"id":"nymvpn","name":"NymVPN","checked":true,"changes":[{"key":"account.deletion","from":"Not possible","to":"Delete it yourself","grade":"good"},{"key":"security.dns","grade":"bad"},{"key":"features.blocking","added":["Trackers"]},{"key":"features.data_cap","grade":"ok"}]},
     {"date":"2026-12-26","commit":"8d729d6","pr":1614,"id":"surfshark","name":"Surfshark","checked":true,"changes":[{"key":"account.retention","from":"Not checked","to":"Kept for a set time","grade":"ok"},{"key":"infra.ram_only","grade":"good"}]},
