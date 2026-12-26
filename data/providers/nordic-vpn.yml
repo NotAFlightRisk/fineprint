@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Nordic VPN
 icon: nordic-vpn.svg
-checked: 2026-12-12
+checked: 2026-12-26
 
 criteria:
   identity:
     website:
-      value: https://nordic-devs.com
+      value: https://nordic-vpn.com
       note: Russian by default, with English under /en/. It isn't connected to NordVPN, as its About page says.
       sources: [home, about]
     legal_entity:
@@ -21,7 +21,9 @@ criteria:
       sources: [contacts, issue-reply]
     founded:
       value: 2026
-      note: It says it has run its own VPN servers since 2019, but its domain was registered in March 2026.
+      note: >-
+        It says it has run its own VPN servers since 2019, but its first domain, nordic-devs.com, was registered in
+        March 2026.
       sources: [about, rdap]
     team:
       value: anonymous
@@ -76,7 +78,7 @@ criteria:
         the last 24 in RemnaWave, to spot shared subscriptions.
       sources: [security, remnawave-schema, remnawave-history]
     proven: []
-    policy: https://vpn.nordic-devs.com/privacy?lang=en
+    policy: https://lk.nordic-vpn.com/privacy?lang=en
     shared:
       value: partners
       note: The account cabinet reports sign-in, trial and payment steps to Yandex Metrica and Google Analytics, unless Do Not Track is on.
@@ -155,10 +157,8 @@ criteria:
       sources: [servers, issue-reply]
     countries:
       value: 13
-      note: >-
-        Including Russia, Kazakhstan, Azerbaijan and Türkiye. Its changelog still says Italy and Switzerland were
-        added in September, and neither is on the list now.
-      sources: [servers, changelog]
+      note: Including Russia, Kazakhstan, Azerbaijan and Türkiye.
+      sources: [servers]
     server_countries:
       value: [AZ, FI, FR, DE, IE, KZ, NL, PL, RU, TH, TR, GB, US]
       sources: [servers]
@@ -197,7 +197,7 @@ criteria:
       value: []
       note: >-
         There are no apps of its own. The subscription link goes into third-party apps such as Happ, INCY, UXWAY,
-        v2RayTun and Clash Mi, on phones, computers and TVs.
+        VPNET and Clash Mi, on phones, computers and TVs.
       sources: [apps]
     open_source:
       value: null
@@ -235,7 +235,9 @@ criteria:
       sources: [subscription]
     refund_days:
       value: 0
-      note: The terms only refund if the service didn't work through its own fault, and you ask within 24 hours of paying.
+      note: >-
+        The terms only refund if the service didn't work through its own fault, or if support couldn't get you
+        connected after your first payment, and you ask within 24 hours of paying.
       sources: [offer]
     trial_days:
       value: 1
@@ -253,7 +255,7 @@ criteria:
       sources: [subscription]
     review_sites:
       value: true
-      note: It runs a ranking of 124 VPNs on its own site, leaving itself out of the scores but pitching its trial above the table.
+      note: It runs a ranking of 55 VPNs on its own site, leaving itself out of the scores but pitching its trial above the table.
       sources: [rating]
     activism: false
 
@@ -273,52 +275,49 @@ criteria:
 
 refs:
   home:
-    url: https://nordic-devs.com/en/
+    url: https://nordic-vpn.com/en/
     title: Nordic VPN homepage (English)
   about:
-    url: https://nordic-devs.com/en/about/
+    url: https://nordic-vpn.com/en/about/
     title: About Nordic
   contacts:
-    url: https://nordic-devs.com/en/contacts/
+    url: https://nordic-vpn.com/en/contacts/
     title: Contacts and company details
   security:
-    url: https://nordic-devs.com/en/security/
+    url: https://nordic-vpn.com/en/security/
     title: Security
   security-txt:
-    url: https://nordic-devs.com/.well-known/security.txt
+    url: https://nordic-vpn.com/.well-known/security.txt
     title: Nordic VPN security.txt
   privacy:
-    url: https://vpn.nordic-devs.com/privacy?lang=en
+    url: https://lk.nordic-vpn.com/privacy?lang=en
     title: Privacy Policy (27 November 2026, the Russian text prevails)
   offer:
-    url: https://vpn.nordic-devs.com/offer?lang=en
-    title: Public Offer (27 November 2026, the Russian text prevails)
+    url: https://lk.nordic-vpn.com/offer?lang=en
+    title: Public Offer (17 December 2026, the Russian text prevails)
   recurring:
-    url: https://vpn.nordic-devs.com/recurrent-payments?lang=en
+    url: https://lk.nordic-vpn.com/recurrent-payments?lang=en
     title: Recurring Payments (27 November 2026)
   subscription:
-    url: https://nordic-devs.com/en/subscription/
+    url: https://nordic-vpn.com/en/subscription/
     title: Plans and trial period
   subscription-ru:
-    url: https://nordic-devs.com/subscription/
+    url: https://nordic-vpn.com/subscription/
     title: Тарифы и пробный период (Russian prices)
   servers:
-    url: https://nordic-devs.com/en/servers/
+    url: https://nordic-vpn.com/en/servers/
     title: Servers
-  changelog:
-    url: https://nordic-devs.com/en/changelog/
-    title: What's new
   apps:
-    url: https://nordic-devs.com/en/apps/
+    url: https://nordic-vpn.com/en/apps/
     title: Apps
   help-account:
-    url: https://nordic-devs.com/en/help/account/
+    url: https://nordic-vpn.com/en/help/account/
     title: How to sign in to the cabinet without Telegram
   help-whitelists:
-    url: https://nordic-devs.com/en/help/white-lists/
+    url: https://nordic-vpn.com/en/help/white-lists/
     title: How to connect when allowlists are on
   rating:
-    url: https://nordic-devs.com/en/rating/
+    url: https://nordic-vpn.com/en/rating/
     title: Nordic VPN's VPN ranking 2026
   xray-log:
     url: https://xtls.github.io/en/config/log.html
@@ -333,10 +332,10 @@ refs:
     url: https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/russia-tin.pdf
     title: OECD, Russian tax ID structure (foreign companies start 9909)
   site-privacy:
-    url: https://nordic-devs.com/blog/en-privacy/
-    title: Privacy on this website (1 December 2026)
+    url: https://nordic-vpn.com/blog/en-privacy/
+    title: Privacy on this website (19 December 2026)
   payment-help:
-    url: https://nordic-devs.com/en/help/payment/
+    url: https://nordic-vpn.com/en/help/payment/
     title: After payment and renewal
   rdap:
     url: https://rdap.verisign.com/com/v1/domain/nordic-devs.com
