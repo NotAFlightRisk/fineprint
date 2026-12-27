@@ -147,6 +147,10 @@ criteria:
     kill_switch:
       value: none
       sources: [features]
+    bypass:
+      value: default
+      note: Its Smart Routing mode only tunnels sites that are blocked or unencrypted in your region. Full Tunnel sends everything.
+      sources: [smart-routing]
     ipv6:
       value: blocked
       sources: [ipv6-reject]
@@ -194,9 +198,7 @@ criteria:
     port_forwarding: false
     split_tunnel:
       value: true
-      note: >-
-        By app or site. The default Smart Routing mode only tunnels sites that are blocked or unencrypted
-        in your region, and Full Tunnel sends everything.
+      note: By app or site.
       sources: [smart-routing]
     blocking:
       value: [ads, trackers]
