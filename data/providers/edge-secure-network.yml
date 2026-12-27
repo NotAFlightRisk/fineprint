@@ -147,6 +147,10 @@ criteria:
       value: none
       note: If the connection fails, Edge carries on without it. The only sign is a cross on its toolbar icon.
       sources: [heise, support]
+    bypass:
+      value: default
+      note: It only covers open Wi-Fi and sites without proper encryption, so most of what you do at home still uses your own IP address.
+      sources: [heise]
     dns:
       value: first_party
       note: Cloudflare's 1.1.1.1, so the company running the servers answers your lookups too.
@@ -257,16 +261,6 @@ criteria:
       value: true
       note: Microsoft sued the US government in 2016 over orders that stop it telling people their data's been handed over.
       sources: [secrecy]
-
-  other:
-    concerns:
-      value:
-        - title: Skips most sites unless you change a setting
-          summary: >-
-            By default it only covers open Wi-Fi and sites without proper encryption, so most of what you do at home
-            still goes out from your own IP address.
-          severity: serious
-          source: heise
 
 refs:
   resolver-privacy:

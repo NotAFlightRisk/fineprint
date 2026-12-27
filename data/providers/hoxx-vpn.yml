@@ -124,6 +124,10 @@ criteria:
       sources: [apk, chrome]
     post_quantum: none
     kill_switch: null
+    bypass:
+      value: some
+      note: Sites on its blacklist see your real IP address, and the list can change at any time.
+      sources: [eula]
     dns: null
 
   infra:
@@ -260,12 +264,6 @@ criteria:
         - title: May tag your traffic with identifying headers
           summary: The EULA reserves the right to tag your traffic with HTTP headers that identify you.
           severity: minor
-          source: eula
-        - title: Blacklisted sites see your real IP
-          summary: >-
-            Sites on its blacklist bypass the proxy, so they see your real IP address, and the list can
-            change at any time.
-          severity: serious
           source: eula
     support:
       value: [tickets, email]
