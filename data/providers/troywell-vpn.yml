@@ -108,6 +108,10 @@ criteria:
       value: none
       note: If the proxy can't be reached, Chrome falls back to a direct connection.
       sources: [crx]
+    bypass:
+      value: some
+      note: Sites on a list that Troywell sends skip the proxy, which was PayPal and Stripe in July 2026.
+      sources: [crx, herman-2026]
     dns:
       value: null
       note: >-
@@ -141,8 +145,8 @@ criteria:
     port_forwarding: false
     split_tunnel:
       value: true
-      note: Sites on your exclusion list skip the proxy, and so do the ones on a list that Troywell sends, which was PayPal and Stripe in July 2026.
-      sources: [cws, crx, herman-2026]
+      note: By site, with an exclusion list.
+      sources: [cws, crx]
     blocking: []
     censorship:
       value: [RU]
