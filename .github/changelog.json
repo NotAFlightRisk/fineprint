@@ -1,6 +1,10 @@
 {
-  "commit": "d6d14c38406adb50dba28e8b744efe2706fd02a0",
+  "commit": "50d2dee93a24178f52896718344f147b128502ae",
   "entries": [
+    {"date":"2026-12-27","commit":"50d2dee","pr":1657,"id":"cloudflare-warp","name":"Cloudflare WARP","changes":[{"key":"security.kill_switch","grade":"bad"},{"key":"security.bypass","from":"Nothing known","to":"Some traffic","grade":"bad"}]},
+    {"date":"2026-12-27","commit":"045807b","pr":1656,"id":"vpnhouse","name":"VPNHouse","changes":[{"key":"security.bypass","from":"Nothing known","to":"Some traffic","grade":"bad"},{"key":"features.split_tunnel"}]},
+    {"date":"2026-12-27","commit":"adc3e67","pr":1655,"id":"letsvpn","name":"LetsVPN","changes":[{"key":"security.bypass","from":"Nothing known","to":"Some traffic, by default","grade":"bad"},{"key":"features.split_tunnel"}]},
+    {"date":"2026-12-27","commit":"de8ac80","pr":1654,"id":"lantern","name":"Lantern","changes":[{"key":"security.bypass","from":"Nothing known","to":"Some traffic, by default","grade":"bad"},{"key":"features.split_tunnel"}]},
     {"date":"2026-12-27","commit":"d6d14c3","pr":1653,"id":"xiashi-vpn","name":"Xiashi VPN","changes":[{"key":"security.bypass","from":"Nothing known","to":"Some traffic, by default","grade":"bad"},{"key":"features.split_tunnel"}]},
     {"date":"2026-12-27","commit":"f3f5f72","pr":1652,"id":"troywell-vpn","name":"Troywell VPN","changes":[{"key":"security.bypass","from":"Nothing known","to":"Some traffic","grade":"bad"},{"key":"features.split_tunnel"}]},
     {"date":"2026-12-27","commit":"56235c3","pr":1651,"id":"phone-guardian-vpn","name":"Phone Guardian VPN","changes":[{"key":"transparency.incidents","grade":"good"},{"key":"security.bypass","from":"Nothing known","to":"Some traffic","grade":"bad"}]},
