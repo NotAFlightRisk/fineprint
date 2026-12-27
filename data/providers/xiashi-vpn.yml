@@ -107,6 +107,10 @@ criteria:
       value: null
       note: The Android app has no kill switch, and its site doesn't mention one.
       sources: [apk]
+    bypass:
+      value: default
+      note: Mainland Chinese sites and Apple's servers go around the tunnel unless you turn on Global Mode.
+      sources: [apk]
     dns:
       value: third_party
       note: The Android app sends DNS lookups to Google's 8.8.8.8.
@@ -133,7 +137,7 @@ criteria:
     port_forwarding: false
     split_tunnel:
       value: false
-      note: You can't pick apps. By default it sends mainland Chinese sites, and Apple's servers, around the tunnel unless you turn on Global Mode.
+      note: You can't pick apps.
       sources: [apk]
     blocking: []
 
