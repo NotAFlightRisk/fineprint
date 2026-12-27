@@ -177,8 +177,11 @@ criteria:
       sources: [warp-modes, pq]
     kill_switch:
       value: none
-      note: WebRTC traffic such as video calls bypasses WARP.
       sources: [macos, faq]
+    bypass:
+      value: some
+      note: WebRTC traffic such as video calls bypasses it, so those sites see your real IP address.
+      sources: [faq]
     dns:
       value: first_party
       sources: [macos]
