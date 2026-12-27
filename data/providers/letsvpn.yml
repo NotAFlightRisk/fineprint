@@ -127,6 +127,10 @@ criteria:
       value: null
       note: It doesn't say whether the apps have one.
       sources: [help-modes]
+    bypass:
+      value: default
+      note: Its smart mode decides which apps and sites go through the VPN. Safe mode sends everything.
+      sources: [help-modes, help-tiers]
     dns:
       value: null
       note: It doesn't say whose DNS servers the apps use.
@@ -163,7 +167,7 @@ criteria:
     port_forwarding: false
     split_tunnel:
       value: null
-      note: Its default smart mode decides by its own rules which traffic goes through the VPN. It doesn't say whether you can pick apps yourself.
+      note: It doesn't say whether you can pick apps yourself.
       sources: [help-modes]
     blocking: []
     data_cap:
