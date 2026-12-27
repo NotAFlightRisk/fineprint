@@ -1,6 +1,9 @@
 {
-  "commit": "32743648b8e3e37c059d48e7a61b2f682a56534f",
+  "commit": "d6d14c38406adb50dba28e8b744efe2706fd02a0",
   "entries": [
+    {"date":"2026-12-27","commit":"d6d14c3","pr":1653,"id":"xiashi-vpn","name":"Xiashi VPN","changes":[{"key":"security.bypass","from":"Nothing known","to":"Some traffic, by default","grade":"bad"},{"key":"features.split_tunnel"}]},
+    {"date":"2026-12-27","commit":"f3f5f72","pr":1652,"id":"troywell-vpn","name":"Troywell VPN","changes":[{"key":"security.bypass","from":"Nothing known","to":"Some traffic","grade":"bad"},{"key":"features.split_tunnel"}]},
+    {"date":"2026-12-27","commit":"56235c3","pr":1651,"id":"phone-guardian-vpn","name":"Phone Guardian VPN","changes":[{"key":"transparency.incidents","grade":"good"},{"key":"security.bypass","from":"Nothing known","to":"Some traffic","grade":"bad"}]},
     {"date":"2026-12-27","commit":"3274364","pr":1650,"id":"edge-secure-network","name":"Edge Secure Network","changes":[{"key":"other.concerns","from":"1 other red flag","to":"None","grade":"good"},{"key":"security.bypass","from":"Not checked","to":"Some traffic, by default","grade":"bad"}]},
     {"date":"2026-12-27","commit":"3274364","pr":1650,"id":"eeagle-vpn","name":"eEagle VPN","changes":[{"key":"other.concerns","from":"1 other red flag","to":"None","grade":"good"},{"key":"security.bypass","from":"Not checked","to":"Some traffic","grade":"bad"}]},
     {"date":"2026-12-27","commit":"3274364","pr":1650,"id":"freevpn-one","name":"FreeVPN.One","changes":[{"key":"other.concerns","from":"1 other red flag","to":"None","grade":"good"},{"key":"security.bypass","from":"Not checked","to":"Some traffic","grade":"bad"}]},
