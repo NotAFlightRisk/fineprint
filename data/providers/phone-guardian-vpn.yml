@@ -96,14 +96,7 @@ criteria:
       value: false
       note: Sensor Tower runs a responsible disclosure programme with no rewards.
       sources: [st-security]
-    incidents:
-      value: []
-      grade: ok
-      note: >-
-        A 2026 study of 281 free Android VPNs found that browser traffic and DNS lookups went outside its tunnel, so your
-        network could still see which sites you visit. That's how the app works, as it only routes traffic that isn't
-        already encrypted, so it's graded ok rather than good.
-      sources: [ndss-2026, apk]
+    incidents: []
     disclosure:
       value: true
       note: Through Sensor Tower's responsible disclosure programme.
@@ -140,6 +133,10 @@ criteria:
       value: null
       note: The Android app has no kill switch setting.
       sources: [apk]
+    bypass:
+      value: some
+      note: It only routes traffic that isn't already encrypted, so most browsing and your DNS lookups go out over your own connection.
+      sources: [ndss-2026, apk]
     dns:
       value: null
       note: It doesn't say whose DNS servers answer your lookups.
