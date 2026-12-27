@@ -115,6 +115,10 @@ criteria:
       value: null
       note: The Android app's settings have a kill switch entry, and nothing says what it does.
       sources: [apkpure]
+    bypass:
+      value: some
+      note: The free version may suspend the tunnel while an ad loads, so the ad network may see your real IP address.
+      sources: [policy]
     dns:
       value: null
 
@@ -226,14 +230,6 @@ criteria:
     support:
       value: [email]
       sources: [home]
-    concerns:
-      value:
-        - title: Free version drops the VPN to load ads
-          summary: >-
-            The policy says the free version may suspend the tunnel while an ad loads, sending your traffic
-            outside it, where the ad network may see your real IP.
-          severity: serious
-          source: policy
 
 refs:
   home:

@@ -106,6 +106,10 @@ criteria:
         Every five minutes it checks a file on onworks.net, and if that fails it switches the proxy off and
         you browse directly (version 1.5.4).
       sources: [crx]
+    bypass:
+      value: some
+      note: Whenever Chrome restarts its background script, HTTPS sites load directly while the icon still shows it as on (version 1.5.4).
+      sources: [crx]
     dns:
       value: null
       note: Chrome hands site names to the proxy to look up, but nothing says whose DNS the proxies use.
@@ -208,13 +212,6 @@ criteria:
             OnWorks and sends matching URLs to onworks.net with an ID kept per install. In November 2026 the
             list held "exe", "msi", "tar", "iso" and "ama", so any Amazon page counts, and the reply can
             send your tab to an OnWorks page.
-          severity: serious
-          source: crx
-        - title: HTTPS sites can skip the proxy
-          summary: >-
-            Switching it on sends HTTP and HTTPS sites through the proxy. But whenever Chrome restarts its background
-            script, version 1.5.4 sets the proxy again for plain HTTP only, so HTTPS sites load directly and see your
-            real IP address, while the icon still shows it as on.
           severity: serious
           source: crx
     support:

@@ -149,6 +149,10 @@ criteria:
       value: null
       note: Opera doesn't say what happens to your browsing if the VPN drops.
       sources: [free-vpn, help]
+    bypass:
+      value: default
+      note: Opera's built-in search engines, such as Google and Bing, skip it on desktop and Android until you turn that setting off.
+      sources: [own-servers, help, android-build]
     dns:
       value: null
       note: Opera promises DNS leak protection, without saying whose servers answer.
@@ -292,15 +296,6 @@ criteria:
     activism: false
 
   other:
-    concerns:
-      value:
-        - title: Searches skip the VPN by default
-          summary: >-
-            Opera's built-in search engines, such as Google and Bing, bypass the VPN on desktop and Android, so they see
-            your real IP address unless you turn that setting off.
-          severity: serious
-          source: own-servers
-      sources: [own-servers, help, android-build]
     support:
       value: [forum]
       sources: [support]

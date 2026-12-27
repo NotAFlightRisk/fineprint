@@ -118,6 +118,10 @@ criteria:
       sources: [servers, crx]
     post_quantum: none
     kill_switch: none
+    bypass:
+      value: some
+      note: Google's ad servers, Criteo, PubMatic and other ad and tracking networks see your real IP address on every site (version 3.2.2, February 2026).
+      sources: [crx]
     dns:
       value: null
       note: Chrome leaves lookups to the proxy server, and whose resolver that uses isn't said.
@@ -222,17 +226,6 @@ criteria:
     activism: false
 
   other:
-    concerns:
-      value:
-        - title: Ad networks bypass the proxy
-          summary: >-
-            Requests to Google's ad servers, DoubleClick, Criteo, PubMatic, Rubicon, OpenX, Moat and other ad
-            and tracking networks skip the proxy, so they see your real IP address on every site while you're
-            connected.
-          severity: serious
-          source: crx
-      note: The bypass list in version 3.2.2's proxy settings, February 2026.
-      sources: [crx]
     support:
       value: [email]
       sources: [site]

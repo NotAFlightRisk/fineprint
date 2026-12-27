@@ -163,6 +163,10 @@ criteria:
         Off by default, and while it's off the apps can fall back to your own connection when no exit is
         reachable. Android's always-on VPN setting can enforce it at system level.
       sources: [tour-android, faq-kill-switch]
+    bypass:
+      value: default
+      note: With the kill switch off, as it ships, SSH, other unlisted low ports and unrecognised encrypted protocols go out over your own connection.
+      sources: [ip-security]
     dns:
       value: third_party
       note: >-
@@ -334,15 +338,6 @@ criteria:
     activism: false
 
   other:
-    concerns:
-      value:
-        - title: Some traffic bypasses the VPN by default
-          summary: >-
-            With the kill switch off, as it ships, traffic the apps' own filter won't pass to an exit, such as
-            SSH and other unlisted low ports or unrecognised encrypted protocols, goes out over your own
-            connection with your real IP.
-          severity: serious
-          source: ip-security
     support:
       value: [email]
       sources: [support]

@@ -111,6 +111,10 @@ criteria:
       sources: [crx, policy]
     post_quantum: none
     kill_switch: none
+    bypass:
+      value: some
+      note: Every .ru, .su and .рф site, plus Yandex, VK and other Russian services, even as trackers on other sites, with no way to turn it off. It says that's to get past Russian sites' VPN checks.
+      sources: [crx, tg-315]
     dns:
       value: null
       note: The proxy servers look up the sites you visit, and whose resolver they use isn't said.
@@ -231,17 +235,6 @@ criteria:
     activism: false
 
   other:
-    concerns:
-      value:
-        - title: Russian sites always see your real IP
-          summary: >-
-            Every .ru, .su and .рф site, plus Yandex, VK and other Russian services' domains elsewhere, always
-            skips the proxy, with no way to turn it off. Those sites, and Yandex and VK trackers embedded in other
-            sites, see your real IP address while you're connected.
-          severity: serious
-          source: crx
-      note: The extension's settings say it's always on, to get past Russian sites' VPN checks.
-      sources: [tg-315]
     support:
       value: [email]
       note: Plus a Telegram bot.

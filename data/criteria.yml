@@ -389,6 +389,19 @@ categories:
           good: { is: [system] }
           ok: { is: [app] }
           bad: {}
+      - key: bypass
+        label: Skips the VPN
+        serious: true
+        type: enum
+        default: none
+        description: Traffic that still goes out from your own IP address while you're connected, without you asking.
+        options:
+          none: Nothing known
+          default: Some traffic, by default
+          some: Some traffic
+        rules:
+          good: { is: [none] }
+          bad: {}
       - key: dns
         label: DNS servers
         type: enum

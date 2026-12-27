@@ -107,6 +107,10 @@ criteria:
       value: null
       note: It doesn't say whether the apps have one, and the Android app tells you to switch off Android's own Always On VPN setting.
       sources: [apk]
+    bypass:
+      value: some
+      note: The Android app sends BitTorrent traffic outside it, so torrent peers see your real IP address.
+      sources: [apk]
     dns:
       value: third_party
       note: The Android app sends lookups to Cloudflare and Google, and Chinese domains to a Chinese DNS server.
@@ -223,10 +227,6 @@ criteria:
       value:
         - title: Android app skips some certificate checks
           summary: The Android app's Trojan connections don't check the server's TLS certificate, so anyone able to intercept them could pose as its server.
-          severity: serious
-          source: apk
-        - title: Torrents bypass the VPN on Android
-          summary: The Android app routes BitTorrent traffic outside the VPN, so torrent peers see your real IP address.
           severity: serious
           source: apk
     support:
