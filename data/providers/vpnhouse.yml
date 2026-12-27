@@ -126,6 +126,10 @@ criteria:
       value: app
       note: On Android the app points you to the system's Always-on VPN setting.
       sources: [play, no-logs-post]
+    bypass:
+      value: some
+      note: In Russia, Russian sites skip it automatically.
+      sources: [android]
     dns:
       value: null
       note: It doesn't say whose DNS servers answer inside the tunnel.
@@ -163,7 +167,6 @@ criteria:
     port_forwarding: false
     split_tunnel:
       value: true
-      note: In Russia, Russian sites skip the VPN automatically.
       sources: [home, android]
     blocking: []
     dedicated_ip:
