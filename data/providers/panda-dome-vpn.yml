@@ -92,6 +92,12 @@ criteria:
       sources: [psirt]
     incidents:
       value:
+        - date: 2024-12-30
+          summary: >-
+            ZDI published another flaw that lets a local program run code as SYSTEM, in the app's Hotspot Shield part
+            (CVE-2024-13043). It was reported in July 2024 and acknowledged that November, then released with no fix.
+          handled: poorly
+          source: zdi-24-1727
         - date: 2024-07-29
           summary: >-
             Trend Micro's ZDI published two flaws in the Windows app that let a local program run code as SYSTEM, one a DLL
@@ -300,6 +306,9 @@ criteria:
       sources: [support]
 
 refs:
+  zdi-24-1727:
+    url: https://www.zerodayinitiative.com/advisories/ZDI-24-1727/
+    title: ZDI-24-1727, Panda Security Dome Link Following Local Privilege Escalation (30 December 2024)
   protocols-help:
     url: https://www.pandasecurity.com/homeusers/downloads/docs/product/help/pd/en/028.htm
     title: Panda Dome help, VPN protocols
