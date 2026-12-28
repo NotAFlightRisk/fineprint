@@ -74,7 +74,7 @@ criteria:
     source_ip:
       value: 'yes'
       evidence: claimed
-      note: The policy says the app collects access logs that include your IP address, without saying how long they're kept.
+      note: The policy says the app collects access logs that include your IP address, without saying how long they're kept. Its payment partners take it too.
       sources: [privacy]
     proven: []
     policy: https://www.supervpn.best/privacy.html
@@ -111,7 +111,7 @@ criteria:
   account:
     email:
       value: optional
-      note: The apps work without an account. Logging in takes an email address.
+      note: The apps work without an account. Logging in or buying VIP takes an email address.
       sources: [privacy, play-data-safety]
     personal_data:
       value: []
@@ -197,14 +197,15 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-11-08
+          date: 2026-12-20
           source: play
         - platform: ios
           date: 2026-11-07
           source: app-store
     store_label:
       value: not_collected
-      sources: [app-store]
+      note: Its privacy policy says the app collects logs with your IP address.
+      sources: [app-store, privacy]
 
   pricing:
     monthly:
@@ -226,7 +227,8 @@ criteria:
       sources: [play, faq]
     refund_days:
       value: null
-      note: It doesn't publish a refund policy.
+      note: It doesn't publish a refund policy, though SuperVPN Pro's listing says "you can cancel VIP at any time and get a full refund".
+      sources: [play-pro]
     cancel:
       value: self
       note: VIP is a Google Play subscription.
@@ -250,6 +252,9 @@ criteria:
       sources: [contact]
 
 refs:
+  play-pro:
+    url: https://play.google.com/store/apps/details?id=com.jrzheng.supervpnpayment&hl=en
+    title: SuperVPN Pro on Google Play
   home:
     url: https://supervpn.best/
     title: SuperVPN homepage
