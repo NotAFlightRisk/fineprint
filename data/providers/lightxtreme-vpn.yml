@@ -172,7 +172,7 @@ criteria:
       note: The terms let it slow down users who download heavily for long periods.
       sources: [faq, terms]
     streaming:
-      value: [netflix, disney_plus, prime_video, hulu]
+      value: [netflix, disney_plus, prime_video, max, hulu]
       sources: [faq]
 
   clients:
@@ -201,10 +201,10 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-12-09
+          date: 2026-12-21
           source: app-store
         - platform: android
-          date: 2026-09-18
+          date: 2026-12-18
           source: play
     store_label:
       value: tracking
@@ -247,9 +247,9 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        It says it "encrypts 100% of your internet data" and lets you "stay anonymous online", hiding "all your
-        Internet whereabouts", and calls itself "internationally certified security software".
-      sources: [download, pricing, faq]
+        Its homepage says you're "100% anonymous and untraceable", and it calls itself "internationally certified
+        security software".
+      sources: [home, faq]
     affiliates:
       value: true
       note: Affiliates are offered up to 50% commission.
