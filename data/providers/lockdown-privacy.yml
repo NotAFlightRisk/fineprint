@@ -95,8 +95,10 @@ criteria:
       value: [audit]
       evidence: verified
       note: >-
-        Engineers and one firm checked Confirmed's no-logging claims and AWS setup between 2018 and 2020, using
-        an audit kit Confirmed created. Nothing has been checked since the app changed hands in 2023 and 2025.
+        Engineers and one firm checked Confirmed's no-logging claims and AWS setup between 2018 and 2020, using an
+        audit kit Confirmed created. Factor13's, in December 2018, found that IP addresses were kept when its
+        anti-abuse rules went off, which its 2020 audit kit says had stopped. Nothing has been checked since the app
+        changed hands in 2023 and 2025.
       sources: [oo-report, audit-2020-lerman, audit-2018-factor13]
     policy:
       value: https://lockdownprivacy.com/privacy
@@ -133,8 +135,8 @@ criteria:
           source: audit-2018-koven
       evidence: verified
       note: >-
-        All of the Confirmed VPN servers Secure Tunnel runs on, by engineers and one firm working through
-        Confirmed's own audit kit. A 2021 OpenAudit of the app is now behind a login, and the audit Appex promised
+        Of the Confirmed VPN servers Secure Tunnel runs on, by engineers and one firm working through Confirmed's own
+        audit kit. The first of them was mostly of Open Watch, the app it built for checking them. A 2021 OpenAudit of the app is now behind a login, and the audit Appex promised
         in 2023 never appeared.
       sources: [oo-report, openaudit-blog, appex-blog]
     report:
@@ -166,9 +168,15 @@ criteria:
       value: [app_store]
       note: Only sold through in-app purchases on the App Store.
       sources: [secure-tunnel, subscription-code]
+    retention:
+      value: null
+      note: >-
+        Confirmed's 2023 policy says it deletes your account within 90 days of you asking. Celestian's app policy, the
+        one the App Store links, says it keeps data for as long as it needs it.
+      sources: [confirmed-privacy, celestian-privacy]
     deletion:
       value: on_request
-      note: The app's delete button just drafts an email asking support to delete the account.
+      note: The app's delete button just drafts an email asking support to delete the account. Celestian's policy wants a copy of your ID with a request.
       sources: [delete-code, celestian-privacy]
 
   security:
