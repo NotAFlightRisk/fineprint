@@ -99,8 +99,18 @@ criteria:
       note: Through Gen Digital's vulnerability programme, which says not every report qualifies for a reward.
       sources: [security]
     incidents:
-      value: []
-      note: None found that involve the VPN.
+      value:
+        - date: 2024-06-27
+          summary: >-
+            The FTC charged that Avast sold browsing data from its antivirus and extensions through its Jumpshot
+            subsidiary, while claiming they blocked tracking. AVG's products were part of it. Avast closed Jumpshot in
+            2020, and in 2024 agreed to pay $16.5 million.
+          handled: poorly
+          source: ftc-order
+      note: >-
+        None that involve the VPN. In 2015 a Google researcher found that AVG's Web TuneUp extension exposed the browsing
+        history of its 9 million users, which has since been fixed.
+      sources: [jumpshot-faq, webtuneup-2015]
     disclosure:
       value: true
       sources: [security]
@@ -154,7 +164,10 @@ criteria:
       note: The support FAQ names data centre locations, but not whether AVG owns the servers.
     virtual_locations:
       value: null
-      note: The VPN page and support FAQ don't say whether any locations are virtual.
+      note: >-
+        A support page says all its servers are physical, but Avast's VPN, from the same company, says that too and still
+        labels some as virtual.
+      sources: [vpn-update]
     servers:
       value: null
       note: Claims more than 100 server locations, but gives no server count.
@@ -199,7 +212,8 @@ criteria:
   clients:
     platforms:
       value: [windows, macos, ios, android]
-      sources: [desktop-guide, mobile-guide]
+      note: There's a browser extension too, which only controls the installed app.
+      sources: [desktop-guide, mobile-guide, vpn-policy]
     open_source:
       value: none
       sources: [eula]
@@ -216,6 +230,9 @@ criteria:
         - platform: ios
           date: 2026-02-17
           source: app-store
+        - platform: android
+          date: 2026-10-20
+          source: play
     store_label:
       value: linked
       sources: [app-store]
@@ -272,6 +289,18 @@ criteria:
     activism: null
 
 refs:
+  ftc-order:
+    url: https://www.ftc.gov/news-events/news/press-releases/2024/06/ftc-finalizes-order-avast-banning-it-selling-or-licensing-web-browsing-data-advertising-requiring-it
+    title: FTC finalizes order with Avast (June 2024)
+  jumpshot-faq:
+    url: https://support.avast.com/en-us/article/jumpshot-settlement-faqs/
+    title: Avast, Jumpshot settlement FAQs
+  webtuneup-2015:
+    url: https://www.scworld.com/news/avgs-chrome-extension-exposes-personal-data-of-9-million-users
+    title: SC Media, AVG's Chrome extension exposes personal data of 9 million users (29 December 2015)
+  vpn-update:
+    url: https://support.avg.com/SupportArticleView?l=en&urlName=vpn-update-and-troubleshootingavg
+    title: AVG Secure VPN, update and troubleshooting
   transparency:
     url: https://www.avast.com/transparency-report
     title: Avast transparency report, with AVG's figures (August 2025)
