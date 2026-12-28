@@ -131,6 +131,10 @@ criteria:
           summary: VerSprite reported a macOS bug letting local users run code as root (CVE-2017-17809). Golden Frog shipped a fix 12 days later.
           handled: well
           source: cve-2017-17809
+      note: >-
+        In 2022 AppEsteem also found the app adding its own root certificate, which could let whoever holds it read
+        encrypted traffic. We found no response from VyprVPN.
+      sources: [root-cert-2022]
 
   account:
     email:
@@ -342,6 +346,9 @@ criteria:
       sources: [support-contact]
 
 refs:
+  root-cert-2022:
+    url: https://appleinsider.com/articles/22/04/20/surfshark-turbovpn-and-more-are-secretly-undermining-security
+    title: AppleInsider on AppEsteem's root certificate findings (20 April 2022)
   service-history:
     url: https://support.vyprvpn.com/hc/en-us/articles/50176476297741-VyprVPN-Service-History
     title: VyprVPN service history
