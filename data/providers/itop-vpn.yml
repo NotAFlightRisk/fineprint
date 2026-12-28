@@ -112,6 +112,10 @@ criteria:
       value: [card, app_store]
       note: Web orders go through a third-party reseller, and the site doesn't list which other methods it takes.
       sources: [privacy, refund]
+    retention:
+      value: no_limit
+      note: The policy says some of your details may stay in its archives after you delete your account, with no time limit.
+      sources: [privacy]
     deletion:
       value: self
       note: From the iOS app. Otherwise the privacy policy says to contact support.
@@ -119,16 +123,16 @@ criteria:
 
   security:
     protocols:
-      value: [other]
+      value: [wireguard, other]
       note: >-
-        It offers TCP, UDP and HTTPS modes without naming the protocol underneath. Its pages variously
-        give the encryption as AES-256 or Salsa20/ChaCha20.
-      sources: [windows, mac, about]
+        WireGuard is only on iPhone and iPad. The rest are TCP, UDP and HTTPS modes, with nothing on what's
+        underneath. Its pages variously give the encryption as AES-256 or Salsa20/ChaCha20.
+      sources: [app-store, windows, mac, about]
     post_quantum: none
     kill_switch:
       value: app
-      note: The Windows page mentions a built-in kill switch without saying how it works.
-      sources: [windows]
+      note: Its site says it turns itself on and blocks everything if the VPN drops.
+      sources: [free-vpn, manual-ios, windows]
     dns:
       value: null
       note: It advertises DNS leak protection without saying whose DNS servers it uses.
@@ -143,7 +147,7 @@ criteria:
     hosting: null
     virtual_locations:
       value: null
-      note: It claims 100+ locations, but its full server list names 59 countries, and it doesn't say whether any are virtual.
+      note: It claims 100+ countries, but its full server list names 59, and it doesn't say whether any are virtual.
       sources: [servers]
     servers:
       value: 3200
@@ -151,7 +155,7 @@ criteria:
       sources: [servers]
     countries:
       value: 59
-      note: Countries on its full server list. Its pages say 100+ locations.
+      note: Countries on its full server list, though the same page claims 100+.
       sources: [servers]
     server_countries:
       value: [AR, BR, CA, CL, CR, MX, PE, US, AT, BE, CZ, HR, DK, EE, FI, FR, DE, GR, HU, IS, IE, IT, LV, LT, LU, NL, NO, PL, PT, RO, RU, SK, SI, ES, SE, CH, TR, UA, GB, AU, BD, HK, IN, ID, IL, JP, KZ, MY, PH, SG, KR, TH, VN, EG, NG, MK, SA, ZA, AE]
@@ -160,7 +164,6 @@ criteria:
   features:
     connections:
       value: 8
-      note: The iOS App Store listing says 5 devices.
       sources: [purchase, ios, store, app-store]
     multihop:
       value: true
@@ -174,6 +177,10 @@ criteria:
     blocking:
       value: [ads, trackers, malware]
       sources: [purchase, windows]
+    torrenting:
+      value: some
+      note: It has servers just for P2P.
+      sources: [servers]
     dedicated_ip:
       value: true
       note: It costs extra, through the Advanced plan.
