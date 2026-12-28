@@ -189,8 +189,8 @@ criteria:
       sources: [protocols, security-article]
     kill_switch:
       value: app
-      note: A setting on Windows, Android and iOS that cuts the internet if the VPN drops, but not after you disconnect yourself.
-      sources: [kill-switch, features-settings]
+      note: A setting on Windows, Android and iOS that cuts the internet if the VPN drops, but not after you disconnect yourself. A study published in 2022 found that DNS requests still leaked with it on.
+      sources: [kill-switch, features-settings, vpnalyzer-2022]
     dns:
       value: null
       note: It says DNS requests are encrypted, but not whose servers answer them.
@@ -350,6 +350,9 @@ criteria:
       sources: [chat-support, premium-benefits]
 
 refs:
+  vpnalyzer-2022:
+    url: https://www.ndss-symposium.org/wp-content/uploads/2022-285-paper.pdf
+    title: "VPNalyzer: Systematic Investigation of the VPN Ecosystem (NDSS 2022, PDF)"
   play:
     url: https://play.google.com/store/apps/details?id=hotspotshield.android.vpn
     title: Hotspot Shield on Google Play

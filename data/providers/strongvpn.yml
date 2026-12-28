@@ -123,8 +123,8 @@ criteria:
       value: app
       note: >-
         A setting in the Windows and macOS apps, and on macOS only with OpenVPN or L2TP. The mobile
-        apps don't have one.
-      sources: [kill-switch]
+        apps don't have one. A study published in 2022 found that its desktop apps still leaked with it on.
+      sources: [kill-switch, vpnalyzer-2022]
     dns:
       value: first_party
       sources: [dns-leaks]
@@ -296,6 +296,9 @@ criteria:
       sources: [contact]
 
 refs:
+  vpnalyzer-2022:
+    url: https://www.ndss-symposium.org/wp-content/uploads/2022-285-paper.pdf
+    title: "VPNalyzer: Systematic Investigation of the VPN Ecosystem (NDSS 2022, PDF)"
   home:
     url: https://strongvpn.com/
     title: StrongVPN homepage

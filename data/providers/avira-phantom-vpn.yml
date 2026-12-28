@@ -97,7 +97,13 @@ criteria:
       value: true
       note: Through Gen Digital's vulnerability programme, which says not every report qualifies for a reward.
       sources: [security]
-    incidents: []
+    incidents:
+      value: []
+      grade: ok
+      note: >-
+        In 2023 researchers found that its Mac and iPhone apps could be tricked into sending traffic outside the VPN
+        (CVE-2023-36673). There's no response or fix on record, so it's graded ok rather than good.
+      sources: [tunnelcrack, cve-2023-36673]
     disclosure:
       value: true
       sources: [security]
@@ -292,6 +298,12 @@ refs:
   imc-2018:
     url: https://www.cs.uic.edu/~ckanich/papers/khan2018anempirical.pdf
     title: An Empirical Analysis of the Commercial VPN Ecosystem (IMC 2018, PDF)
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
+  cve-2023-36673:
+    url: https://nvd.nist.gov/vuln/detail/CVE-2023-36673
+    title: CVE-2023-36673 (NVD)
   home:
     url: https://www.avira.com/en/free-vpn
     title: Avira Phantom VPN

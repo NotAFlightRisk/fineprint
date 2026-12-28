@@ -154,6 +154,10 @@ criteria:
       value: first_party
       evidence: claimed
       sources: [help-leaks, download]
+    ipv6:
+      value: leaks
+      note: Studies in 2022 and 2025 both found it leaking, the second one on Android and iPhone too.
+      sources: [vpnalyzer-2022, ipv6-2025]
 
   infra:
     ram_only:
@@ -302,6 +306,12 @@ criteria:
       sources: [about, download]
 
 refs:
+  vpnalyzer-2022:
+    url: https://www.ndss-symposium.org/wp-content/uploads/2022-285-paper.pdf
+    title: "VPNalyzer: Systematic Investigation of the VPN Ecosystem (NDSS 2022, PDF)"
+  ipv6-2025:
+    url: https://arxiv.org/pdf/2512.19698
+    title: Smoothing Rough Edges of IPv6 in VPNs (December 2025, PDF)
   root-cert-2022:
     url: https://appleinsider.com/articles/22/04/20/surfshark-turbovpn-and-more-are-secretly-undermining-security
     title: AppleInsider on AppEsteem's root certificate findings (20 April 2022)
