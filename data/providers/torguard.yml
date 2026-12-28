@@ -123,8 +123,9 @@ criteria:
       note: >-
         The settlement and the breach are dated to the month, as no day was given. In 2023 researchers also found that
         a hostile Wi-Fi network could make its Windows, Mac, Linux, iPhone and Android apps send traffic outside the
-        VPN (TunnelCrack). We found no response from TorGuard.
-      sources: [settlement, bittorrent-post, breach-post, blackmail-post, ceo-post, tunnelcrack]
+        VPN (TunnelCrack). A 2022 report says version 4.8 let someone using your computer read your login details
+        without admin rights. We found no response from TorGuard to either.
+      sources: [settlement, bittorrent-post, breach-post, blackmail-post, ceo-post, tunnelcrack, cve-2022]
     disclosure:
       value: true
       sources: [bounty-2024]
@@ -329,6 +330,9 @@ criteria:
       sources: [privacy, play]
 
 refs:
+  cve-2022:
+    url: https://almorabea.net/cves/torguard.html
+    title: The researcher's page on CVE-2022-37835 in TorGuard 4.8
   tunnelcrack:
     url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
     title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
