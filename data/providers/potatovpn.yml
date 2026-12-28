@@ -110,6 +110,10 @@ criteria:
       value: [card, paypal, app_store]
       note: Also Apple Pay, Google Pay, and crypto through CoinGate without saying which coins. Crypto can't be refunded.
       sources: [pricing, terms]
+    retention:
+      value: on_close
+      note: Kept for as long as you use the service, according to the policy.
+      sources: [privacy]
     deletion:
       value: on_request
       sources: [privacy]
@@ -120,7 +124,7 @@ criteria:
       note: The site only says "multi-protocols". Researchers found the Android app uses its own closed tunnelling protocol, shared with X-VPN.
       sources: [home, hidden-links-2025]
     post_quantum:
-      value: none
+      value: null
       note: Nothing is published about its protocol's key exchange.
       sources: [home]
     kill_switch:
@@ -175,7 +179,7 @@ criteria:
   clients:
     platforms:
       value: [windows, macos, ios, android]
-      note: Plus an Amazon Fire TV app. The Mac app is on the App Store.
+      note: The Mac app is on the App Store.
       sources: [home, app-store, ms-store]
     open_source: none
     telemetry:
@@ -200,18 +204,21 @@ criteria:
     store_label:
       value: not_linked
       sources: [app-store]
+    tv:
+      value: [fire_tv]
+      sources: [home]
 
   pricing:
     monthly:
       value: { amount: 11.99, currency: USD }
       sources: [pricing]
     best:
-      value: { amount: 6, currency: USD }
-      note: $71.99 a year. App store yearly plans start at $47.99, for mobile only.
-      sources: [pricing, app-store]
+      value: { amount: 4, currency: USD }
+      note: $47.99 a year in the App Store, for phones only. With computers too it's $49.99 there, or $71.99 on its site.
+      sources: [app-store, pricing]
     best_term:
       value: 12
-      sources: [pricing]
+      sources: [app-store, pricing]
     renewal_increase:
       value: 0
       sources: [pricing, terms]
