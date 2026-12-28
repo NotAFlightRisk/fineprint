@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: MenaVPN
 icon: mena-vpn.png
-checked: 2026-12-21
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -98,6 +98,10 @@ criteria:
       value: [card, app_store]
       note: Cards go through Stripe on the website.
       sources: [terms]
+    retention:
+      value: no_limit
+      note: Receipts are kept while your account's active and for "a reasonable period afterward".
+      sources: [privacy]
     deletion:
       value: on_request
       sources: [privacy]
@@ -151,15 +155,23 @@ criteria:
       sources: [support]
     port_forwarding: false
     split_tunnel:
-      value: null
-      note: It doesn't advertise split tunnelling.
-    blocking: []
+      value: true
+      sources: [windows, mac]
+    blocking:
+      value: [ads, malware]
+      evidence: claimed
+      note: Its website says so, but neither app store listing mentions it.
+      sources: [netflix, mac]
+    torrenting:
+      value: all
+      evidence: claimed
+      sources: [france]
     data_cap:
       value: unlimited
       sources: [buy]
     streaming:
-      value: [netflix]
-      sources: [netflix]
+      value: [netflix, iplayer, disney_plus, prime_video, hulu]
+      sources: [netflix, france]
     censorship:
       value: [AE]
       note: Its UAE guide says the government blocks most VPNs, and that MenaVPN still gets through.
@@ -168,7 +180,7 @@ criteria:
   clients:
     platforms:
       value: [windows, macos, ios, android, browser]
-      note: The Mac app is the iOS one on Apple silicon. The browser extension is for Chrome. Its Linux page offers no download.
+      note: The browser extension is for Chrome. Its Linux page offers no download.
       sources: [support, windows, app-store, play, chrome, linux]
     open_source:
       value: none
@@ -191,7 +203,7 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-12-14
+          date: 2026-12-21
           source: play
         - platform: ios
           date: 2026-12-16
@@ -236,8 +248,10 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: It promises "military-grade encryption", and 90+ countries against the 19 it lists.
-      sources: [buy, servers]
+      note: >-
+        It calls its no-logs policy "verified", but it's never had an audit. It also promises you'll "Stay 100% anonymous
+        with military-grade encryption", and 90+ countries against the 19 it lists.
+      sources: [netflix, privacy, whatsapp, buy, servers]
     affiliates:
       value: true
       note: Through FlexOffers, with a 30-day cookie.
@@ -315,6 +329,15 @@ refs:
   netflix:
     url: https://menavpn1.com/best-vpn-for-netflix
     title: MenaVPN, best VPN for Netflix
+  mac:
+    url: https://menavpn1.com/vpn-for-mac
+    title: MenaVPN for Mac
+  france:
+    url: https://menavpn1.com/france
+    title: MenaVPN, VPN for France
+  whatsapp:
+    url: https://menavpn1.com/vpn-for-whatsapp
+    title: MenaVPN, VPN for WhatsApp
   uae:
     url: https://menavpn1.com/uae
     title: 'MenaVPN, VPN in Dubai: unblock WhatsApp, Tinder and Netflix'
