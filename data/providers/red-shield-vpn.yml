@@ -117,6 +117,10 @@ criteria:
       value: [card, app_store, bitcoin, other_crypto]
       note: Other crypto is DASH. Telegram Stars are also accepted.
       sources: [about, auto-renewal, refunds]
+    retention:
+      value: no_limit
+      note: The policy only says it keeps your details "for as long as is necessary".
+      sources: [policy]
     deletion:
       value: self
       sources: [faq, policy]
@@ -231,7 +235,7 @@ criteria:
           date: 2026-12-11
           source: play
         - platform: ios
-          date: 2026-12-10
+          date: 2026-12-19
           source: app-store
         - platform: browser
           date: 2026-10-06
