@@ -96,6 +96,12 @@ criteria:
       sources: [help-centre]
     incidents:
       value:
+        - date: 2020-05-06
+          summary: >-
+            Researchers found that someone on the same network could make the app download a fake update, and so install
+            malware. PrivateVPN had fixed it on 26 March, and there was no sign of anyone using it.
+          handled: well
+          source: sc-2020
         - date: 2018-02-20
           summary: >-
             VerSprite reported root privilege escalation bugs in the macOS app's helper tool
@@ -226,6 +232,9 @@ criteria:
       sources: [wireguard-guides, openvpn-configs]
     releases:
       value:
+        - platform: android
+          date: 2026-12-10
+          source: google-play
         - platform: ios
           date: 2026-12-10
           source: app-store
@@ -361,6 +370,9 @@ refs:
   recruit:
     url: https://privatevpn.com/recruit-and-earn/
     title: Recruit and earn
+  sc-2020:
+    url: https://www.scworld.com/news/vulnerabilities-in-two-vpns-opened-door-to-fake-malicious-updates
+    title: SC Media, Vulnerabilities in two VPNs opened door to fake, malicious updates (May 6, 2020)
   versprite-004:
     url: https://github.com/VerSprite/research/blob/master/advisories/VS-2018-004.md
     title: VerSprite advisory VS-2018-004, PrivateVPN for macOS
