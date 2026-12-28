@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Final VPN
 icon: final-vpn.png
-checked: 2026-12-19
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -14,8 +14,8 @@ criteria:
     legal_entity:
       value: METAPHASE LTD
       note: >-
-        The App Store seller and Google Play developer. Its privacy policy says the app is provided by DevTech, and the
-        company has filed dormant accounts every year since it was formed.
+        The App Store seller and Google Play developer. Its privacy policy says the app is provided by DevTech. In
+        December 2026 it replaced all of its earlier accounts, which had said the company was dormant.
       sources: [app-store, play, register, privacy, filings]
     owner:
       value: null
@@ -33,8 +33,8 @@ criteria:
       sources: [home, register-officers]
     sister_brands:
       value: []
-      note: METAPHASE LTD's only other app is Alowa, a calling app.
-      sources: [app-store]
+      note: METAPHASE LTD's other apps, like Alowa for calls and VIRA for AI chat, aren't VPNs.
+      sources: [app-store, play]
     acquisitions: []
 
   jurisdiction:
@@ -62,9 +62,10 @@ criteria:
       note: The privacy policy doesn't cover what the VPN servers keep.
       sources: [privacy]
     bandwidth:
-      value: null
-      note: The privacy policy doesn't cover what the VPN servers keep.
-      sources: [privacy]
+      value: 'yes'
+      evidence: claimed
+      note: Your account page shows your total use, and a breakdown from the last hour up to seven days.
+      sources: [help]
     source_ip:
       value: null
       note: >-
@@ -152,8 +153,8 @@ criteria:
       sources: [play]
     blocking:
       value: []
-      note: The website says it helps you avoid phishing, scams and malware, but the apps list no blocking feature.
-      sources: [home, play]
+      note: The website said it helps you avoid phishing, scams and malware, but the apps list no blocking feature.
+      sources: [home-2025, play]
     data_cap:
       value: unlimited
       note: Its Persian web store also sells one-month plans capped at 5, 10 or 20 GB.
@@ -169,7 +170,7 @@ criteria:
       value: null
       note: >-
         The Android app includes Firebase Analytics and Crashlytics, while its Play listing says it shares no data.
-        Whether you can turn them off isn't stated.
+        That form also says data isn't encrypted in transit. Whether you can turn them off isn't stated.
       sources: [play, play-data-safety]
     trackers:
       value: 2
@@ -215,30 +216,33 @@ criteria:
       sources: [help, store]
     cancel:
       value: self
-      note: In Google Play or your Apple account, as it's only sold in the apps.
-      sources: [play, app-store]
+      note: In Google Play or your Apple account. Its web store sells a month at a time.
+      sources: [play, app-store, store]
 
   ethics:
     misleading_claims:
       value: true
       note: >-
-        The website calls it one of the fastest VPNs in the world and says it helps you avoid phishing, scams and
+        The website called it "One of the fastest VPNs in the world" and said it helps you avoid phishing, scams and
         malware, with no blocking feature in the apps.
-      sources: [home]
+      sources: [home-2025, play]
     affiliates: false
     review_sites: false
     activism: false
 
   other:
     support:
-      value: [email]
-      note: A Gmail address, plus Telegram and help inside the apps.
-      sources: [play, help]
+      value: [email, tickets, live_chat]
+      note: A Gmail address, tickets in the app, and a chat box on its help page.
+      sources: [play, app-store, help]
 
 refs:
   privacy-blocked:
     url: https://web.archive.org/web/20261120194614/https://finalvpn.app/privacy.html
     title: Final VPN privacy policy, blocked by Cloudflare (Wayback Machine, 20 November 2026)
+  home-2025:
+    url: https://web.archive.org/web/20250402161340/https://finalvpn.app/
+    title: Final VPN homepage (archived April 2025)
   home:
     url: https://finalvpn.app/
     title: FinalVPN - Fast & Secure VPN
