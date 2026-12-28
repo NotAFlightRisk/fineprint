@@ -1,6 +1,10 @@
 {
-  "commit": "4f672afd9f2e85dead6e3ad131e0eb5435e66905",
+  "commit": "9cc2621c679919dbcf52d087f745cfd070431e8e",
   "entries": [
+    {"date":"2026-12-28","commit":"9cc2621","pr":1788,"id":"ghostpath","name":"Ghost Path","changes":[{"key":"identity.team","grade":"ok"},{"key":"logging.shared","grade":"bad"},{"key":"security.protocols","grade":"good"}]},
+    {"date":"2026-12-28","commit":"61c2001","pr":1787,"id":"belkavpn","name":"BelkaVPN","changes":[{"key":"logging.shared","grade":"bad"},{"key":"account.retention","from":"Not checked","to":"Kept for a set time","grade":"ok"},{"key":"account.deletion","from":"Ask support","to":"Delete it yourself","grade":"good"},{"key":"features.obfuscation"},{"key":"clients.platforms"}]},
+    {"date":"2026-12-28","commit":"ee9b256","pr":1786,"id":"extremevpn","name":"ExtremeVPN","changes":[{"key":"jurisdiction.hq"},{"key":"logging.timestamps","from":"Unknown","to":"Deleted within 24 hours (claimed)","grade":"ok"},{"key":"account.retention","from":"Not checked","to":"No time limit","grade":"bad"},{"key":"clients.telemetry","from":"Unknown","to":"Opt-out (claimed)","grade":"bad"}]},
+    {"date":"2026-12-28","commit":"813dad2","pr":1785,"id":"bullvpn","name":"BullVPN","changes":[{"key":"logging.timestamps","grade":"bad"},{"key":"account.payment","removed":["Bank transfer"],"grade":"bad"},{"key":"account.deletion","from":"Not checked","to":"Ask support","grade":"ok"},{"key":"security.ipv6","from":"Not checked","to":"Blocked (claimed)","grade":"good"},{"key":"infra.servers"},{"key":"features.obfuscation","added":["Own method"],"removed":["V2Ray"],"grade":"good"}]},
     {"date":"2026-12-28","commit":"4f672af","pr":1784,"id":"starvpn","name":"StarVPN","changes":[{"key":"logging.shared","grade":"bad"},{"key":"infra.ram_only"},{"key":"clients.releases","from":"2 latest releases, latest Dec 2026","to":"3 latest releases, latest Dec 2026","grade":"good"},{"key":"pricing.free_tier"},{"key":"ethics.misleading_claims","grade":"bad"},{"key":"other.concerns","from":"None","to":"1 other red flag","grade":"bad"}]},
     {"date":"2026-12-28","commit":"124aab7","pr":1783,"id":"hide-my-ip","name":"Hide My IP","changes":[{"key":"security.protocols","grade":"good"}]},
     {"date":"2026-12-28","commit":"124aab7","pr":1783,"id":"vpn-gate","name":"VPN Gate","changes":[{"key":"logging.source_ip","grade":"bad"}]},
