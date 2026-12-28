@@ -209,8 +209,8 @@ criteria:
       value: system
       note: >-
         Firewall-based and on by default on desktop, with an option to block traffic whenever the VPN's
-        off. On iOS it only covers reconnects.
-      sources: [kill-switch-windows, settings-basic, settings-ios]
+        off. On iOS it only covers reconnects. A study published in 2022 found that DNS requests still leaked with it on.
+      sources: [vpnalyzer-2022, kill-switch-windows, settings-basic, settings-ios]
     dns:
       value: first_party
       sources: [settings-advanced]
@@ -402,6 +402,9 @@ criteria:
       sources: [delete-account, refund-request]
 
 refs:
+  vpnalyzer-2022:
+    url: https://www.ndss-symposium.org/wp-content/uploads/2022-285-paper.pdf
+    title: "VPNalyzer: Systematic Investigation of the VPN Ecosystem (NDSS 2022, PDF)"
   firefox-token:
     url: https://github.com/Rexyysilent/PI-ay-ay-disclosure
     title: "PI-ay-ay (VU#747975): How the PIA Firefox Extension Hands Your Bearer Token to Any Website That Asks"

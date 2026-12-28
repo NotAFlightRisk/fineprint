@@ -79,7 +79,13 @@ criteria:
     report: none
     canary: none
     bug_bounty: false
-    incidents: []
+    incidents:
+      value: []
+      grade: ok
+      note: >-
+        A 2018 study found its free trial putting ads into unencrypted web pages, with a script from its own site. There's no
+        response or fix on record, so it's graded ok rather than good.
+      sources: [imc-2018]
     disclosure:
       value: false
       note: There's no security.txt or disclosure policy on its site.
@@ -262,6 +268,9 @@ criteria:
       sources: [support]
 
 refs:
+  imc-2018:
+    url: https://www.cs.uic.edu/~ckanich/papers/khan2018anempirical.pdf
+    title: An Empirical Analysis of the Commercial VPN Ecosystem (IMC 2018, PDF)
   home:
     url: https://seed4.me/
     title: Seed4.Me homepage

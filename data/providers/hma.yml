@@ -152,7 +152,8 @@ criteria:
     post_quantum: null
     kill_switch:
       value: app
-      sources: [features]
+      note: A study published in 2022 found that its desktop apps still leaked with it on.
+      sources: [features, vpnalyzer-2022]
     dns:
       value: first_party
       sources: [no-log-page]
@@ -294,6 +295,9 @@ criteria:
       sources: [contact-form, servers]
 
 refs:
+  vpnalyzer-2022:
+    url: https://www.ndss-symposium.org/wp-content/uploads/2022-285-paper.pdf
+    title: "VPNalyzer: Systematic Investigation of the VPN Ecosystem (NDSS 2022, PDF)"
   imc-2018:
     url: https://www.cs.uic.edu/~ckanich/papers/khan2018anempirical.pdf
     title: An Empirical Analysis of the Commercial VPN Ecosystem (IMC 2018, PDF)

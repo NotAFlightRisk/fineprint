@@ -112,15 +112,15 @@ criteria:
       sources: [post-quantum]
     kill_switch:
       value: app
-      note: On desktop and Android, not iOS. On Windows, App Guard can also block chosen apps when the VPN drops, even with Astrill closed.
-      sources: [kill-switch, guide-ios]
+      note: On desktop and Android, not iOS. On Windows, App Guard can also block chosen apps when the VPN drops, even with Astrill closed. A study published in 2022 found that the desktop apps still leaked with it on.
+      sources: [kill-switch, guide-ios, vpnalyzer-2022]
     dns:
       value: first_party
       sources: [stealth-vpn]
     ipv6:
       value: blocked
-      note: In the Android app, bar some local connections that Android sends directly.
-      sources: [guide-android-words]
+      note: In the Android app, bar some local connections that Android sends directly. The same 2022 study found that the desktop apps leaked it.
+      sources: [guide-android-words, vpnalyzer-2022]
 
   infra:
     ram_only:
@@ -271,6 +271,9 @@ criteria:
       sources: [faq, support]
 
 refs:
+  vpnalyzer-2022:
+    url: https://www.ndss-symposium.org/wp-content/uploads/2022-285-paper.pdf
+    title: "VPNalyzer: Systematic Investigation of the VPN Ecosystem (NDSS 2022, PDF)"
   about:
     url: https://www.astrill.com/about-us
     title: About Astrill VPN
