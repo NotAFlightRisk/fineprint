@@ -12,19 +12,22 @@ criteria:
         The iOS app is sold by MogoTech Inc., which the app terms named as the operator until at least
         April 2025 and whose website was a copy of Plato Master's in 2024 and 2025. The terms the apps link
         to now name "Plato Master Super Fast VPN Proxy Ltd.".
-      sources: [terms, play, app-store, app-terms, terms-2025, mogotech-2025, platomaster]
+      sources: [play, register, app-store, app-terms, terms-2025, mogotech-2025, platomaster]
     owner:
       value: null
       note: Neither company names a parent, and how Plato Master and MogoTech Inc. are related isn't stated.
       sources: [terms, mogotech]
     founded:
       value: 2022
-      note: The iOS app came out in December 2022 and the terms date from November 2022.
-      sources: [app-store, terms]
+      note: The iOS app came out in December 2022 and the terms date from November 2022, but the company was only registered in June 2024.
+      sources: [app-store, terms, register]
     team:
       value: anonymous
       sources: [platomaster, mogotech]
-    sister_brands: []
+    sister_brands:
+      value: []
+      note: The same developers also sell apps like PlatoVPN Pro and Plato VPN Super, and Plato Box, a proxy client for your own servers.
+      sources: [play, app-store]
     acquisitions: []
     funding:
       value: [subscriptions, ads]
@@ -34,14 +37,13 @@ criteria:
   jurisdiction:
     hq:
       value: HK
-      evidence: claimed
-      sources: [terms]
+      sources: [register, play]
     entities:
       value: [HK]
       note: >-
         MogoTech Inc., which sells the iOS app, gave a Toronto address on its website in 2025 without saying
         where it's registered.
-      sources: [terms, mogotech-2025]
+      sources: [register, mogotech-2025]
 
   logging:
     traffic:
@@ -91,6 +93,10 @@ criteria:
     payment:
       value: [card, app_store]
       sources: [payment, play]
+    retention:
+      value: no_limit
+      note: The policy keeps personal data "for as long as legally permitted".
+      sources: [privacy]
     deletion:
       value: on_request
       sources: [privacy]
@@ -100,7 +106,8 @@ criteria:
       value: null
       note: >-
         The store listings name WireGuard, OpenVPN, IKEv2 and V2Ray, but the 1.4.7 Android app only carried OpenVPN
-        and a tunnel of its own, and no copy of the 2.x app can be downloaded to check again.
+        and a tunnel of its own, and no copy of the 2.x app can be downloaded to check again. The iOS app added
+        "HY and Jigsaw protocols" in September 2026.
       sources: [play, app-store]
     post_quantum: null
     kill_switch: null
@@ -175,8 +182,8 @@ criteria:
     best_term: 12
     renewal_increase:
       value: 0
-      note: Plans bought on the website are one-off payments that don't renew.
-      sources: [home, payment]
+      note: The website sells its plans as one-off payments, though its terms say paid plans renew automatically.
+      sources: [home, payment, terms]
     free_tier:
       value: true
       note: The free version has ads and fewer servers.
@@ -191,8 +198,8 @@ criteria:
       sources: [terms]
     trial_days:
       value: 1
-      note: A one-day trial in the Android app, with no sign-up needed.
-      sources: [play]
+      note: A one-day trial in the Android app, with no sign-up needed. The App Store listing says three days.
+      sources: [play, app-store]
     cancel:
       value: self
       sources: [terms]
@@ -215,6 +222,9 @@ criteria:
       sources: [play, home]
 
 refs:
+  register:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query%5B0%5D%5Bkey1%5D=Brn&query%5B0%5D%5Bkey2%5D=equal&query%5B0%5D%5Bkey3%5D=76681567
+    title: Plato Master Technology Limited (Hong Kong Companies Registry)
   home:
     url: https://www.platovpn.com/en
     title: PlatoVPN homepage and pricing
