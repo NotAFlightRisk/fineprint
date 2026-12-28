@@ -186,6 +186,14 @@ criteria:
             case in its transparency report.
           handled: well
           source: transparency
+        - date: 2023-08-08
+          summary: >-
+            Researchers found that a hostile Wi-Fi network could make its Mac and iPhone apps send traffic outside the
+            VPN (TunnelCrack). NordVPN had just released a setting to guard against it, Stay invisible on a local
+            network. It's off until you turn it on, the app tells you to when it spots a risky network, and on iPhone
+            it can knock out your connection.
+          handled: well
+          source: invisible-lan
         - date: 2019-12-04
           summary: >-
             A researcher found an API that showed other customers' emails and payment details without
@@ -213,8 +221,12 @@ criteria:
             October 2019, months after finding out and once the key had leaked online.
           handled: poorly
           source: breach
-      note: The warrant and the Finnish breach are dated to the month, as no day was given.
-      sources: [payment-api-register, breach, spain-blocking, paris-appeal, renewal-response]
+      note: >-
+        The warrant and the Finnish breach are dated to the month, as no day was given. Researchers wrote in 2026 that
+        NordVPN never engaged when they reported, at least four times from 2019 to 2024, a flaw that lets someone on
+        your network work out what you're connected to. It comes from how phones handle VPNs, so it hit every other
+        Android app they tested too.
+      sources: [payment-api-register, breach, spain-blocking, paris-appeal, renewal-response, tunnelcrack, foci-2026]
 
   account:
     email:
@@ -429,6 +441,15 @@ criteria:
       sources: [contact]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
+  invisible-lan:
+    url: https://support.nordvpn.com/hc/en-us/articles/25202605194257-Invisibility-on-a-local-network-why-we-had-to-build-a-broken-feature
+    title: 'Invisibility on a local network: why we had to build a broken feature?'
+  foci-2026:
+    url: https://www.petsymposium.org/foci/2026/foci-2026-0007.pdf
+    title: Architectural VPN Vulnerabilities, Disclosure Fatigue, and Structural Failures (FOCI 2026, PDF)
   renewal-lawsuit:
     url: https://www.classaction.org/news/nord-security-facing-class-action-lawsuit-over-allegedly-tricking-customers-into-automatically-renewing-subscriptions
     title: ClassAction.org on the Nord Security auto-renewal lawsuit (2026)
