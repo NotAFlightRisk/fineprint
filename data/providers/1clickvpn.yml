@@ -91,7 +91,14 @@ criteria:
     report: none
     canary: none
     bug_bounty: false
-    incidents: []
+    incidents:
+      value: []
+      grade: ok
+      note: >-
+        In January 2025 a researcher tied Kodice to a group of 122 Chrome extensions, this one included, that used fake
+        translations to climb the store's search results. He said some of the others had been caught spying on users or
+        injecting ads, but not this one, so it's graded ok rather than good.
+      sources: [palant-2025]
     disclosure:
       value: false
       note: There's no security.txt, and its site has no disclosure policy.
@@ -258,6 +265,9 @@ criteria:
       sources: [terms, contact]
 
 refs:
+  palant-2025:
+    url: https://palant.info/2025/01/08/how-extensions-trick-cws-search/
+    title: Wladimir Palant, How extensions trick CWS search (January 2025)
   uvpn-terms:
     url: https://uvpn.me/terms-conditions/
     title: uVPN Terms and Conditions
