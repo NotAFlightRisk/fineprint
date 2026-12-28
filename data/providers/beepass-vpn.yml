@@ -268,11 +268,11 @@ criteria:
       value:
         - title: Default server uses a key everyone shares
           summary: >-
-            The app offers a built-in default server whose key everyone shares, so anyone watching your
-            network, your ISP included, can see which sites you visit and read unencrypted traffic. The app
-            warns you before you use it.
+            In the last code it published, from March 2024, the app's built-in server uses the same key for everyone.
+            Anyone watching your network, your ISP included, could get it out of the app, see which sites you visit and
+            read unencrypted traffic. The app warned you before you used it.
           severity: serious
-          source: about-strings
+          source: default-server
     support:
       value: [email]
       note: There's also a Telegram helpdesk bot.
@@ -327,6 +327,9 @@ refs:
   beepass-ui:
     url: https://github.com/ASL-19/beepassvpn-client/blob/main/src/beepass-ui/README.markdown
     title: beepassvpn-client, BeePass UI build docs
+  default-server:
+    url: https://github.com/ASL-19/beepassvpn-client/blob/main/src/beepass-ui/src/utils/getPersistedServers.ts
+    title: beepassvpn-client, the built-in default server's key
   about-strings:
     url: https://github.com/ASL-19/beepassvpn-client/blob/main/src/beepass-ui/src/strings/en.json
     title: beepassvpn-client, English app strings
