@@ -63,11 +63,11 @@ criteria:
       sources: [privacy]
     bandwidth:
       value: null
-      note: The privacy policy doesn't mention data use.
+      note: The privacy policy only mentions how much each server carries, not each user.
       sources: [privacy]
     source_ip:
       value: null
-      note: Says it doesn't store "full" IP addresses, which leaves partial ones open.
+      note: The policy says it doesn't store IP addresses, but also that it doesn't store "full" ones, which leaves partial ones open.
       sources: [privacy]
     proven:
       value: []
@@ -110,7 +110,7 @@ criteria:
       sources: [order, app-store, play]
     deletion:
       value: self
-      note: In the app.
+      note: In the Windows app. The policy says to ask support, who may check it's you.
       sources: [windows-msi, privacy]
 
   security:
@@ -235,8 +235,8 @@ criteria:
         connection records for an unstated time.
       sources: [app-store, privacy]
     affiliates:
-      value: null
-      note: Its policy mentions affiliate cookies for partners' referrals, but no programme is advertised.
+      value: true
+      note: Its policy says affiliate cookies let it pay commission to partners who send people its way.
       sources: [privacy]
     review_sites:
       value: false
