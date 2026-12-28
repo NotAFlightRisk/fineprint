@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: SkyVPN
 icon: skyvpn.png
-checked: 2026-12-26
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -17,22 +17,23 @@ criteria:
     owner:
       value: null
       note: >-
-        Who owns the three companies isn't public. The Play developer shares its name with the Dingtone calling
-        app, which in 2016 came from Hangzhou Tengzhan Technology, a company listed in China.
-      sources: [play, baijing-2016]
+        Hangzhou Tengzhan Technology in China wholly owned Dingtone Communications, the Google Play developer, according
+        to its 2018 annual report. It left China's NEEQ exchange in 2019, and nothing newer about who owns any of the
+        three companies is public.
+      sources: [tengzhan-2018, dingtone-register, play, tengzhan-delisting]
     founded:
       value: 2017
       note: Announced in April 2017. Its terms date from October 2016.
       sources: [launch-2017, terms]
     team:
-      value: anonymous
-      note: Its press releases quote an unnamed founder, and nobody running it is named.
-      sources: [press, pr-2020]
+      value: partial
+      note: Its own site names nobody, but TechNode named its founder in 2019.
+      sources: [press, technode-2019]
     sister_brands: []
     acquisitions:
       value: []
-      note: The App Store seller changed from Dingtone Communications Limited to Telos Protocol Limited between 2020 and 2023, with nothing published about why.
-      sources: [app-store-2020, app-store]
+      note: The App Store seller changed from Dingtone Communications Limited to Telos Protocol Limited between 2020 and 2023, with nothing published about why. They have the same registered office.
+      sources: [app-store-2020, app-store, dingtone-register, telos-register]
     funding:
       value: [subscriptions, ads]
       sources: [pricing, free-data]
@@ -43,8 +44,8 @@ criteria:
       sources: [terms, play]
     entities:
       value: [HK]
-      note: Where SkyVPN, Inc. and Telos Protocol Limited are registered isn't public.
-      sources: [play]
+      note: Where SkyVPN, Inc. is registered isn't public.
+      sources: [dingtone-register, telos-register]
 
   logging:
     traffic:
@@ -98,11 +99,15 @@ criteria:
 
   account:
     email:
-      value: null
+      value: optional
       note: >-
-        Its FAQ says the free plan needs an account, by email or a Facebook login on Android, while the iOS
-        listing says the basic service works without registering.
-      sources: [register, app-store]
+        Going by its Google Play form and the iOS listing, which says the basic service works without registering. Its
+        FAQ says the free plan needs an account.
+      sources: [play-data-safety, app-store, register]
+    deletion:
+      value: on_request
+      note: Going by its Google Play form.
+      sources: [play-data-safety]
     personal_data: []
     payment:
       value: [card, app_store]
@@ -124,8 +129,8 @@ criteria:
     kill_switch:
       value: app
       evidence: claimed
-      note: Windows app only, where it's on by default.
-      sources: [kill-switch]
+      note: On by default on Windows. A blog post says that's the only app with one, while the iOS and Android pages list it too.
+      sources: [kill-switch, ios, android]
     dns:
       value: null
       note: It doesn't say whose DNS servers the apps use.
@@ -158,8 +163,8 @@ criteria:
     split_tunnel:
       value: true
       evidence: claimed
-      note: It doesn't say which apps have it.
-      sources: [split-tunnel, download]
+      note: Listed for Windows, iOS and Android, but not Mac.
+      sources: [windows, ios, android]
     blocking: []
     torrenting:
       value: some
@@ -167,11 +172,13 @@ criteria:
       sources: [terms]
     data_cap:
       value: unlimited
-      note: Fair use applies, and it can throttle or cut off anyone going past a "reasonable" amount it doesn't define.
+      note: >-
+        It can throttle or cut off anyone using more than a "reasonable" amount. The terms put that at 600 MB a day on its
+        Basic service, and don't give a figure for paid plans.
       sources: [free-data, terms]
     streaming:
-      value: [netflix]
-      sources: [windows, home]
+      value: [netflix, max, hulu]
+      sources: [ios, android]
     censorship:
       value: [AE, RU, TR]
       note: Its homepage says it gets round government blocks in India, the UAE, Russia, Turkey and Cuba.
@@ -192,9 +199,9 @@ criteria:
       value: null
       note: >-
         The policy says the apps may use in-app analytics such as Google Analytics, and may collect a list of the
-        apps installed on your device, without mentioning a way to turn either off. The Windows app also posts to
-        a log-reporting server.
-      sources: [privacy, play, windows-setup]
+        apps installed on your device, without mentioning a way to turn either off. A 2026 study caught the Android app
+        sending your advertising ID, and the Windows app posts to a log-reporting server.
+      sources: [privacy, play, ndss-2026, windows-setup]
     fdroid: false
     releases:
       value:
@@ -283,9 +290,6 @@ refs:
   kill-switch:
     url: https://www.skyvpn.net/blog/whats-vpn-kill-switch-how-it-helps/
     title: 'VPN Kill Switch: What Is It and Why You Need It'
-  split-tunnel:
-    url: https://www.skyvpn.net/blog/whats-split-tunneling-vpn-how-it-helps-you/
-    title: What Is Split Tunneling VPN and How Can It Help You
   download:
     url: https://www.skyvpn.net/vpn-download
     title: Download Free VPN App for Windows, Mac, iOS & Android
@@ -301,9 +305,6 @@ refs:
   press:
     url: https://www.skyvpn.net/press
     title: SkyVPN press room
-  pr-2020:
-    url: https://www.pr.com/press-release/819598
-    title: Bans on WeChat and TikTok Lead to SkyVPN's Rapid Traffic Growth (PR.com, August 2020)
   play:
     url: https://play.google.com/store/apps/details?id=me.skyvpn.app
     title: SkyVPN - Fast Secure VPN on Google Play
@@ -313,9 +314,30 @@ refs:
   app-store-2020:
     url: https://web.archive.org/web/20201206020328/https://apps.apple.com/us/app/skyvpn-best-vpn-proxy-shield/id1225558991
     title: SkyVPN on the App Store (archived December 2020)
-  baijing-2016:
-    url: https://www.baijing.cn/article/7912
-    title: Baijing, Dingtone developer Tengzhan Technology lists on the NEEQ (7 September 2016, in Chinese)
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=me.skyvpn.app
+    title: SkyVPN's Google Play data safety form
+  ios:
+    url: https://www.skyvpn.net/vpn-for-ios
+    title: SkyVPN for iOS
+  android:
+    url: https://www.skyvpn.net/vpn-for-android
+    title: SkyVPN for Android
+  tengzhan-2018:
+    url: https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/XSB/2019-4/2019-04-29/5317607.PDF
+    title: Hangzhou Tengzhan Technology's 2018 annual report, page 17 (PDF, in Chinese)
+  tengzhan-delisting:
+    url: https://pdf.dfcfw.com/pdf/H2_AN201907011336975014_1.pdf
+    title: Notice of Tengzhan Technology's delisting from the NEEQ, July 2019 (PDF, in Chinese)
+  dingtone-register:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Brn&query[0][key2]=equal&query[0][key3]=65275325
+    title: Dingtone Communications, Limited in the Hong Kong Companies Registry
+  telos-register:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Brn&query[0][key2]=equal&query[0][key3]=69526423
+    title: Telos Protocol Limited in the Hong Kong Companies Registry
+  technode-2019:
+    url: https://technode.com/2019/04/08/chinese-led-blockchain-startup-wants-to-fix-privacy-issues-only-not-in-china/
+    title: TechNode, Chinese-led blockchain startup wants to fix privacy issues, only not in China (April 2019)
   launch-2017:
     url: https://www.prweb.com/releases/skyvpn_offers_zero_cost_premium_vpn_service_with_no_usage_log_policy/prweb14279771.htm
     title: SkyVPN Offers Zero-Cost Premium VPN Service with No Usage Log Policy (PRWeb, April 2017)
