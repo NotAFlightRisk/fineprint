@@ -142,14 +142,14 @@ criteria:
     hosting:
       value: null
       note: >-
-        Simoresta UAB holds its own IP address blocks and network numbers, but CometVPN doesn't say
-        whether its servers are owned or rented.
-      sources: [ripe-org, features]
+        Simoresta UAB holds its own IP address blocks and network numbers, and a help page calls the standard servers
+        "our own", but that doesn't say if it owns the hardware.
+      sources: [ripe-org, help-plans]
     virtual_locations:
       value: null
       note: >-
-        The location list includes North Korea and over 190 other countries, largely through the
-        residential add-on, and it doesn't say where the standard servers sit.
+        Its locations page says no server is a virtual location, but the list includes North Korea and over 190 other
+        countries, largely through the residential add-on.
       sources: [locations, residential]
     servers:
       value: null
@@ -230,13 +230,13 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-12-15
+          date: 2026-12-21
           source: play
         - platform: ios
-          date: 2026-12-08
+          date: 2026-12-21
           source: app-store
         - platform: browser
-          date: 2026-12-09
+          date: 2026-12-21
           source: chrome
     store_label:
       value: linked
