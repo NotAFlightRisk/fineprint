@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Tera VPN
 icon: tera-vpn.png
-checked: 2026-12-19
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -103,7 +103,9 @@ criteria:
   security:
     protocols:
       value: [openvpn, other]
-      note: Other is VLESS through Xray. The site and Play listing only mention OpenVPN.
+      note: >-
+        Other is VLESS through Xray. The app can also connect straight through Cloudflare's WARP, without saying when it
+        does. The site and Play listing only mention OpenVPN.
       sources: [apk, home]
     post_quantum:
       value: none
@@ -114,7 +116,7 @@ criteria:
       sources: [apk]
     dns:
       value: third_party
-      note: The Android app sets Cloudflare's 1.1.1.1 as the DNS server for OpenVPN connections.
+      note: The Android app sets Google's and Cloudflare's public DNS servers.
       sources: [apk]
 
   infra:
@@ -171,13 +173,13 @@ criteria:
     trackers:
       value: 4
       evidence: tested
-      note: AdMob, Flurry, Pangle and Sentry, found by checking version 5.3 against Exodus Privacy's tracker list.
+      note: AdMob, Flurry, Pangle and Sentry, found by checking version 5.5 against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
     releases:
       value:
         - platform: android
-          date: 2026-11-12
+          date: 2026-12-26
           source: play
 
   pricing:
@@ -241,7 +243,7 @@ refs:
     title: Tera VPN on Google Play (archived July 2025)
   apk:
     url: https://apkpure.net/tera-vpn/tera.aiapp.com
-    title: Tera VPN for Android 5.2, whose APK is built on OpenVPN for Android and Xray, with AdMob, Flurry Analytics and Sentry
+    title: Tera VPN for Android 5.5, whose APK is built on OpenVPN for Android and Xray, with AdMob, Flurry Analytics and Sentry
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
