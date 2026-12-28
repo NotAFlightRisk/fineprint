@@ -66,8 +66,9 @@ criteria:
       evidence: claimed
       note: >-
         Transfer contracts, recording which member device carried your traffic, when and how many bytes, are
-        kept 91 days by default, and 300 days or more while a payment or dispute still needs them.
-      sources: [retention, db-schema]
+        kept 91 days by default, and 300 days or more while a payment or dispute still needs them. The days you
+        connected are kept for 400.
+      sources: [retention, privacy, db-schema]
     bandwidth:
       value: 'yes'
       evidence: claimed
@@ -87,7 +88,9 @@ criteria:
     policy: https://ur.io/privacy
     shared:
       value: service_providers
-      note: If you share your connection, your device's id, how much data it carried and its payout wallet are published for the Bittensor validators that check payouts, and anyone can download them.
+      note: >-
+        Anyone who knows one of your devices' ids can look up your account's id. If you share your connection, your
+        device's id, how much data it carried and its payout wallet are published too.
       sources: [privacy, faq-pay]
 
   transparency:
@@ -104,7 +107,7 @@ criteria:
       evidence: verified
       note: >-
         Cure53 reviewed the code of the connect protocol, data plane, session encryption and peer identity in
-        November 2026 (calendar weeks 46 and 47), not the servers or the no-logs claim, and all nine findings
+        November 2026 (calendar weeks 46 and 47), not the servers or the no-logs claim, and all nine findings, eight of them rated high,
         were fixed. Leviathan's is a MASA check of the Android app. BringYour also cites a 2025 pentest of its
         web app and API by an unnamed firm, unpublished.
       sources: [faq-audited, audit-page]
@@ -140,22 +143,27 @@ criteria:
       value: [card, app_store, bitcoin, monero, other_crypto]
       note: Other crypto is USDC on Solana, shielded Zcash, ETH, SOL and TAO. Crypto buys a fixed term and doesn't renew.
       sources: [terms, faq-pay]
+    retention:
+      value: no_limit
+      note: Payments, purchases and payouts are kept for legal, tax and dispute reasons, with no end date.
+      sources: [privacy]
     deletion:
       value: self
+      note: Not while you have an App Store subscription that can still renew, so cancel that first.
       sources: [privacy, faq-delete]
 
   security:
     protocols:
-      value: [proprietary, wireguard]
+      value: [proprietary, wireguard, openvpn]
       note: >-
-        The apps use URnetwork's own protocol over TLS or QUIC. WireGuard is a Pro bridge for stock
-        WireGuard apps, with no end-to-end seal to the exit.
-      sources: [overview, faq-wireguard]
+        The apps use URnetwork's own protocol over TLS or QUIC. WireGuard and OpenVPN profiles come with Pro, for
+        other apps, and WireGuard has no end-to-end seal to the exit.
+      sources: [overview, products, faq-wireguard]
     post_quantum:
       value: default
       note: >-
         Post Quantum Encryption seals traffic end to end to the exit, and has shipped on in the five native apps
-        since version 2026.11.27. The browser extension and proxies can't use it.
+        since version 2026.11.28. The browser extension and proxies can't use it.
       sources: [threat-model]
     kill_switch:
       value: app
@@ -165,7 +173,9 @@ criteria:
       sources: [tour-android, faq-kill-switch]
     bypass:
       value: default
-      note: With the kill switch off, as it ships, SSH, other unlisted low ports and unrecognised encrypted protocols go out over your own connection.
+      note: >-
+        With the kill switch off, as it ships, SSH, other unlisted low ports, torrents and unrecognised encrypted
+        protocols go out over your own connection. Email sent on port 25 always does, even with it on.
       sources: [ip-security]
     dns:
       value: third_party
@@ -191,12 +201,12 @@ criteria:
       note: Locations come from the address BringYour sees, so a member can't just declare a city, though it's an estimate.
       sources: [faq-location]
     servers:
-      value: 92578
-      note: Member devices providing on 2026-12-20, not servers BringYour runs.
+      value: 68720
+      note: Member devices providing on 2026-12-28, not servers BringYour runs.
       sources: [stats-api]
     countries:
-      value: 96
-      note: Countries with a providing device on 2026-12-20. It moves from day to day, between 96 and 108 earlier in December.
+      value: 100
+      note: Countries with a providing device on 2026-12-28. It moves from day to day, between 88 and 127 in December.
       sources: [stats-api]
 
   features:
@@ -238,8 +248,8 @@ criteria:
 
   clients:
     platforms:
-      value: [windows, macos, linux_gui, ios, android, browser]
-      note: Browser extensions for Chrome, Edge and Firefox.
+      value: [windows, macos, linux_gui, ios, android, router, browser]
+      note: Browser extensions for Chrome, Edge and Firefox. The router app is for OpenWrt.
       sources: [install]
     open_source:
       value: all
@@ -329,10 +339,10 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        The homepage says no single node sees the full path. The apps' seal, on by default, mostly bears that
-        out, but its own docs say BringYour's relay can read traffic from the browser extension, web app and
-        proxies, which have no seal.
-      sources: [home, threat-model]
+        Its Google Play and F-Droid listings say "We keep no logs", but its policy keeps records of when you used it
+        and how much, for 91 days. The homepage also says no single node sees the full path, while its
+        docs say BringYour's relay can read traffic from the browser extension, web app and proxies.
+      sources: [play, fdroid, privacy, home, threat-model]
     affiliates: false
     review_sites: false
     activism: false
@@ -348,7 +358,7 @@ refs:
     title: URnetwork, The Privacy Network
   privacy:
     url: https://ur.io/privacy
-    title: URnetwork privacy policy (December 23, 2026)
+    title: URnetwork privacy policy (December 27, 2026)
   terms:
     url: https://ur.io/terms
     title: URnetwork terms of service
