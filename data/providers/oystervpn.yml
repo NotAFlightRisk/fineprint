@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: OysterVPN
 icon: oystervpn.svg
-checked: 2026-12-21
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -81,14 +81,16 @@ criteria:
     policy: https://oystervpn.com/privacy-policy/
     shared:
       value: partners
-      note: Google Analytics tracks visits and conversions on its site and in its apps, and payments go through PayPal and Stripe.
+      note: >-
+        Google Analytics tracks visits and conversions on its site and in its apps. If you use Smart Connect in the
+        browser extension, ipinfo.io gets your IP address.
       sources: [privacy]
 
   transparency:
     audits:
       value: []
-      note: The privacy policy says it carries out security audits, but none has been published.
-      sources: [privacy]
+      note: It says it hasn't had an outside audit yet, but plans to pay for one and publish it.
+      sources: [roadmap]
     report:
       value: none
       sources: [home]
@@ -140,6 +142,10 @@ criteria:
       value: first_party
       evidence: claimed
       sources: [dns-faq]
+    ipv6:
+      value: null
+      note: Its help centre says it doesn't support IPv6 and to turn it off, while its leak protection page says it stops IPv6 leaks.
+      sources: [ipv6-faq, leak-protection]
 
   infra:
     ram_only:
@@ -156,28 +162,32 @@ criteria:
       sources: [terms, virtual-servers, servers]
     servers:
       value: null
-      note: Its plans list 409+ servers, while its server page counts 45.
+      note: Its plans list 414+ servers, while its server page counts 31.
       sources: [pricing, servers]
     countries:
-      value: 36
-      note: Its server page lists 39 countries but shows no servers in three of them. Its plans say 40+.
+      value: 28
+      note: >-
+        Its server page lists 40 countries, but in late December 2026 it showed no servers in 12 of them, including
+        Germany, France and Canada. Its plans say 41+.
       sources: [servers, pricing]
     server_countries:
-      value: [AR, AU, AT, BR, BG, CA, CY, CZ, EG, FI, FR, DE, HK, IN, IE, IT, JP, KR, MY, MX, NL, PH, PL, PT, RU, SA, ZA, ES, SE, TW, TH, TR, AE, GB, US, VN]
+      value: [AR, AU, AT, BR, BG, CY, CZ, EG, FI, HK, IE, JP, KR, MY, MX, NO, PH, PT, RU, SA, ZA, TW, TH, TR, AE, GB, US, VN]
       sources: [servers]
 
   features:
     connections:
       value: 5
-      note: More are available as a paid add-on through support.
-      sources: [pricing, devices-faq]
+      note: More are a paid add-on through support. Its China and Iran pages say 10, but its plans and help centre say 5.
+      sources: [pricing, devices-faq, china, iran]
     multihop:
       value: false
       sources: [features]
     obfuscation:
       value: null
-      note: Its no-logs page mentions an obfuscation or Camouflage mode without saying how it works or which apps have it.
-      sources: [log-less, features]
+      note: >-
+        Its China page says it disguises VPN traffic as ordinary browsing, and its no-logs page mentions a Camouflage
+        mode, but neither says how it works or which apps have it.
+      sources: [china, log-less, features]
     port_forwarding:
       value: false
       sources: [features]
@@ -200,9 +210,9 @@ criteria:
       value: [netflix, iplayer, disney_plus, hulu, max, prime_video]
       sources: [streaming, prime-video]
     censorship:
-      value: [CN]
-      note: Its China page says it gets past the Great Firewall with obfuscated protocols.
-      sources: [china]
+      value: [CN, IR]
+      note: Its China and Iran pages say its protocols disguise VPN traffic to get past the filters.
+      sources: [china, iran]
 
   clients:
     platforms:
@@ -231,6 +241,10 @@ criteria:
     manual_config:
       value: [openvpn]
       sources: [linux, openvpn-windows]
+    verifiable:
+      value: [signed]
+      note: Only SHA-1 and MD5 checksums, for the Windows installer.
+      sources: [windows-app]
     releases:
       value:
         - platform: ios
@@ -243,7 +257,7 @@ criteria:
           date: 2026-10-20
           source: chrome-ext
         - platform: windows
-          date: 2026-08-19
+          date: 2026-12-24
           source: windows-app
         - platform: macos
           date: 2026-08-04
@@ -454,6 +468,18 @@ refs:
   china:
     url: https://oystervpn.com/servers/china-vpn/
     title: VPN for China
+  iran:
+    url: https://oystervpn.com/servers/iran-vpn/
+    title: VPN for Iran
+  roadmap:
+    url: https://oystervpn.com/roadmap/
+    title: OysterVPN public roadmap
+  ipv6-faq:
+    url: https://oystervpn.com/support/other-guides/does-oystervpn-support-ipv6/
+    title: Does OysterVPN support IPv6?
+  leak-protection:
+    url: https://oystervpn.com/features/ip-leak-protection/
+    title: IP leak protection
   apple-tv-app:
     url: https://apps.apple.com/us/app/oystervpn-fast-secure/id6813086637
     title: 'OysterVPN : Fast & Secure for Apple TV on the App Store'
