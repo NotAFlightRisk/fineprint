@@ -131,7 +131,10 @@ criteria:
       sources: [apps, features]
     dns:
       value: first_party
-      sources: [audit-securitum-2026, features]
+      note: >-
+        Its apps let you pick between its own DNS, Cloudflare, OpenDNS and Google. Its FAQ says the Android app uses
+        Google's by default.
+      sources: [audit-securitum-2026, features, mac-updates, android-updates, faq-vpn]
 
   infra:
     ram_only: null
@@ -186,7 +189,9 @@ criteria:
   clients:
     platforms:
       value: [windows, macos, ios, android, browser]
-      note: Android covers Android TV and Fire TV. Linux and routers are manual setup only.
+      note: >-
+        Android covers Android TV and Fire TV. Linux and routers are manual setup only. The Windows and Mac apps haven't
+        had an update since 2021.
       sources: [downloads, apps]
     open_source: none
     telemetry:
@@ -205,6 +210,12 @@ criteria:
         - platform: android
           date: 2026-08-28
           source: play
+        - platform: windows
+          date: 2021-09-09
+          source: windows-updates
+        - platform: macos
+          date: 2021-07-21
+          source: mac-updates
     store_label:
       value: not_collected
       sources: [app-store]
@@ -322,6 +333,12 @@ refs:
   unblocked:
     url: https://www.cactusvpn.com/smart-dns/unblocked-websites/
     title: Smart DNS unblocked websites
+  mac-updates:
+    url: https://www.cactusvpn.com/vpn-software/mac-os-updates/
+    title: CactusVPN app for macOS updates
+  android-updates:
+    url: https://www.cactusvpn.com/vpn-software/android-updates/
+    title: CactusVPN app for Android updates
   windows-updates:
     url: https://www.cactusvpn.com/vpn-software/windows-updates/
     title: CactusVPN app for Windows updates, with MD5 checksums
