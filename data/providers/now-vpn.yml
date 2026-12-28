@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Now VPN
 icon: now-vpn.png
-checked: 2026-12-19
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -20,9 +20,9 @@ criteria:
       note: >-
         No parent company. In 2025 the Tech Transparency Project found World Creation's sole shareholder and
         officer is a Chinese citizen, giving the address of the company's registered agent. Until at least
-        2023 the iOS app was sold by CTECH GLOBAL PTE LTD, a Singapore company TTP couldn't connect to World
-        Creation.
-      sources: [ttp-2025, app-store-2022]
+        2023 the iOS app was sold by CTECH GLOBAL PTE LTD, a Singapore company. TTP couldn't connect the two, but
+        CTECH's name is still at the foot of the privacy policy for Star VPN, another World Creation app.
+      sources: [ttp-2025, app-store-2023, star-privacy, play-star]
     founded:
       value: 2021
       note: The iOS app was released in September 2021.
@@ -33,8 +33,8 @@ criteria:
       sources: [home, ttp-2025]
     sister_brands:
       value: [Star VPN, Starlink VPN, ZeroPing VPN]
-      note: All three come from the same Google Play developer account. Starlink and ZeroPing also use Now VPN's terms and privacy policy.
-      sources: [play-developer, play-star, play-starlink, play-zeroping]
+      note: All three come from the same Google Play developer account, and ZeroPing's policy names World Creation too.
+      sources: [play-developer, play-star, play-starlink, play-zeroping, zeroping-privacy]
     acquisitions:
       value: null
       note: >-
@@ -192,13 +192,15 @@ criteria:
       sources: [privacy, exodus, play-data-safety]
     trackers:
       value: 9
-      note: Version 4.2.295 from February 2026. The app's on 4.2.332 now.
-      sources: [exodus, play]
+      note: >-
+        Version 4.2.295 from February 2026. The app's on 4.2.333 now. They include AppMetrica, ironSource, Unity Ads and
+        Yandex Ads, which its privacy policy doesn't name.
+      sources: [exodus, play, privacy]
     fdroid: false
     releases:
       value:
         - platform: android
-          date: 2026-10-29
+          date: 2026-12-22
           source: play
         - platform: ios
           date: 2026-07-15
@@ -307,6 +309,15 @@ refs:
   app-store-2025:
     url: https://web.archive.org/web/20250115215727/https://apps.apple.com/us/app/now-vpn-best-vpn-proxy/id1582922615
     title: Now VPN on the App Store, sold by World Creation Technology Limited (archived January 2025)
+  app-store-2023:
+    url: https://web.archive.org/web/20230205215312/https://apps.apple.com/us/app/now-vpn-best-vpn-proxy/id1582922615
+    title: Now VPN on the App Store, sold by CTECH GLOBAL PTE LTD (archived February 2023)
+  star-privacy:
+    url: https://www.vpn131.com/privacyPolicy
+    title: Star VPN privacy policy
+  zeroping-privacy:
+    url: https://www.vigor-ai.top/privacy
+    title: ZeroPing VPN privacy policy
   app-store-2022:
     url: https://web.archive.org/web/20221109001809/https://apps.apple.com/us/app/now-vpn-best-vpn-proxy/id1582922615
     title: Now VPN on the App Store, sold by CTECH GLOBAL PTE LTD (archived November 2022)
