@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: iProVPN
 icon: iprovpn.png
-checked: 2026-12-21
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -30,8 +30,9 @@ criteria:
       value: [FastestVPN]
       note: >-
         Its Android app calls FastestVPN's API, its servers share small address blocks with FastestVPN's,
-        and the two sites run the same pricing page code. Neither names an owner.
-      sources: [apk, support-servers, fastestvpn-servers, dns-ipro-bel, dns-fastest-bel, dns-ipro-dk, dns-fastest-dk, home, fastestvpn-pricing]
+        and the two sites run the same pricing page code. Neither names an owner. FastestVPN also sells white-label
+        apps, so iProVPN could be a customer.
+      sources: [white-label, apk, support-servers, fastestvpn-servers, dns-ipro-bel, dns-fastest-bel, dns-ipro-dk, dns-fastest-dk, home, fastestvpn-pricing]
     acquisitions:
       value: null
       note: Its ownership isn't published, so there's no way to tell whether it has changed hands.
@@ -139,15 +140,19 @@ criteria:
       sources: [support-servers, fastestvpn-servers, dns-ipro-bel, dns-fastest-bel, ip-bel]
     virtual_locations:
       value: null
-      note: It doesn't say whether any of its locations are virtual.
-      sources: [servers]
+      note: >-
+        One of its pages says it uses virtual locations, like a US one that's really in Europe, but its server list
+        doesn't mark any.
+      sources: [what-is-vpn, servers]
     servers:
       value: 250
       sources: [servers]
     countries:
       value: 33
-      note: Its server page advertises 36+ countries and, further down, 45+, while its Google Play listing says 47.
-      sources: [servers, play]
+      note: >-
+        Its server page advertises 36+ countries and, further down, 45+, while its Google Play listing says 47. It also
+        has pages selling servers in countries that aren't on its list, like Argentina and Finland.
+      sources: [servers, play, argentina, finland]
     server_countries:
       value: [AU, AT, BE, BG, CA, CO, CZ, DK, EG, FR, DE, GR, HK, HU, IN, ID, IE, IT, JP, LU, NO, PL, PT, RO, RS, SG, SK, ES, SE, CH, UA, GB, US]
       sources: [servers]
@@ -175,6 +180,10 @@ criteria:
     blocking:
       value: [ads, malware]
       sources: [features]
+    torrenting:
+      value: all
+      note: Its pricing page lists P2P servers, but nothing says torrenting only works on those.
+      sources: [features, pricing]
     data_cap:
       value: unlimited
       sources: [features]
@@ -238,8 +247,10 @@ criteria:
       sources: [pricing]
     best:
       value: { amount: 0.66, currency: USD }
-      note: $39.60 for five years, sold as four years plus one free.
-      sources: [pricing]
+      note: >-
+        $39.60 for five years, sold as four years plus one free. A pop-up on its homepage has had the same plan for
+        $28.80 since at least May 2026.
+      sources: [pricing, popup-offer, popup-offer-may]
     best_term:
       value: 60
       sources: [pricing]
@@ -401,6 +412,24 @@ refs:
   ip-bel:
     url: https://bgp.he.net/ip/193.9.114.212
     title: 193.9.114.212 on M247's network (Hurricane Electric BGP Toolkit)
+  white-label:
+    url: https://fastestvpn.com/white-label-vpn
+    title: FastestVPN white-label VPN
+  what-is-vpn:
+    url: https://iprovpn.com/virtual-private-network
+    title: iProVPN, what is a virtual private network?
+  argentina:
+    url: https://iprovpn.com/servers/argentina-vpn
+    title: iProVPN, Argentina VPN
+  finland:
+    url: https://iprovpn.com/servers/finland-vpn
+    title: iProVPN, Finland VPN
+  popup-offer:
+    url: https://iprovpn.com/cheap-vpn-subscription
+    title: iProVPN five-year plan for $28.80
+  popup-offer-may:
+    url: https://web.archive.org/web/20260520044448/https://iprovpn.com/cheap-vpn-subscription
+    title: iProVPN five-year plan for $28.80 (May 2026 copy, Wayback Machine)
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
