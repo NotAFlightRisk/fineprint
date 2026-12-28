@@ -74,7 +74,9 @@ criteria:
     bandwidth:
       value: aggregate
       evidence: claimed
-      note: The amount of data used is recorded against a pseudonymous user ID, for billing and load balancing.
+      note: >-
+        The amount of data used is recorded against a pseudonymous user ID, for billing and load balancing. That ID is
+        made from your computer's MAC address, though it says it can't be traced back to you.
       sources: [policy]
     source_ip:
       value: none
@@ -172,7 +174,7 @@ criteria:
       note: The location list doesn't say whether any server sits outside the country it's named for.
       sources: [product]
     servers:
-      value: 239
+      value: 236
       note: Its locations page counts active servers. The product page gives 249 "server locations".
       sources: [vpn-locations, product]
     countries:
