@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: LimeVPN
 icon: limevpn.svg
-checked: 2026-12-21
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -91,14 +91,15 @@ criteria:
       sources: [security]
     incidents:
       value:
-        - date: 2020-10-08
+        - date: 2021-07-01
           summary: >-
-            A breach of its billing backup server exposed about 23,000 customers' emails, IP and home addresses,
-            names, phone numbers and hashed passwords. Its 2026 write-up dates it to 2021 and only mentions email
-            addresses and payment details.
+            A hacker put 69,400 records from its billing database up for sale, with names, IP addresses and passwords,
+            and claimed to have every user's private keys. LimeVPN's 2026 write-up only mentions email addresses and
+            payment details, and another of its pages says it has had "no prior incidents".
           handled: poorly
-          source: hibp
-      sources: [hibp, breach-post]
+          source: threatpost
+      note: Have I Been Pwned lists 23,348 accounts from a LimeVPN breach, which it dates to October 2020.
+      sources: [threatpost, breach-post, compare-ipvanish, hibp]
     disclosure:
       value: false
       note: There's no security.txt, and its site has no disclosure policy.
@@ -180,7 +181,8 @@ criteria:
       sources: [security, download]
     port_forwarding:
       value: null
-      sources: [faq]
+      note: One of its glossary pages says its P2P servers support it, but nothing says how you'd set it up.
+      sources: [p2p-glossary, faq]
     split_tunnel:
       value: true
       evidence: claimed
@@ -193,6 +195,13 @@ criteria:
       value: true
       note: Comes with the Plus plan.
       sources: [pricing]
+    torrenting:
+      value: all
+      sources: [torrenting]
+    streaming:
+      value: [netflix, hulu, iplayer, disney_plus]
+      note: Promised for its dedicated IPs, which come with the Plus plan.
+      sources: [dedicated-ip]
     data_cap:
       value: unlimited
       note: The terms ban excessive use that degrades service for others, with no figure given.
@@ -251,8 +260,8 @@ criteria:
       sources: [refund]
     trial_days:
       value: null
-      note: The refund policy and FAQ say there's no free trial, while the pricing page offers one.
-      sources: [refund, faq, pricing]
+      note: The signup page offers 30 days free with no card, while the refund policy and FAQ say there's no free trial.
+      sources: [signup, refund, faq]
     cancel:
       value: self
       sources: [terms, pricing]
@@ -261,9 +270,9 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        It calls its encryption "military-grade" and "uncrackable", says shared IPs make activity "impossible to
-        trace", and says auditors have verified its no-logs policy, which its own no-logs page says hasn't happened.
-      sources: [about, security, breach-post, no-logs]
+        It says auditors have verified its no-logs policy, which its own no-logs page says hasn't happened, and claims
+        "no prior incidents" despite its 2021 breach. It also calls its encryption "military-grade" and "uncrackable".
+      sources: [breach-post, no-logs, compare-ipvanish, about, security]
     affiliates:
       value: null
       note: It doesn't say whether it pays affiliates.
@@ -308,6 +317,21 @@ refs:
   hibp:
     url: https://haveibeenpwned.com/Breach/LimeVPN
     title: LimeVPN breach (Have I Been Pwned)
+  threatpost:
+    url: https://threatpost.com/hacked-data-limevpn-dark-web/167492/
+    title: Threatpost, Hacked Data for 69K LimeVPN Users Up for Sale on Dark Web (1 July 2021)
+  compare-ipvanish:
+    url: https://www.limevpn.com/compare/limevpn-vs-ipvanish/
+    title: LimeVPN vs IPVanish
+  p2p-glossary:
+    url: https://www.limevpn.com/glossary/p2p/
+    title: LimeVPN glossary, P2P
+  torrenting:
+    url: https://www.limevpn.com/vpn-for-torrenting/
+    title: LimeVPN for torrenting
+  dedicated-ip:
+    url: https://www.limevpn.com/features/dedicated-ip/
+    title: LimeVPN dedicated IP
   breach-post:
     url: https://www.limevpn.com/blog/security/2021-data-breach-what-we-learned/
     title: 'The 2021 Data Breach: What Happened, What We Learned (LimeVPN blog, March 2026)'
