@@ -122,6 +122,13 @@ criteria:
       sources: [yeswehack, vdp]
     incidents:
       value:
+        - date: 2026-11-02
+          summary: >-
+            A researcher found that the Firefox extension gives your login token to any website that asks for a password
+            while it's connected, which is enough to use your account (CVE-2026-120627). They say PIA only sent template
+            replies over 76 days. Version 4.0.5, the current one from December 2024, still does it.
+          handled: poorly
+          source: firefox-token
         - date: 2020-07-07
           summary: >-
             A researcher found the Linux app's kill switch didn't stop forwarded traffic, such as from
@@ -395,6 +402,9 @@ criteria:
       sources: [delete-account, refund-request]
 
 refs:
+  firefox-token:
+    url: https://github.com/Rexyysilent/PI-ay-ay-disclosure
+    title: "PI-ay-ay (VU#747975): How the PIA Firefox Extension Hands Your Bearer Token to Any Website That Asks"
   about:
     url: https://www.privateinternetaccess.com/about-us
     title: About Private Internet Access
