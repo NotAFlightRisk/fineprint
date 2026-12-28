@@ -243,6 +243,12 @@ criteria:
             yearly no-logs audits. He left in 2023.
           handled: well
           source: doj-gericke
+        - date: 2018-06-24
+          summary: >-
+            A researcher found that the Windows app let any program on your computer take full control of it.
+            ExpressVPN paid a bounty and fixed it 11 days later, and the details came out that December.
+          handled: well
+          source: rpc-flaw
         - date: 2017-01-01
           summary: >-
             Turkish investigators traced deletions from the Karlov assassin's accounts to an ExpressVPN
@@ -466,6 +472,9 @@ criteria:
       sources: [live-chat, privacy-policy]
 
 refs:
+  rpc-flaw:
+    url: https://web.archive.org/web/20201209004817/https://medium.com/@Wflki/https-medium-com-wflki-cve-2018-15490-expressvpn-local-privilege-escalation-d22c86fecc47
+    title: The researcher's write-up of CVE-2018-15490 (Wayback copy)
   tunnelcrack:
     url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
     title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
