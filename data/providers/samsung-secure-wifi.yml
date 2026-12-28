@@ -1,0 +1,365 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Samsung Secure Wi-Fi
+icon: samsung-secure-wifi.png
+checked: 2026-12-28
+
+criteria:
+  identity:
+    website:
+      value: https://www.samsung.com/us/support/answer/ANS10003645/
+      sources: [galaxy-store]
+    legal_entity:
+      value: Samsung Electronics Co., Ltd.
+      sources: [terms, galaxy-store]
+    owner:
+      value: null
+      grade: na
+      note: Samsung Electronics is a public company listed in South Korea, with no parent above it.
+      sources: [ownership]
+    founded:
+      value: 2017
+      note: It started on cheaper Galaxy J phones, and reached the Galaxy Note 8 in December 2017.
+      sources: [sammobile-2017, purevpn]
+    team:
+      value: public
+      note: Samsung names its board, though nobody in charge of Secure Wi-Fi itself.
+      sources: [board]
+    sister_brands:
+      value: []
+      note: Samsung Max, its other VPN app, shut down in June 2026.
+      sources: [samsung-max]
+    acquisitions: []
+    funding:
+      value: [subscriptions, parent]
+      note: Everyone gets a free monthly allowance, and Samsung sells an unlimited plan on top.
+      sources: [knox-journals]
+
+  jurisdiction:
+    hq:
+      value: KR
+      sources: [terms, galaxy-store]
+    entities:
+      value: [KR, US, GB]
+      note: The companies named in its privacy notices. Samsung has many others around the world.
+      sources: [privacy, privacy-us]
+
+  logging:
+    traffic:
+      value: null
+      note: >-
+        The privacy notice doesn't say if it records the sites you visit. The Korean version says your encrypted
+        traffic is only collected temporarily, to pass it on, but lists it as kept until you close your account.
+      sources: [privacy, privacy-kr]
+    dns:
+      value: null
+      note: The privacy notice doesn't mention DNS.
+      sources: [privacy]
+    timestamps:
+      value: 'yes'
+      evidence: claimed
+      note: The privacy notice covers all the services on your Samsung account, and lists when and for how long you use each one.
+      sources: [privacy, privacy-us, privacy-kr]
+    bandwidth:
+      value: aggregate
+      evidence: claimed
+      note: Samsung keeps a running total, to enforce the free monthly allowance.
+      sources: [support, how-to]
+    source_ip:
+      value: 'yes'
+      evidence: claimed
+      note: The same notice lists your IP address among what it keeps for as long as you use your account, and doesn't leave Secure Wi-Fi out.
+      sources: [privacy]
+    proven: []
+    policy: https://policies.account.samsung.com/terms?appKey=j5p7ll8g33&applicationRegion=GBR&language=eng&region=GBR&type=PN
+    shared:
+      value: partners
+      note: >-
+        In the US, an ads setting lets Samsung share your account data with ad companies, which it says may count as a
+        sale. You can turn it off. In the UK it asks first.
+      sources: [privacy, privacy-us]
+
+  transparency:
+    audits: []
+    report:
+      value: regular
+      note: Its yearly sustainability report counts requests backed by Korean court warrants, but not ones from other countries.
+      sources: [sustainability]
+    canary: none
+    bug_bounty:
+      value: true
+      note: Samsung pays up to $1,000,000 for bugs in its phones, apps and services.
+      sources: [bounty]
+    incidents:
+      value:
+        - date: 2023-06-28
+          summary: >-
+            South Korea's privacy regulator fined Samsung 875.58 million won for not protecting people's data. In 2020
+            a mistake with its account database let some users see other people's details, and hackers took photos and
+            videos from 76 Samsung Cloud accounts. Samsung sued, and a Seoul court upheld the fine in November 2025.
+          handled: poorly
+          source: pipc-2023
+        - date: 2022-09-02
+          summary: >-
+            Hackers took customers' names, contact details, dates of birth and product registrations from Samsung's US
+            systems. Samsung knew by 4 August and told people on 2 September, but wouldn't say how many were
+            affected or why it took so long.
+          handled: poorly
+          source: techcrunch-2022
+      sources: [pipc-2023, court-2025, breach-notice]
+    disclosure:
+      value: true
+      sources: [bounty]
+
+  account:
+    email:
+      value: required
+      note: It needs a Samsung account.
+      sources: [support]
+    personal_data:
+      value: [name, dob, phone]
+      note: That's for the Samsung account, which also asks for your gender.
+      sources: [privacy]
+    payment:
+      value: [card]
+      sources: [support]
+    deletion:
+      value: self
+      note: You can wipe your Secure Wi-Fi data from the app, or close the whole Samsung account.
+      sources: [support, terms]
+    two_factor:
+      value: true
+      sources: [two-step]
+
+  security:
+    protocols:
+      value: [ikev2]
+      sources: [knox]
+    post_quantum:
+      value: default
+      evidence: claimed
+      note: It came as an upgrade for phones on One UI 8, with no setting to turn on. Samsung says it varies by country and model.
+      sources: [quantum]
+    kill_switch:
+      value: none
+      note: The app has no setting for one. When the free allowance runs out it disconnects, and tells you with a notification.
+      sources: [android]
+    bypass:
+      value: default
+      note: >-
+        Some apps go round it unless you add them in its settings, including YouTube, Google Play, Google Drive, Google
+        Photos and the Galaxy Store.
+      sources: [support, android, ctrl-blog]
+    dns:
+      value: null
+      note: Samsung doesn't say whose DNS servers it uses.
+      sources: [knox]
+
+  infra:
+    ram_only:
+      value: null
+      note: Samsung doesn't say how its servers are run.
+      sources: [knox]
+    hosting:
+      value: null
+      note: >-
+        Samsung doesn't say who runs the servers now. In 2019 it was McAfee, on Google Cloud, and PureVPN helped add the
+        two-relay setting in 2022. The privacy notice names none of them.
+      sources: [ctrl-blog, sammobile-2018, purevpn, techradar, privacy-us]
+    virtual_locations:
+      value: null
+      grade: na
+      note: There are no locations to pick.
+      sources: [how-to]
+
+  features:
+    connections:
+      value: 1
+      note: Paid plans cover one phone at a time, and you can only move yours to another once a month.
+      sources: [support, android]
+    multihop:
+      value: true
+      note: It's a setting called Enhanced privacy protection, which the free plan doesn't include.
+      sources: [support, knox-journals, android]
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      sources: [how-to]
+    blocking:
+      value: []
+      note: Samsung says it turns off tracking apps and websites, but doesn't explain how.
+      sources: [au-security, how-to]
+    data_cap:
+      value: unlimited
+      note: That's on the paid plans. The free allowance is 1 GB a month.
+      sources: [support]
+    auto_connect:
+      value: true
+      note: You have to turn it on, and let it see your location all the time.
+      sources: [support, android]
+
+  clients:
+    platforms:
+      value: [android]
+      note: >-
+        Built into Samsung Galaxy phones and tablets, where it's up to you to switch it on. It only works on Wi-Fi, not
+        mobile data, and Samsung says some countries, carriers and models may not have it.
+      sources: [galaxy-store, knox, au-security]
+    open_source:
+      value: none
+      note: It's built on strongSwan, an open source VPN client, but Samsung's own app isn't published.
+      sources: [ctrl-blog]
+    telemetry:
+      value: null
+      note: >-
+        Secure Wi-Fi collects how you use your apps unless you turn that off in its settings. It also has Google's
+        Firebase Analytics, and Samsung doesn't say how to turn that off.
+      sources: [support, android]
+    trackers:
+      value: 1
+      evidence: tested
+      note: >-
+        Firebase Analytics, found by checking version 9.8.10.16 from January 2026 against Exodus Privacy's tracker
+        list. The Galaxy Store has moved on to 10.6.
+      sources: [android, galaxy-store, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-11-03
+          source: galaxy-store
+
+  pricing:
+    monthly:
+      value: { amount: 1.99, currency: USD }
+      note: There's also a 24-hour pass for $0.99.
+      sources: [support]
+    best:
+      value: { amount: 1.99, currency: USD }
+      sources: [support]
+    best_term:
+      value: 1
+      sources: [support]
+    renewal_increase:
+      value: 0
+      sources: [support]
+    free_tier:
+      value: true
+      sources: [how-to, quantum]
+    free_data:
+      value: 1
+      note: Phones on Android 12 or older only get 250 MB.
+      sources: [quantum]
+    refund_days:
+      value: 7
+      note: From each monthly payment, or 14 days in Europe. The 24-hour pass only counts if you've used less than 1 MB.
+      sources: [support, android]
+    cancel:
+      value: self
+      sources: [refunds]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its security guide says "Your IP address cannot be used by anyone, including us" to see which sites you visit.
+        That's only true of its two-relay setting, which the free plan doesn't include.
+      sources: [knox, android]
+    affiliates:
+      value: false
+      note: Samsung pays affiliates for sales in its online shop, but Secure Wi-Fi is only sold inside the app.
+      sources: [affiliates, support]
+    review_sites: false
+    activism: false
+
+refs:
+  support:
+    url: https://www.samsung.com/us/support/answer/ANS10003645/
+    title: Use Secure Wi-Fi on your Galaxy phone
+  galaxy-store:
+    url: https://galaxystore.samsung.com/detail/com.samsung.android.fast
+    title: Secure Wi-Fi on the Galaxy Store
+  android:
+    url: https://apkpure.net/samsung-secure-wi-fi/com.samsung.android.fast
+    title: Secure Wi-Fi for Android 9.8.10.16
+  how-to:
+    url: https://www.samsung.com/uk/support/apps-services/how-to-use-secure-wi-fi/
+    title: How to use Secure Wi-Fi (Samsung UK)
+  refunds:
+    url: https://www.samsung.com/sg/support/apps-services/how-to-get-refund-or-cancel-plan-in-secure-wi-fi/
+    title: How to get a refund or cancel a Secure Wi-Fi plan (Samsung Singapore)
+  au-security:
+    url: https://www.samsung.com/au/security/
+    title: Galaxy Security (Samsung Australia)
+  knox-journals:
+    url: https://news.samsung.com/global/the-knox-journals-safeguarding-your-online-privacy-with-galaxy-security
+    title: Samsung on Secure Wi-Fi's two relays and free allowance (August 2024)
+  privacy:
+    url: https://policies.account.samsung.com/terms?appKey=j5p7ll8g33&applicationRegion=GBR&language=eng&region=GBR&type=PN
+    title: Samsung account Privacy Notice, UK (effective 28 October 2026)
+  privacy-us:
+    url: https://policies.account.samsung.com/terms?appKey=j5p7ll8g33&applicationRegion=USA&language=eng&region=USA&type=PN
+    title: Samsung account U.S. Privacy Notice (effective 28 October 2026)
+  privacy-kr:
+    url: https://policies.account.samsung.com/terms?appKey=j5p7ll8g33&applicationRegion=KOR&language=kor&region=KOR&type=PN
+    title: Samsung account privacy notice, South Korea (Korean)
+  terms:
+    url: https://policies.account.samsung.com/terms?appKey=j5p7ll8g33&applicationRegion=GBR&language=eng&region=GBR&type=TC
+    title: Samsung Services Terms and Conditions, UK (28 October 2026)
+  knox:
+    url: https://docs.samsungknox.com/admin/fundamentals/whitepaper/samsung-knox-mobile-security/network-security/wireless-communication-security/
+    title: Samsung Knox security guide, wireless communication
+  quantum:
+    url: https://news.samsung.com/global/samsung-introduces-future-ready-mobile-security-for-personalized-ai-experiences
+    title: Samsung announces quantum-resistant Secure Wi-Fi (July 2025)
+  purevpn:
+    url: https://www.purevpn.com/white-label/case-study/samsung/
+    title: PureVPN's case study on its work with Samsung
+  sammobile-2017:
+    url: https://www.sammobile.com/2017/12/04/galaxy-note-8-secure-wi-fi-vpn-feature-update/
+    title: SamMobile, Galaxy Note 8 gets Secure Wi-Fi (December 2017)
+  sammobile-2018:
+    url: https://www.sammobile.com/news/mcafee-extends-partnership-with-samsung/
+    title: SamMobile, McAfee extends partnership with Samsung (February 2018)
+  techradar:
+    url: https://www.techradar.com/news/pure-vpn-joins-forces-with-samsung-to-build-a-safer-online-world
+    title: TechRadar, PureVPN joins forces with Samsung (September 2022)
+  ctrl-blog:
+    url: https://www.ctrl.blog/entry/what-is-samsung-secure-wi-fi/
+    title: Ctrl blog, What is Samsung Secure Wi-Fi? (December 2019)
+  samsung-max:
+    url: https://techlomedia.in/2026/06/samsung-shuts-down-samsung-max-vpn-service-used-by-over-50-million-users-124679/
+    title: Techlomedia, Samsung shuts down Samsung Max (June 2026)
+  affiliates:
+    url: https://www.samsung.com/uk/samsung-affiliate-partners/
+    title: Samsung UK Affiliate Programme
+  ownership:
+    url: https://www.samsung.com/global/ir/stock-information/ownership-structure/
+    title: Samsung Electronics ownership structure
+  board:
+    url: https://www.samsung.com/global/ir/governance-csr/board-of-directors/
+    title: Samsung Electronics board of directors
+  sustainability:
+    url: https://www.samsung.com/global/sustainability/media/pdf/Samsung_Electronics_Sustainability_Report_2026_ENG.pdf
+    title: Samsung Electronics Sustainability Report 2026, page 68
+  bounty:
+    url: https://security.samsungmobile.com/rewardsProgram.smsb
+    title: Samsung Mobile Security Rewards Program
+  pipc-2023:
+    url: https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=8994
+    title: South Korea's privacy regulator on Samsung's fine (Korean, June 2023)
+  court-2025:
+    url: https://www.legaltimes.co.kr/news/articleView.html?idxno=91890
+    title: Legal Times, court upholds Samsung's fine (Korean, February 2026)
+  breach-notice:
+    url: https://www.samsung.com/us/support/securityresponsecenter/
+    title: Samsung's notice about its US data breach (September 2022)
+  techcrunch-2022:
+    url: https://techcrunch.com/2022/09/02/samsung-data-breach/
+    title: TechCrunch, Samsung says customer data stolen in July data breach (September 2022)
+  two-step:
+    url: https://www.samsung.com/uk/support/apps-services/what-is-two-step-verification/
+    title: How to manage two-step verification for your Samsung account
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
