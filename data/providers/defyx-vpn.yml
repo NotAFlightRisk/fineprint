@@ -67,7 +67,9 @@ criteria:
       sources: [policy]
     source_ip:
       value: null
-      note: The policy says it collects connection data "including" times and bandwidth, without saying whether your IP address is part of it.
+      note: >-
+        Lookup services like freeipapi.com and ip.sb can get it when the app starts or connects. The policy doesn't say
+        whether Defyx keeps it.
       sources: [policy]
     proven:
       value: []
@@ -272,7 +274,7 @@ refs:
     title: Download Defyx
   policy:
     url: https://unboundtech.de/defyx/privacy-policy
-    title: Defyx privacy policy (December 2026)
+    title: Defyx privacy policy (last updated 27 December 2026)
   terms:
     url: https://unboundtech.de/defyx/terms-and-conditions
     title: Defyx terms and conditions (December 2026)
