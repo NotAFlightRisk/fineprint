@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: 1VPN
 icon: 1vpn.png
-checked: 2026-12-19
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -69,7 +69,7 @@ criteria:
     policy: https://1vpn.org/privacy-policy/
     shared:
       value: partners
-      note: The policy names no third parties, but free Android users get Google AdMob ads, whose SDK collects device data.
+      note: The policy names Google's AdMob, which shows free Android users ads and collects device data, and Cloudflare.
       sources: [policy, app-changelog, app-pubspec]
 
   transparency:
@@ -92,10 +92,8 @@ criteria:
       value: []
       sources: [plans, policy]
     payment:
-      value: [card, paypal, app_store]
-      note: >-
-        Also cryptocurrency (without saying which coins), Alipay, Russia's SBP and Mir, and more through
-        Digiseller. The Android app sells through Google Play.
+      value: [card, paypal, app_store, other_crypto]
+      note: It doesn't say which coins it takes. Alipay's on there too, and the Android app sells through Google Play.
       sources: [plans, app-changelog]
     deletion:
       value: on_request
@@ -128,6 +126,10 @@ criteria:
         The Android app sends lookups through the tunnel to Cloudflare, with Google as a fallback. The extensions
         leave lookups to the proxy server, without saying whose resolver it uses.
       sources: [app-dns, app-changelog, ext-proxy]
+    bypass:
+      value: default
+      note: In the browser extension, WebRTC, which video calls use, goes outside the VPN unless you turn on Disable WebRTC.
+      sources: [ext-popup, cws]
     ipv6:
       value: tunnelled
       sources: [home, app-routes]
@@ -137,9 +139,9 @@ criteria:
     hosting:
       value: rented
       note: >-
-        The free servers' addresses belong to Vultr, BlackHOST and BlueVPS. It doesn't say where the premium
-        servers are hosted.
-      sources: [ext-free-locations, ip-vultr, ip-blackhost, ip-bluevps]
+        The free servers are mostly at BlueVPS and FDCservers, with a few at others like BlackHOST. It doesn't say where
+        the premium servers are hosted.
+      sources: [ext-free-locations, ip-bluevps, ip-fdcservers, ip-blackhost]
     virtual_locations: null
     servers: null
     countries:
@@ -185,8 +187,8 @@ criteria:
     telemetry:
       value: null
       note: >-
-        Neither app's source has analytics or crash reporting, but the Android app shows free users Google
-        AdMob ads, whose SDK collects device data, though its Play data safety form says no data is collected.
+        Neither app's source has analytics or crash reporting, but the Android app has RevenueCat for subscriptions and
+        shows free users Google AdMob ads, whose SDK collects device data. Its Play form says no data is collected.
       sources: [ext-source, app-pubspec, play]
     trackers:
       value: 1
@@ -202,8 +204,8 @@ criteria:
           date: 2026-12-08
           source: play
         - platform: browser
-          date: 2026-12-08
-          source: ext-release
+          date: 2026-12-25
+          source: cws
     verifiable:
       value: [signed]
       note: SHA-256 checksums and the signing certificate's fingerprint, for the Android APK only.
@@ -247,8 +249,8 @@ criteria:
       value: true
       note: >-
         It says your personal data is never stored, while its own privacy policy keeps your email address and
-        payment details.
-      sources: [home, policy]
+        payment details. The yearly plan's $1.99 has said "Deal Ends Soon" since at least September 2026.
+      sources: [home, policy, plans, plans-2026-09]
     affiliates: false
     review_sites: false
     activism: false
@@ -320,9 +322,15 @@ refs:
   ext-free-locations:
     url: https://github.com/1vpn/browser-extension/blob/main/src/utils/freeLocations.js
     title: 1VPN browser extension free locations (source)
-  ip-vultr:
-    url: https://rdap.arin.net/registry/ip/45.76.176.132
-    title: ARIN RDAP for a free Singapore server (Vultr)
+  ext-popup:
+    url: https://github.com/1vpn/browser-extension/blob/main/src/pages/popup/Popup.jsx
+    title: 1VPN browser extension settings, with Disable WebRTC off by default (source)
+  plans-2026-09:
+    url: https://web.archive.org/web/20260926201506/https://1vpn.org/select-plan/
+    title: 1VPN plans (archived September 2026)
+  ip-fdcservers:
+    url: https://rdap.arin.net/registry/ip/50.7.178.46
+    title: free-amsterdam-https-7-1.cloudwidecdn.com (50.7.178.46), registered to FDCservers
   ip-blackhost:
     url: https://rdap.db.ripe.net/ip/86.54.28.106
     title: RIPE RDAP for a free Amsterdam server (BlackHOST)
@@ -347,9 +355,6 @@ refs:
   github-app:
     url: https://github.com/1vpn/app
     title: 1VPN Android app on GitHub, with APK verification steps
-  ext-release:
-    url: https://github.com/1vpn/browser-extension/releases/tag/v4.2.5
-    title: 1VPN browser extension 4.2.5 release
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
