@@ -151,13 +151,25 @@ criteria:
       sources: [bug-bounty]
     incidents:
       value:
+        - date: 2026-12-15
+          summary: >-
+            A Spanish court told it to block everything on LaLiga's piracy lists for people in Spain, while accepting that
+            the lists can have mistakes in them, unless it can justify leaving something out. Proton is appealing.
+          handled: well
+          source: spain-blocking
+        - date: 2025-12-18
+          summary: >-
+            A Paris court ordered five big VPNs, including this one, to block pirate football sites for people in France, after
+            similar orders since May 2025. It didn't turn up in court for this one, but has appealed one of the earlier orders.
+          handled: well
+          source: paris-blocking
         - date: 2018-09-07
           summary: >-
             Cisco Talos found the Windows app could be made to run code as admin (CVE-2018-4010),
             getting round Proton's fix for an earlier bug. Proton patched it before it went public.
           handled: well
           source: talos-2018
-      sources: [talos-2018]
+      sources: [talos-2018, paris-appeal]
     disclosure:
       value: true
       sources: [security-txt, bug-bounty]
@@ -359,6 +371,15 @@ criteria:
       sources: [foundation]
 
 refs:
+  spain-blocking:
+    url: https://cyberinsider.com/proton-vpn-laliga-mass-blocking-ruling/
+    title: CyberInsider, Proton VPN to appeal Spanish court order requiring mass blocking (15 December 2026)
+  paris-blocking:
+    url: https://torrentfreak.com/french-court-orders-popular-vpns-to-block-more-pirate-sites-despite-opposition/
+    title: TorrentFreak, French Court Orders Popular VPNs to Block More Pirate Sites (15 January 2026)
+  paris-appeal:
+    url: https://torrentfreak.com/vpns-and-cloudflare-escape-beins-e10000-a-day-piracy-blocking-penalties/
+    title: TorrentFreak, VPNs and Cloudflare Escape beIN's €10,000-a-Day Piracy Blocking Penalties (16 October 2026)
   privacy-policy:
     url: https://protonvpn.com/privacy-policy
     title: Proton VPN privacy policy

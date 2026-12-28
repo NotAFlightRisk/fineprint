@@ -154,12 +154,24 @@ criteria:
       sources: [trust]
     incidents:
       value:
+        - date: 2026-12-08
+          summary: >-
+            A Milan court ordered it to block pirate Serie A streams for people in Italy. A Spanish court had ordered the
+            same for LaLiga in February, and NordVPN says that court refused in May to fine it for not fully doing it.
+          handled: well
+          source: milan-blocking
         - date: 2026-10-16
           summary: >-
             CERT Polska published a Windows app flaw (CVE-2026-106030) that let a local user stop
             other Windows services. It was fixed in version 8.12 through coordinated disclosure.
           handled: well
           source: cve-2026
+        - date: 2025-12-18
+          summary: >-
+            A Paris court ordered five big VPNs, including this one, to block pirate football sites for people in France, after
+            similar orders since May 2025. It argued that having no logs means it can't tell who's in France, and lost. It has appealed one of the earlier orders.
+          handled: well
+          source: paris-blocking
         - date: 2024-10-01
           summary: >-
             A Panamanian prosecutor's warrant made NordVPN hand over a user's payment details and
@@ -195,7 +207,7 @@ criteria:
           handled: poorly
           source: breach
       note: The warrant and the Finnish breach are dated to the month, as no day was given.
-      sources: [payment-api-register, breach]
+      sources: [payment-api-register, breach, spain-blocking, paris-appeal]
 
   account:
     email:
@@ -409,6 +421,18 @@ criteria:
       sources: [contact]
 
 refs:
+  milan-blocking:
+    url: https://www.advanced-television.com/2026/12/08/italy-court-orders-nordvpn-to-block-pirate-serie-a-streams/
+    title: "Advanced Television, Italy: Court orders NordVPN to block pirate Serie A streams (8 December 2026)"
+  spain-blocking:
+    url: https://torrentfreak.com/spanish-court-declines-to-fine-nordvpn-over-laliga-piracy-blocking-order/
+    title: TorrentFreak, Spanish Court Declines to Fine NordVPN Over LaLiga Piracy Blocking Order (22 May 2026)
+  paris-blocking:
+    url: https://torrentfreak.com/french-court-orders-popular-vpns-to-block-more-pirate-sites-despite-opposition/
+    title: TorrentFreak, French Court Orders Popular VPNs to Block More Pirate Sites (15 January 2026)
+  paris-appeal:
+    url: https://torrentfreak.com/vpns-and-cloudflare-escape-beins-e10000-a-day-piracy-blocking-penalties/
+    title: TorrentFreak, VPNs and Cloudflare Escape beIN's €10,000-a-Day Piracy Blocking Penalties (16 October 2026)
   play:
     url: https://play.google.com/store/apps/details?id=com.nordvpn.android
     title: NordVPN on Google Play
