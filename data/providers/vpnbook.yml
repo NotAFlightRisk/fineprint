@@ -109,9 +109,9 @@ criteria:
     protocols:
       value: [openvpn, wireguard, other]
       note: >-
-        Other is PPTP, whose security VPNBook calls basic, and Outline's Shadowsocks. The OpenVPN configs
-        skip the server certificate check OpenVPN calls an important precaution.
-      sources: [freevpn, pptp, outline, ovpn-config, openvpn-tls]
+        Other is PPTP, whose security VPNBook calls basic, and Outline's Shadowsocks. Everyone's OpenVPN config comes
+        with the same key, though that alone doesn't let anyone read your traffic.
+      sources: [freevpn, pptp, outline, ovpn-config]
     post_quantum: none
     kill_switch:
       value: null
@@ -141,7 +141,7 @@ criteria:
   features:
     connections:
       value: unlimited
-      note: There are no accounts. Each WireGuard config works on one device, but you can make one per device.
+      note: There are no accounts. Each WireGuard config works on one device and stops after 7 days, but you can make one per device.
       sources: [freevpn, wireguard]
     multihop: false
     obfuscation:
@@ -228,14 +228,6 @@ criteria:
     activism: false
 
   other:
-    concerns:
-      value:
-        - title: Every OpenVPN user shares one published key
-          summary: >-
-            Every OpenVPN config carries the same published client key and doesn't check it's talking to a
-            real VPNBook server, so anyone who can intercept your connection can pose as one and see your traffic.
-          severity: serious
-          source: ovpn-config
     support:
       value: [email]
       sources: [contact]
@@ -271,9 +263,6 @@ refs:
   ovpn-config:
     url: https://www.vpnbook.com/api/openvpn?hostname=us16.vpnbook.com&protocol=tcp443
     title: VPNBook OpenVPN config for us16.vpnbook.com, TCP 443
-  openvpn-tls:
-    url: https://github.com/OpenVPN/openvpn/blob/master/doc/man-sections/tls-options.rst
-    title: OpenVPN manual, TLS options (--remote-cert-tls)
   he-us16:
     url: https://bgp.he.net/ip/147.135.15.16
     title: us16.vpnbook.com (147.135.15.16), announced by OVH (AS16276)
