@@ -71,7 +71,7 @@ criteria:
     policy: https://www.le-vpn.com/vpn-terms-of-use/
     shared:
       value: partners
-      note: The policy only names payment processors, but the Android app includes Amplitude analytics and the Play listing says device IDs are shared.
+      note: The policy names payment processors, and Facebook and Twitter buttons on its site that can see your IP address. The Android app also includes Amplitude analytics, and the Play listing says device IDs are shared.
       sources: [terms, play]
 
   transparency:
@@ -99,7 +99,7 @@ criteria:
       note: It may ask for a copy of your passport or ID before activating an account, or if it suspects fraud.
       sources: [terms]
     payment:
-      value: [card, app_store, bitcoin, other_crypto]
+      value: [card, paypal, app_store, bitcoin, other_crypto]
       note: Crypto payments, app store purchases and renewals can't be refunded.
       sources: [terms, pricing, appstore]
     retention:
@@ -111,8 +111,8 @@ criteria:
       sources: [delete-account]
     two_factor:
       value: true
-      note: An authenticator app or backup codes, added in November 2026.
-      sources: [update]
+      note: An authenticator app or backup codes. It came to the apps in November 2026, but the website had it before.
+      sources: [update, story]
 
   security:
     protocols:
@@ -120,12 +120,15 @@ criteria:
       note: L2TP/IPSec and PPTP are still offered for manual setup.
       sources: [protocols]
     post_quantum:
-      value: optional
+      value: default
       evidence: claimed
-      note: >-
-        A Quantum-safe switch, off until you turn it on, adds an ML-KEM-768 exchange to WireGuard and Stealth
-        connections. It came out in November 2026.
-      sources: [post-quantum]
+      note: On by default for new installs on iPhone, iPad and Android, and a switch in most of its other apps.
+      sources: [stealth, post-quantum]
+    ipv6:
+      value: tunnelled
+      evidence: claimed
+      note: Its Windows page says so. A 2018 study found it leaking IPv6.
+      sources: [windows, imc-2018]
     kill_switch:
       value: system
       evidence: claimed
@@ -152,16 +155,15 @@ criteria:
       value: null
       sources: [servers]
     countries:
-      value: 81
+      value: 83
       sources: [servers]
     server_countries:
-      value: [AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IS, IE, IM, IT, LV, LT, LU, MT, MD, NL, MK, NO, PL, PT, RO, RU, RS, SI, ES, SE, CH, UA, GB, CA, MX, US, CR, SV, GT, HN, NI, PA, AR, BR, CL, CO, PE, UY, VE, AZ, BH, IQ, IL, KW, LB, OM, SA, ZA, TR, AE, AU, KH, CN, GE, HK, IN, ID, JP, KZ, MY, NZ, PK, PH, SG, KR, TW, TH, VN]
+      value: [AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IS, IE, IM, IT, LV, LT, LU, MT, MD, NL, MK, NO, PL, PT, RO, RU, RS, SI, ES, SE, CH, UA, GB, CA, MX, US, CR, SV, GT, HN, NI, PA, AR, BR, CL, CO, EC, PY, PE, UY, VE, AZ, BH, IQ, IL, KW, LB, OM, SA, ZA, TR, AE, AU, KH, CN, GE, HK, IN, ID, JP, KZ, MY, NZ, PK, PH, SG, KR, TW, TH, VN]
       sources: [servers]
 
   features:
     connections:
       value: 10
-      note: The Google Play listing still says five.
       sources: [pricing, linux, play]
     multihop:
       value: false
@@ -187,7 +189,7 @@ criteria:
       value: unlimited
       sources: [pricing]
     streaming:
-      value: [netflix, iplayer]
+      value: [netflix, disney_plus, prime_video, iplayer]
       sources: [netflix-page, download-android]
     censorship:
       value: [CN, IR, RU]
@@ -223,7 +225,7 @@ criteria:
     releases:
       value:
         - platform: windows
-          date: 2026-12-08
+          date: 2026-12-25
           source: update
         - platform: android
           date: 2026-12-07
@@ -280,8 +282,8 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: It promises "military-grade" encryption and that it doesn't record your online activity, "Period", while its policy keeps connection times, IP addresses and data use.
-      sources: [about, terms]
+      note: It promises "complete privacy", and makes it "impossible for third parties to monitor or intercept your online activities", while its policy keeps connection times, IP addresses and data use.
+      sources: [download-ios, terms]
     affiliates:
       value: true
       sources: [terms]
