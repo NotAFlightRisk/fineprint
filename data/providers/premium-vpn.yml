@@ -71,8 +71,8 @@ criteria:
     policy: https://p-vpn.com/policy/
     shared:
       value: partners
-      note: Its site uses Google Analytics, Yandex Metrica and Meta Pixel, and the app sends crash logs and analytics to Firebase.
-      sources: [policy]
+      note: Its site uses Google Analytics, Yandex Metrica and Meta Pixel, and the app sends crash logs and analytics to Firebase. The Android app has Yandex's AppMetrica too.
+      sources: [policy, apk]
 
   transparency:
     audits:
@@ -93,8 +93,8 @@ criteria:
     email:
       value: required
       evidence: claimed
-      note: Your access key is sent by email, for the free trial too.
-      sources: [home]
+      note: Your access key is sent by email. For the free trial, you can get one from its Telegram bot instead.
+      sources: [home, trial-key]
     personal_data:
       value: []
       sources: [home]
@@ -164,16 +164,16 @@ criteria:
     telemetry:
       value: null
       note: >-
-        The policy says the app sends crash logs and analytics to Firebase, and the Android app also carries Sentry,
-        with nothing on turning either off.
+        The policy says the app sends crash logs and analytics to Firebase, and the Android app also carries Sentry
+        and AppMetrica, with nothing on turning any of them off.
       sources: [policy, apk]
     trackers:
       value: 4
       evidence: tested
       note: >-
-        Crashlytics, Facebook Analytics, Firebase Analytics and Sentry, found by checking version 1.15.0 from
-        November 2026, from its own download store and signed by Google Play, against Exodus Privacy's tracker list.
-        Google Play has 1.16.0.
+        Crashlytics, Facebook Analytics, Firebase Analytics and Sentry, found by checking version 1.16.0, from its
+        own download store and signed by Google Play, against Exodus Privacy's tracker list. It also has AppMetrica,
+        which the list misses.
       sources: [apk, exodus-signatures]
     fdroid: false
     releases:
@@ -182,7 +182,7 @@ criteria:
           date: 2026-12-07
           source: app-store
         - platform: android
-          date: 2026-12-04
+          date: 2026-12-24
           source: play
     store_label:
       value: not_collected
@@ -207,15 +207,15 @@ criteria:
       sources: [tariffs]
     free_tier:
       value: false
-      note: There's a 3-day trial with 3 GB.
+      note: There's a 5-day trial with 15 GB.
       sources: [home]
     refund_days:
       value: 5
       note: You get it all back within 5 days, and a pro-rated refund after that.
       sources: [tariffs, oferta]
     trial_days:
-      value: 3
-      note: Capped at 3 GB on one device, once per person, with no card needed.
+      value: 5
+      note: Capped at 15 GB on one device, once per person, with no card needed.
       sources: [trial-key]
     cancel:
       value: self
@@ -262,7 +262,7 @@ refs:
     title: Premium VPN privacy policy
   download:
     url: https://p-vpn.com/#download
-    title: Premium VPN downloads (Windows 1.15.0, macOS 1.8.0, Android and iOS)
+    title: Premium VPN downloads (Windows, macOS, Android and iOS)
   trial-key:
     url: https://p-vpn.com/trial-key/
     title: Premium VPN trial key
@@ -291,8 +291,8 @@ refs:
     url: https://apps.apple.com/us/app/premium-vpn-fast-secure/id6541755279
     title: Premium VPN - Fast & Secure on the App Store, by Fedor Roshchupkin
   apk:
-    url: https://storage.googleapis.com/premiumvpn/release/android/1.15.0/PremiumVPNInstaller.apk
-    title: Premium VPN 1.15.0 for Android, from its own download store (a Flutter app on Xray-core 26.10.10)
+    url: https://storage.googleapis.com/premiumvpn/release/android/1.16.0/PremiumVPNInstaller.apk
+    title: Premium VPN 1.16.0 for Android, from its own download store (a Flutter app on Xray-core 26.10.10)
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
