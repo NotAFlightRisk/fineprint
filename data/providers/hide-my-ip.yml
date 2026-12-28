@@ -114,7 +114,7 @@ criteria:
       value: [wireguard, openvpn, other]
       note: >-
         Every app uses WireGuard. Other is Xray, which the Mac and Android apps fall back to, and OpenVPN is only for
-        manual setup. The Windows app's Legacy Mode is a proxy that doesn't encrypt your connection.
+        manual setup. The Windows app's Legacy Mode is a proxy, and doesn't encrypt the connection to its server.
       sources: [kb-app-features, kb-linux, vpn-protection]
     post_quantum: none
     kill_switch:
