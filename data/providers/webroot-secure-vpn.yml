@@ -14,8 +14,11 @@ criteria:
       sources: [website-terms, consumer-terms, uk-terms]
     owner:
       value: OpenText
-      note: Open Text Corporation, listed in Toronto and on Nasdaq, bought Webroot with Carbonite in 2019.
-      sources: [opentext-2019, privacy-policy]
+      note: >-
+        Open Text Corporation, listed in Toronto and on Nasdaq, bought Webroot with Carbonite in 2019. In December
+        2026 it agreed to sell both to Securonix, owned by the private equity firm Vista. It expects the sale to close
+        by the end of June 2027.
+      sources: [opentext-2019, sale-2026, sale-2026-register, privacy-policy]
     founded:
       value: 2018
       note: It launched as Webroot WiFi Security in October 2018, which Webroot now lists as a legacy product.
@@ -25,8 +28,9 @@ criteria:
       note: OpenText's executives are named, but no one running Webroot or the VPN is.
       sources: [ot-leaders, about]
     sister_brands:
-      value: []
-      sources: [about]
+      value: [Webroot WiFi Security]
+      note: Its older VPN app, still in both app stores.
+      sources: [wifi-security-app, wifi-security-play]
     acquisitions:
       value:
         - date: 2019-12-24
@@ -72,10 +76,11 @@ criteria:
       value: null
       evidence: claimed
       note: >-
-        Webroot advertises a "no-log policy" but doesn't publish one, and the OpenText privacy policy its apps
-        link to has no VPN section. The network is PureVPN's white-label one, whose partners can opt into a
-        track with logging. Its predecessor, WiFi Security, logged when each session began and ended.
-      sources: [product, privacy-policy, purevpn-privacy, wifi-security-data]
+        Webroot advertises a "no-log policy" but doesn't publish one, and the OpenText privacy policy its apps link to
+        has no VPN section. Its terms let its services collect how long your sessions are. The network is PureVPN's
+        white-label one, whose partners can opt into a track with logging. Its predecessor, WiFi Security, logged when
+        each session began and ended.
+      sources: [product, privacy-policy, consumer-terms, purevpn-privacy, wifi-security-data]
     bandwidth:
       value: null
       note: >-
@@ -97,8 +102,11 @@ criteria:
     policy: https://www.opentext.com/about/privacy
     shared:
       value: partners
-      note: OpenText's policy shares data with marketing agencies and third-party networks, and says its ad cookies can count as sharing for targeted advertising.
-      sources: [privacy-policy]
+      note: >-
+        OpenText's policy shares data with marketing agencies and third-party networks, and says its ad cookies can
+        count as sharing for targeted advertising. Webroot's terms also take a permanent licence to use and transfer
+        what its services collect, which can include your IP address, location and search history.
+      sources: [privacy-policy, consumer-terms]
 
   transparency:
     audits:
@@ -134,6 +142,14 @@ criteria:
       value: [card, app_store]
       note: The apps also sell plans in-app.
       sources: [kb-card, app-store, play]
+    two_factor:
+      value: true
+      note: By text message or phone call.
+      sources: [kb-2fa]
+    retention:
+      value: no_limit
+      note: OpenText keeps it for as long as it says it needs it, with no set time.
+      sources: [privacy-policy, consumer-terms]
     deletion:
       value: on_request
       note: Through OpenText's data request form or by emailing its data protection officer.
@@ -195,7 +211,7 @@ criteria:
       sources: [kb-protocols, kb-faq]
     port_forwarding:
       value: false
-      note: None of its help articles mention it.
+      note: Its FAQ mentions forwarding ports, but only for picking which ones the app connects through.
       sources: [kb-faq, kb-settings]
     split_tunnel:
       value: true
@@ -206,7 +222,12 @@ criteria:
       sources: [kb-settings, kb-overview]
     data_cap:
       value: unlimited
-      sources: [kb-overview]
+      note: Though its terms cap you at 300 sessions a day.
+      sources: [kb-overview, consumer-terms]
+    torrenting:
+      value: some
+      note: Its FAQ says to use the P2P server locations it recommends.
+      sources: [kb-faq]
 
   clients:
     platforms:
@@ -263,8 +284,11 @@ criteria:
       sources: [app-store]
     refund_days:
       value: 70
-      note: For purchases from Webroot. App store purchases follow the store's rules.
+      note: For desktop versions bought from Webroot. App store purchases follow the store's rules.
       sources: [product, consumer-terms]
+    refund_terms:
+      value: [app_store_excluded]
+      sources: [consumer-terms]
     trial_days:
       value: 7
       note: Only in the iOS app.
@@ -286,10 +310,28 @@ criteria:
   other:
     support:
       value: [tickets]
-      note: Phone and chat are only for people who bought it from Best Buy.
-      sources: [support]
+      note: There's a phone line on weekdays too. Chat is only for people who bought it from Best Buy.
+      sources: [support, contact]
 
 refs:
+  sale-2026:
+    url: https://web.archive.org/web/20261213012547/https://www.prnewswire.com/news-releases/opentext-to-divest-non-core-cybersecurity-smbc-business-for-us800-million-302958761.html
+    title: OpenText to sell its consumer and small business security arm for US$800 million (December 2026)
+  sale-2026-register:
+    url: https://www.theregister.com/security/2026/12/07/opentext-offloads-webroot-carbonite-and-zix-to-private-equity-backed-securonix/5315073
+    title: OpenText offloads Webroot, Carbonite and Zix to private equity-backed Securonix (The Register)
+  wifi-security-app:
+    url: https://apps.apple.com/us/app/webroot-wifi-security-vpn/id1431626168
+    title: Webroot WiFi Security on the App Store
+  wifi-security-play:
+    url: https://play.google.com/store/apps/details?id=com.webroot.mobile.wifisecurity
+    title: Webroot WiFi Security on Google Play
+  kb-2fa:
+    url: https://answers.webroot.com/webroot/ukp.aspx?pid=10&app=vw&vw=1&solutionid=4320
+    title: Setting up two factor authentication for your Webroot account
+  contact:
+    url: https://www.webroot.com/about/contact-us/
+    title: Contact Webroot
   product:
     url: https://www.webroot.com/products/secure-vpn/
     title: Webroot Secure VPN
