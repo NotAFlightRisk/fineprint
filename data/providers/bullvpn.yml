@@ -57,7 +57,7 @@ criteria:
     timestamps:
       value: 'yes'
       evidence: claimed
-      note: The policy records the date and time you connect. The Thai version, which it says takes precedence, keeps personal data for 90 days.
+      note: The policy records the date and time you connect. The Thai version, which it says takes precedence, keeps personal data for 90 days or as long as it's needed.
       sources: [policy, policy-th]
     bandwidth:
       value: null
@@ -92,9 +92,13 @@ criteria:
       sources: [policy, signup]
     personal_data: []
     payment:
-      value: [card, paypal, bank, app_store]
-      note: Also Thai QR payments and TrueMoney Wallet.
-      sources: [faq]
+      value: [card, paypal, app_store]
+      note: Also Thai QR payments and TrueMoney Wallet. Bank transfers are suspended for now.
+      sources: [faq, order]
+    deletion:
+      value: on_request
+      note: Its Play listing says you can ask for your data to be deleted.
+      sources: [play-data-safety]
 
   security:
     protocols:
@@ -113,6 +117,11 @@ criteria:
       value: null
       note: It promises DNS leak protection without saying whose DNS servers answer.
       sources: [play]
+    ipv6:
+      value: blocked
+      evidence: claimed
+      note: A setting in the Windows app turns IPv6 off.
+      sources: [setup-windows]
 
   infra:
     ram_only:
@@ -126,8 +135,8 @@ criteria:
       note: It doesn't say whether any locations are virtual.
     servers:
       value: 291
-      note: Its homepage claims 300 servers in 49 countries, and its FAQ 266 in 56.
-      sources: [locations, home, faq]
+      note: Its services page claims 300 servers in 49 countries, its locations page 400 in 49, and its FAQ says both 400 in 49 and 266 in 56.
+      sources: [locations, services, location, faq]
     countries:
       value: 55
       sources: [locations]
@@ -142,9 +151,9 @@ criteria:
       sources: [faq, order]
     multihop: false
     obfuscation:
-      value: [v2ray]
+      value: [proprietary]
       evidence: claimed
-      note: Its support team offers V2Ray to users in China when nothing else connects. The apps' Stealth mode is OpenVPN over TCP port 443.
+      note: Its support team offers a "Super Protocol" where VPNs are blocked, without saying what it is. The apps' Stealth mode is OpenVPN over TCP port 443.
       sources: [faq, location, setup-windows]
     port_forwarding: false
     split_tunnel: false
