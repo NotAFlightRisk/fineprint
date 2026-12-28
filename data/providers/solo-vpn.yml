@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: SOLO VPN
 icon: solo-vpn.png
-checked: 2026-12-19
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -119,6 +119,10 @@ criteria:
       value: [app_store]
       note: The terms also name the top-up sites Smileone and Codashop, which take their own payment methods.
       sources: [terms]
+    retention:
+      value: no_limit
+      note: It keeps personal information while it has "an ongoing legitimate business need", without giving any times.
+      sources: [privacy]
     deletion:
       value: on_request
       sources: [privacy, play-data-safety]
@@ -197,7 +201,9 @@ criteria:
     trackers:
       value: 4
       evidence: tested
-      note: Adjust, AdMob, Crashlytics and Firebase Analytics, found by checking version 2.5.5 against Exodus Privacy's tracker list.
+      note: >-
+        Adjust, AdMob, Crashlytics and Firebase Analytics, found by checking version 2.5.5 from April 2026 against
+        Exodus Privacy's tracker list. The app's on 2.5.6 now.
       sources: [apk, exodus-signatures]
     fdroid: false
     releases:
