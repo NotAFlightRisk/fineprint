@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: bVPN
 icon: bvpn.png
-checked: 2026-12-26
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -114,6 +114,10 @@ criteria:
       value: [card, paypal, app_store, gift_card]
       note: The pricing page lists crypto too, but the checkout doesn't offer it. Resellers sell vouchers and premium tokens.
       sources: [pricing, checkout, terms, news-tokens]
+    retention:
+      value: no_limit
+      note: Sign-in, device and security records are kept after you delete your account, for as long as it says security needs.
+      sources: [privacy]
     deletion:
       value: self
       note: Your email address stays in the account's history unless you ask support to remove it.
@@ -199,7 +203,7 @@ criteria:
     trackers:
       value: 2
       evidence: tested
-      note: Crashlytics and Firebase Analytics, found by checking version 5.0.8 against Exodus Privacy's tracker list.
+      note: Crashlytics and Firebase Analytics, found by checking version 5.0.9 against Exodus Privacy's tracker list.
       sources: [download, exodus-signatures]
     fdroid: false
     releases:
@@ -260,8 +264,9 @@ criteria:
       value: true
       note: >-
         It calls its no-logs policy "independently audited" without publishing an audit, says there's "no chance"
-        your connection could be traced by anyone, and calls itself "the Only VPN Working in China".
-      sources: [home, discount, affiliates]
+        your connection could be traced by anyone, and its Google Play form says the app collects no data, while the
+        policy says Google gets your advertising ID.
+      sources: [home, discount, play-data-safety, privacy]
     affiliates:
       value: true
       note: Affiliates get 30% of every sale.
@@ -284,7 +289,7 @@ refs:
     title: bVPN pricing
   download:
     url: https://www.bvpn.com/en/download/
-    title: bVPN downloads, with the Android 5.0.8 and Linux 5.0.6 apps
+    title: bVPN downloads, with the Android 5.0.9 app
   checkout:
     url: https://app.bvpn.com/checkout?plan=2year&lang=en
     title: bVPN checkout, 2 years subscription
@@ -312,6 +317,9 @@ refs:
   play:
     url: https://play.google.com/store/apps/details?id=com.steelkiwi.bvpn
     title: bVPN - Fast VPN tunnel SmokeV2 on Google Play
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.steelkiwi.bvpn
+    title: bVPN's Google Play data safety form
   play-2016:
     url: https://web.archive.org/web/20160508011338/https://play.google.com/store/apps/details?id=com.steelkiwi.bvpn
     title: bVPN on Google Play (archived May 2016)
