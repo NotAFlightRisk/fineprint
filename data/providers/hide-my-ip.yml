@@ -99,22 +99,28 @@ criteria:
       sources: [checkout]
     payment:
       value: [card, paypal, bitcoin, other_crypto, app_store]
-      note: Litecoin is the other coin it names, and it also lists AliPay.
+      note: Litecoin is the other coin it names. Some countries get a local method too, like Pix in Brazil.
       sources: [checkout, kb-payment, kb-google-play]
+    retention:
+      value: no_limit
+      note: It doesn't give a time. Some details may stay after you leave, for disputes, legal and security reasons.
+      sources: [privacy]
     deletion:
       value: on_request
       sources: [kb-account-settings, privacy]
 
   security:
     protocols:
-      value: [wireguard, openvpn]
-      note: OpenVPN is for manual setup. Its Android app is built on WireGuard, which the site doesn't mention.
-      sources: [web-app, kb-linux, kb-tcp-udp, apk]
+      value: [wireguard, openvpn, other]
+      note: >-
+        Every app uses WireGuard. Other is Xray, which the Mac and Android apps fall back to, and OpenVPN is only for
+        manual setup. The Windows app's Legacy Mode is a proxy that doesn't encrypt your connection.
+      sources: [kb-app-features, kb-linux, vpn-protection]
     post_quantum: none
     kill_switch:
       value: app
-      note: Every app has one. On Android it's the system's Always-on VPN setting.
-      sources: [kb-app-features, play, app-store]
+      note: Every app has one. It's off on Windows until you turn it on, and on Android it's the system's Always-on VPN setting.
+      sources: [kb-app-features, kill-switch]
     dns:
       value: third_party
       note: Its Android app sends lookups to Cloudflare's 1.1.1.1, and to Google's 8.8.8.8 as well in Xray mode.
@@ -154,13 +160,15 @@ criteria:
       sources: [play]
     obfuscation:
       value: [v2ray]
-      note: Its Android app falls back to Xray, a V2Ray fork, when WireGuard won't connect, and can carry WireGuard over WebSocket with wstunnel. The site mentions neither.
-      sources: [apk]
+      note: >-
+        The Mac and Android apps fall back to Xray, a V2Ray fork, when WireGuard won't connect. The Windows, Mac and
+        Android apps can also make the connection look like an ordinary secure website.
+      sources: [kb-app-features, apk]
     port_forwarding: null
     split_tunnel:
       value: true
-      note: The Android app lets you exclude apps from the VPN.
-      sources: [apk]
+      note: By app on Android, by IP address on Windows and by website in the browser extension.
+      sources: [kb-app-features]
     blocking:
       value: null
       note: Its App Store listing says it blocks tracking, without saying how.
@@ -179,8 +187,8 @@ criteria:
   clients:
     platforms:
       value: [windows, macos, ios, android, browser]
-      note: Linux uses manual OpenVPN setup and routers get Smart DNS only. The iOS app was updated in October 2026.
-      sources: [downloads, kb-linux, dns-proxy, play, app-store, chrome]
+      note: Linux and routers need a WireGuard or OpenVPN config file, which comes with Premium.
+      sources: [downloads, kb-linux, kb-routers, play, app-store, chrome]
     open_source:
       value: none
       sources: [downloads]
@@ -282,7 +290,7 @@ refs:
     url: https://www.hidemyip.com/#pricing
     title: Affordable VPN Plans for Every Budget
   kb-google-play:
-    url: https://support.hidemyip.com/#purchasing-hide-my-ip-on-google-play-1712035174
+    url: https://support.hidemyip.com/google-play
     title: Purchasing Hide My IP on Google Play
   home-2007:
     url: https://web.archive.org/web/20070103161545/http://www.hide-my-ip.com/
@@ -302,9 +310,6 @@ refs:
   locations:
     url: https://www.hidemyip.com/server-ip-locations
     title: VPN Server IP Locations
-  web-app:
-    url: https://www.hidemyip.com/web-app
-    title: Hide My IP Web App (OpenVPN config files)
   dns-proxy:
     url: https://www.hidemyip.com/dns-proxy
     title: Smart DNS Proxy
@@ -315,25 +320,31 @@ refs:
     url: https://affiliate.hidemyip.com/
     title: Hide My IP Affiliate Program
   kb-logs:
-    url: https://support.hidemyip.com/#do-you-keep-logs-1712034502
+    url: https://support.hidemyip.com/logs
     title: Do you keep logs?
   kb-payment:
-    url: https://support.hidemyip.com/#what-payment-methods-do-you-accept-1712033920
-    title: What Payment Methods Do You Accept?
+    url: https://support.hidemyip.com/payment-methods
+    title: Which payment methods do you accept?
   kb-devices:
-    url: https://support.hidemyip.com/#how-many-devices-can-i-use-hide-my-ip-on-1712034758
+    url: https://support.hidemyip.com/devices
     title: How Many Devices Can I use Hide My IP On?
   kb-linux:
-    url: https://support.hidemyip.com/#hide-my-ip-for-linux-1712035531
-    title: Hide My IP for Linux
-  kb-tcp-udp:
-    url: https://support.hidemyip.com/#solving-connection-issues-with-the-tcpudp-setting-1712220154
-    title: Solving Connection Issues With the TCP/UDP Setting
+    url: https://support.hidemyip.com/linux
+    title: Use Hide My IP on Linux
+  kb-routers:
+    url: https://support.hidemyip.com/chromecast
+    title: Use Hide My IP with Chromecast, smart TVs and routers
+  kill-switch:
+    url: https://support.hidemyip.com/kill-switch
+    title: Turn on the kill switch
+  vpn-protection:
+    url: https://support.hidemyip.com/vpn-protection
+    title: What does a VPN protect? (Legacy Mode)
   kb-geo:
-    url: https://support.hidemyip.com/#hide-my-ip-geo-location-is-wrong-1712034439
+    url: https://support.hidemyip.com/geolocation-wrong
     title: Hide My IP Geo Location Is Wrong?
   kb-affiliate:
-    url: https://support.hidemyip.com/#how-can-i-refer-customer-to-hide-my-ip-and-receive-a-commission-1712035906
+    url: https://support.hidemyip.com/affiliate-join
     title: How Can I Refer Customer to Hide My IP and Receive a Commission?
   kb-app-features:
     url: https://support.hidemyip.com/app-features
