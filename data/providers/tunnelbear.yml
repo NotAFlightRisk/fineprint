@@ -151,6 +151,13 @@ criteria:
       sources: [help-centre]
     incidents:
       value:
+        - date: 2024-05-09
+          summary: >-
+            TunnelBear told users that a hostile Wi-Fi network could make its Mac and iPhone apps send traffic outside
+            the VPN (TunnelVision), three days after researchers published it. It said that VigilantBear helps on
+            iPhone, and that it was looking into a fix for Mac. We found no word of one since.
+          handled: well
+          source: tunnelvision
         - date: 2018-04-17
           summary: >-
             VerSprite reported a Windows app flaw that let any installed program run code as SYSTEM
@@ -158,7 +165,11 @@ criteria:
             20 April.
           handled: well
           source: versprite-2018
-      sources: [versprite-2018]
+      note: >-
+        In 2023 other researchers found that a hostile Wi-Fi network could make its Mac and iPhone apps send traffic
+        outside the VPN (TunnelCrack). TunnelBear's post on TunnelVision mentions it, but doesn't say if its apps were
+        fixed.
+      sources: [versprite-2018, tunnelcrack, tunnelvision]
 
   account:
     email:
@@ -362,6 +373,12 @@ criteria:
       sources: [freedom-hub, bandwidth-program]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
+  tunnelvision:
+    url: https://www.tunnelbear.com/blog/tunnelvision-a-newly-identified-vpn-vulnerability/
+    title: "TunnelVision: A Newly Identified VPN Vulnerability (May 2024)"
   ipinfo-2025:
     url: https://ipinfo.io/blog/vpn-location-mismatch-report
     title: IPinfo, Should You Trust Your VPN Location? (December 2025, updated April 2026)
