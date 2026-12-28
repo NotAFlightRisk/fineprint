@@ -166,6 +166,13 @@ criteria:
             other Windows services. It was fixed in version 8.12 through coordinated disclosure.
           handled: well
           source: cve-2026
+        - date: 2026-04-10
+          summary: >-
+            A proposed class action in Virginia claims that NordVPN signs people up to auto-renewing plans without making it
+            clear, and makes them hard to cancel. NordVPN says its terms are clear at checkout, and that it sends a reminder
+            30 days before a long plan renews.
+          handled: well
+          source: renewal-lawsuit
         - date: 2025-12-18
           summary: >-
             A Paris court ordered five big VPNs, including this one, to block pirate football sites for people in France, after
@@ -207,7 +214,7 @@ criteria:
           handled: poorly
           source: breach
       note: The warrant and the Finnish breach are dated to the month, as no day was given.
-      sources: [payment-api-register, breach, spain-blocking, paris-appeal]
+      sources: [payment-api-register, breach, spain-blocking, paris-appeal, renewal-response]
 
   account:
     email:
@@ -396,9 +403,10 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        The UK ad regulator ruled a 2019 TV ad misleading for exaggerating public Wi-Fi risks. Its
+        The UK ad regulator ruled two of its ads misleading, a 2019 TV one for exaggerating public Wi-Fi risks and a 2022
+        radio one for saying it could "switch off" malware. Its
         about page says it has nothing to share if asked about you, yet it handed over payment details in 2024.
-      sources: [asa-2019, about, transparency]
+      sources: [asa-2019, asa-2023, about, transparency]
     affiliates:
       value: true
       note: Up to 100% of the first payment and 30% of renewals.
@@ -421,6 +429,15 @@ criteria:
       sources: [contact]
 
 refs:
+  renewal-lawsuit:
+    url: https://www.classaction.org/news/nord-security-facing-class-action-lawsuit-over-allegedly-tricking-customers-into-automatically-renewing-subscriptions
+    title: ClassAction.org on the Nord Security auto-renewal lawsuit (2026)
+  renewal-response:
+    url: https://www.techradar.com/vpn/vpn-services/nordvpn-hit-with-yet-another-lawsuit-over-difficult-to-cancel-auto-renewal-subscriptions
+    title: TechRadar, NordVPN hit with yet another lawsuit over 'difficult to cancel' auto-renewal subscriptions
+  asa-2023:
+    url: https://www.asa.org.uk/rulings/nordvpn-sa-a22-1168156-nordvpn-sa.html
+    title: ASA Ruling on NordVPN SA (11 January 2023)
   milan-blocking:
     url: https://www.advanced-television.com/2026/12/08/italy-court-orders-nordvpn-to-block-pirate-serie-a-streams/
     title: "Advanced Television, Italy: Court orders NordVPN to block pirate Serie A streams (8 December 2026)"
