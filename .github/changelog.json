@@ -1,6 +1,8 @@
 {
-  "commit": "6cc571b0543ae137526031fe670e7d3092e53865",
+  "commit": "ade7926794a728def562b8f47ab1c33488685c35",
   "entries": [
+    {"date":"2026-12-28","commit":"ade7926","pr":1689,"id":"seed4-me","name":"Seed4.Me","changes":[{"key":"account.deletion","grade":"ok"},{"key":"security.ipv6","from":"Not checked","to":"Can leak","grade":"bad"},{"key":"features.split_tunnel"},{"key":"features.torrenting","from":"Not checked","to":"On some servers"}]},
+    {"date":"2026-12-28","commit":"0c60029","pr":1688,"id":"torguard","name":"TorGuard","changes":[{"key":"clients.platforms"},{"key":"clients.releases","from":"7 latest releases, latest Feb 2026","to":"7 latest releases, latest Mar 2026","grade":"good"}]},
     {"date":"2026-12-28","commit":"01dd259","pr":1687,"id":"red-shield-vpn","name":"Red Shield VPN","changes":[{"key":"account.retention","from":"Not checked","to":"No time limit","grade":"bad"},{"key":"clients.releases","grade":"good"}]},
     {"date":"2026-12-28","commit":"751b2f3","pr":1686,"id":"steganos-vpn","name":"Steganos VPN Online Shield","changes":[{"key":"logging.bandwidth","grade":"ok"},{"key":"infra.servers","from":"239","to":"236"}]},
     {"date":"2026-12-28","commit":"cc4a126","pr":1685,"id":"tor-vpn","name":"Tor VPN","changes":[{"key":"transparency.bug_bounty","grade":"ok"}]},
