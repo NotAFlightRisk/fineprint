@@ -59,10 +59,14 @@ criteria:
       value: null
     timestamps:
       value: null
+      note: It doesn't say for the VPN, but crash reports can include when you were using it.
+      sources: [policy]
     bandwidth:
       value: null
     source_ip:
       value: null
+      note: It doesn't say for the VPN, but crash reports can include your IP address.
+      sources: [policy]
     proven:
       value: []
     policy: https://ping-vpn.vercel.app/privacy-policy/en
