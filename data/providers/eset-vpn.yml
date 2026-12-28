@@ -119,6 +119,10 @@ criteria:
       value: null
       note: Neither the VPN page, the plans page nor the refund policy lists the ways to pay.
       sources: [plans, returns]
+    retention:
+      value: set_period
+      note: Billing details are kept for 10 years, and licence details are anonymised within 12 months of it expiring.
+      sources: [privacy-policy]
     deletion:
       value: self
       note: Deleting your ESET HOME account also removes its VPN data.
@@ -233,6 +237,9 @@ criteria:
         - platform: ios
           date: 2026-11-25
           source: app-store
+        - platform: android
+          date: 2026-08-18
+          source: play
     store_label:
       value: not_collected
       sources: [app-store]
@@ -252,8 +259,9 @@ criteria:
       sources: [plans]
     renewal_increase:
       value: null
-      note: The plans page says prices are "valid for the first term only" but doesn't give the renewal price.
-      sources: [plans]
+      note: >-
+        Its sale prices are for the first purchase only. It says the renewal price "may be higher", without giving it.
+      sources: [plans, price-terms]
     free_tier:
       value: false
       sources: [plans]
@@ -355,6 +363,9 @@ refs:
   countries:
     url: https://www.eset.com/us/home/eset-vpn/learn-more-about-available-countries/
     title: ESET VPN server locations
+  price-terms:
+    url: https://www.eset.com/us/terms/price-disclaimer/
+    title: ESET price disclaimer
   returns:
     url: https://www.eset.com/us/policy-hub/return-policy/
     title: ESET North America refund policy
