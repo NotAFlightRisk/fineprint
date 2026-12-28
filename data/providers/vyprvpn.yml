@@ -10,8 +10,8 @@ criteria:
       sources: [home]
     legal_entity:
       value: Certida LLC
-      note: Took over from Swiss company Golden Frog GmbH in 2023. The Android app is still listed under Golden Frog on Google Play.
-      sources: [privacy-policy, terms, eula, play]
+      note: Took over from Swiss company Golden Frog GmbH in 2023. The Android and iOS apps are still listed under Golden Frog.
+      sources: [privacy-policy, terms, eula, play, app-store]
     owner:
       value: null
       note: Certida calls itself VyprVPN's parent but doesn't say who owns Certida.
@@ -168,8 +168,8 @@ criteria:
       value: system
       note: >-
         System level is an option on Windows and macOS, where app level is the default. Android's
-        works at app level and the iOS app doesn't have one.
-      sources: [kill-switch, kill-switch-windows, features-android, features-ios]
+        works at app level and the iOS app doesn't have one. It's off in the TV app, with no way to turn it on.
+      sources: [kill-switch, kill-switch-windows, features-android, features-ios, tv]
     dns:
       value: first_party
       note: The Windows, Mac and Android apps can be set to use third-party DNS instead.
