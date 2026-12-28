@@ -100,6 +100,7 @@ criteria:
       sources: [pricing, app-store, faq]
     deletion:
       value: on_request
+      note: Your email address is banned from its system afterwards.
       sources: [privacy]
 
   security:
@@ -118,6 +119,10 @@ criteria:
     dns:
       value: null
       sources: [privacy]
+    ipv6:
+      value: leaks
+      note: Its FAQ says it doesn't support IPv6, and its blog suggests turning it off to avoid leaks.
+      sources: [faq, kill-switch-blog]
 
   infra:
     ram_only:
@@ -158,11 +163,15 @@ criteria:
     port_forwarding: null
     split_tunnel:
       value: true
-      note: iPhone only so far, and you pick a country whose local services skip the VPN rather than choosing apps.
+      note: iPhone and Android only so far, and you pick a country whose local services skip the VPN rather than choosing apps.
       sources: [split-tunnel]
     blocking:
       value: []
       sources: [home]
+    torrenting:
+      value: some
+      note: The Norway, Sweden and Switzerland locations are marked as torrent friendly.
+      sources: [locations]
     dedicated_ip:
       value: false
       note: Addresses rotate, though support says it'll see what it can do if you really need a static one.
