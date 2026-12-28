@@ -172,7 +172,10 @@ criteria:
             announced it was dropping IKEv2 on Windows, the reason for the certificate.
           handled: well
           source: root-cert-2022
-      sources: [incident-2026, incident-2026-news, ikev2-windows, tunnelcrack, invisible-on-lan]
+      note: >-
+        Two proposed class actions in California, from April 2024 and July 2025, say it didn't make it clear that
+        plans renew automatically. We found no public reply from Surfshark, or how either ended.
+      sources: [incident-2026, incident-2026-news, ikev2-windows, tunnelcrack, invisible-on-lan, renewal-case-2024, renewal-case-2025]
     disclosure:
       value: true
       sources: [security-txt]
@@ -398,6 +401,12 @@ criteria:
       sources: [contact]
 
 refs:
+  renewal-case-2024:
+    url: https://truthinadvertising.org/class-action/surfshark-subscriptions/
+    title: Class action over Surfshark subscriptions, April 2024 (Truth in Advertising)
+  renewal-case-2025:
+    url: https://truthinadvertising.org/class-action/surfsharks-vpn-services/
+    title: Class action over Surfshark's VPN services, July 2025 (Truth in Advertising)
   tunnelcrack:
     url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
     title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
