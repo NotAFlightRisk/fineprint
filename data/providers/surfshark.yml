@@ -152,6 +152,12 @@ criteria:
             code history, and published a timeline a week after containing it.
           handled: well
           source: incident-2026
+        - date: 2025-12-18
+          summary: >-
+            A Paris court ordered five big VPNs, including this one, to block pirate football sites for people in France, after
+            similar orders since May 2025. It argued that having no logs means it can't tell who's in France, and lost.
+          handled: well
+          source: paris-blocking
         - date: 2022-04-20
           summary: >-
             AppEsteem found that the app added its own root certificate to people's computers, which could let whoever
@@ -385,6 +391,9 @@ criteria:
       sources: [contact]
 
 refs:
+  paris-blocking:
+    url: https://torrentfreak.com/french-court-orders-popular-vpns-to-block-more-pirate-sites-despite-opposition/
+    title: TorrentFreak, French Court Orders Popular VPNs to Block More Pirate Sites (15 January 2026)
   root-cert-2022:
     url: https://appleinsider.com/articles/22/04/20/surfshark-turbovpn-and-more-are-secretly-undermining-security
     title: AppleInsider on AppEsteem's root certificate findings (20 April 2022)

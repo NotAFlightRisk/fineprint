@@ -201,6 +201,12 @@ criteria:
       sources: [bug-bounty]
     incidents:
       value:
+        - date: 2025-12-18
+          summary: >-
+            A Paris court ordered five big VPNs, including this one, to block pirate football sites for people in France, after
+            similar orders since May 2025. It fought it in court and lost.
+          handled: well
+          source: paris-blocking
         - date: 2025-06-13
           summary: >-
             A California class action said ExpressVPN didn't make its auto-renewal terms clear. ExpressVPN denied it, but
@@ -453,6 +459,9 @@ criteria:
       sources: [live-chat, privacy-policy]
 
 refs:
+  paris-blocking:
+    url: https://torrentfreak.com/french-court-orders-popular-vpns-to-block-more-pirate-sites-despite-opposition/
+    title: TorrentFreak, French Court Orders Popular VPNs to Block More Pirate Sites (15 January 2026)
   home:
     url: https://www.expressvpn.com/
     title: ExpressVPN homepage

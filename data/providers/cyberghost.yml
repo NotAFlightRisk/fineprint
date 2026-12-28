@@ -120,6 +120,12 @@ criteria:
       sources: [bug-bounty, yeswehack]
     incidents:
       value:
+        - date: 2025-12-18
+          summary: >-
+            A Paris court ordered five big VPNs, including this one, to block pirate football sites for people in France, after
+            similar orders since May 2025. It fought it in court and lost, and has appealed one of the earlier orders.
+          handled: well
+          source: paris-blocking
         - date: 2024-02-01
           summary: >-
             Secuvera found the Windows app kept your login email and password in memory after you
@@ -147,7 +153,7 @@ criteria:
             published what happened a week later.
           handled: well
           source: typeform-2018
-      sources: [secuvera-2024, ptp-2023, versprite-2018, typeform-2018]
+      sources: [secuvera-2024, ptp-2023, versprite-2018, typeform-2018, paris-appeal]
     disclosure:
       value: true
       sources: [security-txt, bug-bounty]
@@ -360,6 +366,12 @@ criteria:
       sources: [delete-account, refund-help]
 
 refs:
+  paris-blocking:
+    url: https://torrentfreak.com/french-court-orders-popular-vpns-to-block-more-pirate-sites-despite-opposition/
+    title: TorrentFreak, French Court Orders Popular VPNs to Block More Pirate Sites (15 January 2026)
+  paris-appeal:
+    url: https://torrentfreak.com/vpns-and-cloudflare-escape-beins-e10000-a-day-piracy-blocking-penalties/
+    title: TorrentFreak, VPNs and Cloudflare Escape beIN's €10,000-a-Day Piracy Blocking Penalties (16 October 2026)
   play:
     url: https://play.google.com/store/apps/details?id=de.mobileconcepts.cyberghost
     title: CyberGhost VPN on Google Play
