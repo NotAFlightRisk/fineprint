@@ -13,8 +13,9 @@ criteria:
     owner:
       value: Softoria
       note: >-
-        Softoria, a Kyiv software group, lists ZoogVPN among its projects, and Softoria LLC is the
-        developer on Google Play. It doesn't say who owns Softoria.
+        Softoria, a Kyiv software group, lists ZoogVPN among its projects, and Softoria LLC is the developer on Google
+        Play. It also runs DataImpulse, which sells residential proxies, and Traffmonetizer, which pays people to
+        share their connection. It doesn't say who owns Softoria.
       sources: [softoria, play-listing]
     founded:
       value: 2013
@@ -69,8 +70,10 @@ criteria:
     policy: https://zoogvpn.com/legal/privacy-policy/
     shared:
       value: partners
-      note: Its policy says it shares nothing, but the free Android app runs Google AdMob ads and carries AppsFlyer.
-      sources: [privacy-policy, exodus]
+      note: >-
+        Its policy says it shares nothing, but the free Android app runs Google AdMob and CAS.AI ads and carries
+        AppsFlyer.
+      sources: [privacy-policy, terms, exodus]
 
   transparency:
     audits:
@@ -107,17 +110,17 @@ criteria:
       value: []
       sources: [privacy-policy]
     payment:
-      value: [card, paypal, app_store, bitcoin, other_crypto]
-      note: Also WebMoney, Qiwi and Mint. Only card and PayPal payments can be refunded.
+      value: [card, paypal, bank, app_store, bitcoin, other_crypto]
+      note: Bank transfers go through Paymentwall. Only card and PayPal payments can be refunded.
       sources: [pricing, refund, terms]
 
   security:
     protocols:
       value: [wireguard, openvpn, ikev2, other]
       note: >-
-        The others are PPTP and L2TP/IPsec for routers, plus its own Shadow for censored networks and Rift, which it
-        names without explaining.
-      sources: [faq, network, router]
+        The others are PPTP and L2TP/IPsec for routers, Shadow and the Windows-only ZoogTLS for censored networks, and
+        Rift, which it names without explaining.
+      sources: [faq, network, router, app-protocols]
     post_quantum: none
     kill_switch:
       value: app
@@ -156,14 +159,14 @@ criteria:
   features:
     connections:
       value: 10
-      note: The pricing page says unlimited devices in places and 10 in others. The free plan allows 1.
+      note: The free plan allows 1.
       sources: [pricing, features]
     multihop:
       value: false
       sources: [features]
     obfuscation:
-      value: [proprietary, amneziawg]
-      note: The Shadow protocol, which it describes as an obfuscated proxy combined with a VPN, and an AmneziaWG toggle for WireGuard.
+      value: [shadowsocks, amneziawg]
+      note: Its Shadow protocol is Shadowsocks, with an extra layer you can switch on, and WireGuard has an AmneziaWG toggle.
       sources: [shadow, app-settings]
     port_forwarding:
       value: false
@@ -174,6 +177,10 @@ criteria:
     blocking:
       value: [ads, trackers, malware]
       sources: [ad-blocker]
+    torrenting:
+      value: some
+      note: Only on the servers its network page lists for it.
+      sources: [terms]
     data_cap:
       value: unlimited
       sources: [faq]
@@ -210,8 +217,11 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-12-18
+          date: 2026-12-22
           source: app-store
+        - platform: android
+          date: 2026-12-17
+          source: play-listing
     store_label:
       value: tracking
       sources: [app-store]
@@ -388,6 +398,9 @@ refs:
   glinet:
     url: https://zoogvpn.com/help/setup/router/glinet/
     title: How to set up ZoogVPN on a GL.iNet router
+  app-protocols:
+    url: https://zoogvpn.com/help/app/protocols/
+    title: ZoogVPN app protocols
   app-settings:
     url: https://zoogvpn.com/help/app/settings/
     title: ZoogVPN app settings
