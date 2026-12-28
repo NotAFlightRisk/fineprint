@@ -320,6 +320,9 @@ criteria:
         - platform: windows
           date: 2026-08-25
           source: windows-releases
+        - platform: android
+          date: 2026-11-24
+          source: play
     store_label:
       value: linked
       sources: [app-store]
@@ -385,6 +388,9 @@ criteria:
       sources: [features, refund-31, support-ticket]
 
 refs:
+  play:
+    url: https://play.google.com/store/apps/details?id=com.gaditek.purevpnics
+    title: PureVPN on Google Play
   order:
     url: https://www.purevpn.com/order
     title: PureVPN order page
