@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPNTunnel
 icon: vpntunnel.png
-checked: 2026-12-26
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -70,7 +70,8 @@ criteria:
     timestamps:
       value: none
       evidence: claimed
-      sources: [logs-help, privacy-policy]
+      note: Its older FAQ only promises this for its servers in Sweden.
+      sources: [logs-help, privacy-policy, faqs]
     bandwidth:
       value: null
       note: It doesn't say, though the iOS app's free allowance means usage is counted per account there.
@@ -78,7 +79,8 @@ criteria:
     source_ip:
       value: none
       evidence: claimed
-      sources: [logs-help, privacy-policy]
+      note: Its older FAQ only promises this for its servers in Sweden.
+      sources: [logs-help, privacy-policy, faqs]
     proven:
       value: []
       sources: [canary]
@@ -123,8 +125,8 @@ criteria:
   security:
     protocols:
       value: [wireguard, openvpn, ikev2, other]
-      note: Other is L2TP/IPsec and PPTP. WireGuard is manual setup only, and IKEv2 is only in the iOS app.
-      sources: [protocols-help, wireguard-help, windows-client, app-store]
+      note: Other is L2TP/IPsec and PPTP. WireGuard is manual setup only, and the iOS app is the only app with IKEv2.
+      sources: [protocols-help, wireguard-help, windows-client, app-store, help]
     post_quantum:
       value: none
       sources: [protocols-help]
@@ -154,8 +156,10 @@ criteria:
       sources: [network]
     servers:
       value: 150
-      note: It says "150+ servers". Its server list shows 39 servers at 38 locations.
-      sources: [order, network]
+      note: >-
+        It says "150+ servers", while the home page's description for search engines says "800+". Its server list shows 39
+        servers at 38 locations.
+      sources: [order, network, home]
     countries:
       value: 29
       note: Its server list covers 29 countries, though the home and order pages say 32.
@@ -193,6 +197,10 @@ criteria:
       value: some
       note: It says P2P is enabled in "many locations" without saying which, and its terms ban sharing copyrighted files.
       sources: [services, terms]
+    streaming:
+      value: [netflix, max, iplayer]
+      note: Netflix and HBO Max come from an old blog post.
+      sources: [streaming-blog, services]
     data_cap:
       value: unlimited
       sources: [home]
@@ -232,15 +240,15 @@ criteria:
       value: { amount: 29.98, currency: USD }
       sources: [order]
     best:
-      value: { amount: 2.50, currency: USD }
-      note: $59.99 for 24 months after a one-day trial, PayPal only, from the home page's free trial button. The yearly plan is $76.32.
-      sources: [trial-order, order]
+      value: { amount: 6.36, currency: USD }
+      note: $76.32 a year. A two-year plan at $59.99 still loads at its old address, but nothing on the site links to it.
+      sources: [order, trial-order, trial-order-24]
     best_term:
-      value: 24
-      sources: [trial-order]
+      value: 12
+      sources: [order]
     renewal_increase:
       value: 0
-      note: The 24-month plan rebills at the same $59.99 every 24 months. No renewal price is published for the others.
+      note: The free trial of the yearly plan rebills at the same $76.32. No renewal price is published for the others.
       sources: [trial-order, terms]
     free_tier:
       value: true
@@ -279,8 +287,8 @@ criteria:
 
   other:
     support:
-      value: [live_chat, tickets]
-      sources: [home, help]
+      value: [live_chat, tickets, email]
+      sources: [home, help, contact]
 
 refs:
   home:
@@ -290,8 +298,17 @@ refs:
     url: https://vpntunnel.com/en/order/purchase
     title: Order page
   trial-order:
-    url: https://vpntunnel.com/en/order/purchase/plan?plan=m24d2_trial
+    url: https://vpntunnel.com/en/order/purchase/plan?plan=m12_trial
     title: Free trial order page
+  trial-order-24:
+    url: https://vpntunnel.com/en/order/purchase/plan?plan=m24d2_trial
+    title: VPNTunnel's unlinked 24-month trial plan
+  contact:
+    url: https://vpntunnel.com/contact-us/
+    title: Contact VPNTunnel
+  streaming-blog:
+    url: https://vpntunnel.com/blog/watch-hbonetflix-with-a-vpn-and-unblock-restricted-sites/
+    title: VPNTunnel, How to stream with VPN
   cancel-help:
     url: https://help.vpntunnel.com/support/solutions/articles/5000613632-how-do-i-cancel-my-vpntunnel-subscription-
     title: How do I cancel my VPNTunnel subscription?
