@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN cat
 icon: vpn-cat.png
-checked: 2026-12-26
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -31,9 +31,9 @@ criteria:
     acquisitions:
       value: null
       note: >-
-        The app dates from 2016, its seller was incorporated in 2020 and the vpncat.net domain was registered
-        afresh in 2024, but no earlier owner is on record.
-      sources: [lookup, secp, rdap]
+        Its App Store seller changed from Secure Connection PTY. LTD. to Safdar Network between August and November
+        2024, just as the vpncat.net domain was registered. Neither says whether it was sold.
+      sources: [app-store-2024-08, app-store-2024-11, rdap]
     funding:
       value: [ads, subscriptions]
       sources: [home]
@@ -68,8 +68,8 @@ criteria:
       evidence: claimed
       note: >-
         Kept for up to seven days in a per-connection record, with an app-generated ID, your country and
-        network, and the protocol used.
-      sources: [policy]
+        network, and the protocol used. In January 2026 the policy still said it was thrown away after each session.
+      sources: [policy, policy-2026-01]
     proven: []
     policy: https://www.vpncat.net/privacy/com.vpn.cat.html
     shared:
@@ -187,6 +187,9 @@ criteria:
       value: true
       note: Ad-supported, with slower servers in twelve countries.
       sources: [home]
+    free_data:
+      value: unlimited
+      sources: [app-store]
     refund_days:
       value: null
       note: It's only sold through the App Store, so refunds are up to Apple.
@@ -203,9 +206,9 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        It sells itself as the world's fastest VPN with zero logs that ensures anonymity, while it keeps your
-        IP address for up to seven days and shows tracking ads on the free plan.
-      sources: [app-store, policy]
+        Its website promises "zero logs" and says your IP address is "used only to set the connection up", while its
+        policy keeps it for up to seven days. The free plan has tracking ads too.
+      sources: [home, app-store, policy]
     affiliates: false
     review_sites: false
     activism: false
@@ -236,6 +239,15 @@ refs:
   app-store:
     url: https://apps.apple.com/us/app/vpn-cat-fast-secure-unlimited/id1134784923
     title: 'VPN cat: Fast Secure Unlimited on the App Store (seller Safdar Network SMC-Private Limited)'
+  app-store-2024-08:
+    url: https://web.archive.org/web/20240808025008/https://apps.apple.com/us/app/vpn-cat-master-express-proxy/id1134784923
+    title: VPN Cat on the App Store, by Secure Connection PTY. LTD., August 2024 (archived)
+  app-store-2024-11:
+    url: https://web.archive.org/web/20241117203835/https://apps.apple.com/us/app/vpn-cat-fast-secure-unlimited/id1134784923
+    title: VPN Cat on the App Store, sold by Safdar Network, November 2024 (archived)
+  policy-2026-01:
+    url: https://web.archive.org/web/20260121232824/https://www.vpncat.net/privacy/com.vpn.cat.html
+    title: VPN Cat privacy policy, January 2026 (archived)
   developer:
     url: https://apps.apple.com/us/developer/secure-network/id1771160587
     title: Secure Network's apps on the App Store
