@@ -29,8 +29,8 @@ criteria:
       sources: [play-developer]
     acquisitions: []
     funding:
-      value: [subscriptions]
-      sources: [pricing]
+      value: [subscriptions, ads]
+      sources: [pricing, play]
 
   jurisdiction:
     hq:
@@ -121,8 +121,10 @@ criteria:
     ram_only: null
     hosting:
       value: null
-      note: It says it buys and installs its own server hardware, but not whether every server is its own or where they're housed.
-      sources: [tg-hardware, tg-new-servers]
+      note: >-
+        It says it buys and installs its own server hardware, but not whether every server is its own or where they're
+        housed. Traffic to AI sites goes out through residential IP addresses in the US, and it doesn't say whose.
+      sources: [tg-hardware, tg-new-servers, tg-ai-routing]
     virtual_locations: null
     servers:
       value: 130
@@ -136,9 +138,16 @@ criteria:
 
   features:
     connections:
-      value: 10
-      note: On the top Legend plan. Base allows 3 and Premium 5.
+      value: 3
+      note: On Base, the plan priced here. Premium allows 5 and Legend 10.
       sources: [pricing, faq]
+    dedicated_ip:
+      value: true
+      note: Called Personal VPN and sold separately.
+      sources: [tg-personal, app-store]
+    custom_dns:
+      value: true
+      sources: [app-store]
     multihop:
       value: true
       evidence: claimed
@@ -176,8 +185,8 @@ criteria:
       note: >-
         The policy says the app collects anonymous crash reports and diagnostics without saying whether you can
         turn them off, and the Android app carries Firebase Analytics, Crashlytics, AppsFlyer, myTracker and
-        AppMetrica.
-      sources: [policy, apk]
+        AppMetrica. Google Play says it also collects which apps you have installed, which the policy leaves out.
+      sources: [policy, apk, play-data-safety]
     trackers:
       value: 22
       evidence: tested
@@ -193,7 +202,7 @@ criteria:
           date: 2026-12-18
           source: app-store
         - platform: android
-          date: 2026-12-16
+          date: 2026-12-27
           source: play
     store_label:
       value: not_collected
@@ -251,8 +260,8 @@ criteria:
       sources: [partners]
     review_sites:
       value: null
-      note: No sign it owns any, but who owns Wolle Development isn't published, and the app gives a free day for a review on Trustpilot or Yandex Maps.
-      sources: [play, apk]
+      note: No sign it owns any, but who owns Wolle Development isn't published, and it's given out free days for reviews on the app stores, Trustpilot and Yandex Maps.
+      sources: [play, apk, tg-reviews]
     activism: false
 
   other:
@@ -298,8 +307,17 @@ refs:
   apk:
     url: https://hiro.s3.regru.cloud/HiroApp_latest.apk
     title: HiroVPN Android app 1.24.0 (APK from hirovpn.com)
+  tg-personal:
+    url: https://t.me/hirovpnblog/284
+    title: Personal VPN with your own IP address (Telegram, November 2026)
+  tg-ai-routing:
+    url: https://t.me/hirovpnblog/176
+    title: How it routes AI sites (Telegram, March 2026)
+  tg-reviews:
+    url: https://t.me/hirovpnblog/292
+    title: Free days for a review (Telegram, November 2026)
   tg-hardware:
-    url: https://t.me/hirovpnblog/171
+    url: https://t.me/hirovpnblog/172
     title: New server hardware for Premium and Legend (Telegram, March 2026)
   tg-new-servers:
     url: https://t.me/hirovpnblog/265
