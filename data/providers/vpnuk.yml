@@ -10,8 +10,8 @@ criteria:
       sources: [home]
     legal_entity:
       value: Online Privacy Services Ltd
-      note: The terms only say "VPNUK", and the affiliate terms still name VPNUK Limited, which was dissolved in 2018.
-      sources: [based, register, play, affiliate-tos, vpnuk-limited]
+      note: Its terms name it, but the affiliate terms still name VPNUK Limited, which was dissolved in 2018.
+      sources: [terms, register, play, affiliate-tos, vpnuk-limited]
     owner:
       value: null
       grade: na
@@ -98,12 +98,12 @@ criteria:
       note: The terms say it doesn't routinely ask for photo ID, but may check you own an account where needed.
       sources: [id-check]
     payment:
-      value: [card, paypal, bank, app_store]
+      value: [card, paypal, bank, app_store, other_crypto]
       note: Bank is direct debit through GoCardless. The policy and checkout also take cryptocurrency through PayGate.to, without saying which coins.
       sources: [sale, store-api]
     retention:
       value: no_limit
-      note: Accounts inactive for over 24 months are reviewed for deletion, which the policy says isn't a deadline.
+      note: Accounts inactive for over 24 months are reviewed for deletion, which the policy says isn't a deadline. It can also keep a record that you've had a free trial after your account's gone.
       sources: [privacy]
     deletion:
       value: on_request
@@ -119,8 +119,7 @@ criteria:
       sources: [compare, windows-app]
     kill_switch:
       value: app
-      note: In the Windows and Android apps.
-      sources: [windows-app, play]
+      sources: [windows-app, play, app-store-ios, app-store-mac, app-store-tv]
     dns:
       value: null
       note: The Windows app can route DNS through a third party provider, but VPNUK doesn't say whose resolvers it uses by default.
@@ -155,16 +154,16 @@ criteria:
       sources: [compare]
     obfuscation:
       value: [proprietary]
-      note: An obfuscated OpenVPN mode that disguises traffic as HTTPS, without saying how.
-      sources: [obfuscation]
+      note: A scrambled OpenVPN mode that it says disguises traffic as HTTPS.
+      sources: [obfuscation, windows-source]
     port_forwarding:
       value: true
       note: Only on the 1:1 Dedicated IP plan, from £7.50 a month.
       sources: [port-forwarding, compare]
     split_tunnel:
       value: true
-      note: Only in the Android app. Elsewhere routes can be set by hand in an OpenVPN or WireGuard config.
-      sources: [play, split-tunnel]
+      note: By app on Android, and by IP address on Windows. Elsewhere routes can be set by hand in an OpenVPN or WireGuard config.
+      sources: [play, windows-release, split-tunnel]
     blocking:
       value: []
       sources: [windows-app]
@@ -203,8 +202,8 @@ criteria:
       sources: [github, windows-source]
     telemetry:
       value: null
-      note: The policy calls analytics optional, with consent where the law requires it, without saying what the apps do.
-      sources: [privacy]
+      note: The policy calls analytics optional, with consent where the law requires it. Google Play says the Android app sends usage, crash logs and device IDs for analytics, but not if you can turn it off.
+      sources: [privacy, play-data]
     trackers:
       value: 2
       evidence: tested
@@ -261,6 +260,9 @@ criteria:
       value: 30
       note: Only for subscriptions that start with a payment. Taking the one-month free trial replaces the guarantee.
       sources: [guarantee, refund]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      sources: [guarantee, terms]
     trial_days:
       value: 30
       note: No payment details needed.
@@ -288,6 +290,9 @@ criteria:
       sources: [contact-us]
 
 refs:
+  play-data:
+    url: https://play.google.com/store/apps/datasafety?id=uk.vpn.vpnuk&hl=en
+    title: VPNUK, Google Play data safety
   imc-2018:
     url: https://www.cs.uic.edu/~ckanich/papers/khan2018anempirical.pdf
     title: An Empirical Analysis of the Commercial VPN Ecosystem (IMC 2018, PDF)
