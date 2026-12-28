@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Best VPN
 icon: best-vpn.png
-checked: 2026-12-21
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -58,33 +58,37 @@ criteria:
     traffic:
       value: none
       evidence: claimed
-      note: The policy, last updated in 2021, says no user data is collected at all, without going into detail.
+      note: The policy says it doesn't collect or log your browsing activity, without going into detail.
       sources: [privacy]
     dns:
-      value: none
-      evidence: claimed
+      value: null
+      note: The policy only rules out logging your browsing activity, without mentioning DNS requests.
       sources: [privacy]
     timestamps:
-      value: none
-      evidence: claimed
-      sources: [privacy]
+      value: null
+      note: >-
+        Its terms and FAQ say no user data is collected at all, but the policy dropped that line and now says the app
+        sends usage data to Firebase Analytics.
+      sources: [terms, faq, privacy, privacy-2025]
     bandwidth:
       value: null
       note: >-
-        The policy says nothing is collected, but free VPN time is earned by watching ads and the iOS listing
-        sells unlimited bandwidth as a premium feature, without saying how use is counted.
+        The policy doesn't mention it. Free VPN time is earned by watching ads and the iOS listing sells unlimited
+        bandwidth as a premium feature, without saying how use is counted.
       sources: [privacy, faq-android, app-store]
     source_ip:
       value: null
       note: >-
-        The policy says nothing is collected, but a 2021 database a researcher attributed to ActMobile, whose
-        backend the app runs on, held users' IP addresses while that policy was in force.
-      sources: [privacy, hibp, databreaches]
+        The policy doesn't mention it. A 2021 database a researcher attributed to ActMobile, whose backend the app runs
+        on, held users' IP addresses, while the policy at the time said nothing was collected.
+      sources: [privacy, privacy-2025, hibp, databreaches]
     proven: []
     policy: https://thevpnapp.com/privacy-policy/
     shared:
       value: partners
-      note: The policy says nothing is collected or shared, but the Android app carries ad network and analytics SDKs, and free time is earned by watching ads.
+      note: >-
+        Usage data goes to Google's Firebase Analytics. The policy says ad partners get nothing, but the Android app
+        carries their SDKs, and free time is earned by watching ads.
       sources: [privacy, apk, faq-ios]
 
   transparency:
@@ -188,9 +192,9 @@ criteria:
     platforms:
       value: [ios, macos, android]
       note: >-
-        The Mac app is the iOS one. The Android app is no longer on Google Play, and the site's direct
-        download is a February 2024 build.
-      sources: [ios-lookup, home, apk]
+        The Mac app is the iOS one. The Android app is no longer on Google Play or linked from the site, though its
+        February 2024 build still downloads.
+      sources: [ios-lookup, home, home-2026, apk]
     open_source:
       value: none
       note: The terms forbid reverse engineering the app.
@@ -198,8 +202,9 @@ criteria:
     telemetry:
       value: null
       note: >-
-        The policy and both store forms say no data is collected, but the Android app carries Firebase, Google
-        Analytics and Adjust, which the policy doesn't mention. Nothing says you can turn them off.
+        The policy says it uses Firebase Analytics, without saying whether you can turn it off. The Android app carries
+        Google Analytics and Adjust too, which the policy doesn't mention, and its Google Play form said it collected
+        nothing.
       sources: [privacy, app-store, play-2026, apk]
     trackers:
       value: 23
@@ -223,7 +228,7 @@ criteria:
   pricing:
     monthly:
       value: { amount: 24.99, currency: USD }
-      note: In-app on the US App Store, which also lists a $29.99 Gold monthly plan and weekly plans from $8.99.
+      note: In-app on the US App Store, which also lists a $29.99 "Monthly Pro Access" plan and weekly plans from $8.99.
       sources: [app-store]
     best:
       value: { amount: 10, currency: USD }
@@ -251,9 +256,9 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        The policy promises "100% privacy" and "absolute anonymity", and the iOS listing "true anonymity". Google
-        Play placed the US company "in the Swiss haven of privacy".
-      sources: [privacy, app-store, play-2026]
+        The FAQ promises "complete anonymity" and says it "strictly does not collect or share any user data", while the
+        policy says it sends usage data to Google. Google Play placed the US company "in the Swiss haven of privacy".
+      sources: [faq, privacy, play-2026]
     affiliates: false
     review_sites: false
     activism: false
@@ -279,7 +284,10 @@ refs:
     title: About Best VPN
   privacy:
     url: https://thevpnapp.com/privacy-policy/
-    title: Best VPN Privacy Policy (last updated 3 October 2021)
+    title: Best VPN Privacy Policy (still dated 3 October 2021)
+  privacy-2025:
+    url: https://web.archive.org/web/20251015011514/http://thevpnapp.com/privacy-policy/
+    title: Best VPN Privacy Policy before it was rewritten (archived October 2025)
   terms:
     url: https://thevpnapp.com/terms-of-use/
     title: Best VPN Terms of Use (last updated 3 October 2021)
