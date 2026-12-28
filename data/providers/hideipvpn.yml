@@ -104,6 +104,10 @@ criteria:
     post_quantum:
       value: none
       sources: [software, features]
+    ipv6:
+      value: null
+      note: It has guides for turning IPv6 off, but doesn't say what its apps do with it. A 2018 study found it leaking.
+      sources: [ipv6-guide, imc-2018]
     kill_switch:
       value: app
       note: The Windows and macOS apps' App Killer closes chosen apps when the VPN drops, rather than blocking all traffic.
@@ -261,6 +265,12 @@ criteria:
       sources: [support]
 
 refs:
+  ipv6-guide:
+    url: https://www.hideipvpn.com/setup/disable-ipv6-on-windows-11/
+    title: HideIPVPN, how to disable IPv6 on Windows 11
+  imc-2018:
+    url: https://www.cs.uic.edu/~ckanich/papers/khan2018anempirical.pdf
+    title: An Empirical Analysis of the Commercial VPN Ecosystem (IMC 2018, PDF)
   home:
     url: https://www.hideipvpn.com/
     title: HideIPVPN homepage
