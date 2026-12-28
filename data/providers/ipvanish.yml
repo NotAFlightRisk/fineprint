@@ -25,9 +25,9 @@ criteria:
         named executives.
       sources: [press, zd-10k-2025]
     sister_brands:
-      value: [StrongVPN]
+      value: [StrongVPN, VIPRE Internet Shield VPN]
       note: Encrypt.me, another Ziff Davis VPN, is being folded into StrongVPN and sends new customers there.
-      sources: [strongvpn, encrypt-me, zd-subsidiaries]
+      sources: [strongvpn, vipre, encrypt-me, zd-subsidiaries]
     acquisitions:
       value:
         - date: 2019-04-02
@@ -86,6 +86,13 @@ criteria:
         a user's real IP address and connection details despite claiming no logs.
       sources: [schellman-2025, audit-2026-post, torrentfreak-2018]
     policy: https://www.ipvanish.com/privacy-policy/
+    shared:
+      value: partners
+      note: >-
+        Google Play says that the app shares a device ID with other companies, partly for advertising or marketing.
+        The policy says it doesn't sell or share your personal data, and that service providers can't use it for their
+        own marketing.
+      sources: [play-data-safety, privacy-policy]
 
   transparency:
     audits:
@@ -133,13 +140,21 @@ criteria:
           source: securelayer7-2026
         - date: 2016-06-21
           summary: >-
-            Under its then owner Highwinds, IPVanish gave US Homeland Security a user's name, email
-            address, real IP address and details of when he connected in a criminal case, despite
-            claiming it kept no logs. It came out in 2018, and StackPath, which bought it in 2017,
-            said it couldn't speak for the old team.
+            Under its then owner Highwinds, IPVanish gave US Homeland Security a user's name, email address, real IP
+            address and details of when they connected to the VPN and to a chat server, in a criminal case. It had
+            claimed it kept no logs, and first told investigators the same. It came out in 2018, and StackPath, which
+            bought it in 2017, said it couldn't speak for the old team.
           handled: poorly
           source: torrentfreak-2018
-      sources: [securelayer7-2026, cyberinsider-2026, versprite-2018, torrentfreak-2018, gevirtz-docket]
+      note: >-
+        In 2023 researchers also found that a hostile Wi-Fi network could make its Windows, Mac and iPhone apps send
+        traffic outside the VPN (TunnelCrack). We found no response from IPVanish, though the Windows one has a
+        setting to block local traffic.
+      sources: [securelayer7-2026, cyberinsider-2026, versprite-2018, torrentfreak-2018, gevirtz-docket, tunnelcrack, help-windows]
+    disclosure:
+      value: true
+      note: Ziff Davis's programme, through Bugcrowd.
+      sources: [vdp, bugcrowd]
 
   account:
     email:
@@ -155,6 +170,10 @@ criteria:
         Cards, PayPal, Apple Pay and Google Pay at checkout, with Amazon Pay also in the pricing FAQ,
         plus app store purchases. There's no crypto or cash option.
       sources: [pricing, checkout, privacy-policy]
+    retention:
+      value: set_period
+      note: Your account details are anonymised 45 days after you close it, but payment records are kept for at least seven years.
+      sources: [privacy-policy]
     deletion:
       value: on_request
       note: By emailing its privacy team.
@@ -179,7 +198,8 @@ criteria:
       sources: [no-logs]
     ipv6:
       value: blocked
-      sources: [ipv6]
+      note: On Windows it's a setting, and OpenVPN on a Mac doesn't block it unless you turn that on.
+      sources: [ipv6, help-windows]
 
   infra:
     ram_only:
@@ -208,8 +228,8 @@ criteria:
   features:
     connections:
       value: unlimited
-      note: The terms say it doesn't meter connections but can limit them to keep its systems working.
-      sources: [tos, pricing]
+      note: For one person only, as sharing an account can get it closed.
+      sources: [limits, tos, pricing]
     multihop:
       value: true
       sources: [features]
@@ -227,6 +247,10 @@ criteria:
       value: [ads, trackers, malware]
       note: Through Threat Protection's DNS filtering.
       sources: [features]
+    auto_connect:
+      value: true
+      note: On Windows, for Wi-Fi networks you haven't marked as trusted.
+      sources: [help-windows]
     torrenting:
       value: all
       sources: [limits]
@@ -318,9 +342,10 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        Its no-logs page says US law protects it from any compulsory data sharing, and a help article
-        says shared IPs make users untraceable.
-      sources: [no-logs, port-forwarding]
+        Its no-logs page says US law protects it from any compulsory data sharing, and a help article says shared IPs
+        make users untraceable. Its servers page also says "with our RAM-only servers, there is no physical capability
+        for your data to be stored", though the top of the same page says some of its servers have hard drives.
+      sources: [no-logs, port-forwarding, servers]
     affiliates:
       value: true
       sources: [partners]
@@ -343,6 +368,18 @@ criteria:
       sources: [contact]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
+  help-windows:
+    url: https://support.ipvanish.com/hc/en-us/articles/6241037226779-How-to-use-IPVanish-Windows
+    title: How to use IPVanish on Windows
+  vipre:
+    url: https://vipre.com/home/vipre-internet-shield-vpn/
+    title: VIPRE Internet Shield VPN
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.ixolit.ipvanish&hl=en
+    title: IPVanish data safety on Google Play
   vpnalyzer-2022:
     url: https://www.ndss-symposium.org/wp-content/uploads/2022-285-paper.pdf
     title: "VPNalyzer: Systematic Investigation of the VPN Ecosystem (NDSS 2022, PDF)"
