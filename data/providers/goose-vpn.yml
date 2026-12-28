@@ -23,9 +23,9 @@ criteria:
       note: The two co-founders, CEO Joeri van de Watering and COO Anouk ter Harmsel, are named.
       sources: [gizmo, story]
     sister_brands:
-      value: [Guardey]
-      note: Guardey is the group's business VPN and security training brand.
-      sources: [gizmo, guardey]
+      value: []
+      note: Guardey, from the same group, only sells security training now. Its business VPN page redirects there.
+      sources: [gizmo, guardey, guardey-vpn]
     acquisitions:
       value: []
       sources: [kvk]
@@ -46,7 +46,7 @@ criteria:
       value: none
       evidence: claimed
       note: Goose says it can start logging a specific user if a government agency suspects them of crimes such as terrorism. The paid Cyber Alarm add-on keeps traffic metadata for a year.
-      sources: [privacy, no-log-faq]
+      sources: [privacy, no-log-faq, cyber-alarm-faq]
     dns:
       value: none
       evidence: claimed
@@ -199,7 +199,7 @@ criteria:
     open_source: none
     telemetry:
       value: null
-      note: The App Store listing declares usage and crash data for analytics, with no word on turning it off.
+      note: Google Play lists crash logs for analytics, and the App Store lists how you use the app, with no word on turning it off.
       sources: [play-data-safety, app-store]
     fdroid: false
     manual_config:
@@ -227,7 +227,7 @@ criteria:
       sources: [pricing]
     best:
       value: { amount: 4.99, currency: EUR }
-      note: €59.88 a year. A lifetime plan costs €159 once, or €129 and €89 with a five or one device cap.
+      note: €59.88 a year. A lifetime plan costs €159 once for 10 devices, or €129 and €89 for five and one.
       sources: [pricing, home]
     best_term:
       value: 12
@@ -268,6 +268,12 @@ criteria:
       sources: [money-back-faq, personal-data-faq]
 
 refs:
+  guardey-vpn:
+    url: https://www.guardey.com/business-vpn/
+    title: Guardey's old business VPN page, which now redirects to its training page
+  cyber-alarm-faq:
+    url: https://support.goosevpn.com/hc/en-us/articles/4629113407890
+    title: What does Goose log, including Cyber Alarm
   tunnelcrack:
     url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
     title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
