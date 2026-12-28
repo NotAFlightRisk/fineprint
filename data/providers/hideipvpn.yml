@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: HideIPVPN
 icon: hideipvpn.png
-checked: 2026-12-26
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -51,12 +51,14 @@ criteria:
       evidence: claimed
       sources: [terms]
     timestamps:
-      value: null
-      note: The terms say activity while connected isn't stored, without mentioning connection times. The policy says any data it keeps is deleted after three months.
-      sources: [terms, privacy]
+      value: none
+      evidence: claimed
+      note: Only covered by the terms saying the only data it stores is your name and billing activity.
+      sources: [terms]
     bandwidth:
-      value: null
-      note: The terms say activity while connected isn't stored, without mentioning data use.
+      value: none
+      evidence: claimed
+      note: Only covered by the terms saying the only data it stores is your name and billing activity.
       sources: [terms]
     source_ip:
       value: none
@@ -132,7 +134,8 @@ criteria:
       sources: [locations]
     countries:
       value: 12
-      sources: [locations]
+      note: The pricing page leaves out Russia, which is on its server list.
+      sources: [locations, pricing]
     server_countries:
       value: [US, CA, DE, GB, PL, NL, FR, LT, LU, RU, AU, SG]
       sources: [locations]
@@ -159,6 +162,10 @@ criteria:
       value: some
       note: Allowed on the Germany and Netherlands servers, but not on the US, UK, Canada, Poland, France or Singapore ones.
       sources: [support, terms]
+    streaming:
+      value: [netflix, iplayer, prime_video, hulu]
+      note: Through the Smart DNS that comes with its VPN plans, going by an old list that still has Blockbuster on it.
+      sources: [unblocked, pricing]
     data_cap:
       value: unlimited
       sources: [pricing]
@@ -248,8 +255,10 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: It promises "100% online privacy", to "Surf the web anonymously" and the "highest security level".
-      sources: [home, features]
+      note: >-
+        It promises "100% online privacy" and refunds "without any question", while its terms only refund first orders on
+        a computer that can't connect.
+      sources: [home, features, terms]
     affiliates:
       value: true
       note: >-
@@ -261,7 +270,7 @@ criteria:
 
   other:
     support:
-      value: [email, tickets]
+      value: [email, tickets, live_chat]
       sources: [support]
 
 refs:
@@ -298,6 +307,9 @@ refs:
   support:
     url: https://www.hideipvpn.com/support/
     title: Support and FAQ
+  unblocked:
+    url: https://www.hideipvpn.com/unblocked-websites/
+    title: Unblocked websites
   software:
     url: https://www.hideipvpn.com/free-vpn-software/
     title: Free VPN software
