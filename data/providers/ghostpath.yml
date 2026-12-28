@@ -21,8 +21,8 @@ criteria:
       sources: [home, rdap]
     team:
       value: partial
-      note: Its founder, Jim Lastinger, signs its blog posts and help articles. Nobody else is named.
-      sources: [blog-net-neutrality, blog-energy]
+      note: Its founder, Jim Lastinger, signs its blog posts, and one other author signs some of its help articles.
+      sources: [blog-net-neutrality, blog-energy, dns-servers]
     sister_brands: []
     acquisitions:
       value: null
@@ -67,8 +67,11 @@ criteria:
     policy: https://ghostpath.com/privacy
     shared:
       value: partners
-      note: Besides payment processors and email marketing tools, its site uses Google Analytics, which it says gets no personal details.
-      sources: [policy]
+      note: >-
+        Besides payment processors and email marketing tools, its site uses Google Analytics, which it says gets no
+        personal details. The FAQ says it only shares customer information with a subpoena or court order, but the
+        policy also allows it for fraud protection and credit checks.
+      sources: [policy, faq]
 
   transparency:
     audits:
@@ -105,8 +108,8 @@ criteria:
   security:
     protocols:
       value: [openvpn, other]
-      note: Other is Cisco IPsec, which is off until you turn it on.
-      sources: [servers, protocols, ipsec]
+      note: Other is Cisco IPsec, which is off until you turn it on. The FAQ still offers PPTP, though the server list doesn't have it.
+      sources: [servers, protocols, ipsec, faq]
     post_quantum:
       value: none
       sources: [protocols, servers]
