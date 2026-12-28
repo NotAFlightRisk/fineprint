@@ -48,8 +48,9 @@ criteria:
       evidence: claimed
       note: >-
         The FAQ says it keeps proxy logs, including the websites you visit, for an unstated time, and
-        works with the authorities when they ask for them.
-      sources: [faq-abuse, faq-account]
+        works with the authorities when they ask for them. The Android app's own notice says it collects the domains
+        or IP addresses you connect to.
+      sources: [faq-abuse, faq-account, android-apk-new]
     dns:
       value: 'yes'
       evidence: claimed
@@ -67,8 +68,8 @@ criteria:
     source_ip:
       value: 'yes'
       evidence: claimed
-      note: Its EULA says it collects and tracks your IP address, device details and usage statistics.
-      sources: [eula]
+      note: Its EULA says it collects and tracks your IP address, device details and usage statistics. The Android app says it collects your IP address along with where you connect to.
+      sources: [eula, android-apk-new]
     proven: []
     policy: https://setupvpn.com/privacy-policy/
     shared:
@@ -123,8 +124,8 @@ criteria:
     virtual_locations: null
     servers:
       value: null
-      note: The store listings say over 100 servers.
-      sources: [chrome, play]
+      note: The Chrome Web Store listing says over 100 servers.
+      sources: [chrome]
     countries:
       value: null
       note: The site says over 100 locations, and the Android app only lists the ones users near you have connected to.
@@ -180,20 +181,19 @@ criteria:
       value: 1
       evidence: tested
       note: >-
-        Sentry, found by checking the 5.2.5 APK from its site (the version Google Play lists) against Exodus
-        Privacy's tracker list.
-      sources: [play, exodus-signatures]
+        Sentry, found by checking the 5.2.6 APK from its site against Exodus Privacy's tracker list.
+      sources: [android-apk-new, exodus-signatures]
     fdroid: false
     releases:
       value:
         - platform: macos
-          date: 2026-11-28
+          date: 2026-12-23
           source: mac-app-store
         - platform: ios
-          date: 2026-11-26
+          date: 2026-12-22
           source: app-store
         - platform: android
-          date: 2026-11-26
+          date: 2026-12-21
           source: play
         - platform: browser
           date: 2025-01-06
@@ -237,7 +237,7 @@ criteria:
       note: >-
         It promises 4096-bit military grade encryption, end-to-end encryption and unlimited bandwidth,
         while free accounts have a daily quota and it keeps logs of the sites you visit for the authorities.
-      sources: [chrome, play, faq-general, faq-abuse]
+      sources: [chrome, faq-general, faq-abuse]
     affiliates:
       value: false
       sources: [faq-general]
@@ -313,6 +313,9 @@ refs:
   android-apk:
     url: https://ourapps2024.s3.amazonaws.com/SetupVPN-android-5.0.39.apk
     title: SetupVPN Android app 5.0.39 (APK)
+  android-apk-new:
+    url: https://ourapps2024.s3.amazonaws.com/SetupVPN-android-5.2.6.apk
+    title: SetupVPN Android app 5.2.6 (APK)
   hoxx-chrome:
     url: https://chromewebstore.google.com/detail/hoxx-vpn-proxy/nbcojefnccbanplpoffopkoepjmhgdgh
     title: Hoxx VPN Proxy on the Chrome Web Store
