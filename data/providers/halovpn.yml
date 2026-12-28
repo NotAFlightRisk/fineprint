@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: HaloVPN
 icon: halovpn.png
-checked: 2026-12-19
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -12,8 +12,9 @@ criteria:
       value: Halo Online Technology Co., Ltd.
       note: >-
         Based in Guangzhou, China. It's in the policy and sells the iOS apps, but since December 2026 HaloVPN Pro's
-        Google Play listing names East Fence Limited, a Hong Kong company registered that September.
-      sources: [policy, app-store-eu, play, hk-register]
+        Google Play listing names East Fence Limited, a Hong Kong company registered that September. The free Android app
+        is still under what looks like the Guangzhou company's Chinese name, 广州介个火科技有限公司.
+      sources: [policy, app-store-eu, play, hk-register, play-free]
     owner:
       value: null
       note: It doesn't say who owns Halo Online Technology.
@@ -61,9 +62,9 @@ criteria:
     timestamps:
       value: null
       note: >-
-        The store listings say it never records when you browse, but the policy's connection diagnostics
+        The App Store listing says it never records when you browse, but the policy's connection diagnostics
         include connection attempts, with no retention period given.
-      sources: [play, policy]
+      sources: [app-store, policy]
     bandwidth:
       value: null
       note: The policy doesn't mention it, while the terms let it suspend users whose bandwidth use far exceeds the average.
@@ -71,10 +72,10 @@ criteria:
     source_ip:
       value: null
       note: >-
-        The store listings say it never records where you browse from, but the policy's connection
+        The App Store listing says it never records where you browse from, but the policy's connection
         diagnostics include your approximate country, and its App Store label lists coarse location used for
         advertising.
-      sources: [play, policy, app-store]
+      sources: [app-store, policy]
     proven: []
     policy: https://myhalo.online/policy
     shared:
@@ -122,10 +123,12 @@ criteria:
       note: Nothing is published about its key exchange.
       sources: [protocols]
     kill_switch:
-      value: none
+      value: app
       evidence: claimed
-      note: Its help centre points to Android's own always-on VPN setting, saying that isn't a HaloVPN kill switch.
-      sources: [guide-background, features]
+      note: >-
+        Only claimed for the free iPhone app. On Android, its help centre points to the system's always-on VPN setting,
+        saying that isn't a HaloVPN kill switch.
+      sources: [app-store-free, guide-background]
     dns:
       value: null
       note: It doesn't say whose DNS servers answer your lookups.
@@ -158,9 +161,9 @@ criteria:
     connections:
       value: null
       note: >-
-        Pro carries over to any device signed in to the same Halo account, and the store listings say it
+        Pro carries over to any device signed in to the same Halo account, and the App Store listing says it
         "covers all your devices", without giving a limit.
-      sources: [pricing, play]
+      sources: [pricing, app-store]
     multihop: false
     obfuscation:
       value: [v2ray, quic]
@@ -192,8 +195,8 @@ criteria:
       value: null
       note: >-
         The Android app carries Firebase Analytics, Crashlytics and several ad networks. Its App Store label
-        says identifiers are used to track you, while its Play form says nothing is shared, and neither says
-        whether you can opt out.
+        says identifiers are used to track you, while its Play form says nothing is shared and that data isn't
+        encrypted in transit. Neither says whether you can opt out.
       sources: [apk, app-store, play-data-safety]
     trackers:
       value: 9
@@ -327,6 +330,12 @@ refs:
   play:
     url: https://play.google.com/store/apps/details?id=com.thehot.halovpnpro
     title: 'HaloVPN Pro: Fast VPN Proxy on Google Play'
+  play-free:
+    url: https://play.google.com/store/apps/details?id=com.thehot.haloswan&hl=en&gl=US
+    title: HaloVPN's free app on Google Play, with its developer's Chinese name
+  app-store-free:
+    url: https://apps.apple.com/us/app/halovpn-fast-secure-vpn/id1495112322
+    title: HaloVPN's free app on the App Store
   hk-register:
     url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Brn&query[0][key2]=equal&query[0][key3]=81154187
     title: Hong Kong Companies Registry, East Fence Limited (81154187), registered 3 September 2026
