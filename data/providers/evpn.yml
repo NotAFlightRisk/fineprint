@@ -53,23 +53,26 @@ criteria:
       evidence: claimed
       sources: [privacy]
     timestamps:
-      value: none
+      value: 'yes'
       evidence: claimed
+      note: >-
+        Firebase, Amplitude and Mixpanel are told which server you picked, when a VPN session ends and how long it
+        lasted, under a profile number.
       sources: [privacy]
     bandwidth:
       value: null
       note: The policy doesn't mention how much data you use.
       sources: [privacy]
     source_ip:
-      value: none
-      evidence: claimed
+      value: null
+      note: The policy doesn't say whether its servers keep it. Google AdMob gets it in the free version.
       sources: [privacy]
     proven: []
     policy: https://evpn.club/privacy-policy/
     shared:
       value: partners
-      note: The policy only mentions service providers, but its App Store label says device IDs are used for third-party advertising.
-      sources: [privacy, app-store]
+      note: AppsFlyer, Firebase, Amplitude and Mixpanel get what you do in the app, and Google AdMob shows the ads in the free version.
+      sources: [privacy]
 
   transparency:
     audits: []
@@ -85,16 +88,16 @@ criteria:
   account:
     email:
       value: optional
-      note: The policy only collects one if you make an account or buy through its website.
-      sources: [privacy]
+      note: Only if you buy it on the web, which needs an account.
+      sources: [privacy, terms]
     personal_data: []
     payment:
       value: [app_store]
       note: Its policies also cover paying on its website, but there's no checkout there.
       sources: [refund, home]
     retention:
-      value: on_close
-      note: Apart from billing records the law makes it keep.
+      value: no_limit
+      note: Kept for as long as its purpose or the law calls for, with no set time.
       sources: [privacy]
     deletion:
       value: on_request
@@ -147,7 +150,7 @@ criteria:
     open_source: none
     telemetry:
       value: null
-      note: The policy says the app may send crash reports and performance data, with nothing on turning them off.
+      note: The app reports the screens you open, what you tap and the server you pick, with nothing on turning that off.
       sources: [privacy]
     trackers:
       value: null
@@ -199,9 +202,9 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        Its privacy policy says the app's crash and performance data "cannot be used to identify you or your activity",
-        while its App Store label lists crash data as linked to your identity.
-      sources: [privacy, app-store]
+        Its homepage says "We don't monitor, record, or store your browsing history, DNS queries, or session data",
+        while its policy sends three analytics companies the length of each VPN session.
+      sources: [home, privacy]
     affiliates: false
     review_sites: false
     activism: false
@@ -220,7 +223,10 @@ refs:
     title: EVPN homepage (archived May 2023)
   privacy:
     url: https://evpn.club/privacy-policy/
-    title: EVPN Privacy Policy (effective February 2026)
+    title: EVPN Privacy Policy (effective 28 December 2026)
+  terms:
+    url: https://evpn.club/terms-of-service/
+    title: EVPN Terms of Service (effective 28 December 2026)
   privacy-2023:
     url: https://web.archive.org/web/20230329221543/https://evpn.club/privacy-policy
     title: EVPN Privacy Policy (archived March 2023)
@@ -238,4 +244,4 @@ refs:
     title: CARAMBOLICO LTD (HE381702), Cyprus register data via CompaniesRegistry.cy
   sunrise-privacy:
     url: https://sunrise-vpn.com/privacy-policy.html
-    title: Sunrise VPN Privacy Policy (effective 26 May 2021)
+    title: Sunrise VPN Privacy Policy (effective 28 December 2026)
