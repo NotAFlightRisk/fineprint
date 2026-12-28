@@ -101,6 +101,12 @@ criteria:
       value: []
       note: PayPro Global, which handles card and PayPal payments, may ask for more personal details at checkout.
       sources: [faq, why]
+    retention:
+      value: on_close
+      sources: [privacy-policy]
+    deletion:
+      value: self
+      sources: [privacy-policy]
     payment:
       value: [card, paypal, app_store, bitcoin, other_crypto]
       sources: [pricing, app-store-v2]
@@ -123,8 +129,8 @@ criteria:
       sources: [v2-launch, faq]
     dns:
       value: null
-      note: V2 lets you pick a DNS provider such as Google or Cloudflare, and it doesn't say which one it uses by default.
-      sources: [v2-launch]
+      note: V2 lets you pick its own DNS or a provider such as Google or Cloudflare, but doesn't say which one it uses by default.
+      sources: [v2-launch, llms]
 
   infra:
     ram_only:
@@ -154,6 +160,10 @@ criteria:
       value: [shadowsocks, v2ray, amneziawg]
       note: V2ray here means VLESS (with Reality) and Trojan. V2 also offers handshake fragmentation and routing through Cloudflare WARP.
       sources: [protocols, v2-launch, client-android]
+    dedicated_ip:
+      value: true
+      note: A paid add-on.
+      sources: [dedicated-ip]
     port_forwarding:
       value: true
       note: A paid add-on with a dedicated IP, from $2.49 a month. It's used through the Classic apps.
@@ -178,7 +188,7 @@ criteria:
       value: [windows, macos, ios, android, browser]
       note: >-
         Browser means proxy extensions for Chrome and Firefox. Linux and routers are set up by hand. The V2
-        apps were still labelled alpha in October 2026, with the older Classic apps kept alongside.
+        apps were still labelled alpha in December 2026, with the older Classic apps kept alongside.
       sources: [download, setup, client-android]
     open_source:
       value: none
@@ -204,6 +214,9 @@ criteria:
         - platform: ios
           date: 2026-11-19
           source: app-store-v2
+        - platform: android
+          date: 2026-11-15
+          source: google-play-v2
     store_label:
       value: not_collected
       note: For the V2 app. The older app hasn't been updated since November 2025.
@@ -308,6 +321,12 @@ refs:
   pricing-2026-08:
     url: https://web.archive.org/web/20260801190455/https://trust.zone/order
     title: Trust.Zone order page, archived August 2026
+  dedicated-ip:
+    url: https://trust.zone/dedicatedip
+    title: Trust.Zone dedicated IP
+  llms:
+    url: https://trust.zone/llms-full.txt
+    title: Trust.Zone, full product summary
   port-forwarding:
     url: https://trust.zone/portforwarding
     title: Port forwarding
