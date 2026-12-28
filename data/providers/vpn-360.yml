@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN 360
 icon: vpn-360.png
-checked: 2026-12-19
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -113,16 +113,18 @@ criteria:
   transparency:
     audits:
       value:
+        - date: 2024-01-30
+          auditor: NowSecure
+          scope: apps
+          source: masa-2024
         - date: 2023-08-25
           auditor: Aon
           scope: no_logs
           source: audit-aon-2023
-        - date: 2023-01-30
-          auditor: NowSecure
-          scope: apps
-          source: masa-2023
       evidence: verified
-      note: Only a four-page summary of Aon's review is published, dated by the report. NowSecure's is a MASA check of Android version 5.13.0.
+      note: >-
+        Only a four-page summary of Aon's review is published, dated by the report. NowSecure's is a MASA check of Android
+        version 5.13.0. Its cover says 2023, but the file was made in January 2024, when that version came out.
       sources: [point-wild-reports, audit-aon-2023]
     report:
       value: irregular
@@ -144,6 +146,10 @@ criteria:
     payment:
       value: [card, paypal, app_store]
       sources: [cancel-renewal, purchase]
+    retention:
+      value: no_limit
+      note: It keeps your details for as long as it needs them, or as long as you have an account.
+      sources: [privacy-policy]
     deletion:
       value: self
       note: From the Android app.
@@ -231,7 +237,7 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-12-17
+          date: 2026-12-24
           source: ios-app
         - platform: android
           date: 2026-12-10
@@ -248,8 +254,8 @@ criteria:
     best:
       value: { amount: 3.00, currency: USD }
       note: >-
-        $35.99 a year, which the homepage says it renews at too. The pricing page now shows $1.99 a month
-        without a plan length.
+        $35.99 a year, which the homepage says it renews at too, though it calls that a promotion. The pricing page shows
+        $1.99 a month without a plan length.
       sources: [ios-app, home, pricing]
     best_term:
       value: 12
@@ -262,9 +268,18 @@ criteria:
       value: true
       note: Basic is ad-supported and only connects to US servers.
       sources: [pricing, why-vpn360, tos]
+    free_data:
+      value: unlimited
+      note: Its privacy notice says it keeps track of your data use to enforce limits on the free app, without giving any.
+      sources: [pricing, privacy-notice]
+    trial_days:
+      value: 7
+      sources: [home]
     refund_days:
       value: 0
-      note: The terms say direct purchases aren't refundable unless the law requires it.
+      note: >-
+        The terms say direct purchases aren't refundable unless the law requires it. From 1 January 2027, people in the UK
+        get 14 days to cancel.
       sources: [tos]
     cancel:
       value: self
@@ -386,9 +401,9 @@ refs:
   comparitech-disclosure:
     url: https://www.comparitech.com/disclosure/
     title: Comparitech disclosure
-  masa-2023:
+  masa-2024:
     url: https://appdefensealliance.dev/reports/co.infinitysoft.vpn360_1706657294416000.pdf
-    title: NowSecure, MASA assessment of VPN 360 for Android 5.13.0 (2023)
+    title: NowSecure, MASA assessment of VPN 360 for Android 5.13.0 (January 2024)
   vpn-in-touch:
     url: https://apps.apple.com/us/app/vpn-in-touch/id464241430
     title: VPN in Touch on the App Store, sold by Betternet LLC
