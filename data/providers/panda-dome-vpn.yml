@@ -108,9 +108,9 @@ criteria:
           source: zdi-24-1014
         - date: 2023-07-05
           summary: >-
-            A researcher found the Panda Dome VPN installer for Windows could load a planted DLL, letting a local attacker gain
-            higher privileges (CVE-2023-37849). Panda sent him a fixed build within ten days and later published an advisory
-            crediting him.
+            A researcher found the Panda Dome VPN installer for Windows could load a planted DLL, letting a local
+            attacker gain higher privileges (CVE-2023-37849). Panda sent them a fixed build within ten days, but it
+            was 11 months before it fixed it for everyone and published an advisory crediting them.
           handled: well
           source: advisory-2023
       sources: [zdi-24-1015, heegong-2023, psirt]
@@ -131,6 +131,10 @@ criteria:
       value: [card, paypal, bank, app_store]
       note: The site lists Visa, Mastercard, Maestro, PayPal, Apple Pay, bank transfer, iDEAL and Klarna, and the Android app sells plans in-app.
       sources: [vpn, play]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it needs it, with no set time.
+      sources: [privacy-policy]
     deletion:
       value: on_request
       note: By emailing WatchGuard's data protection officer, who may charge a fee where the law allows.
@@ -267,7 +271,7 @@ criteria:
     renewal_increase:
       value: 67
       note: >-
-        The 40% off is for the first term only, then the struck-through $42.95 applies. A site-wide banner
+        The page says the 40% off is for the first year only, then the struck-through $42.95 applies. A site-wide banner
         separately promises to keep the price the same at renewal.
       sources: [android-vpn]
     free_tier:
@@ -286,9 +290,11 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        Sells "Online Privacy and Anonymity" and a no-logs policy, while its privacy policy lists the sites
-        you visit among what its products collect.
-      sources: [features-vpn, privacy-policy]
+        Sells "Online Privacy and Anonymity" and a no-logs policy, while its privacy policy lists the sites you visit
+        among what its products collect. It also says it "helps you bypass restrictions imposed by governments", but
+        its terms ban installing it in China, Iran, Belarus, Oman, Pakistan, Qatar, Hong Kong, Saudi Arabia and the
+        UAE.
+      sources: [features-vpn, privacy-policy, legal-notice]
     affiliates:
       value: true
       note: Its affiliate programme pays commission on every sale.
