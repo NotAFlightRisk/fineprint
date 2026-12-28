@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: ForestVPN
 icon: forestvpn.svg
-checked: 2026-12-19
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -63,9 +63,11 @@ criteria:
         ends.
       sources: [policy]
     bandwidth:
-      value: aggregate
+      value: 'yes'
       evidence: claimed
-      note: Bytes per device per day for 31 days, or longer once it stops connecting, and per month indefinitely.
+      note: >-
+        How much data each session used is kept for 90 days under a pseudonym for your device. Daily totals per device
+        are kept for 31 days, or longer once it stops connecting, and monthly ones indefinitely.
       sources: [security, policy]
     source_ip:
       value: temporary
@@ -78,7 +80,9 @@ criteria:
     policy: https://fvpn.net/en/legal/privacy/
     shared:
       value: service_providers
-      note: Affiliates are told when someone they referred pays or gets a refund, under a random ID with no personal details.
+      note: >-
+        Affiliates are told when someone they referred signs up, starts a trial, pays, renews or gets a refund, and how
+        much it was, without naming the account.
       sources: [policy]
 
   transparency:
@@ -146,8 +150,11 @@ criteria:
       evidence: claimed
       sources: [policy]
     hosting:
-      value: null
-      note: It says it runs exits on hardware it operates, but also that hosting companies host them.
+      value: rented
+      evidence: claimed
+      note: >-
+        The policy says other companies host its servers, and that one that owns the machine "could in principle look into
+        it". Its protocol page calls them "hardware we run".
       sources: [protocol, policy]
     virtual_locations:
       value: null
@@ -182,12 +189,12 @@ criteria:
       sources: [cgnat]
     split_tunnel:
       value: true
-      note: By app on Android, by IP range on Windows and Linux, not on Apple devices.
+      note: By app on Android, and by IP address on everything else.
       sources: [split-tunneling]
     blocking:
       value: [malware]
-      note: On Android you can pick a third-party filtering DNS provider for malware or adult content.
-      sources: [play]
+      note: It doesn't have a blocker of its own. You pick a third-party DNS provider that filters malware or adult content.
+      sources: [dns-filtering]
     dedicated_ip:
       value: true
       note: A Premium add-on, with the address in Frankfurt.
@@ -198,11 +205,11 @@ criteria:
       sources: [help-data-allowance, backup-route]
     auto_connect:
       value: true
-      note: On open Wi-Fi on Android 13 and later. Apple devices use the system's connect on demand.
+      note: On every network on Android, iPhone and iPad. On Apple's you can also leave out Wi-Fi you trust.
       sources: [connect-automatically]
     custom_dns:
       value: true
-      note: Android only, up to three resolvers.
+      note: Up to three resolvers, but not on Apple TV.
       sources: [dns-filtering]
 
   clients:
@@ -222,34 +229,34 @@ criteria:
     trackers:
       value: 0
       evidence: tested
-      note: Version 4.12.1, the one Google Play lists, checked against Exodus Privacy's tracker list.
+      note: Version 4.12.1 from December 2026, checked against Exodus Privacy's tracker list. The app's on 4.14.2 now.
       sources: [play, exodus-signatures]
     fdroid: false
     releases:
       value:
         - platform: ios
-          date: 2026-12-10
+          date: 2026-12-23
           source: app-store
         - platform: android
-          date: 2026-12-09
+          date: 2026-12-27
           source: play
         - platform: macos
-          date: 2026-12-09
+          date: 2026-12-27
           source: changelog
         - platform: windows
-          date: 2026-12-09
+          date: 2026-12-25
           source: changelog
         - platform: linux_gui
-          date: 2026-12-09
+          date: 2026-12-24
           source: changelog
         - platform: linux_cli
-          date: 2026-12-12
+          date: 2026-12-27
           source: changelog
         - platform: router
-          date: 2026-12-12
+          date: 2026-12-26
           source: changelog
         - platform: browser
-          date: 2026-11-21
+          date: 2026-12-24
           source: changelog
     store_label:
       value: linked
@@ -289,8 +296,10 @@ criteria:
       sources: [terms]
     trial_days:
       value: 3
-      note: Only on the yearly plan in the App Store or Google Play, or seven days in the Amazon Appstore version.
-      sources: [terms, help-payments-store]
+      note: >-
+        Only on the App Store's yearly plan. The terms say offers elsewhere vary, and there's no trial if you buy on its
+        website.
+      sources: [app-store, terms, pricing]
     cancel:
       value: self
       sources: [terms, help-payments-web]
@@ -325,10 +334,10 @@ refs:
     title: About ForestVPN
   terms:
     url: https://fvpn.net/en/legal/terms/
-    title: ForestVPN terms of service (last updated 26 December 2026)
+    title: ForestVPN terms of service (last updated 28 December 2026)
   policy:
     url: https://fvpn.net/en/legal/privacy/
-    title: ForestVPN privacy policy (last updated 26 December 2026)
+    title: ForestVPN privacy policy (last updated 28 December 2026)
   security:
     url: https://fvpn.net/en/security/
     title: Security and privacy at ForestVPN
@@ -413,9 +422,6 @@ refs:
   download-windows:
     url: https://fvpn.net/en/download/windows/
     title: 'ForestVPN for Windows: VPN app for x64 and ARM64'
-  help-payments-store:
-    url: https://fvpn.net/en/help/payments-app-store-and-google-play/
-    title: App Store and Google Play payments
   help-payments-web:
     url: https://fvpn.net/en/help/payments-on-the-web/
     title: 'Paying on the web: card and crypto'
