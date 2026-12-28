@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Hello VPN
 icon: hello-vpn.png
-checked: 2026-12-21
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -106,14 +106,14 @@ criteria:
         lists OpenVPN, but the Android app's protocol menu still has it.
       sources: [home, play, apk]
     post_quantum:
-      value: default
+      value: optional
       evidence: claimed
-      note: For WireGuard and HelloWG connections.
-      sources: [play, apk]
+      note: On Android only, and you have to pick WireGuard or HelloWG yourself, as the automatic setting uses something else.
+      sources: [post-quantum, play, apk]
     kill_switch:
       value: app
-      note: A setting in the Android and Windows apps.
-      sources: [apk, download-windows]
+      note: On Windows only, and off by default.
+      sources: [kill-switch, download-windows]
     dns:
       value: null
       note: It doesn't say whose DNS servers the apps use.
@@ -184,10 +184,9 @@ criteria:
     telemetry:
       value: null
       note: >-
-        The policy collects in-app analytics with no opt-out mentioned, and calls crash and diagnostic reports
-        opt-in while saying iOS shares them by default. The Android app bundles Amplitude, AppsFlyer, Firebase,
-        Sentry, Facebook and AdMob, and its Play form says location, installed apps and device IDs go to third
-        parties, without encryption in transit.
+        The policy collects in-app analytics with no opt-out mentioned, though it says connection diagnostics can be
+        turned off. The Android app bundles Amplitude, AppsFlyer, Firebase, Sentry, Facebook and AdMob, and its Play form
+        says your precise location, installed apps and device IDs go to third parties, without encryption in transit.
       sources: [privacy, apk, play-data-safety, app-store]
     trackers:
       value: 5
@@ -197,6 +196,10 @@ criteria:
         Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
+    verifiable:
+      value: [signed]
+      note: A SHA-256 checksum for the Windows installer, which isn't signed itself.
+      sources: [download-windows]
     releases:
       value:
         - platform: ios
@@ -234,8 +237,10 @@ criteria:
       sources: [pricing-web, terms]
     free_tier:
       value: true
-      note: Ad-supported, with a slow free server. Ads show before you connect and after you disconnect.
-      sources: [itunes-lookup, play, apk]
+      note: >-
+        On phones, with ads and one slow free location. One page says that connecting on Windows needs Premium, while the
+        Windows page says it's free there too.
+      sources: [free-vpn, download-windows, itunes-lookup, play]
     refund_days:
       value: null
       note: The terms leave refunds to the App Store, and say nothing about web plans.
@@ -278,6 +283,15 @@ refs:
   download-windows:
     url: https://hellovpn.app/download/windows/
     title: HelloVPN for Windows Beta 0.1.8 (released 19 December 2026)
+  post-quantum:
+    url: https://hellovpn.app/features/post-quantum/
+    title: Post-Quantum VPN for Android, how to use it
+  kill-switch:
+    url: https://hellovpn.app/features/kill-switch/
+    title: HelloVPN kill switch for Windows
+  free-vpn:
+    url: https://hellovpn.app/free-vpn/
+    title: Free VPN for iPhone, Android and Windows
   sign-in:
     url: https://hellovpn.app/account/sign-in/
     title: HelloVPN account sign in
