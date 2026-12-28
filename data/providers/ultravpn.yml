@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: UltraVPN
 icon: ultravpn.svg
-checked: 2026-12-14
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -77,9 +77,9 @@ criteria:
       value: 'yes'
       evidence: claimed
       note: >-
-        UltraVPN's own notice leaves this out, but Pango's notice for its VPNs, which names UltraVPN, says it
-        logs how long each session lasts. Usage data is tied to a hash of your device, with no stated limit.
-      sources: [pango-vpn-notice, privacy-vpn, privacy-policy]
+        Its privacy policy says it records when and for how long you use it, and Pango's notice for its VPNs, which names
+        UltraVPN, says the same. Usage data is tied to a hash of your device, with no stated limit.
+      sources: [privacy-policy, pango-vpn-notice, privacy-vpn]
     bandwidth:
       value: 'yes'
       evidence: claimed
@@ -102,8 +102,10 @@ criteria:
     policy: https://ultravpn.com/privacy-notice/
     shared:
       value: partners
-      note: The apps carry AppsFlyer to attribute its ads, and its policy says the ad services behind its site and apps may count as sharing your data.
-      sources: [privacy-policy, play, ios-app]
+      note: >-
+        The apps carry AppsFlyer to attribute its ads, and its policy says the ad services behind its site and apps may
+        count as sharing your data. Its Google Play form says nothing is shared with third parties.
+      sources: [privacy-policy, play, ios-app, play-data-safety]
 
   transparency:
     audits:
@@ -121,7 +123,13 @@ criteria:
       sources: [pango-transparency-2023, point-wild-reports]
     canary: none
     bug_bounty: false
-    incidents: []
+    incidents:
+      value: []
+      grade: ok
+      note: >-
+        In September 2024 some US Kaspersky customers found UltraVPN installed without being asked, when Kaspersky moved
+        them over to Pango. It came through Kaspersky's own update, so it's graded ok rather than good.
+      sources: [techcrunch-2024]
 
   account:
     email:
@@ -133,6 +141,10 @@ criteria:
     payment:
       value: [card, paypal, app_store]
       sources: [features, ios-app, cancel-google-play]
+    retention:
+      value: no_limit
+      note: It keeps your details for as long as it needs them, or as long as you have an account.
+      sources: [privacy-policy]
     deletion:
       value: self
       note: From the iOS and Android apps.
@@ -245,7 +257,7 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-12-23
+          date: 2026-12-27
           source: ios-app
         - platform: android
           date: 2026-12-04
@@ -358,6 +370,12 @@ refs:
   ios-app:
     url: https://apps.apple.com/us/app/vpn-secure-proxy-ultravpn/id1053874290
     title: 'VPN Secure Proxy: UltraVPN on the App Store'
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=tech.hexa
+    title: UltraVPN's Google Play data safety form
+  techcrunch-2024:
+    url: https://techcrunch.com/2024/09/26/kaspersky-defends-automatically-force-replacing-its-software-without-users-explicit-consent/
+    title: TechCrunch, Kaspersky defends force-replacing its security software without users' explicit consent (September 2024)
   settings-features:
     url: https://support.ultravpn.com/en/general/general-information/ultravpn-settings-and-features
     title: UltraVPN settings and features
