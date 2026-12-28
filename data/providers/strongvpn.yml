@@ -23,11 +23,11 @@ criteria:
         named executives.
       sources: [aboutus, zd-10k-2025]
     sister_brands:
-      value: [IPVanish]
+      value: [IPVanish, VIPRE Internet Shield VPN]
       note: >-
         Encrypt.me, another Ziff Davis VPN, is being folded into StrongVPN and sends new customers
         there. ibVPN's site now redirects to a StrongVPN page that moves its users over.
-      sources: [zd-10k-2025, encrypt-me, welcome-ibvpn]
+      sources: [zd-10k-2025, vipre, encrypt-me, welcome-ibvpn]
     acquisitions:
       value:
         - date: 2019-01-01
@@ -303,6 +303,9 @@ criteria:
       sources: [contact]
 
 refs:
+  vipre:
+    url: https://vipre.com/home/vipre-internet-shield-vpn/
+    title: VIPRE Internet Shield VPN
   tunnelcrack:
     url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
     title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
