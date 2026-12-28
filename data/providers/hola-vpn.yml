@@ -130,8 +130,11 @@ criteria:
             fixed two within hours, and the researchers said the fixes were incomplete.
           handled: poorly
           source: securityweek-2015
-      note: After the May 2015 pair, Hola promised a security chief, an outside audit and a bug bounty.
-      sources: [threatpost-2015, securityweek-2015, bleeping-2018, bleeping-2026, class-action-notice]
+      note: >-
+        After the May 2015 pair, Hola promised a security chief, an outside audit and a bug bounty. In 2018 Trend
+        Micro looked at about 7,000 computers used as its exit nodes, and over 85% of the traffic from paying
+        customers went to mobile ads, app installs and affiliate schemes, some of it likely click fraud.
+      sources: [threatpost-2015, securityweek-2015, bleeping-2018, bleeping-2026, class-action-notice, trend-micro-2018]
     disclosure:
       value: true
       sources: [bug-bounty]
@@ -315,6 +318,9 @@ criteria:
       sources: [contact]
 
 refs:
+  trend-micro-2018:
+    url: https://web.archive.org/web/20201112030819/https://documents.trendmicro.com/assets/white_papers/wp-illuminating-holaVPN-and-the-danger-it-poses.pdf
+    title: Trend Micro, Illuminating HolaVPN and the Dangers It Poses (2018, Wayback copy)
   policy:
     url: https://hola.org/legal/privacy
     title: Hola Privacy Policy (April 14, 2026)
