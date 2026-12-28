@@ -61,7 +61,7 @@ criteria:
     bandwidth:
       value: aggregate
       evidence: claimed
-      note: Data used is added to a running monthly total per account.
+      note: Data used is added to a running monthly total.
       sources: [policy]
     source_ip:
       value: none
@@ -88,8 +88,11 @@ criteria:
           summary: Russia blocked the site and the VPN servers from July 2023 without adding it to the register of banned sites. hidemy.name sued Roskomnadzor, and a Moscow court refused to lift the block in December 2023.
           handled: well
           source: rkn-lawsuit
-      note: In November 2023 Russia's Ministry of Justice also listed hidemy.network Ltd as a foreign agent.
-      sources: [rkn-lawsuit, rkn-ruling, foreign-agent]
+      note: >-
+        In November 2023 Russia's Ministry of Justice also listed hidemy.network Ltd as a foreign agent. A Moscow court
+        then fined it 400,000 roubles in August 2024, and again in February 2025, for breaking the rules that come with
+        that.
+      sources: [rkn-lawsuit, rkn-ruling, foreign-agent, fine-2024, fine-2025]
     disclosure:
       value: false
       note: No disclosure policy or security.txt, and its contact form has no category for security bugs.
@@ -144,7 +147,7 @@ criteria:
       value: null
       sources: [home]
     servers:
-      value: 255
+      value: 254
       sources: [what-is-vpn, server-map]
     countries:
       value: 42
@@ -167,7 +170,7 @@ criteria:
       value: [amneziawg, v2ray, proprietary]
       note: >-
         Chameleon disguises the OpenVPN handshake in the Windows, Android and Linux apps, and the iOS app added
-        Xray in May 2026. AmneziaWG is a manual config.
+        Xray in February 2026. AmneziaWG is a manual config.
       sources: [ports, wireguard, linux, app-store]
     port_forwarding:
       value: true
@@ -373,6 +376,12 @@ refs:
   rkn-ruling:
     url: https://habr.com/ru/news/780592/
     title: Суд отказался снять блокировку VPN-провайдера HideMy.name (Habr, 2023)
+  fine-2024:
+    url: https://mos-gorsud.ru/rs/taganskij/news/sud-naznachil-shtraf-vpn-provajderu
+    title: Tagansky District Court, VPN provider fined (26 August 2024, in Russian)
+  fine-2025:
+    url: https://rapsinews.ru/judicial_news/20250219/310642993.html
+    title: RAPSI, hidemy.name fined 400,000 roubles (19 February 2025, in Russian)
   foreign-agent:
     url: https://theins.ru/news/266880
     title: Минюст РФ включил в список «иноагентов» VPN-сервис HideMy.name (The Insider, 2023)
