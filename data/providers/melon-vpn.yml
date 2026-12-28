@@ -11,9 +11,9 @@ criteria:
     legal_entity:
       value: Wildlook Tech Pte. Ltd.
       note: >-
-        The Google Play developer and App Store seller, registered in Singapore in 2016. The policy and
-        terms only say the company is registered in Singapore, without naming it.
-      sources: [register-wildlook, play, app-store, privacy]
+        The Google Play developer and App Store seller, registered in Singapore in 2016. The site's history page
+        names it too, but the policy and terms don't.
+      sources: [register-wildlook, play, app-store, history, privacy]
     owner:
       value: null
       note: It isn't public who owns Wildlook Tech. Its Google Play contact number is a Hong Kong one.
@@ -83,8 +83,10 @@ criteria:
     policy: https://vpnmelon.com/privacy_policy
     shared:
       value: partners
-      note: The policy says it only shares data when the law requires it or you agree, but the Android app shows AdMob ads and carries Firebase Analytics.
-      sources: [privacy, apk, safety]
+      note: >-
+        The policy says it only shares data when the law requires it or you agree, but Google Play says the Android
+        app shares which other apps you have installed for advertising, along with how you use it.
+      sources: [privacy, play-data-safety]
 
   transparency:
     audits: []
@@ -127,9 +129,8 @@ criteria:
       note: Shadowsocks uses a shared password rather than a key exchange.
       sources: [apk]
     kill_switch:
-      value: null
-      note: The Android app has no kill switch setting.
-      sources: [apk]
+      value: none
+      sources: [fact-check, apk]
     dns:
       value: null
       note: It doesn't say whose DNS servers answer inside the tunnel.
@@ -211,7 +212,7 @@ criteria:
           date: 2026-12-14
           source: play
         - platform: ios
-          date: 2026-11-12
+          date: 2026-12-23
           source: app-store
     store_label:
       value: tracking
@@ -224,8 +225,7 @@ criteria:
     best:
       value: { amount: 4.17, currency: USD }
       note: >-
-        $49.99 a year. There's also a $4.99 weekly plan, and the App Store lists discounted yearly plans
-        from $29.99 and a $99.99 lifetime one.
+        $49.99 a year. There's also a $4.99 weekly plan, and the App Store lists a $299.99 lifetime one.
       sources: [pricing, app-store]
     best_term:
       value: 12
@@ -251,7 +251,7 @@ criteria:
       value: true
       note: >-
         It sells Melon-Link as its own in-house protocol while the Android app runs Shadowsocks, and the App
-        Store listing promises "Totally NO ADS SDK" while its privacy label lists data used to track you.
+        Store listing promises "Totally NO AD SDK" while its privacy label lists data used to track you.
       sources: [protocol, apk, app-store]
     affiliates: false
     review_sites: false
@@ -263,6 +263,9 @@ criteria:
       sources: [faq, fact-check]
 
 refs:
+  history:
+    url: https://vpnmelon.com/blog/melon-vpn-history
+    title: Melon VPN's history, naming its company
   home:
     url: https://vpnmelon.com/
     title: Melon VPN homepage
