@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Guru VPN
 icon: guru-vpn.png
-checked: 2026-12-21
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -26,7 +26,7 @@ criteria:
       sources: [app-store, terms-2024, about]
     team:
       value: partial
-      note: Nobody is named on its site. The UK register names TapGeneration LP's controlling partner, Denis Syazantsev.
+      note: Its site says it doesn't publish the names of its founders or executives. The UK register names TapGeneration LP's controlling partner, Denis Syazantsev.
       sources: [about, register-tapgen]
     sister_brands:
       value: []
@@ -40,8 +40,8 @@ criteria:
       sources: [terms-2024, terms-2025, terms, register-zilla, app-store-dev]
     funding:
       value: [subscriptions, ads]
-      note: The Play listing says the Android app contains ads.
-      sources: [pricing, play]
+      note: The terms say its free services may include ads, and the Android app carries AdMob.
+      sources: [pricing, terms, apk]
 
   jurisdiction:
     hq:
@@ -127,6 +127,10 @@ criteria:
       value: [card, app_store]
       note: Apple Pay too, through Stripe.
       sources: [pricing]
+    retention:
+      value: no_limit
+      note: Payment records copied to BigQuery have no fixed expiry, and Stripe keeps your email address and invoices for accounting.
+      sources: [policy]
     deletion:
       value: self
       note: In the app's settings, though analytics copies in BigQuery and records in Stripe, Sentry and PasarGuard stay behind.
@@ -135,8 +139,8 @@ criteria:
   security:
     protocols:
       value: [wireguard, other]
-      note: Other is GuruShadow, its own name for a stealth protocol. The Android app runs on a sing-box core and its protocol list also names VLESS.
-      sources: [pricing, apk]
+      note: Other is GuruShadow, its own protocol built on VLESS.
+      sources: [vpn-protocols, pricing, apk]
     post_quantum:
       value: none
       note: Nothing is published about its key exchange.
@@ -145,7 +149,7 @@ criteria:
       value: app
       evidence: claimed
       note: On iOS and Android only.
-      sources: [features, apk]
+      sources: [kill-switch, apk]
     dns:
       value: first_party
       evidence: claimed
@@ -169,11 +173,11 @@ criteria:
       note: Its claim is "110+". The Android app says 79+.
       sources: [about]
     countries:
-      value: 44
+      value: 43
       note: Its other pages claim 49+ and 50+.
       sources: [servers, home, about]
     server_countries:
-      value: [AR, AU, AT, BE, BR, BG, CA, CL, CO, CZ, DK, EE, FR, DE, HK, HU, IN, ID, IE, IL, IT, JP, KZ, MY, MX, NL, NO, PE, PH, PL, RO, RS, SG, ZA, KR, ES, CH, TH, TR, UA, AE, GB, US, VN]
+      value: [AR, AU, AT, BE, BR, BG, CA, CL, CZ, DK, EE, FR, DE, HK, HU, IN, ID, IE, IL, IT, JP, KZ, MY, MX, NL, NO, PE, PH, PL, RO, RS, SG, ZA, KR, ES, CH, TH, TR, UA, AE, GB, US, VN]
       sources: [servers]
 
   features:
@@ -183,9 +187,9 @@ criteria:
       sources: [policy, pricing]
     multihop: false
     obfuscation:
-      value: [proprietary]
-      note: GuruShadow, sold as a stealth protocol for getting past censorship, without saying what it's built on.
-      sources: [apk]
+      value: [v2ray, proprietary]
+      note: GuruShadow, its own protocol built on VLESS (V2Ray), made to look like ordinary web traffic.
+      sources: [vpn-protocols, apk]
     port_forwarding: false
     split_tunnel:
       value: true
@@ -254,12 +258,13 @@ criteria:
       value: 12
       sources: [pricing]
     renewal_increase:
-      value: 0
-      sources: [pricing]
+      value: null
+      note: The pricing page says the yearly plan's $49.99 is "billed every year", while two other pages say it's "for the first year".
+      sources: [pricing, about, features]
     free_tier:
-      value: true
-      note: With limited daily access.
-      sources: [play, app-store]
+      value: false
+      note: Its site says there's no permanently free plan. The app store listings offer "limited" free access to try it.
+      sources: [free-vpn, money-back, play, app-store]
     refund_days:
       value: 0
       note: >-
@@ -280,8 +285,8 @@ criteria:
       note: >-
         Its pricing page says it doesn't "collect, store, or share your online activity" and the app says it's
         "based in a strict no-log jurisdiction", while its own policy keeps your DNS lookups and IP-bearing
-        connection events with no fixed expiry.
-      sources: [pricing, apk, policy]
+        connection events with no fixed expiry. Its Windows and Mac pages also promise a kill switch those apps don't have.
+      sources: [pricing, apk, policy, download-windows, download-mac, kill-switch]
     affiliates:
       value: true
       note: Up to 70% revenue share, or a fixed fee per sale.
@@ -322,6 +327,15 @@ refs:
   features:
     url: https://guruvpn.com/features
     title: Guru VPN features
+  vpn-protocols:
+    url: https://guruvpn.com/features/vpn-protocols
+    title: Guru VPN protocols
+  kill-switch:
+    url: https://guruvpn.com/features/kill-switch
+    title: Guru VPN kill switch
+  free-vpn:
+    url: https://guruvpn.com/features/free-vpn
+    title: Guru VPN, free VPN
   transparency:
     url: https://guruvpn.com/policy/transparency-report
     title: Guru VPN Transparency Report and Warrant Canary (effective 7 December 2026)
