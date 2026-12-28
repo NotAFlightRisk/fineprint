@@ -47,7 +47,8 @@ criteria:
       value: GB
       note: >-
         Its About and Trust Center pages say it's based in the British Virgin Islands, but the terms
-        name the London company as the one that owns and runs the service.
+        name the London company as the one that owns and runs the service. The About page also lists a
+        headquarters in Pakistan.
       sources: [tos, about, trust-center]
     entities:
       value: [GB, VG]
@@ -63,11 +64,12 @@ criteria:
       evidence: claimed
       sources: [privacy]
     timestamps:
-      value: null
+      value: temporary
+      evidence: claimed
       note: >-
         The terms keep your username and session times until 15 minutes after you disconnect, to enforce
-        the device limit. Its logging explainer says it keeps the dates you connect, while the privacy
-        policy says it keeps neither.
+        the device limit. Its logging explainer says it can keep the dates you connect and the server you
+        pick, while the privacy policy says it keeps no times or dates.
       sources: [tos, logs, privacy]
     bandwidth:
       value: aggregate
@@ -130,6 +132,10 @@ criteria:
       value: [card, paypal, bitcoin, app_store]
       note: Crypto goes through CoinGate.
       sources: [pricing, tos, app-store, play]
+    retention:
+      value: no_limit
+      note: It only deletes your email address if you ask.
+      sources: [privacy]
     deletion:
       value: on_request
       note: By email, which can take up to 30 days, and it keeps your email address unless you ask it not to.
@@ -235,12 +241,13 @@ criteria:
       value: none
       sources: [tos]
     telemetry:
-      value: null
+      value: opt_out
+      evidence: claimed
       note: >-
         The policy lists Google Analytics, Firebase, Sentry, New Relic and Mixpanel among the tools for app
-        analytics and crash reports, without saying whether you can turn them off. Its App Store listing
-        declares no data collected.
-      sources: [privacy, app-store]
+        analytics and crash reports. Its logging explainer says a setting in the app controls the speed test,
+        connection failure and crash data it sends. Its App Store listing declares no data collected.
+      sources: [privacy, logs, app-store]
     trackers:
       value: 3
       evidence: tested
