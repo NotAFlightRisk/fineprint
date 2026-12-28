@@ -29,7 +29,7 @@ criteria:
       sources: [register, about]
     funding:
       value: [subscriptions, ads]
-      note: Ads only show to free users in the apps.
+      note: Ads show to free users, in the apps and the browser extensions.
       sources: [help-free]
 
   jurisdiction:
@@ -66,8 +66,8 @@ criteria:
     policy: https://freevpnplanet.com/policy/
     shared:
       value: partners
-      note: Adjust gets app data for attribution, and eight ad networks, AdMob and Meta Audience Network among them, serve the free apps' ads.
-      sources: [policy, app-store]
+      note: Adjust gets app data for attribution, and eight ad networks, AdMob and Meta Audience Network among them, serve the free apps' ads. Its Google Play form says your precise location is shared for advertising, while the policy only mentions your city.
+      sources: [policy, app-store, play-data-safety]
 
   transparency:
     audits:
@@ -94,6 +94,10 @@ criteria:
       value: [card, app_store, bitcoin, other_crypto]
       note: It also takes Telegram Stars. The checkout offers more than 16 cryptocurrencies but doesn't list them up front.
       sources: [order, refund, telegram-stars]
+    retention:
+      value: on_close
+      note: Apart from anything the law says it has to keep.
+      sources: [policy]
     deletion:
       value: on_request
       note: Through a form on the website, done within 24 hours. The iOS app has its own delete button.
@@ -126,11 +130,11 @@ criteria:
       sources: [servers]
     countries:
       value: 71
-      note: It advertises 100+ locations, but its server list names 71 countries.
-      sources: [servers]
+      note: It advertises 100+ locations. Its server list named 71 countries in November 2026, and is much shorter now.
+      sources: [servers, servers-2026-11]
     server_countries:
       value: [AL, AR, AM, AU, AT, BH, BY, BE, BA, BR, BG, CA, CL, CO, CR, HR, CY, CZ, DK, EC, EG, EE, FI, FR, GE, DE, GR, GT, HK, HU, IN, ID, IE, IL, IT, JP, KZ, LV, LT, MY, MX, NL, NO, PK, PA, PY, PE, PH, PL, PT, KR, MD, RO, RU, SA, RS, SG, SK, ZA, ES, SE, CH, TW, TH, TR, UA, AE, GB, US, UZ, VN]
-      sources: [servers]
+      sources: [servers-2026-11]
 
   features:
     connections:
@@ -150,6 +154,10 @@ criteria:
       value: [ads, trackers, malware]
       note: Smart Filters are a Premium feature, and the plans page says they work in the browser.
       sources: [download, plans]
+    torrenting:
+      value: all
+      note: Premium only.
+      sources: [servers]
     data_cap:
       value: unlimited
       sources: [help-included]
@@ -183,8 +191,11 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-12-16
+          date: 2026-12-24
           source: app-store
+        - platform: android
+          date: 2026-12-18
+          source: play
     store_label:
       value: tracking
       sources: [app-store]
@@ -209,8 +220,8 @@ criteria:
       sources: [plans, terms]
     free_tier:
       value: true
-      note: Six locations in five countries, with ads in the mobile app.
-      sources: [servers, play]
+      note: Seven locations in six countries, with ads.
+      sources: [servers, help-free]
     refund_days:
       value: 14
       note: You have to give a reason, and renewals and Telegram Stars purchases aren't refundable.
@@ -285,6 +296,12 @@ refs:
   servers:
     url: https://freevpnplanet.com/servers/
     title: Planet VPN server locations
+  servers-2026-11:
+    url: https://web.archive.org/web/20261123195108/https://freevpnplanet.com/servers/
+    title: Planet VPN server locations (archived November 2026)
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.freevpnplanet&hl=en
+    title: Planet Free VPN data safety on Google Play
   protocols:
     url: https://freevpnplanet.com/vpn-protocols/
     title: 'VPN Protocols: Everything You Need To Know'
