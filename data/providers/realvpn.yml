@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: RealVPN
 icon: realvpn.svg
-checked: 2026-12-19
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -66,7 +66,8 @@ criteria:
       sources: [home, policy]
     timestamps:
       value: null
-      note: It doesn't say whether it records when you connect and disconnect.
+      note: Its Google Play listing says it never stores connection logs, but the policy doesn't mention connection times.
+      sources: [play, policy]
     bandwidth:
       value: null
       note: It doesn't say whether it records how much data you use.
@@ -126,8 +127,8 @@ criteria:
       value: app
       note: >-
         The Mac app has one you turn on in settings, and the Android guide points you to Android's own always-on
-        setting. Nothing says the other apps have one.
-      sources: [install-mac, install-android]
+        setting. Its Google Play listing mentions a kill switch too, without saying how it works.
+      sources: [install-mac, install-android, play]
     dns:
       value: third_party
       note: The Android app's VLESS config sends lookups to Cloudflare's 1.1.1.1 and Google's 8.8.8.8.
@@ -145,20 +146,18 @@ criteria:
       sources: [regions, arin-vultr]
     virtual_locations:
       value: null
-      note: >-
-        It doesn't say whether any locations are virtual. Its Luxembourg server's address sits in a block its host
-        registers as Amsterdam.
-      sources: [regions, ripe-lux]
+      note: It doesn't say whether any locations are virtual.
+      sources: [locations]
     servers:
       value: null
       note: >-
-        Its Play listing claims over 1,000 servers, while its live server list has 58 locations with one address
+        Its Play listing claims over 1,000 servers, while its live server list has 52 locations with one address
         each.
       sources: [play, regions]
     countries:
-      value: 47
-      note: Across 58 locations, with Puerto Rico listed on its own. Its homepage says 45.
-      sources: [locations, regions, home]
+      value: 41
+      note: Across 52 locations, with Puerto Rico listed on its own.
+      sources: [locations, regions]
 
   features:
     connections:
@@ -173,6 +172,10 @@ criteria:
     port_forwarding: false
     split_tunnel: false
     blocking: []
+    torrenting:
+      value: banned
+      note: It says that it can suspend your access if its system detects torrenting.
+      sources: [help]
     data_cap:
       value: unlimited
       sources: [subscription, home]
@@ -218,12 +221,13 @@ criteria:
 
   pricing:
     monthly:
-      value: { amount: 4.99, currency: EUR }
-      sources: [pricing]
+      value: { amount: 4.99, currency: USD }
+      note: The same number in euros if you're in Europe.
+      sources: [pricing-usd, payment-methods]
     best:
-      value: { amount: 4.17, currency: EUR }
-      note: €49.99 a year. A lifetime plan costs €249.99 once.
-      sources: [pricing]
+      value: { amount: 4.17, currency: USD }
+      note: $49.99 a year. A lifetime plan costs $249.99 once.
+      sources: [pricing-usd]
     best_term:
       value: 12
       sources: [pricing]
@@ -273,6 +277,9 @@ refs:
   pricing:
     url: https://realvpn.io/#pricing
     title: RealVPN pricing
+  pricing-usd:
+    url: https://web.archive.org/web/20261117225635/https://realvpn.io/
+    title: RealVPN prices in US dollars (November 2026 copy, Wayback Machine)
   about:
     url: https://realvpn.io/about
     title: About RealVPN
@@ -357,9 +364,9 @@ refs:
   regions:
     url: https://apiv2.realvpn.space/api/listregions
     title: RealVPN server list (the data its locations page loads)
-  ripe-lux:
-    url: https://rest.db.ripe.net/search.json?query-string=109.104.154.7
-    title: RIPE database record for RealVPN's Luxembourg server address
+  help:
+    url: https://realvpn.io/help
+    title: RealVPN help center
   arin-vultr:
     url: https://rdap.arin.net/registry/ip/45.32.83.209
     title: ARIN record for RealVPN's Los Angeles server address (Vultr)
