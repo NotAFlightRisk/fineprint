@@ -30,8 +30,9 @@ criteria:
       value: []
       note: >-
         The same Google Play account publishes GNU Adapter apps, which are bare SoftEther and AmneziaWG
-        clients with no servers of their own, plus a crypto wallet and business software.
-      sources: [play-dev, play-adapter-mini, play-softether-adapter]
+        clients with no servers of their own, plus a crypto wallet and business software. It had a second free VPN,
+        ClusterVPN, that's gone from Google Play.
+      sources: [play-dev, play-adapter-mini, play-softether-adapter, clustervpn-2024]
     acquisitions:
       value: []
       sources: [play-2024, play, app-store]
@@ -80,8 +81,10 @@ criteria:
     policy: https://gnuvpn.com/page/privacy-policy
     shared:
       value: partners
-      note: Its site runs Google Analytics and Google's ad remarketing, and the apps use ad IDs to track installs.
-      sources: [privacy, apk]
+      note: >-
+        Its site runs Google Analytics and Google's ad remarketing, and the apps use ad IDs to track installs. Its
+        Google Play form says it shares your email address for advertising too.
+      sources: [privacy, apk, play-data-safety]
 
   transparency:
     audits:
@@ -346,6 +349,9 @@ refs:
   play-adapter-mini:
     url: https://play.google.com/store/apps/details?id=com.adaptermini.vpn
     title: GNU Adapter Mini on Google Play
+  clustervpn-2024:
+    url: https://web.archive.org/web/20241208014052/https://play.google.com/store/apps/details?id=com.cluster.vpn
+    title: ClusterVPN on Google Play (archived December 2024)
   play-softether-adapter:
     url: https://play.google.com/store/apps/details?id=com.excdev.vpn
     title: Gnu Adapter Softether Amnezia on Google Play
