@@ -26,11 +26,11 @@ criteria:
       note: Nobody running it is named, and Singapore's open register data only gives a count of officers.
       sources: [register-activity]
     sister_brands:
-      value: [SpeedTop VPN, ForthVPN]
+      value: [SpeedTop VPN, ForthVPN, Papi VPN]
       note: >-
-        Both are published by the same company on Google Play and the App Store, alongside a game booster
-        called FKey. The same developer published biubiuVPN before JumpJump.
-      sources: [play-dev, app-store, apkmirror-2023]
+        The same company publishes the first two on Google Play and the App Store, and Papi VPN on Google Play,
+        alongside a game booster called FKey. It published biubiuVPN before JumpJump.
+      sources: [play-dev, papi, app-store, apkmirror-2023]
     acquisitions: []
     funding:
       value: [subscriptions, ads]
@@ -78,7 +78,13 @@ criteria:
     report: none
     canary: none
     bug_bounty: false
-    incidents: []
+    incidents:
+      value: []
+      grade: ok
+      note: >-
+        In September 2026 someone claimed to be selling a 1.2 GB database of its users, with payments and bank cards.
+        JumpJump said there was no proof, and nobody independent has confirmed it, so it's graded ok rather than good.
+      sources: [leak-claim, leak-report, leak-denial]
     disclosure:
       value: false
       note: There's no security.txt or disclosure policy on its site, so bugs go to its support address.
@@ -179,7 +185,7 @@ criteria:
           date: 2026-12-09
           source: app-store
         - platform: android
-          date: 2026-12-17
+          date: 2026-12-25
           source: play
     store_label:
       value: tracking
@@ -216,8 +222,10 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: It promises "military-grade privacy to keep you anonymous".
-      sources: [home]
+      note: >-
+        The homepage says "We never track or retain any of your online activity", while the policy collects your IP
+        address, usage duration and traffic data. An invite page promises "no ads", but the free version has them.
+      sources: [home, privacy, invite, play]
     affiliates: false
     review_sites: false
     activism: false
@@ -252,6 +260,21 @@ refs:
   play-data-safety:
     url: https://play.google.com/store/apps/datasafety?id=app.jumpjumpvpn.jumpjumpvpn
     title: JumpJumpVPN data safety on Google Play
+  papi:
+    url: https://play.google.com/store/apps/details?id=com.papivpn.app&hl=en
+    title: Papi VPN on Google Play
+  invite:
+    url: https://jumpjump.io/#/invite/index
+    title: JumpJumpVPN invite page
+  leak-claim:
+    url: https://7sobh.com/fa/tiny/news-60164652
+    title: 7Sobh, JumpJump user data leak claim (September 2026, in Persian)
+  leak-report:
+    url: https://nabzgheymat.ir/%D9%81%DB%8C%D9%84%D8%AA%D8%B1%D8%B4%DA%A9%D9%86-jumpjump-%D9%88-%D8%A7%D8%AF%D8%B9%D8%A7%DB%8C-%D9%81%D8%B1%D9%88%D8%B4-%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%D8%A7%D8%AA-%DA%A9%D8%A7%D8%B1%D8%A8%D8%B1%D8%A7/
+    title: Nabz Gheymat, JumpJump and the claimed sale of user data (15 September 2026, in Persian)
+  leak-denial:
+    url: https://newfarsi.ir/technology-news/14418/
+    title: NewFarsi, JumpJump's response to the leak claim (September 2026, in Persian)
   play-dev:
     url: https://play.google.com/store/apps/developer?id=SOON+BODYWERKZ+AUTO+PTE.+LTD.
     title: SOON BODYWERKZ AUTO PTE. LTD. apps on Google Play
