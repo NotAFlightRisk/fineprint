@@ -57,8 +57,8 @@ criteria:
     timestamps:
       value: aggregate
       evidence: claimed
-      note: The apps' connect and disconnect events are kept for 12 months. The policy says it could only tie them to you if you add personal data, such as in a crash report.
-      sources: [vpn-policy]
+      note: The apps' connect and disconnect events are kept for 12 months. The policy says it could only tie them to you if you add personal data, such as in a crash report. Its support FAQ goes further, saying it logs when you connect and disconnect and for how long.
+      sources: [vpn-policy, faq]
     bandwidth:
       value: aggregate
       evidence: claimed
@@ -83,11 +83,12 @@ criteria:
       note: No audit of the VPN has been published.
     report:
       value: none
-      note: Its transparency report only counts customers' own privacy requests, not the legal demands Gen's privacy notice says it answers.
-      sources: [transparency, gen-privacy]
+      note: Its transparency report only counts customers' own privacy requests, not the legal demands Gen's privacy notice says it answers. It did count those until 2023.
+      sources: [transparency, transparency-2023, gen-privacy]
     canary:
-      value: none
-      sources: [legal]
+      value: stale
+      note: Promised quarterly, but the last one we could find is from July 2023 and the page has since been taken down.
+      sources: [canary-2023]
     bug_bounty:
       value: true
       note: Through Gen Digital's vulnerability programme, which says not every report qualifies for a reward.
@@ -98,11 +99,25 @@ criteria:
           summary: The FTC charged that Avast sold browsing data from its antivirus and browser extensions to more than 100 third parties through its Jumpshot subsidiary, while claiming its software blocked tracking. Avast began winding Jumpshot down in January 2020 once users questioned it, and in 2024 agreed to pay $16.5 million and stop selling browsing data for advertising.
           handled: poorly
           source: ftc-order
+        - date: 2024-04-15
+          summary: >-
+            The Czech data regulator fined Avast 351 million CZK over the same Jumpshot data, which could be tied back to
+            some people even though Avast called it anonymous. In September 2025 a Prague court agreed that it broke the
+            law, but told the regulator to work out the fine again.
+          handled: poorly
+          source: uoou-2024
         - date: 2019-09-23
           summary: Attackers got into Avast's internal network with stolen credentials through a temporary VPN profile left enabled without 2FA, which Avast believed was aimed at CCleaner. Avast spotted it on 23 September, worked with Czech intelligence, re-signed CCleaner and disclosed it in detail on 21 October.
           handled: well
           source: abiss
-      sources: [ftc-complaint, jumpshot-wind-down]
+        - date: 2014-05-26
+          summary: >-
+            Its community forum was hacked, exposing the usernames, emails and hashed passwords of up to 400,000 people.
+            Avast took it offline and told everyone within days.
+          handled: well
+          source: forum-2014
+      note: A Dutch class action over Jumpshot is still open.
+      sources: [ftc-complaint, jumpshot-wind-down, prague-2025, cuic]
     disclosure:
       value: true
       sources: [security]
@@ -338,6 +353,24 @@ refs:
   gen-avast-merger:
     url: https://newsroom.gendigital.com/2022-09-12-NortonLifeLock-Completes-Merger-with-Avast
     title: NortonLifeLock completes merger with Avast
+  uoou-2024:
+    url: https://uoou.gov.cz/en/news/business-communication/czech-dpa-imposed-fine-of-351-million-czk-for-gdpr-infringement
+    title: Czech data protection office, 351 million CZK fine for Avast (15 April 2024)
+  prague-2025:
+    url: https://msp.gov.cz/documents/d/mestsky-soud-v-praze/tiskova-zprava-k-rozsudku-ze-dne-30-9-2025-sp-zn-5-a-56-2024
+    title: Prague Municipal Court, press release on case 5 A 56/2024 (30 September 2025, in Czech)
+  cuic:
+    url: https://cuic.eu/avast-zaak/
+    title: CUIC, the Avast case (in Dutch)
+  forum-2014:
+    url: https://blog.avast.com/2014/05/26/avast-forum-offline-due-to-attack/
+    title: Avast, AVAST forum offline due to attack (26 May 2014)
+  canary-2023:
+    url: https://web.archive.org/web/20230929181807/https://www.avast.com/warrant-canary
+    title: Avast warrant canary (archived September 2023)
+  transparency-2023:
+    url: https://web.archive.org/web/20230930190915/https://www.avast.com/transparency-report
+    title: Avast transparency report (archived September 2023)
   ftc-order:
     url: https://www.ftc.gov/news-events/news/press-releases/2024/06/ftc-finalizes-order-avast-banning-it-selling-or-licensing-web-browsing-data-advertising-requiring-it
     title: FTC finalizes order with Avast banning it from selling or licensing web browsing data for advertising (June 2024)
