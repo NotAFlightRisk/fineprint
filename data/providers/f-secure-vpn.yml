@@ -56,9 +56,10 @@ criteria:
       value: none
       evidence: claimed
       note: >-
-        It says it keeps no logs of connections to external addresses, but it scans traffic and
-        collects the web addresses it blocks. Newer app versions run on Pango, which processes the
-        same data.
+        It says it keeps no logs of connections to external addresses, but it scans traffic, collects the web
+        addresses it blocks and logs what looks like abuse. It also keeps statistics to show you your own browsing
+        history, and says it can't identify you from them. Newer app versions run on Pango, which processes the same
+        data.
       sources: [privacy, home]
     dns:
       value: null
@@ -81,8 +82,8 @@ criteria:
       sources: [privacy]
     proven:
       value: []
-      note: No independent audit, court case or seizure has tested the logging policy.
-      sources: [security, privacy]
+      note: No audit has tested its policy. When Finnish police seized its logs in 2019, there was data to hand over.
+      sources: [security, privacy, seizure-2019]
     policy: https://www.f-secure.com/en/legal/privacy/total
     shared:
       value: partners
@@ -153,8 +154,8 @@ criteria:
       sources: [help-encryption, help-what]
     kill_switch:
       value: app
-      note: Windows, Mac and Android only. On by default on Android.
-      sources: [home, help-killswitch]
+      note: Windows, Mac and Android only. Off by default on Windows and Mac.
+      sources: [home, help-killswitch, help-killswitch-mac]
     dns:
       value: first_party
       sources: [help-dns]
@@ -179,11 +180,11 @@ criteria:
       note: No server count is published.
       sources: [help-locations]
     countries:
-      value: 24
-      note: The help guide lists 24 countries, the product page says over 20.
+      value: 27
+      note: The help guide lists 27 countries, the product page says over 20.
       sources: [help-locations, home]
     server_countries:
-      value: [AU, AT, BE, CA, CZ, DK, FI, FR, DE, IE, IT, JP, MX, NL, NO, PL, PT, SG, KR, ES, SE, CH, GB, US]
+      value: [AU, AT, BE, CA, CZ, DK, EE, FI, FR, DE, IE, IT, JP, LT, MX, NL, NO, PL, PT, SG, KR, ES, SE, CH, GB, US, VN]
       sources: [help-locations]
 
   features:
@@ -202,14 +203,14 @@ criteria:
       sources: [help-buy, help-bittorrent]
     split_tunnel:
       value: true
-      note: Apps can bypass the VPN on Android. Windows and Android can also skip the VPN on trusted Wi-Fi networks.
+      note: By app on Android, by website on Mac, and either on Windows.
       sources: [help-split, home]
     blocking:
       value: [trackers, malware]
       sources: [help-tracking, help-what]
     torrenting:
       value: some
-      note: P2P is blocked on 12 of its 24 locations, including the US, UK and Germany.
+      note: An older help page says P2P is blocked in 12 of its locations, including the US, UK and Germany.
       sources: [help-bittorrent]
     data_cap:
       value: unlimited
@@ -230,16 +231,13 @@ criteria:
       value: none
       sources: [home]
     telemetry:
-      value: null
-      note: >-
-        The privacy notice collects analytics on installs, performance, connections and features
-        used, and says identifiable analytics can be turned off in the app, without saying whether
-        it's on by default.
-      sources: [privacy]
+      value: opt_in
+      note: Data that's only for analytics needs your consent, but it also reuses what the app has to send anyway.
+      sources: [privacy, help-usage-data]
     trackers:
-      value: 0
+      value: 2
       evidence: tested
-      note: Version 2.9.2.9774, checked against Exodus Privacy's tracker list.
+      note: Crashlytics and Firebase Analytics, in version 26.10.1340779, checked against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid:
       value: false
@@ -248,10 +246,10 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2025-09-23
+          date: 2026-12-22
           source: app-store
         - platform: android
-          date: 2026-08-24
+          date: 2026-12-23
           source: play
     store_label:
       value: linked
@@ -288,7 +286,7 @@ criteria:
       sources: [home, store]
     trial_days:
       value: 30
-      note: The same page's FAQ says 5 days, and the iOS app offers 7.
+      note: The same page's FAQ says 5 days, and the iOS app offers 14.
       sources: [home, app-store]
     cancel:
       value: self
@@ -302,9 +300,9 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        The Google Play listing calls it "like an anonymous proxy" that "hides your tracks", while
-        session logs with your IP are kept for 90 days.
-      sources: [play, privacy]
+        The product page says "we do not create traffic logs", unlike "many free VPN services", but it keeps your IP
+        address, session times and how much data you used for 90 days.
+      sources: [home, privacy]
     affiliates:
       value: true
       note: Up to 30% commission, run through Cleverbridge.
@@ -357,8 +355,8 @@ refs:
     url: https://www.f-secure.com/en/partners/affiliate-program
     title: F-Secure affiliate program
   play:
-    url: https://play.google.com/store/apps/details?id=com.fsecure.freedome.vpn.security.privacy.android
-    title: F-Secure FREEDOME VPN on Google Play
+    url: https://play.google.com/store/apps/details?id=com.fsecure.ms.safe
+    title: 'F-Secure: Total Security & VPN on Google Play'
   help-buy:
     url: https://help.f-secure.com/product.html#home/freedome/latest/en/concept_256260A46C8040388A34EDE7C61D5EB7-freedome-latest-en
     title: 'F-Secure VPN help: Where can I buy F-Secure VPN?'
@@ -366,7 +364,7 @@ refs:
     url: https://help.f-secure.com/product.html#home/freedome/latest/en/concept_3263107A01EC49FF892C6D4D64172AD2-freedome-latest-en
     title: 'F-Secure VPN help: What happens when you use VPN'
   help-locations:
-    url: https://help.f-secure.com/product.html#home/freedome/latest/en/id_80778-freedome-latest-en
+    url: https://help.f-secure.com/product.html#home/total-windows/latest/en/id_80778-latest-en
     title: 'F-Secure VPN help: What are the virtual locations for F-Secure VPN?'
   help-direct:
     url: https://help.f-secure.com/product.html#home/freedome/latest/en/id_81931-freedome-latest-en
@@ -375,11 +373,17 @@ refs:
     url: https://help.f-secure.com/product.html#home/freedome/latest/en/id_81930-freedome-latest-en
     title: 'F-Secure VPN help: How are the tracking cookies and sites blocked?'
   help-split:
-    url: https://help.f-secure.com/product.html#home/freedome/latest/en/task_902BF56C2ADF493EB8FE92839D36A4B1-freedome-latest-en
-    title: 'F-Secure VPN help: Setting apps to connect directly to the internet'
+    url: https://help.f-secure.com/product.html#home/total-windows/latest/en/notes_and_recommendations_on_using_vpn-latest-en
+    title: 'F-Secure help: Notes and recommendations on using VPN'
   help-killswitch:
-    url: https://help.f-secure.com/product.html#home/freedome/latest/en/id_110707-freedome-latest-en
-    title: 'F-Secure VPN help: Killswitch functionality'
+    url: https://help.f-secure.com/product.html#home/total-windows/latest/en/task_5544AD97B0824D08863B3987F3D3F116-latest-en
+    title: 'F-Secure help: Killswitch on Windows'
+  help-killswitch-mac:
+    url: https://help.f-secure.com/product.html#home/total-mac/latest/en/task_5544AD97B0824D08863B3987F3D3F116-latest-en
+    title: 'F-Secure help: Killswitch on Mac'
+  help-usage-data:
+    url: https://help.f-secure.com/product.html#home/total-windows/latest/en/task_27E538EE2529461BB15E297E4E5CE8EC-latest-en
+    title: 'F-Secure help: Improving the product'
   help-bittorrent:
     url: https://help.f-secure.com/product.html#home/freedome/latest/en/id_65934-freedome-latest-en
     title: 'F-Secure VPN help: Is BitTorrent allowed with F-Secure VPN?'
@@ -414,8 +418,8 @@ refs:
     url: https://help.f-secure.com/product.html#home/freedome/latest/en/task_BB6F289FED7C43399A820DB55AEAD015-freedome-latest-en
     title: 'F-Secure VPN help: How do I install F-Secure VPN on an Android TV?'
   app-store:
-    url: https://apps.apple.com/us/app/f-secure-freedome-vpn/id771791010
-    title: F-Secure FREEDOME VPN on the App Store
+    url: https://apps.apple.com/us/app/f-secure-total-security-vpn/id572847748
+    title: 'F-Secure: Total Security & VPN on the App Store'
   support:
     url: https://www.f-secure.com/en/support
     title: F-Secure support
