@@ -113,7 +113,7 @@ criteria:
       sources: [policy]
     personal_data:
       value: [name]
-      note: The Windows app's registration asks for your name. The mobile apps only need an email.
+      note: The Windows app's registration asks for your name. The mobile apps need an email and collect a device ID.
       sources: [policy]
     payment:
       value: [card, paypal, bank, app_store]
@@ -121,14 +121,21 @@ criteria:
         SEPA direct debit is only for existing customers in Germany and Austria. The shop also takes
         Apple Pay, and the mobile apps sell plans in-app.
       sources: [payment, play]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it needs it or the law requires, with no set time.
+      sources: [policy]
+    deletion:
+      value: on_request
+      sources: [play-data-safety]
 
   security:
     protocols:
       value: [wireguard, ikev2, openvpn]
       note: >-
-        As offered in the Windows app. The VPN page names IKEv2, OpenVPN and IPSec depending on the
-        app, without WireGuard.
-      sources: [help-windows-settings, product]
+        As offered in the Windows app, with WireGuard on iPhone since May 2023 too. The VPN page names IKEv2, OpenVPN
+        and IPSec depending on the app, without WireGuard.
+      sources: [help-windows-settings, app-store, product]
     post_quantum:
       value: none
       note: Not mentioned on the VPN page or in its help.
@@ -182,8 +189,8 @@ criteria:
       sources: [help-windows-settings]
     split_tunnel:
       value: true
-      note: Documented for Windows, by app or by domain.
-      sources: [help-split]
+      note: By app or by domain on Windows. The Android app has it too.
+      sources: [help-split, play]
     blocking:
       value: []
       note: No ad, tracker or malware blocking is mentioned for the VPN.
@@ -228,10 +235,9 @@ criteria:
 
   pricing:
     monthly:
-      value: null
-      grade: na
-      note: Only one and two year plans are sold.
-      sources: [product-de]
+      value: { amount: 7.49, currency: EUR }
+      note: Only in the iPhone app, at its price in Germany. Its site sells one and two year plans.
+      sources: [app-store, product-de]
     best:
       value: { amount: 5, currency: EUR }
       note: >-
@@ -260,8 +266,8 @@ criteria:
       sources: [terms]
     trial_days:
       value: 7
-      note: Started from the Android app.
-      sources: [play]
+      note: Started from the Android or iPhone app.
+      sources: [play, app-store]
     cancel:
       value: self
       note: From My G DATA, or with the cancellation form on its site.
@@ -273,8 +279,9 @@ criteria:
       note: >-
         It says that with the VPN on "all online activity on your device remains anonymous" and you're
         "effectively invisible" to government agencies, and calls its encryption "absolutely secure and
-        unbreakable".
-      sources: [product]
+        unbreakable". It also says "we can't share any of your data", because none is logged, while its policy
+        collects a hash of your IP address, how long you connect and how much data you use.
+      sources: [product, policy]
     affiliates:
       value: true
       note: Commission of 15% to 25%, run through Awin.
