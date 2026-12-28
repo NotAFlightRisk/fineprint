@@ -110,6 +110,10 @@ criteria:
         says OpenVPN, and the Windows app uses OpenVPN's TAP driver.
       sources: [protocols, proxy, linux, tap-driver]
     post_quantum: none
+    ipv6:
+      value: null
+      note: It doesn't say. A 2018 study found it leaking IPv6.
+      sources: [imc-2018]
     kill_switch:
       value: app
       note: Called Network Lock, it's in the Windows, macOS, Android and iOS apps.
@@ -181,12 +185,16 @@ criteria:
       value: [windows, macos, linux_cli, ios, android, router]
       note: The router build is the Linux client for OpenWrt and DD-WRT, for advanced users only.
       sources: [download, linux, linux-guide]
+    tv:
+      value: [apple_tv]
+      sources: [app-store]
     open_source: none
     telemetry:
       value: null
       note: >-
         The policy allows third-party app analytics and mobile ad identifiers, and Play lists crash
-        logs and device IDs. Its opt-outs only cover website cookies and the phone's own ad ID settings.
+        logs and device IDs. Its opt-outs only cover website cookies and the phone's own ad ID settings. It also says
+        it needs to know which apps are on your Android phone, for some features and support.
       sources: [policy, play-data-safety]
     trackers:
       value: 1
@@ -262,6 +270,9 @@ criteria:
       sources: [home]
 
 refs:
+  imc-2018:
+    url: https://www.cs.uic.edu/~ckanich/papers/khan2018anempirical.pdf
+    title: An Empirical Analysis of the Commercial VPN Ecosystem (IMC 2018, PDF)
   home:
     url: https://www.flyvpn.com/
     title: FlyVPN homepage
