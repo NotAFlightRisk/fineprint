@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPNSecure
 icon: vpnsecure.svg
-checked: 2026-12-26
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -40,7 +40,7 @@ criteria:
           source: ars-2025
       note: >-
         An asset-only purchase from Boost Network Pty Ltd through Flippa in May 2023.
-      sources: [ars-2025, register-2025]
+      sources: [ars-2025, register-2025, acquisition-email]
     funding:
       value: [subscriptions, ads]
       sources: [pricing]
@@ -89,7 +89,7 @@ criteria:
       value: partners
       note: >-
         Outside Europe its marketing tags are on by default, and they report purchases to Meta, Google Ads and
-        OpenAI, along with your email address, hashed.
+        OpenAI, along with your email address, hashed. Meta and OpenAI get your IP address too.
       sources: [privacy-policy]
 
   transparency:
@@ -131,6 +131,10 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto]
       note: Other crypto includes Ethereum, USDT and USDC, plus TON in its Telegram bot, which also takes Telegram Stars.
       sources: [pricing, terms]
+    retention:
+      value: on_close
+      note: Payment records are kept as long as accounting rules need.
+      sources: [privacy-policy]
     deletion:
       value: self
       sources: [privacy-policy, terms]
@@ -236,8 +240,8 @@ criteria:
       evidence: tested
       note: >-
         20 ad SDKs (AppLovin, ironSource, Unity Ads, Yandex's and more), plus AppsFlyer, Facebook Analytics,
-        Firebase Analytics, myTracker, ACRA and Sentry, found by checking version 9.9.14 from its own site against
-        Exodus Privacy's tracker list. Its site and Google Play have since moved on to 9.9.17.
+        Firebase Analytics, myTracker, ACRA and Sentry, found by checking version 9.9.18 from its own site against
+        Exodus Privacy's tracker list.
       sources: [download, exodus-signatures]
     fdroid: false
     manual_config:
@@ -313,9 +317,9 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        It says your activity "cannot be linked to your account" and promises you can "operate anonymously, without
-        detection".
-      sources: [no-logging, features]
+        It says it's been "run from the Bahamas since 2012", but an Australian company ran it until its sale in 2023. It
+        also promises you can "operate anonymously, without detection".
+      sources: [home, terms-2024, acquisition-email, features]
     affiliates:
       value: true
       note: 20% to 35% of every payment, renewals included, pitched at VPN review sites.
@@ -397,6 +401,9 @@ refs:
   terms-2024:
     url: https://web.archive.org/web/20240210235318/https://www.vpnsecure.me/terms-of-service/
     title: Terms of service, naming Boost Network Pty Ltd (archived February 2024)
+  acquisition-email:
+    url: https://regmedia.co.uk/2025/05/13/vpnsecure-email-1.pdf
+    title: VPN Secure's email to lifetime customers about its May 2023 purchase, published by The Register
   terms-2025:
     url: https://web.archive.org/web/20250513055127/https://www.vpnsecure.me/terms-of-service/
     title: Terms of service, naming HOLDXB Trading FZCO (archived May 2025)
