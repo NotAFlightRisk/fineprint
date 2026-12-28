@@ -124,6 +124,13 @@ criteria:
       value: [card, app_store]
       note: Card payments on desktop are handled by Stripe.
       sources: [cli-skill, app-store]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it needs it, with no set time.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      sources: [privacy]
 
   security:
     protocols:
@@ -132,13 +139,17 @@ criteria:
       sources: [cli]
     post_quantum:
       value: none
-      note: The VPN core, which the desktop and mobile apps share, is built on OpenSSL 1.1.1 with no post-quantum algorithms.
-      sources: [cli, cli-deb]
+      note: >-
+        The VPN core, which the desktop and mobile apps share, is built on OpenSSL 1.1.1 with no post-quantum
+        algorithms, though its blog says it uses them.
+      sources: [cli, cli-deb, blog-pq]
     kill_switch:
       value: app
       evidence: claimed
-      note: Added to the Android app in September 2026, alongside support for Android's always-on VPN. Nothing says the other apps have one.
-      sources: [play-2026-09]
+      note: >-
+        Added to the Android app in September 2026, alongside support for Android's always-on VPN. Nothing says which
+        other apps have one, and a study published in 2022 found that the desktop ones leaked if the VPN dropped.
+      sources: [play-2026-09, vpnalyzer-2022]
     dns:
       value: third_party
       note: The VPN servers pass lookups to a public DNS provider, which the policy doesn't name. The CLI uses Cloudflare's 1.1.1.1 by default.
@@ -164,10 +175,14 @@ criteria:
       note: Claimed as 1,000+ on the CLI page and the iOS listing, and as 800+ on Google Play.
       sources: [cli, app-store, play]
     countries:
-      value: 40
+      value: 30
       evidence: claimed
-      note: Claimed as 40+ on the iOS listing. The apps show regions rather than countries.
-      sources: [app-store]
+      note: Counted from the 42 locations on its homepage. The iOS listing claims 40+.
+      sources: [home, app-store]
+    server_countries:
+      value: [US, CA, MX, BR, AR, IE, GB, FR, NL, DE, CH, ES, IT, NO, PL, FI, EE, UA, RO, RU, TR, ZA, IN, TH, MY, SG, HK, KR, JP, AU]
+      note: On Mac, some of them need Premium.
+      sources: [home]
 
   features:
     connections:
@@ -189,6 +204,13 @@ criteria:
       evidence: claimed
       note: DNS-based, and a paid feature, though the CLI page says free users get it too.
       sources: [cli, cli-skill, adblock]
+    streaming:
+      value: [netflix, iplayer]
+      sources: [vs-nordvpn]
+    custom_dns:
+      value: true
+      note: Your lookups then skip its servers and its public DNS provider.
+      sources: [privacy]
 
   clients:
     platforms:
@@ -228,13 +250,13 @@ criteria:
 
   pricing:
     monthly:
-      value: { amount: 21.99, currency: USD }
-      note: Desktop price. In-app, the US App Store lists monthly plans at $12.49 and $19.99.
-      sources: [cli, app-store]
+      value: { amount: 12.49, currency: USD }
+      note: In the app stores. It's $21.99 for a desktop plan from its site.
+      sources: [home, app-store, cli]
     best:
-      value: { amount: 8.25, currency: USD }
-      note: $99 a year on desktop. The US App Store lists yearly plans at $84.99 and $104.99.
-      sources: [cli, app-store]
+      value: { amount: 7.08, currency: USD }
+      note: $84.99 a year in the app stores. It's $99 for a desktop plan from its site.
+      sources: [home, app-store, cli]
     best_term: 12
     renewal_increase:
       value: 0
@@ -248,6 +270,10 @@ criteria:
       value: null
       note: The terms say nothing about refunds.
       sources: [terms]
+    trial_days:
+      value: 7
+      note: Only in the iPhone app.
+      sources: [app-store]
     cancel:
       value: self
       note: In the app store, or from Stripe's billing portal for desktop plans.
@@ -257,9 +283,11 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        The iOS listing promises "100% Privacy", that your IP "stays hidden with zero leaks" and "no caps on time", though
-        free users earn time by watching ads. freevpn.org says its tunnel "cannot be hacked" and "triple-encrypts" your data.
-      sources: [app-store, trust, org-home]
+        Its terms say "we, as service providers do not collect, store, or share any user data whatsoever", but its
+        privacy policy lists your device ID, daily data totals and server logs with your IP address. The iOS listing
+        promises "no caps on time", though free users earn time by watching ads, and freevpn.org says its tunnel
+        "cannot be hacked".
+      sources: [terms, privacy, app-store, trust, org-home]
     affiliates: false
     review_sites: false
     activism: false
@@ -279,6 +307,12 @@ refs:
   org-home:
     url: https://www.freevpn.org/
     title: Free VPN .org Technology
+  blog-pq:
+    url: https://freevpnapp.org/blog/post-quantum-encryption-vpn-2026/
+    title: Free VPN's blog on post-quantum encryption
+  vs-nordvpn:
+    url: https://freevpnapp.org/compare/free-vpn-vs-nordvpn/
+    title: Free VPN vs NordVPN (Free VPN)
   about:
     url: https://freevpnapp.org/about/
     title: About Free VPN LLC
@@ -292,8 +326,8 @@ refs:
     url: https://freevpnapp.org/privacy-policy/
     title: Free VPN Privacy Policy (last updated 22 December 2026)
   org-privacy:
-    url: https://www.freevpn.org/privacy-policy/
-    title: Free VPN .org Privacy Policy (last updated 9 August 2019)
+    url: https://web.archive.org/web/20211129211612/https://freevpn.org/privacy-policy/
+    title: Free VPN .org Privacy Policy (9 August 2019, archived)
   terms:
     url: https://freevpnapp.org/terms-of-use/
     title: Free VPN Terms of Use (last updated 30 March 2025)
