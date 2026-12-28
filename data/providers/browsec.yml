@@ -26,8 +26,8 @@ criteria:
     acquisitions: []
     funding:
       value: [subscriptions]
-      note: There are no ads on either plan.
-      sources: [plans, apple-tv]
+      note: It says there are no ads on either plan, but the Android app's listing says it contains them.
+      sources: [plans, apple-tv, play]
 
   jurisdiction:
     hq:
@@ -60,15 +60,22 @@ criteria:
     policy: https://browsec.com/en/privacypolicy
     shared:
       value: partners
-      note: Its policy says it discloses nothing beyond legal requests, but the Android app carries Firebase Analytics and the Chrome extension sends usage events to Google Analytics.
-      sources: [policy, play, chrome-extension]
+      note: Its policy says it discloses nothing beyond legal requests, but the Android app carries Firebase Analytics and the Chrome extension sends usage events to Google Analytics. Its Google Play form says device IDs are shared for advertising.
+      sources: [policy, play, play-data-safety, chrome-extension]
 
   transparency:
     audits: []
     report: none
     canary: none
     bug_bounty: false
-    incidents: []
+    incidents:
+      value: []
+      grade: ok
+      note: >-
+        In June 2025 Symantec found that uninstalling the Chrome extension sent your user ID and usage stats over plain
+        HTTP, where anyone on the same network could read them. It's since fixed, though we found no word on it from
+        Browsec, so it's graded ok.
+      sources: [symantec-2025, chrome-extension]
     disclosure:
       value: false
       note: No disclosure policy or security.txt, so bugs go to its general support address.
@@ -105,8 +112,9 @@ criteria:
       evidence: claimed
       note: >-
         The extension blocks the browser's traffic if the proxy drops. On Android it points you to the
-        system's Always-on VPN setting, which is off until you turn it on.
-      sources: [kill-switch-extension, kill-switch-android]
+        system's Always-on VPN setting, which is off until you turn it on. The iOS, Android TV and desktop apps don't
+        have one.
+      sources: [kill-switch-extension, kill-switch-android, kill-switch-blog]
     dns:
       value: third_party
       note: The desktop app sends lookups through the tunnel to Cloudflare's 1.1.1.1, with Google's resolvers as a fallback.
@@ -191,6 +199,9 @@ criteria:
         - platform: ios
           date: 2026-12-15
           source: app-store
+        - platform: android
+          date: 2026-12-24
+          source: play
         - platform: windows
           date: 2026-10-29
           source: desktop-1-5-3
@@ -305,6 +316,15 @@ refs:
   devices:
     url: https://browsec.zendesk.com/hc/en-us/articles/360021375679-How-many-devices-does-Browsec-Premium-cover
     title: How many devices does Browsec Premium cover?
+  symantec-2025:
+    url: https://www.security.com/threat-intelligence/chrome-extension-leaks
+    title: Symantec, Unmasking insecure HTTP data leaks in popular Chrome extensions (June 5, 2025)
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.browsec.vpn&hl=en
+    title: Browsec VPN data safety on Google Play
+  kill-switch-blog:
+    url: https://browsec.com/en/blog/vpn-kill-switch
+    title: Browsec, VPN kill switch
   kill-switch-extension:
     url: https://browsec.zendesk.com/hc/en-us/articles/4402996713874-Kill-Switch
     title: Kill Switch (browser extension)
@@ -343,7 +363,7 @@ refs:
     title: Browsec desktop app 1.4.2
   chrome-extension:
     url: https://clients2.google.com/service/update2/crx?response=redirect&prodversion=140.0&acceptformat=crx2,crx3&x=id%3Domghfjlpggmjjaagoclmmobgdodcjboh%26uc
-    title: Browsec Chrome extension 4.2.0 (CRX package)
+    title: Browsec Chrome extension 4.3.0 (CRX package)
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
