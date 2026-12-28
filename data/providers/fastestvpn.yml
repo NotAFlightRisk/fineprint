@@ -34,8 +34,9 @@ criteria:
       value: [iProVPN]
       note: >-
         iProVPN's Android app calls FastestVPN's API, its servers share small address blocks with
-        FastestVPN's, and the two sites run the same pricing page code. Neither names an owner.
-      sources: [iprovpn-apk, iprovpn-servers, fastestvpn-servers, iprovpn-pricing]
+        FastestVPN's, and the two sites run the same pricing page code. Neither names an owner. FastestVPN also sells
+        white-label apps, so iProVPN could be a customer.
+      sources: [iprovpn-apk, iprovpn-servers, fastestvpn-servers, iprovpn-pricing, white-label]
     acquisitions:
       value: null
       note: Its ownership isn't published, so there's no way to tell whether it has changed hands.
@@ -244,6 +245,9 @@ criteria:
         - platform: ios
           date: 2026-07-22
           source: app-store
+        - platform: android
+          date: 2026-09-30
+          source: google-play
     store_label:
       value: tracking
       sources: [app-store]
@@ -264,11 +268,11 @@ criteria:
       value: 24
       sources: [pricing]
     renewal_increase:
-      value: 0
+      value: null
       note: >-
-        The pricing page bills the 2-year plan at $19.95 every two years, with no other renewal price
-        given. The terms still list older prices, $10 a month.
-      sources: [pricing, terms]
+        The pricing page bills $19.95 every two years, as a year plus a free one. But its FAQ and App Store listing say
+        $19.95 a year, so the free year may not repeat. The terms still list older prices, $10 a month.
+      sources: [pricing, faq, app-store, terms]
     free_tier:
       value: false
       sources: [download]
@@ -397,6 +401,9 @@ refs:
   abn:
     url: https://abr.business.gov.au/AbnHistory/View?id=61658034336
     title: FASTEST TECHNOLOGY PTY LTD in the Australian Business Register
+  white-label:
+    url: https://fastestvpn.com/white-label-vpn
+    title: FastestVPN white-label VPN
   iprovpn-apk:
     url: https://iprovpn.s3.amazonaws.com/downloads/iprovpn.apk
     title: iProVPN Android app (direct download APK)
