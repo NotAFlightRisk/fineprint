@@ -247,6 +247,14 @@ criteria:
     manual_config:
       value: [wireguard, openvpn]
       sources: [wireguard-config, openvpn-config]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-14
+          source: app-store
+        - platform: android
+          date: 2026-11-29
+          source: play
     store_label:
       value: not_collected
       sources: [app-store]
@@ -318,6 +326,9 @@ criteria:
       sources: [help-centre]
 
 refs:
+  play:
+    url: https://play.google.com/store/apps/details?id=hideme.android.vpn
+    title: hide.me VPN on Google Play
   privacy-policy:
     url: https://hide.me/en/privacy
     title: hide.me privacy policy

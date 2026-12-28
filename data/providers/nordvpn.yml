@@ -334,6 +334,9 @@ criteria:
         - platform: ios
           date: 2026-11-17
           source: app-store
+        - platform: android
+          date: 2026-12-22
+          source: play
     store_label:
       value: linked
       sources: [app-store]
@@ -406,6 +409,9 @@ criteria:
       sources: [contact]
 
 refs:
+  play:
+    url: https://play.google.com/store/apps/details?id=com.nordvpn.android
+    title: NordVPN on Google Play
   privacy-policy:
     url: https://my.nordaccount.com/legal/privacy-policy/
     title: Nord privacy policy

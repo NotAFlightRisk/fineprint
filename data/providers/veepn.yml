@@ -262,6 +262,9 @@ criteria:
         - platform: ios
           date: 2026-12-14
           source: app-store
+        - platform: android
+          date: 2026-12-11
+          source: play
     store_label:
       value: tracking
       sources: [app-store]
@@ -341,6 +344,9 @@ criteria:
       sources: [help-contact, terms-payments]
 
 refs:
+  play:
+    url: https://play.google.com/store/apps/details?id=com.vpnproxy.connect
+    title: VeePN on Google Play
   about:
     url: https://veepn.com/about-us/
     title: About Us

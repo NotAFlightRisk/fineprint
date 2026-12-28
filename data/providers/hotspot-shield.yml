@@ -273,6 +273,9 @@ criteria:
         - platform: ios
           date: 2026-12-14
           source: ios-app
+        - platform: android
+          date: 2026-12-15
+          source: play
     store_label:
       value: tracking
       sources: [ios-app]
@@ -347,6 +350,9 @@ criteria:
       sources: [chat-support, premium-benefits]
 
 refs:
+  play:
+    url: https://play.google.com/store/apps/details?id=hotspotshield.android.vpn
+    title: Hotspot Shield on Google Play
   connection-sharing:
     url: https://legal.hotspotshield.com/documents/connection-sharing-program-terms
     title: Connection Sharing terms for Hotspot Shield (22 December 2026)
