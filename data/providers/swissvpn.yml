@@ -125,8 +125,10 @@ criteria:
       sources: [ovpn-config, viscosity-config]
     ipv6:
       value: leaks
-      note: Only PPTP and L2TP carry IPv6, with Windows 7 the only client it knows works, and its help says that's what stops IPv6 slipping past the VPN.
-      sources: [help]
+      note: >-
+        OpenVPN doesn't carry IPv6, and its pages disagree on whether SSTP does. PPTP and L2TP do, with Windows 7 the
+        only client it knows works, and its help says that's what stops IPv6 slipping past the VPN.
+      sources: [help, openvpn, sstp, l2tp]
 
   infra:
     ram_only:
@@ -183,6 +185,7 @@ criteria:
       sources: [static-ip]
     data_cap:
       value: unlimited
+      note: Speed is capped at 15 Mbps down and 5 up, and a paid upgrade makes it 30 and 10.
       sources: [help]
 
   clients:
@@ -253,12 +256,21 @@ criteria:
       sources: [about]
 
   other:
+    concerns:
+      value:
+        - title: Every L2TP user shares one secret
+          summary: Every L2TP user gets the same shared secret, printed in its setup guide, so anyone on the same network can pose as its servers.
+          severity: minor
+          source: l2tp
     support:
       value: [email]
       note: Through a support form, answered by email.
       sources: [help]
 
 refs:
+  l2tp:
+    url: https://www.swissvpn.net/l2tp.php
+    title: L2TP over IPsec
   monzoon-about:
     url: https://www.monzoon.net/company/about/?lang=en
     title: About Monzoon
