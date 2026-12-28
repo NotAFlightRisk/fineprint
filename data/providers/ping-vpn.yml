@@ -27,8 +27,11 @@ criteria:
       sources: [home, policy, play]
     sister_brands:
       value: null
-      note: Its Play publisher, the app studio Exyte, also publishes Elyx VPN, which on its own doesn't make them siblings.
-      sources: [play-developer, exyte]
+      note: >-
+        Its Play publisher, the app studio Exyte, also publishes Elyx VPN, Kenguru VPN and Golden Shoes. Elyx's
+        privacy policy is almost word for word the same as Ping's, but their policies all name other companies behind
+        them.
+      sources: [play-developer, exyte, elyx-policy]
     acquisitions:
       value: []
     funding:
@@ -153,8 +156,11 @@ criteria:
   clients:
     platforms:
       value: [android]
-      note: Its site also shows macOS, iPhone, Chrome and Windows, without a link to any of them.
-      sources: [play, home]
+      note: >-
+        Its site also shows macOS, iPhone, Chrome and Windows, without a link to any of them. There's a Ping VPN on
+        the App Store from Highlight Apps, whose support email is on another of Exyte's apps, but nothing says it's
+        the same one.
+      sources: [play, home, app-store-highlight, play-what-if-me]
     open_source:
       value: none
     telemetry:
@@ -220,6 +226,15 @@ criteria:
       sources: [returns, terms]
 
 refs:
+  elyx-policy:
+    url: https://www.elyxvpn.com/privacy-policy/en
+    title: Elyx VPN privacy policy
+  app-store-highlight:
+    url: https://apps.apple.com/us/app/ping-vpn/id6759310533
+    title: Ping VPN from Highlight Apps on the App Store
+  play-what-if-me:
+    url: https://play.google.com/store/apps/details?id=app.whatifme.whatifme
+    title: What If Me, another Exyte app, on Google Play
   home:
     url: https://ping-vpn.vercel.app/
     title: Ping VPN homepage
