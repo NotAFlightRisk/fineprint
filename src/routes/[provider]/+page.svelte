@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from '$app/state';
   import Changes from '#lib/components/Changes.svelte';
   import Checklist from '#lib/components/Checklist.svelte';
   import Cite from '#lib/components/Cite.svelte';
@@ -22,6 +23,9 @@
   const summary = $derived(summarise(provider, criteria));
   const flags = $derived(redFlagsOf(provider, criteria));
   const { website, hq, where, checks } = $derived(summary);
+
+  // :target doesn't follow client-side navigation, so go by the url
+  const target = $derived(page.url.hash.slice(1));
 
   // extras only show once someone's filled them in
   const shown = (category: Category) =>
@@ -158,7 +162,7 @@
       <dl>
         {#each shown(category) as criterion (criterion.id)}
           {@const entry = provider.criteria[criterion.id]}
-          <div class="row" id={criterion.id}>
+          <div class="row" class:target={criterion.id === target} id={criterion.id}>
             <dt>
               <button type="button" class="noted" {@attach tip(criterion.description)}>
                 {criterion.label}
@@ -210,7 +214,7 @@
     </div>
     <ol class="refs">
       {#each cited as [ref, number] (ref)}
-        <li id="ref-{ref}">
+        <li class:target={`ref-${ref}` === target} id="ref-{ref}">
           <span class="number">{number}</span>
           <div>
             <a href={provider.refs[ref].url} target="_blank" rel="noopener external">
@@ -442,7 +446,7 @@
       scroll-margin-top: calc(var(--strip) + var(--space-4));
     }
 
-    &:target {
+    &.target {
       background: var(--surface-sunken);
     }
 
@@ -509,7 +513,7 @@
         scroll-margin-top: calc(var(--strip) + var(--space-4));
       }
 
-      &:target {
+      &.target {
         background: var(--surface-sunken);
       }
     }
