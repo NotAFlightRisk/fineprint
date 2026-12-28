@@ -15,22 +15,31 @@ criteria:
         named on the website, while the iOS app is sold by SecureVPN.com Inc.
       sources: [terms, home, press, play, app-store]
     owner:
-      value: null
-      note: Its 2015 launch release says it was set up by XBT Holding, a hosting group. Who owns it now isn't published.
-      sources: [launch, press]
+      value: eToolkit Inc
+      evidence: claimed
+      note: >-
+        XBT Holding, a hosting group, set it up in 2015. eToolkit, a photo app company, says it bought Webzilla Apps
+        in 2020, and Google Play still lists them in suites next door to each other. Secure VPN's own site doesn't
+        mention it.
+      sources: [etoolkit, launch, play, etoolkit-play]
     founded:
       value: 2015
       sources: [launch]
     team:
-      value: anonymous
-      sources: [press, privacy, terms]
+      value: partial
+      note: Secure VPN's site names nobody. Google has a page naming eToolkit's founder.
+      sources: [press, etoolkit-google]
     sister_brands:
       value: [Fastzilla VPN]
       note: >-
         Fastzilla VPN shares its Google Play developer and App Store seller. It isn't the Secure VPN from
         Secure Signal Inc in 2025 research, or the Signal Secure VPN (now SOLO VPN) that TTP tied to Qihoo 360.
       sources: [play-dev, app-store, hidden-links-2025, ttp-spot-check-2025]
-    acquisitions: []
+    acquisitions:
+      value:
+        - date: 2020-02-28
+          acquirer: eToolkit Inc
+          source: etoolkit
     funding:
       value: [subscriptions, ads]
       sources: [pricing, play]
@@ -73,7 +82,9 @@ criteria:
     policy: https://securevpn.com/?page=privacy_policy
     shared:
       value: partners
-      note: The policy says it shares nothing beyond legal requests, but both store listings say device IDs, approximate location and usage data are shared for advertising.
+      note: >-
+        The policy says it shares nothing beyond legal requests, but Google Play says your rough location and device
+        IDs are shared for advertising. The App Store lists how you use the app for that too.
       sources: [privacy, play-data-safety, app-store]
 
   transparency:
@@ -223,11 +234,19 @@ criteria:
 
   other:
     support:
-      value: [tickets]
-      note: A contact form on the website.
-      sources: [home]
+      value: [email, tickets]
+      sources: [play, home]
 
 refs:
+  etoolkit:
+    url: https://web.archive.org/web/20220110000308/https://etoolkit.com/
+    title: eToolkit's news, with its purchase of Webzilla Apps (Wayback copy, January 2022)
+  etoolkit-play:
+    url: https://play.google.com/store/apps/details?id=com.etoolkit.fitpix
+    title: eToolkit's address on Google Play
+  etoolkit-google:
+    url: https://www.google.com/ads/publisher/stories/etoolkit/
+    title: eToolkit's story on Google for Publishers
   home:
     url: https://securevpn.com
     title: Secure VPN - Fast & Private VPN for iOS, Android, PC and Mac
