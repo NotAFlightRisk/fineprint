@@ -66,7 +66,8 @@ criteria:
     source_ip:
       value: none
       evidence: claimed
-      sources: [policy]
+      note: The App Store page links to a 2020 policy shared with another app, Fair VPN. It says it may collect your IP address, but no VPN usage.
+      sources: [policy, app-policy]
     proven: []
     policy: https://ultrasurf.us/privacy/
     shared:
@@ -85,8 +86,9 @@ criteria:
       note: >-
         Jacob Appelbaum's 2012 analysis of the Windows client found no forward secrecy, extensive logging
         and servers on years-old software, and UltraReach said it had fixed most of that. A 2020 audit for
-        the State Department found it would be trivial to block, but was never published.
-      sources: [ada-2022, appelbaum-2012, tor-blog, response-2012, npr]
+        the State Department found it would be trivial to block, but was never published. US government funding had
+        stopped once before, because it wouldn't agree to an independent audit.
+      sources: [ada-2022, appelbaum-2012, tor-blog, response-2012, npr, axios]
     report: none
     canary: none
     bug_bounty:
@@ -122,6 +124,10 @@ criteria:
       value: app
       note: The Android app claims an always-on kill switch. The Windows client is a browser proxy without one.
       sources: [play, download]
+    bypass:
+      value: some
+      note: Its security page says that websites can see your real IP address through WebRTC, and suggests a Chrome extension that stops it.
+      sources: [security]
     dns:
       value: null
       note: The Android app claims no DNS leaks, but not whose servers answer.
