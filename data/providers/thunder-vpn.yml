@@ -69,13 +69,16 @@ criteria:
       value: aggregate
       evidence: claimed
       note: >-
-        It says it keeps no connection timestamps, but counts connection attempts and successful connections by
-        the hour, along with your country and app version.
-      sources: [privacy]
+        It says it keeps no connection timestamps, but counts connection attempts and successful connections by the
+        hour, along with your country and app version. The terms on its older site say it may collect the times you
+        connect.
+      sources: [privacy, old-terms]
     bandwidth:
       value: null
-      note: It doesn't say whether it records how much data you use.
-      sources: [privacy]
+      note: >-
+        Its privacy policy doesn't say. The terms on its older site, which is still up, say it may collect how much
+        data you use each day.
+      sources: [privacy, old-terms]
     source_ip:
       value: none
       evidence: claimed
@@ -243,6 +246,9 @@ criteria:
       sources: [home]
 
 refs:
+  old-terms:
+    url: https://thunder.free-signal.com/Terms%20of%20Service.html
+    title: Thunder VPN's older terms and privacy policy
   home:
     url: https://www.securesignal.app/
     title: Secure Signal homepage
