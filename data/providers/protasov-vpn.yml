@@ -30,8 +30,8 @@ criteria:
     sister_brands: []
     acquisitions: []
     funding:
-      value: [subscriptions]
-      sources: [home]
+      value: [subscriptions, donations]
+      sources: [home, telegram]
 
   jurisdiction:
     hq:
@@ -90,6 +90,10 @@ criteria:
       value: [card, bank]
       note: Premium is paid on the website through YooKassa, by card or Russia's SBP.
       sources: [premium, policy-ios]
+    retention:
+      value: set_period
+      note: Payment records are kept for as long as the law says, and support chats until you ask for them to be deleted.
+      sources: [delete-account]
     deletion:
       value: self
       sources: [delete-account, policy]
@@ -179,8 +183,8 @@ criteria:
     trackers:
       value: 0
       evidence: tested
-      note: Version 0.6.9 from its GitHub releases, the one Google Play lists, checked against Exodus Privacy's tracker list.
-      sources: [release-0-6-9, exodus-signatures]
+      note: Version 0.7.1 from its GitHub releases, the one Google Play lists, checked against Exodus Privacy's tracker list.
+      sources: [release-0-7-1, exodus-signatures]
     fdroid: false
     releases:
       value:
@@ -188,11 +192,11 @@ criteria:
           date: 2026-11-30
           source: app-store
         - platform: android
-          date: 2026-11-28
+          date: 2026-12-22
           source: play
         - platform: windows
-          date: 2026-11-28
-          source: release-0-6-9
+          date: 2026-12-22
+          source: release-0-7-1
         - platform: linux_gui
           date: 2026-11-25
           source: release-0-6-8-linux
@@ -276,9 +280,9 @@ refs:
   telegram:
     url: https://t.me/s/ProtasovVPN
     title: ProtasovVPN Telegram channel
-  release-0-6-9:
-    url: https://github.com/protasovvpn/ProtasovVPN/releases/tag/ProtasovVPN_0_6_9
-    title: ProtasovVPN 0.6.9 for Android, Windows
+  release-0-7-1:
+    url: https://github.com/protasovvpn/ProtasovVPN/releases/tag/ProtasovVPN_0_7_1
+    title: ProtasovVPN 0.7.1 for Android, Windows
   release-0-6-8-linux:
     url: https://github.com/protasovvpn/ProtasovVPN/releases/tag/ProtasovVPN_0_6_8_Linux
     title: ProtasovVPN 0.6.8 for Linux
