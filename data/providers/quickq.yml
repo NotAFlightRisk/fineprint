@@ -163,8 +163,10 @@ criteria:
       sources: [terms]
     telemetry:
       value: null
-      note: The App Store label lists usage and crash data, used for analytics, and the Android app ships Flurry analytics. Nothing says whether you can turn it off.
-      sources: [app-store, exodus]
+      note: >-
+        The App Store label lists user and device IDs, usage and crash data, used for analytics. Google Play's form says
+        the Android app collects nothing, but it ships Flurry analytics. Nothing says whether you can turn it off.
+      sources: [app-store, data-safety, exodus]
     trackers:
       value: 1
       note: Flurry, in version 1449.
@@ -229,6 +231,10 @@ criteria:
           summary: The Android app's Trojan connections don't check the server's TLS certificate, so anyone able to intercept them could pose as its server.
           severity: serious
           source: apk
+        - title: Its terms let it install certificates
+          summary: The terms say it can install certificates and updates "at any time without notice", without saying what the certificates are for.
+          severity: minor
+          source: terms
     support:
       value: [live_chat, email]
       note: Chat support runs 18 hours a day, seven days a week.
@@ -250,6 +256,9 @@ refs:
   play:
     url: https://play.google.com/store/apps/details?id=io.quickq.app.android&hl=en&gl=US
     title: QuickQ VPN on Google Play
+  data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=io.quickq.app.android&hl=en&gl=US
+    title: QuickQ data safety on Google Play
   cr-hk:
     url: https://www.cr.gov.hk/docs/wrpt/RNC063_2014.03.10-2014.03.16.pdf
     title: Hong Kong Companies Registry, new companies 10-16 March 2014 (HongKong IRAY Technology, 2050875)
