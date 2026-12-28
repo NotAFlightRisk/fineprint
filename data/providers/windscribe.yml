@@ -136,12 +136,31 @@ criteria:
             commented.
           handled: well
           source: dutch-seizure
+        - date: 2025-12-10
+          summary: >-
+            ZDI published a Windows app flaw that let any program on the computer take it over (CVE-2025-14400), of the same
+            kind as one fixed in 2022. A researcher published one in the Linux app the same day (CVE-2025-65199). Windscribe
+            fixed both.
+          handled: well
+          source: zdi-25-1061
+        - date: 2024-06-20
+          summary: >-
+            ZDI published another Windows app flaw that let any program take over the computer (CVE-2024-6141). Windscribe
+            fixed it within three weeks.
+          handled: well
+          source: zdi-24-820
         - date: 2023-06-01
           summary: >-
             Greece charged CEO Yegor Sak personally after the IP of a Windscribe server in Finland
             was linked to a breach of a Greek system. The case was dismissed on 11 April 2025.
           handled: well
           source: greek-case
+        - date: 2022-09-26
+          summary: >-
+            ZDI published a Windows app flaw that let any program take over the computer (CVE-2022-41141). Windscribe fixed it
+            within six months or so of the report.
+          handled: well
+          source: zdi-22-1300
         - date: 2021-06-24
           summary: >-
             Ukraine seized two servers whose disks weren't encrypted and held an OpenVPN server
@@ -150,9 +169,10 @@ criteria:
           handled: well
           source: ukraine-disclosure
       note: >-
+        Flaws like the Windows ones were also published in 2018 and 2021, without a word on how Windscribe handled them.
         The Dutch seizure is dated to the month only. For the Greek case that's when Windscribe
         learnt of the charge.
-      sources: [dutch-seizure, greek-cyberinsider, ukraine-techradar, ukraine-followup]
+      sources: [dutch-seizure, greek-cyberinsider, ukraine-techradar, ukraine-followup, cve-2025-65199, cve-2018-11479, cve-2020-27518]
     disclosure:
       value: true
       sources: [vdp]
@@ -470,6 +490,24 @@ refs:
   greek-cyberinsider:
     url: https://cyberinsider.com/windscribe-vpn-acquitted-in-legal-case-affirming-no-logs-policy/
     title: Windscribe VPN Acquitted in Legal Case Affirming No-Logs Policy
+  zdi-25-1061:
+    url: https://www.zerodayinitiative.com/advisories/ZDI-25-1061/
+    title: ZDI-25-1061, Windscribe Local Privilege Escalation (10 December 2025)
+  zdi-24-820:
+    url: https://www.zerodayinitiative.com/advisories/ZDI-24-820/
+    title: ZDI-24-820, Windscribe Directory Traversal Local Privilege Escalation (20 June 2024)
+  zdi-22-1300:
+    url: https://www.zerodayinitiative.com/advisories/ZDI-22-1300/
+    title: ZDI-22-1300, Windscribe Local Privilege Escalation (26 September 2022)
+  cve-2025-65199:
+    url: https://nvd.nist.gov/vuln/detail/CVE-2025-65199
+    title: CVE-2025-65199 (NVD)
+  cve-2018-11479:
+    url: https://nvd.nist.gov/vuln/detail/CVE-2018-11479
+    title: CVE-2018-11479 (NVD)
+  cve-2020-27518:
+    url: https://nvd.nist.gov/vuln/detail/CVE-2020-27518
+    title: CVE-2020-27518 (NVD)
   dutch-seizure:
     url: https://cyberinsider.com/windscribe-alleges-warrantless-seizure-of-vpn-server-by-dutch-authorities/
     title: Windscribe alleges warrantless seizure of VPN server by Dutch authorities
