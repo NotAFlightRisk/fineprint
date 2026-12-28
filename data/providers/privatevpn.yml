@@ -159,6 +159,10 @@ criteria:
       value: none
       note: Not mentioned on its protocol pages or anywhere in its help centre.
       sources: [protocols-help, help-centre]
+    ipv6:
+      value: null
+      note: Its FAQ says every app has IPv6 leak protection, without saying how it works. A 2018 study found it leaking.
+      sources: [site-faq, imc-2018]
 
   infra:
     ram_only:
@@ -315,6 +319,12 @@ criteria:
       sources: [faq]
 
 refs:
+  site-faq:
+    url: https://privatevpn.com/support/faq
+    title: PrivateVPN FAQ, IPv6 leak protection
+  imc-2018:
+    url: https://www.cs.uic.edu/~ckanich/papers/khan2018anempirical.pdf
+    title: An Empirical Analysis of the Commercial VPN Ecosystem (IMC 2018, PDF)
   ipinfo-2025:
     url: https://ipinfo.io/blog/vpn-location-mismatch-report
     title: IPinfo, Should You Trust Your VPN Location? (December 2025, updated April 2026)

@@ -122,6 +122,10 @@ criteria:
         Rift, which it names without explaining.
       sources: [faq, network, router, app-protocols]
     post_quantum: none
+    ipv6:
+      value: leaks
+      note: Its FAQ says to turn IPv6 off on your device if it shows up while connected. A 2018 study found it leaking too.
+      sources: [faq, imc-2018]
     kill_switch:
       value: app
       note: A setting in the Android, iOS, Windows and macOS apps.
@@ -297,6 +301,9 @@ criteria:
       sources: [contact]
 
 refs:
+  imc-2018:
+    url: https://www.cs.uic.edu/~ckanich/papers/khan2018anempirical.pdf
+    title: An Empirical Analysis of the Commercial VPN Ecosystem (IMC 2018, PDF)
   ipinfo-2025:
     url: https://ipinfo.io/blog/vpn-location-mismatch-report
     title: IPinfo, Should You Trust Your VPN Location? (December 2025, updated April 2026)
