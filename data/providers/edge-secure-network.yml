@@ -46,7 +46,9 @@ criteria:
     traffic:
       value: temporary
       evidence: claimed
-      note: Cloudflare logs the IP address of each site you visit, and deletes it within 25 hours.
+      note: >-
+        Cloudflare logs the IP address of each site you visit, and deletes it within 25 hours. You have to sign in to
+        use it though, and that turns on sync, which can send Microsoft your browsing history.
       sources: [support, cloudflare-notice]
     dns:
       value: null
@@ -199,8 +201,8 @@ criteria:
     platforms:
       value: [windows]
       note: >-
-        Part of the Edge browser, though not on work-managed devices or in some regions. Edge's Android app doesn't
-        have it, and Microsoft doesn't say whether the Mac, Linux and iPhone versions do.
+        Part of the Edge browser, though not on work-managed devices or in some regions. Microsoft doesn't say whether
+        the Mac, Linux, iPhone and Android versions have it.
       sources: [support, windows-latest, play]
     open_source:
       value: none
@@ -213,7 +215,7 @@ criteria:
     trackers:
       value: null
       grade: na
-      note: Edge's Android app doesn't have it.
+      note: Microsoft doesn't say that Edge's Android app has it.
       sources: [play]
     fdroid: false
     releases:
