@@ -112,7 +112,7 @@ criteria:
       value: regular
       note: >-
         Monthly reports of data requests and traffic per data centre, though several in 2024 and 2025 came
-        out months late.
+        out months late. November 2026's wasn't out by 28 December.
       sources: [transparency, report-2026-10, blog-feed]
     canary:
       value: none
@@ -275,6 +275,9 @@ criteria:
     releases:
       value:
         - platform: macos
+          date: 2026-10-15
+          source: desktop-221
+        - platform: windows
           date: 2026-10-15
           source: desktop-221
         - platform: ios
