@@ -202,8 +202,9 @@ criteria:
       sources: [transparency, vpn-server]
     virtual_locations:
       value: null
-      note: Its list includes Bhutan, Laos, Myanmar and Iraq, but it doesn't say whether any locations are virtual.
-      sources: [servers]
+      note: >-
+        Its list includes Bhutan, Laos, Myanmar and Iraq, but it doesn't say whether any locations are virtual. IPinfo's 2025 test found that 43% of its 89 countries were virtual or couldn't be measured.
+      sources: [servers, ipinfo-2025]
     servers:
       value: 10000
       note: Given as 10,000+. Its transparency report's server counts (62,400 for Q2 2026) are estimates multiplied up from monthly data.
@@ -353,6 +354,9 @@ criteria:
       sources: [contact]
 
 refs:
+  ipinfo-2025:
+    url: https://ipinfo.io/blog/vpn-location-mismatch-report
+    title: IPinfo, Should You Trust Your VPN Location? (December 2025, updated April 2026)
   vpn-server:
     url: https://xvpn.io/vpn-server
     title: X-VPN servers

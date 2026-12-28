@@ -156,8 +156,8 @@ criteria:
       sources: [third-parties]
     virtual_locations:
       value: null
-      note: Avira calls every server a virtual location, meaning where you appear to be, and doesn't say whether any sit in another country.
-      sources: [locations, home]
+      note: Avira calls every server a virtual location, meaning where you appear to be, and doesn't say whether any sit in another country. A 2018 study found that its US server was really in Europe.
+      sources: [locations, home, imc-2018]
     servers:
       value: 1400
       sources: [vpn-pro]
@@ -289,6 +289,9 @@ criteria:
       sources: [support-channels]
 
 refs:
+  imc-2018:
+    url: https://www.cs.uic.edu/~ckanich/papers/khan2018anempirical.pdf
+    title: An Empirical Analysis of the Commercial VPN Ecosystem (IMC 2018, PDF)
   home:
     url: https://www.avira.com/en/free-vpn
     title: Avira Phantom VPN

@@ -212,8 +212,8 @@ criteria:
       sources: [ethics, nodeos]
     virtual_locations:
       value: disclosed
-      note: Fake Mumbai, Fake St Petersburg and Fake Antarctica are virtual and labelled as fake.
-      sources: [physical-servers, server-list-pro]
+      note: Fake Mumbai, Fake St Petersburg and Fake Antarctica are virtual and labelled as fake. IPinfo's 2025 test found the rest were where it says they are.
+      sources: [physical-servers, server-list-pro, ipinfo-2025]
     servers:
       value: null
       note: Lists locations and data centres rather than a server count.
@@ -398,6 +398,9 @@ criteria:
       sources: [refund-policy, share-data]
 
 refs:
+  ipinfo-2025:
+    url: https://ipinfo.io/blog/vpn-location-mismatch-report
+    title: IPinfo, Should You Trust Your VPN Location? (December 2025, updated April 2026)
   terms:
     url: https://windscribe.com/terms
     title: Terms of Service

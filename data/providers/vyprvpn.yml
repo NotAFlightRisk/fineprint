@@ -192,8 +192,8 @@ criteria:
       value: undisclosed
       note: >-
         It says it uses virtual servers in restrictive countries and to trial new locations, but its
-        locations list doesn't say which ones.
-      sources: [virtual-servers, locations]
+        locations list doesn't say which ones. IPinfo's 2025 test found that 27% of its 63 countries were virtual or couldn't be measured.
+      sources: [virtual-servers, locations, ipinfo-2025]
     servers:
       value: 700
       note: Its locations page says 700+.
@@ -346,6 +346,9 @@ criteria:
       sources: [support-contact]
 
 refs:
+  ipinfo-2025:
+    url: https://ipinfo.io/blog/vpn-location-mismatch-report
+    title: IPinfo, Should You Trust Your VPN Location? (December 2025, updated April 2026)
   root-cert-2022:
     url: https://appleinsider.com/articles/22/04/20/surfshark-turbovpn-and-more-are-secretly-undermining-security
     title: AppleInsider on AppEsteem's root certificate findings (20 April 2022)

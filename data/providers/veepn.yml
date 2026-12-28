@@ -181,8 +181,8 @@ criteria:
       sources: [privacy]
     virtual_locations:
       value: null
-      note: It lists 148 countries, including Afghanistan and Bhutan, but doesn't say whether any are virtual.
-      sources: [servers]
+      note: It lists 148 countries, including Afghanistan and Bhutan, but doesn't say whether any are virtual. IPinfo's 2025 test found that 6% of its 84 countries were virtual or couldn't be measured.
+      sources: [servers, ipinfo-2025]
     servers:
       value: 2600
       note: Given as 2,600+.
@@ -344,6 +344,9 @@ criteria:
       sources: [help-contact, terms-payments]
 
 refs:
+  ipinfo-2025:
+    url: https://ipinfo.io/blog/vpn-location-mismatch-report
+    title: IPinfo, Should You Trust Your VPN Location? (December 2025, updated April 2026)
   play:
     url: https://play.google.com/store/apps/details?id=com.vpnproxy.connect
     title: VeePN on Google Play

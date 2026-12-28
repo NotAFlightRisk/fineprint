@@ -162,8 +162,8 @@ criteria:
     hosting: null
     virtual_locations:
       value: disclosed
-      note: The server page says a few locations are virtual, routing through a server in a nearby country.
-      sources: [servers]
+      note: The server page says a few locations are virtual, routing through a server in a nearby country. A 2018 study found virtual ones in its list of physical servers too, like North Korea.
+      sources: [servers, imc-2018]
     servers:
       value: 3400
       note: The server page says 3400+, but the features page still says over 2500.
@@ -294,6 +294,9 @@ criteria:
       sources: [contact-form, servers]
 
 refs:
+  imc-2018:
+    url: https://www.cs.uic.edu/~ckanich/papers/khan2018anempirical.pdf
+    title: An Empirical Analysis of the Commercial VPN Ecosystem (IMC 2018, PDF)
   home:
     url: https://www.hidemyass.com/en-us/index
     title: HMA VPN
