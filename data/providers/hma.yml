@@ -101,8 +101,8 @@ criteria:
       sources: [versprite-audit]
     report:
       value: none
-      note: The privacy policy says it hands over data when served with valid legal orders, but no figures are published.
-      sources: [privacy-policy]
+      note: The privacy policy says it hands over data when served with valid legal orders, but no figures are published. Avast's old transparency report counted them until 2023.
+      sources: [privacy-policy, transparency-2023]
     canary:
       value: none
       sources: [legal]
@@ -112,6 +112,12 @@ criteria:
       sources: [security]
     incidents:
       value:
+        - date: 2017-04-02
+          summary: >-
+            Securify found flaws in the Mac app that let any program on the computer take it over as root. HMA told it
+            that they wouldn't be fixed in version 2, and the newer version 3 had a similar one still open.
+          handled: poorly
+          source: securify-2017
         - date: 2011-09-23
           summary: Data HMA handed over under a court order helped the FBI identify LulzSec member Cody Kretsinger over the Sony Pictures hack. HMA explained its part on its blog the same week and said it would keep cooperating with court orders.
           handled: well
@@ -220,6 +226,9 @@ criteria:
         - platform: ios
           date: 2026-02-28
           source: app-store
+        - platform: android
+          date: 2026-08-20
+          source: play
     store_label:
       value: not_linked
       sources: [app-store]
@@ -268,8 +277,10 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: Claims "military-grade encryption" and that you're "anonymous even to us".
-      sources: [features, no-log-page]
+      note: >-
+        Its home page says it won't even log when you turn the VPN on or off, but its policy keeps the apps' connect and
+        disconnect events for 12 months.
+      sources: [home, privacy-policy]
     affiliates:
       value: true
       note: Its about page names an affiliate manager.
@@ -325,6 +336,15 @@ refs:
   versprite-audit:
     url: https://blog.hidemyass.com/en/hma-is-now-a-no-log-vpn
     title: HMA is now a certified no-log VPN (August 2020)
+  securify-2017:
+    url: https://www.securify.nl/advisory/multiple-local-privilege-escalation-vulnerabilities-in-hidemyass-pro-vpn-client-v2x-for-os-x/
+    title: Securify, Privilege escalation flaws in the HideMyAss Pro VPN client for OS X (2 April 2017)
+  transparency-2023:
+    url: https://web.archive.org/web/20230930190915/https://www.avast.com/transparency-report
+    title: Avast transparency report, covering Avast, AVG and HMA (archived September 2023)
+  play:
+    url: https://play.google.com/store/apps/details?id=com.hidemyass.hidemyassprovpn
+    title: HMA VPN on Google Play
   lulzsec-blog:
     url: https://blog.hidemyass.com/en/lulzsec-fiasco
     title: Lulzsec fiasco (2011, updated April 2020)
