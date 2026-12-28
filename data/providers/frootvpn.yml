@@ -68,8 +68,8 @@ criteria:
     bandwidth:
       value: aggregate
       evidence: claimed
-      note: It keeps how much traffic each account has used, and how many connections it has open.
-      sources: [legal]
+      note: It keeps how much traffic each account has used, and how many connections it has open. Another page says it doesn't log bandwidth.
+      sources: [legal, no-logging]
     source_ip:
       value: none
       evidence: claimed
@@ -141,20 +141,20 @@ criteria:
     hosting:
       value: null
       note: >-
-        It doesn't say. Its network is shared with sister brand Easy Hide IP: 284 of the 290 server IPs in its
-        status feed are on Easy Hide IP's too.
-      sources: [server-status, ehip-server-status]
+        A page from 2018 says it owns the hardware, but its newer ones don't. Its network is shared with sister brand
+        Easy Hide IP: 289 of the 296 server IPs in its status feed are on Easy Hide IP's too.
+      sources: [free-trial, server-status, ehip-server-status]
     virtual_locations:
       value: null
       note: It doesn't say whether any locations are virtual.
       sources: [servers]
     servers:
       value: 150
-      note: It says "150+ VPN servers". Its server status feed lists 38 locations.
+      note: It says "150+ VPN servers". Its server status feed lists 37 locations.
       sources: [order, server-status]
     countries:
       value: 32
-      note: It says "over 32 countries", but its server status feed lists 29.
+      note: It says "over 32 countries", but its server status feed lists 28.
       sources: [order, server-status]
 
   features:
@@ -242,8 +242,9 @@ criteria:
       value: true
       note: >-
         It says no one can trace you, "not even the best hackers and spying agencies, or even your government",
-        and sells "military grade encryption".
-      sources: [home, order]
+        and sells "military grade encryption". One page says it logs nothing at all, bandwidth included, but its legal
+        page says it stores that.
+      sources: [home, order, no-logging, legal]
     affiliates:
       value: true
       note: Up to 50% commission.
@@ -269,6 +270,9 @@ criteria:
       sources: [home, help-centre]
 
 refs:
+  no-logging:
+    url: https://frootvpn.com/features/no-logging
+    title: FrootVPN's no logging page
   home:
     url: https://frootvpn.com/
     title: FrootVPN home page
