@@ -109,8 +109,8 @@ criteria:
     canary: none
     bug_bounty:
       value: false
-      note: Its security standards mention scans and penetration tests, but no bug bounty or disclosure programme.
-      sources: [security-standards]
+      note: Security reports go to an email address in the privacy policy, with no reward mentioned.
+      sources: [privacy-policy, security-standards]
     incidents:
       value:
         - date: 2026-03-01
@@ -123,6 +123,10 @@ criteria:
           source: breach-2026
       note: The day of the attack isn't given, so it's dated to the month.
       sources: [breach-2026, breach-2026-update]
+    disclosure:
+      value: true
+      note: An email address in the privacy policy, with no security.txt.
+      sources: [privacy-policy]
 
   account:
     email:
@@ -136,6 +140,13 @@ criteria:
       value: [card, paypal, app_store]
       note: Prepaid cards aren't accepted. The Android app also sells subscriptions through Google Play.
       sources: [enroll, play]
+    retention:
+      value: no_limit
+      note: Kept while you have an account, then for as long as it says it has a legitimate interest, with no set time.
+      sources: [privacy-policy]
+    deletion:
+      value: on_request
+      sources: [privacy-policy]
     two_factor:
       value: true
       note: By text, email or an authenticator app.
@@ -176,8 +187,8 @@ criteria:
       sources: [locations]
     servers:
       value: null
-      note: Aura gives no server count, only 100+ virtual locations.
-      sources: [vpn-page]
+      note: Aura gives no server count, only 115 virtual locations.
+      sources: [locations, vpn-page]
     countries:
       value: 85
       note: Counted from its location list. Aura says choosing a location isn't available on every plan.
@@ -197,7 +208,7 @@ criteria:
       sources: [vpn-page]
     obfuscation:
       value: []
-      note: None offered, and Aura says the VPN doesn't work in China or the Middle East.
+      note: Its help pages don't mention any.
       sources: [what-is-vpn]
     port_forwarding:
       value: false
