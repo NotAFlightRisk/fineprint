@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Satoshi
 icon: vpn-satoshi.png
-checked: 2026-12-19
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -63,8 +63,10 @@ criteria:
       sources: [policy, express-policy, apk]
     dns:
       value: null
-      note: Only the policy copied from ExpressVPN rules out keeping DNS queries.
-      sources: [policy, express-policy]
+      note: >-
+        The policy that rules out keeping DNS queries was copied from ExpressVPN's. The app's own policy says they're
+        cleared once your session is closed.
+      sources: [policy, express-policy, apk]
     timestamps:
       value: null
       note: >-
@@ -78,7 +80,9 @@ criteria:
       sources: [policy, apk, play]
     source_ip:
       value: null
-      note: Its policies say it keeps your country and ISP but not your IP address, in wording copied from ExpressVPN's.
+      note: >-
+        Its policies say it keeps your country and ISP but not your IP address, in wording copied from ExpressVPN's. The
+        app's one also says your IP address is cleared once your session is closed.
       sources: [policy, apk, express-policy]
     proven: []
     policy: https://vpnsatoshi.com/privacy-policy/
@@ -119,15 +123,15 @@ criteria:
       value: [other]
       note: >-
         The Android app runs Xray-core, with VLESS, VMess, Trojan and Shadowsocks. The "decentralized" Cosmos
-        blockchain network it advertises doesn't show up in the app.
-      sources: [apk, play]
+        blockchain network it advertises doesn't show up in the app, and its roadmap has it planned for 2027.
+      sources: [apk, play, about]
     post_quantum:
       value: none
       note: Nothing is published about its key exchange.
     kill_switch:
       value: null
-      note: It only says your IP stays protected during a short disconnection, without naming a kill switch.
-      sources: [android]
+      note: Its Chrome page says it has an "emergency shutdown function" that cuts the connection. The pages for its apps don't.
+      sources: [chrome-page, android]
     dns:
       value: null
       note: >-
@@ -171,6 +175,10 @@ criteria:
     torrenting:
       value: banned
       sources: [terms]
+    dedicated_ip:
+      value: true
+      note: A dedicated server with a static IP, for paying users.
+      sources: [about]
     data_cap:
       value: unlimited
       sources: [price]
@@ -214,10 +222,10 @@ criteria:
           date: 2026-12-18
           source: app-store
         - platform: android
-          date: 2026-11-27
+          date: 2026-12-19
           source: play
         - platform: browser
-          date: 2026-12-06
+          date: 2026-12-21
           source: chrome
     store_label:
       value: tracking
@@ -232,7 +240,7 @@ criteria:
       note: The App Store charges $4.99 a month.
       sources: [price, app-store]
     best:
-      value: { amount: 249, currency: RUB }
+      value: { amount: 249.17, currency: RUB }
       note: 2,990 roubles a year.
       sources: [price]
     best_term:
@@ -244,8 +252,8 @@ criteria:
       sources: [price, terms]
     free_tier:
       value: true
-      note: Free with ads, after 3 GB without them.
-      sources: [android, play]
+      note: Only on iOS and Android, and with ads. It went away for a while, and came back in October 2026.
+      sources: [about, android]
     refund_days:
       value: 30
       note: Not for App Store purchases, which Apple refunds.
@@ -266,10 +274,10 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        It calls itself "the best VPN on the planet", "completely decentralized on Cosmos blockchain" with "no
-        vulnerabilities", and until December 2026 its policy claimed a BVI base and Kape parent copied from
-        ExpressVPN.
-      sources: [play, home, policy-2026-12]
+        It calls itself "the best VPN on the planet" and "completely decentralized on Cosmos blockchain", while its own
+        roadmap only plans to launch that blockchain in 2027. Until December 2026 its policy claimed a BVI base and Kape
+        parent copied from ExpressVPN.
+      sources: [play, about, policy-2026-12]
     affiliates: false
     review_sites: false
     activism: false
@@ -299,6 +307,12 @@ refs:
   kape-brands:
     url: https://www.kape.com/our-brands/
     title: Kape, our brands
+  about:
+    url: https://vpnsatoshi.com/about/
+    title: About VPN Satoshi, with its history and roadmap
+  chrome-page:
+    url: https://vpnsatoshi.com/chrome/
+    title: VPN Satoshi for Chrome
   contacts:
     url: https://vpnsatoshi.com/contacts/
     title: Feedback
