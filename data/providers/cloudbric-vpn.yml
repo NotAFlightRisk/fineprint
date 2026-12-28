@@ -215,7 +215,7 @@ criteria:
       sources: [features]
     refund_days:
       value: 30
-      note: Once per account.
+      note: Once per account. After that, you can still get the unused days back.
       sources: [vpn-terms]
     refund_terms:
       value: [once_only]
@@ -236,8 +236,8 @@ criteria:
       value: true
       note: >-
         It sells a "strict no-log policy" and says it guarantees anonymity, while its revised policy keeps connection
-        times and data use for three months.
-      sources: [page, vpn-privacy]
+        times and data use for three months. Its Google Play form says it collects no data at all.
+      sources: [page, vpn-privacy, play]
     affiliates:
       value: null
     review_sites: false
