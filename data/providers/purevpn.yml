@@ -183,7 +183,10 @@ criteria:
             within two days.
           handled: well
           source: cso-2013
-      sources: [versprite-mac-2018, anagogistis-2025, advisory-2025, baloch-2023, trustwave-2018, securityaffairs-2018, torrentfreak-2017, doj-2017, cso-2013, techcrunch-2013]
+      note: >-
+        In 2023 researchers also found that a hostile Wi-Fi network could make its Windows, Mac, Linux and iPhone apps
+        send traffic outside the VPN (TunnelCrack). We found no response from PureVPN.
+      sources: [versprite-mac-2018, anagogistis-2025, advisory-2025, baloch-2023, trustwave-2018, securityaffairs-2018, torrentfreak-2017, doj-2017, cso-2013, techcrunch-2013, tunnelcrack]
 
   account:
     email:
@@ -395,6 +398,9 @@ criteria:
       sources: [features, refund-31, support-ticket]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
   versprite-2018:
     url: https://github.com/VerSprite/research/blob/master/advisories/VS-2018-021.md
     title: VerSprite, PureVPN for Windows Privilege Escalation Vulnerability (April 2018)

@@ -149,6 +149,12 @@ criteria:
             had already fixed it in a beta that May.
           handled: well
           source: zdi-24-820
+        - date: 2023-08-08
+          summary: >-
+            Researchers found that a hostile Wi-Fi network could make its iPhone app send traffic outside the VPN, as
+            with every iPhone VPN they tested (TunnelCrack). They said that Windscribe was the first to fix it.
+          handled: well
+          source: tunnelcrack
         - date: 2023-06-01
           summary: >-
             Greece charged CEO Yegor Sak personally after the IP of a Windscribe server in Finland
@@ -417,6 +423,9 @@ criteria:
       sources: [refund-policy, share-data]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
   ipinfo-2025:
     url: https://ipinfo.io/blog/vpn-location-mismatch-report
     title: IPinfo, Should You Trust Your VPN Location? (December 2025, updated April 2026)

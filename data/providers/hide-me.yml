@@ -105,11 +105,13 @@ criteria:
       sources: [help-centre]
     incidents:
       value: []
+      grade: ok
       note: >-
-        Local privilege escalation flaws were published in its Windows app in 2016 and its macOS app in
-        2019 (CVE-2019-12174). The macOS one was fixed in 2.4.4, but there's no record of how hide.me
-        responded to either.
-      sources: [exploit-db-40071, cve-2019-12174]
+        Flaws that let any program on the computer take it over were published in its Windows app in 2016 and its Mac
+        app in 2019 (CVE-2019-12174, fixed in 2.4.4). In 2023 researchers found that a hostile Wi-Fi network could
+        make its Mac, iPhone and Android apps send traffic outside the VPN (TunnelCrack). We found no response from
+        hide.me to any of the three, so it's graded ok rather than good.
+      sources: [exploit-db-40071, cve-2019-12174, tunnelcrack]
     disclosure:
       value: false
       note: No disclosure policy or security.txt.
@@ -326,6 +328,9 @@ criteria:
       sources: [help-centre]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
   play:
     url: https://play.google.com/store/apps/details?id=hideme.android.vpn
     title: hide.me VPN on Google Play

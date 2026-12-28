@@ -87,9 +87,10 @@ criteria:
       value: []
       grade: ok
       note: >-
-        A 2026 study of 281 free Android VPNs caught the app sending some of its own data unencrypted. No response or fix
-        is on record, so it's graded ok rather than good.
-      sources: [ndss-2026]
+        A 2026 study of 281 free Android VPNs caught the app sending some of its own data unencrypted. In 2023 other
+        researchers found that a hostile Wi-Fi network could make its Windows, iPhone and Android apps send traffic
+        outside the VPN (TunnelCrack). No response or fix is on record for either, so it's graded ok rather than good.
+      sources: [ndss-2026, tunnelcrack]
     disclosure:
       value: false
       note: No disclosure policy or security.txt, so security bugs go to its general contact address.
@@ -258,6 +259,9 @@ criteria:
       sources: [support, home]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
   home:
     url: https://www.skyvpn.net/
     title: SkyVPN homepage

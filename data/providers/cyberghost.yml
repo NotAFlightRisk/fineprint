@@ -153,7 +153,12 @@ criteria:
             published what happened a week later.
           handled: well
           source: typeform-2018
-      sources: [secuvera-2024, ptp-2023, versprite-2018, typeform-2018, paris-appeal]
+      note: >-
+        In 2023 researchers also found that a hostile Wi-Fi network could make its Mac, Linux and iPhone apps send
+        traffic outside the VPN (TunnelCrack). CyberGhost published a guide that same day to a Mac setting that should
+        stop it by cutting off the local network, though not on WireGuard. We found nothing from it about the other
+        two.
+      sources: [secuvera-2024, ptp-2023, versprite-2018, typeform-2018, paris-appeal, tunnelcrack, help-leak-protection]
     disclosure:
       value: true
       sources: [security-txt, bug-bounty]
@@ -366,6 +371,12 @@ criteria:
       sources: [delete-account, refund-help]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
+  help-leak-protection:
+    url: https://support.cyberghostvpn.com/hc/en-us/articles/9912617679644-What-Is-CyberGhost-VPN-Leak-Protection
+    title: What Is CyberGhost VPN Leak Protection?
   paris-blocking:
     url: https://torrentfreak.com/french-court-orders-popular-vpns-to-block-more-pirate-sites-despite-opposition/
     title: TorrentFreak, French Court Orders Popular VPNs to Block More Pirate Sites (15 January 2026)

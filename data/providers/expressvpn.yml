@@ -228,6 +228,13 @@ criteria:
             check the fix.
           handled: well
           source: dns-leak
+        - date: 2023-08-08
+          summary: >-
+            Researchers found that a hostile Wi-Fi network could make its iPhone app send traffic outside the VPN, as
+            with every iPhone VPN they tested (TunnelCrack). An update that July already warned you on a risky network
+            and told you to turn off local network access.
+          handled: well
+          source: tunnelcrack-response
         - date: 2021-09-14
           summary: >-
             Its CIO, Daniel Gericke, was one of three former US intelligence and military staff who
@@ -243,7 +250,7 @@ criteria:
             inspected the server, and that it has a few seizures a year it doesn't announce.
           handled: well
           source: karlov-torrentfreak
-      sources: [gericke-response, gericke-left, karlov-istiklal, audit-nettitude-2024]
+      sources: [gericke-response, gericke-left, karlov-istiklal, audit-nettitude-2024, tunnelcrack]
     disclosure:
       value: true
       sources: [security-txt, bug-bounty]
@@ -459,6 +466,12 @@ criteria:
       sources: [live-chat, privacy-policy]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
+  tunnelcrack-response:
+    url: https://www.expressvpn.com/support/troubleshooting/expressvpns-response-to-tunnelcrack-vulnerability/
+    title: ExpressVPN's response to the TunnelCrack vulnerability
   paris-blocking:
     url: https://torrentfreak.com/french-court-orders-popular-vpns-to-block-more-pirate-sites-despite-opposition/
     title: TorrentFreak, French Court Orders Popular VPNs to Block More Pirate Sites (15 January 2026)

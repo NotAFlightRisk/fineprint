@@ -119,7 +119,14 @@ criteria:
       sources: [pango-transparency-2023, point-wild-reports]
     canary: none
     bug_bounty: false
-    incidents: []
+    incidents:
+      value: []
+      grade: ok
+      note: >-
+        In 2023 researchers found that a hostile Wi-Fi network could make its Windows, Mac and iPhone apps send
+        traffic outside the VPN (TunnelCrack). We found no response or fix from Touch VPN, so it's graded ok rather
+        than good.
+      sources: [tunnelcrack]
 
   account:
     email:
@@ -295,6 +302,9 @@ criteria:
       sources: [premium-mac, refund]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
   home:
     url: https://www.touchvpn.net/
     title: Touch VPN

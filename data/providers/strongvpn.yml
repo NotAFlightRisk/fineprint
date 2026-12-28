@@ -90,7 +90,14 @@ criteria:
       value: false
       note: Reports go through Ziff Davis's disclosure programme on Bugcrowd, which pays no rewards.
       sources: [vdp, bugcrowd]
-    incidents: []
+    incidents:
+      value: []
+      grade: ok
+      note: >-
+        In 2023 researchers found that a hostile Wi-Fi network could make its Windows, Mac and iPhone apps send
+        traffic outside the VPN (TunnelCrack). We found no response or fix from StrongVPN, so it's graded ok rather
+        than good.
+      sources: [tunnelcrack]
     disclosure:
       value: true
       sources: [vdp, bugcrowd]
@@ -296,6 +303,9 @@ criteria:
       sources: [contact]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
   vpnalyzer-2022:
     url: https://www.ndss-symposium.org/wp-content/uploads/2022-285-paper.pdf
     title: "VPNalyzer: Systematic Investigation of the VPN Ecosystem (NDSS 2022, PDF)"

@@ -134,9 +134,10 @@ criteria:
           handled: well
           source: sc-2020
       note: >-
-        A 2016 study of Android VPN apps found 14 tracking libraries in the free app, and 13 antivirus
-        engines flagged it as malware.
-      sources: [csiro-2016]
+        A 2016 study of Android VPN apps found 14 tracking libraries in the free app, and 13 antivirus engines flagged
+        it as malware. In 2023 researchers found that a hostile Wi-Fi network could make its Windows, Mac and iPhone
+        apps send traffic outside the VPN (TunnelCrack), and we found no response from Betternet.
+      sources: [csiro-2016, tunnelcrack]
 
   account:
     email:
@@ -334,6 +335,9 @@ criteria:
       sources: [contact, cancel-renewal]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
   home:
     url: https://www.betternet.co/
     title: Betternet

@@ -122,7 +122,10 @@ criteria:
           summary: Data HMA handed over under a court order helped the FBI identify LulzSec member Cody Kretsinger over the Sony Pictures hack. HMA explained its part on its blog the same week and said it would keep cooperating with court orders.
           handled: well
           source: lulzsec-blog
-      sources: [register-lulzsec, lulzsec-original]
+      note: >-
+        In 2023 researchers also found that a hostile Wi-Fi network could make its Windows, Mac, iPhone and Android
+        apps send traffic outside the VPN (TunnelCrack). We found no response from HMA.
+      sources: [register-lulzsec, lulzsec-original, tunnelcrack]
     disclosure:
       value: true
       sources: [security]
@@ -295,6 +298,9 @@ criteria:
       sources: [contact-form, servers]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
   vpnalyzer-2022:
     url: https://www.ndss-symposium.org/wp-content/uploads/2022-285-paper.pdf
     title: "VPNalyzer: Systematic Investigation of the VPN Ecosystem (NDSS 2022, PDF)"

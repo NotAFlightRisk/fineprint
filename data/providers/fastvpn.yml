@@ -96,6 +96,12 @@ criteria:
       sources: [dpa]
     incidents:
       value: []
+      grade: ok
+      note: >-
+        In 2023 researchers found that a hostile Wi-Fi network could make its Windows, Mac and iPhone apps send
+        traffic outside the VPN (TunnelCrack). We found no response or fix from Namecheap, so it's graded ok rather
+        than good.
+      sources: [tunnelcrack]
     disclosure:
       value: true
       sources: [dpa]
@@ -292,6 +298,9 @@ criteria:
       sources: [customer-service, privacy]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
   fastvpn-help:
     url: https://www.namecheap.com/support/knowledgebase/category/2265/fastvpn/
     title: FastVPN help centre

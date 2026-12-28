@@ -102,9 +102,10 @@ criteria:
       note: >-
         In 2025 researchers decrypted its traffic using a Shadowsocks password hard-coded into the Android app,
         and found the app sent location data its policy says it doesn't collect. In 2022 AppEsteem found it adding its
-        own root certificate, which could let whoever holds it read encrypted traffic. No response or fix from the
-        company is on record for either, so it's graded ok rather than good.
-      sources: [hidden-links-2025, root-cert-2022]
+        own root certificate, which could let whoever holds it read encrypted traffic. In 2023 others found that a hostile
+        Wi-Fi network could make its Windows, Mac and iPhone apps send traffic outside the VPN (TunnelCrack). No response
+        or fix from the company is on record for any of the three, so it's graded ok rather than good.
+      sources: [hidden-links-2025, root-cert-2022, tunnelcrack]
     disclosure:
       value: false
       note: There's no security.txt or disclosure policy, so security bugs go to its general support address.
@@ -298,6 +299,9 @@ criteria:
       sources: [contact]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
   root-cert-2022:
     url: https://appleinsider.com/articles/22/04/20/surfshark-turbovpn-and-more-are-secretly-undermining-security
     title: AppleInsider on AppEsteem's root certificate findings (20 April 2022)

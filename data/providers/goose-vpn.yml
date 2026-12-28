@@ -82,6 +82,12 @@ criteria:
     bug_bounty: false
     incidents:
       value: []
+      grade: ok
+      note: >-
+        In 2023 researchers found that a hostile Wi-Fi network could make its Windows, Mac and iPhone apps send
+        traffic outside the VPN (TunnelCrack). We found no response or fix from GOOSE, so it's graded ok rather than
+        good.
+      sources: [tunnelcrack]
     disclosure:
       value: false
       note: There's no security.txt, disclosure policy or bug bounty page.
@@ -262,6 +268,9 @@ criteria:
       sources: [money-back-faq, personal-data-faq]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
   home:
     url: https://goosevpn.com/
     title: GOOSE VPN
