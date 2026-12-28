@@ -60,10 +60,10 @@ criteria:
       note: The privacy notice covers all the services on your Samsung account, and lists when and for how long you use each one.
       sources: [privacy, privacy-us, privacy-kr]
     bandwidth:
-      value: aggregate
+      value: 'yes'
       evidence: claimed
-      note: Samsung keeps a running total, to enforce the free monthly allowance.
-      sources: [support, how-to]
+      note: The same notice lists traffic usage as well. Samsung also keeps a running total, to enforce the free monthly allowance.
+      sources: [privacy, support, how-to]
     source_ip:
       value: 'yes'
       evidence: claimed
@@ -91,6 +91,20 @@ criteria:
       sources: [bounty]
     incidents:
       value:
+        - date: 2025-04-02
+          summary: >-
+            About 270,000 customer records from Samsung Germany went up on a hacking forum, with names, addresses,
+            emails and orders. They were taken with a login stolen from a partner in 2021, which still worked. Samsung
+            confirmed the breach, but didn't answer any other questions.
+          handled: poorly
+          source: cso-2025
+        - date: 2023-11-13
+          summary: >-
+            Hackers got into a third-party app and took names, phone numbers, and postal and email addresses of people
+            who'd bought from Samsung's UK store in 2019 and 2020. Samsung told customers two days after finding it,
+            and reported it to the regulator.
+          handled: well
+          source: bleeping-2023
         - date: 2023-06-28
           summary: >-
             South Korea's privacy regulator fined Samsung 875.58 million won for not protecting people's data. In 2020
@@ -105,6 +119,7 @@ criteria:
             affected or why it took so long.
           handled: poorly
           source: techcrunch-2022
+      note: None of these were in Secure Wi-Fi itself.
       sources: [pipc-2023, court-2025, breach-notice]
     disclosure:
       value: true
@@ -122,6 +137,12 @@ criteria:
     payment:
       value: [card]
       sources: [support]
+    retention:
+      value: no_limit
+      note: >-
+        The UK notice keeps what you do on its services for as long as it says it needs it. In South Korea, your account
+        ID and an encrypted identity number are kept for 60 months after you close your account.
+      sources: [privacy, privacy-kr]
     deletion:
       value: self
       note: You can wipe your Secure Wi-Fi data from the app, or close the whole Samsung account.
@@ -195,8 +216,8 @@ criteria:
       sources: [support]
     auto_connect:
       value: true
-      note: You have to turn it on, and let it see your location all the time.
-      sources: [support, android]
+      note: You have to turn it on, and let it see your location all the time. A 2022 help page says it shares that with Foursquare.
+      sources: [support, android, auto-protect]
 
   clients:
     platforms:
@@ -273,6 +294,15 @@ criteria:
     activism: false
 
 refs:
+  auto-protect:
+    url: https://www.samsung.com/uk/support/mobile-devices/what-is-the-secure-wifi-feature-and-how-do-i-enable-or-use-it/
+    title: Samsung UK support, what is Secure Wi-Fi and how to turn it on (April 2022)
+  cso-2025:
+    url: https://www.csoonline.com/article/3952979/hacker-steals-customer-data-from-samsung-germany.html
+    title: Years-old login credential leads to leak of 270,000 Samsung customer records (CSO, April 2025)
+  bleeping-2023:
+    url: https://www.bleepingcomputer.com/news/security/new-samsung-data-breach-impacts-uk-store-customers/
+    title: New Samsung data breach impacts UK store customers (BleepingComputer, November 2023)
   support:
     url: https://www.samsung.com/us/support/answer/ANS10003645/
     title: Use Secure Wi-Fi on your Galaxy phone
