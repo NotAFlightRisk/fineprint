@@ -66,6 +66,10 @@ criteria:
       sources: [privacy-policy]
     proven: []
     policy: https://www.astrill.com/privacy-policy
+    shared:
+      value: partners
+      note: Only from its website, which tells Google and Meta whether an ad led to a signup.
+      sources: [privacy-policy]
 
   transparency:
     audits: []
@@ -74,6 +78,9 @@ criteria:
     bug_bounty:
       value: true
       note: Pays in Bitcoin at its discretion, with no published amounts. The apps are out of scope and reporters may never disclose.
+      sources: [bug-bounty]
+    disclosure:
+      value: true
       sources: [bug-bounty]
     incidents: []
 
@@ -86,7 +93,7 @@ criteria:
       sources: [pricing]
     payment:
       value: [card, paypal, bank, app_store, bitcoin, monero, other_crypto]
-      note: The FAQ also lists Alipay, WeChat Pay and Perfect Money. Other crypto includes Ethereum, Dash and PIVX, and the App Store plan works on iOS only.
+      note: The FAQ also lists Alipay and WeChat Pay. Other crypto includes Ethereum, Dash and PIVX, and the App Store plan works on iOS only.
       sources: [pricing, faq, kill-switch, ios-plan]
     deletion:
       value: self
@@ -105,11 +112,15 @@ criteria:
       sources: [post-quantum]
     kill_switch:
       value: app
-      note: Desktop apps only. On Windows, App Guard can also block chosen apps when the VPN drops, even with Astrill closed.
-      sources: [kill-switch]
+      note: On desktop and Android, not iOS. On Windows, App Guard can also block chosen apps when the VPN drops, even with Astrill closed.
+      sources: [kill-switch, guide-ios]
     dns:
       value: first_party
       sources: [stealth-vpn]
+    ipv6:
+      value: blocked
+      note: In the Android app, bar some local connections that Android sends directly.
+      sources: [guide-android-words]
 
   infra:
     ram_only:
@@ -131,7 +142,10 @@ criteria:
       sources: [faq]
     countries:
       value: 53
-      note: Countries in its server table on 2026-12-07, after Ukraine was dropped. The same page's headline says 58.
+      note: Countries in its server table on 2026-12-28. The same page's headline says 56.
+      sources: [servers]
+    server_countries:
+      value: [AL, BE, BA, BG, HR, CZ, DK, EE, FI, FR, DE, GR, HU, IE, IT, LV, LT, LU, MK, MD, NL, NO, PL, RO, RU, RS, SK, ES, SE, CH, GB, AR, BR, AU, NZ, CA, MX, US, HK, IN, ID, IL, JP, KR, MY, SG, TW, TH, TR, AE, VN, NG, ZA]
       sources: [servers]
 
   features:
@@ -151,12 +165,16 @@ criteria:
       sources: [protocols, stealth-vpn]
     port_forwarding:
       value: true
-      note: On selected servers, one preset port on a shared IP or any port on a paid dedicated IP. Desktop apps and routers only.
-      sources: [port-forwarding]
+      note: On selected servers, one preset port on a shared IP or any port on a paid dedicated IP. Not on iOS.
+      sources: [port-forwarding, guide-android-servers]
     split_tunnel:
       value: true
-      note: By app on Windows, macOS, Linux and Android, not iOS.
-      sources: [app-filter]
+      note: By app on Windows, Linux and Android, and by website on macOS and iOS.
+      sources: [app-filter, guide-ios-routes]
+    torrenting:
+      value: some
+      note: Servers marked for torrents, over StealthVPN or WireGuard.
+      sources: [guide-android-servers]
     blocking:
       value: [ads]
       sources: [download-linux]
@@ -189,13 +207,19 @@ criteria:
     fdroid:
       value: false
       sources: [download-android]
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [third-party-clients]
+    tv:
+      value: [android_tv]
+      sources: [guide-android-tv]
     releases:
       value:
         - platform: ios
-          date: 2026-12-17
+          date: 2026-12-24
           source: app-store
         - platform: android
-          date: 2026-12-14
+          date: 2026-12-24
           source: play-android
     store_label:
       value: not_collected
@@ -217,7 +241,6 @@ criteria:
       sources: [pricing]
     free_tier:
       value: false
-      note: The FAQ says there are no free trials, though another answer there still mentions a 7-day one.
       sources: [faq]
     refund_days:
       value: 0
@@ -225,7 +248,6 @@ criteria:
       sources: [refund-policy, faq]
     trial_days:
       value: 0
-      note: One FAQ answer still mentions a 7-day trial, but its trial answer and refund policy both say there isn't one.
       sources: [faq, refund-policy]
 
   ethics:
@@ -241,6 +263,9 @@ criteria:
     activism: false
 
   other:
+    onion:
+      value: astrillrcpusdryujyzbsl7wsugvyfc5s6veyrpkojiqbrorgkfdxvid.onion
+      sources: [faq]
     support:
       value: [live_chat, email, tickets]
       sources: [faq, support]
@@ -303,6 +328,24 @@ refs:
   port-forwarding:
     url: https://www.astrill.com/features/port-forwarding
     title: Port forwarding
+  guide-ios:
+    url: https://www.astrill.com/guide/ios
+    title: Astrill guide for iPhone and iPad
+  guide-ios-routes:
+    url: https://www.astrill.com/guide/ios/routes
+    title: 'Astrill for iPhone and iPad: where traffic goes'
+  guide-android-servers:
+    url: https://www.astrill.com/guide/android/servers
+    title: 'Astrill for Android: servers and protocols'
+  guide-android-words:
+    url: https://www.astrill.com/guide/android/words
+    title: "Astrill for Android: the app's words"
+  guide-android-tv:
+    url: https://www.astrill.com/guide/android/tv
+    title: Astrill on Android TV
+  third-party-clients:
+    url: https://www.astrill.com/features/third-party-vpn-clients
+    title: Third party VPN clients
   app-filter:
     url: https://www.astrill.com/features/website-and-app-filter
     title: Website and app filter
