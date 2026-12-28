@@ -106,6 +106,12 @@ criteria:
     bug_bounty: false
     incidents:
       value:
+        - date: 2026-02-15
+          summary: >-
+            An unquoted service path in Total VPN's Windows app could let a local user run code with higher privileges,
+            though it's hard to pull off (CVE-2026-2542). VulDB says the company never replied to the disclosure.
+          handled: poorly
+          source: cve-2026-2542
         - date: 2023-10-20
           summary: >-
             A California class action alleged that Total Security, Protected.net and System1 signed people
@@ -281,6 +287,9 @@ criteria:
       sources: [terms]
 
 refs:
+  cve-2026-2542:
+    url: https://nvd.nist.gov/vuln/detail/CVE-2026-2542
+    title: CVE-2026-2542 (NVD)
   vpn-page:
     url: https://www.totalav.com/security/vpn
     title: TotalAV VPN
