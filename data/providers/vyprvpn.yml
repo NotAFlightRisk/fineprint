@@ -133,8 +133,10 @@ criteria:
           source: cve-2017-17809
       note: >-
         In 2022 AppEsteem also found the app adding its own root certificate, which could let whoever holds it read
-        encrypted traffic. We found no response from VyprVPN.
-      sources: [root-cert-2022]
+        encrypted traffic. In 2023 researchers found that a hostile Wi-Fi network could make its Windows, Mac and
+        iPhone apps send traffic outside the VPN (TunnelCrack). We found no response from VyprVPN to either, though it
+        said in 2024 that its apps stop a later attack like that one.
+      sources: [root-cert-2022, tunnelcrack, tunnelvision]
 
   account:
     email:
@@ -346,6 +348,12 @@ criteria:
       sources: [support-contact]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
+  tunnelvision:
+    url: https://support.vyprvpn.com/hc/en-us/articles/26749654912013-What-is-TunnelVision
+    title: What is TunnelVision? (May 2024)
   ipinfo-2025:
     url: https://ipinfo.io/blog/vpn-location-mismatch-report
     title: IPinfo, Should You Trust Your VPN Location? (December 2025, updated April 2026)

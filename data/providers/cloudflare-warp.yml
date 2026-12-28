@@ -135,6 +135,12 @@ criteria:
             2024.
           handled: well
           source: breach-2023
+        - date: 2023-08-08
+          summary: >-
+            Researchers found that a hostile Wi-Fi network could make its iPhone app send traffic outside the VPN, as
+            with every iPhone VPN they tested (TunnelCrack). They listed it as patched when they published.
+          handled: well
+          source: tunnelcrack-site
         - date: 2023-08-03
           summary: >-
             Mathy Vanhoef found the Windows app could send DNS queries to a device on a rogue
@@ -350,6 +356,9 @@ criteria:
       sources: [faq, policy]
 
 refs:
+  tunnelcrack-site:
+    url: https://tunnelcrack.mathyvanhoef.com/details.html
+    title: The researchers' TunnelCrack site, with the VPNs that had patched it
   resolver-privacy:
     url: https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/
     title: Cloudflare's commitment to privacy, 1.1.1.1 public DNS resolver

@@ -139,6 +139,13 @@ criteria:
             Fixed in version 2.12.5.
           handled: well
           source: ios-dns-leak
+        - date: 2023-09-07
+          summary: >-
+            The TunnelCrack researchers hadn't tested IVPN, so it checked its own apps. A hostile Wi-Fi network could
+            make the iPhone one send traffic outside the VPN, and the others if you'd allowed local network access. It
+            fixed them all, though on iPhone you have to turn on a setting for it.
+          handled: well
+          source: tunnelcrack-response
       sources: [btcpay-incident, ios-dns-leak]
     disclosure:
       value: true
@@ -370,6 +377,9 @@ criteria:
       sources: [contact]
 
 refs:
+  tunnelcrack-response:
+    url: https://www.ivpn.net/blog/ivpn-tunnelcrack-vulnerability-assessment/
+    title: IVPN TunnelCrack vulnerability assessment (7 September 2023)
   ipinfo-2025:
     url: https://ipinfo.io/blog/vpn-location-mismatch-report
     title: IPinfo, Should You Trust Your VPN Location? (December 2025, updated April 2026)

@@ -158,6 +158,13 @@ criteria:
             similar orders since May 2025. It argued that having no logs means it can't tell who's in France, and lost.
           handled: well
           source: paris-blocking
+        - date: 2023-08-08
+          summary: >-
+            Researchers found that a hostile Wi-Fi network could make its Windows, Mac, iPhone and Android apps send
+            traffic outside the VPN (TunnelCrack). They listed Surfshark as patched when they published, but on Mac
+            and iPhone you have to turn on a setting for it, Invisible on LAN.
+          handled: well
+          source: tunnelcrack-site
         - date: 2022-04-20
           summary: >-
             AppEsteem found that the app added its own root certificate to people's computers, which could let whoever
@@ -165,7 +172,7 @@ criteria:
             announced it was dropping IKEv2 on Windows, the reason for the certificate.
           handled: well
           source: root-cert-2022
-      sources: [incident-2026, incident-2026-news, ikev2-windows]
+      sources: [incident-2026, incident-2026-news, ikev2-windows, tunnelcrack, invisible-on-lan]
     disclosure:
       value: true
       sources: [security-txt]
@@ -391,6 +398,15 @@ criteria:
       sources: [contact]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
+  tunnelcrack-site:
+    url: https://tunnelcrack.mathyvanhoef.com/details.html
+    title: The researchers' TunnelCrack site, with the VPNs that had patched it
+  invisible-on-lan:
+    url: https://support.surfshark.com/hc/en-us/articles/36162255549074-What-should-you-know-about-Invisible-on-LAN-and-its-limitations
+    title: What should you know about Invisible on LAN and its limitations?
   paris-blocking:
     url: https://torrentfreak.com/french-court-orders-popular-vpns-to-block-more-pirate-sites-despite-opposition/
     title: TorrentFreak, French Court Orders Popular VPNs to Block More Pirate Sites (15 January 2026)

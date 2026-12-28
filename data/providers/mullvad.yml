@@ -175,11 +175,19 @@ criteria:
           summary: A flaw in the Windows app let any user of the computer take it over (CVE-2023-50446). Mullvad fixed it in version 2023.6.
           handled: well
           source: cve-2023-50446
+        - date: 2023-08-08
+          summary: >-
+            Researchers found that a hostile Wi-Fi network could make its iPhone app send traffic outside the VPN, as
+            with every iPhone VPN they tested (TunnelCrack). Mullvad owned up the next day, and said it had long known
+            about it but had to rebuild part of the app first. It added a setting that fixes it in 2026, off by
+            default because an app update can then knock the phone offline until it's restarted.
+          handled: well
+          source: tunnelcrack-response
         - date: 2023-04-18
           summary: Swedish police searched the Gothenburg office with a warrant, at Germany's request, to seize customer data. They left with nothing, as none was stored.
           handled: well
           source: raid-2023
-      sources: [exit-ip-rollout, android-changelog, raid-2023-update]
+      sources: [exit-ip-rollout, android-changelog, raid-2023-update, tunnelcrack, force-all-apps]
     disclosure:
       value: true
       sources: [security-txt, bug-report]
@@ -409,6 +417,15 @@ criteria:
       sources: [privacy-policy]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
+  tunnelcrack-response:
+    url: https://mullvad.net/en/blog/response-to-tunnelcrack-vulnerability-disclosure
+    title: Response to "TunnelCrack" vulnerability disclosure (9 August 2023)
+  force-all-apps:
+    url: https://mullvad.net/en/blog/force-all-app-traffic-into-the-tunnel
+    title: Force all app traffic into the tunnel (21 April 2026)
   ipinfo-2025:
     url: https://ipinfo.io/blog/vpn-location-mismatch-report
     title: IPinfo, Should You Trust Your VPN Location? (December 2025, updated April 2026)

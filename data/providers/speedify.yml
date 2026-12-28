@@ -100,7 +100,11 @@ criteria:
           summary: SecureLayer7 disclosed a flaw in the downloadable macOS app's helper tool that let a local attacker run commands as root (CVE-2025-25364). Connectify says version 15.2 had already fixed it that February, and published the details in April.
           handled: well
           source: securelayer7
-      sources: [cve-statement, nvd]
+      note: >-
+        In 2023 researchers also found that a hostile Wi-Fi network could make its Windows, Mac and iPhone apps send
+        traffic outside the VPN (TunnelCrack). The Mac and iPhone ones now have a setting that should stop it by
+        keeping local traffic inside the VPN, but we found nothing from Speedify about the Windows one.
+      sources: [cve-statement, nvd, tunnelcrack, help-local-network]
     disclosure:
       value: true
       sources: [vdp]
@@ -300,6 +304,12 @@ criteria:
       sources: [contact]
 
 refs:
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
+  help-local-network:
+    url: https://support.speedify.com/article/268-can-i-access-computers-on-my-local-network
+    title: Accessing Computers on the Local Network with Speedify
   home:
     url: https://speedify.com/
     title: Speedify
