@@ -56,10 +56,10 @@ criteria:
       value: null
       evidence: claimed
       note: >-
-        Kaspersky claims a "strict no-logging policy". Connections run on its own servers or on PureVPN's
-        white-label network, whose partners can opt into a track with logging, and Kaspersky doesn't say
-        which track it uses.
-      sources: [vpn-statement-windows, vpn-statement-android, fastest-server, purevpn-privacy, android-page]
+        Kaspersky claims a "strict no-logging policy". But outside the EU, UK, Brazil, Vietnam and California, its list
+        of what the Android app sends includes the pages you visit and what you search for. It also doesn't say if
+        PureVPN, whose network it partly runs on, keeps logs for it.
+      sources: [vpn-statement-windows, vpn-statement-android, android-data, android-data-eu, purevpn-privacy]
     dns:
       value: null
       evidence: claimed
@@ -74,15 +74,16 @@ criteria:
       note: >-
         Kaspersky claims a "strict no-logging policy". Connections run on its own servers or on PureVPN's
         white-label network, whose partners can opt into a track with logging, and Kaspersky doesn't say
-        which track it uses. The Android app also sends Kaspersky how long each session lasted.
-      sources: [vpn-statement-windows, vpn-statement-android, fastest-server, purevpn-privacy, android-data]
+        which track it uses. Outside the EU, UK, Brazil, Vietnam and California, the Android app also sends Kaspersky
+        how long each session lasted.
+      sources: [vpn-statement-windows, vpn-statement-android, fastest-server, purevpn-privacy, android-data, android-data-eu]
     bandwidth:
       value: null
       evidence: claimed
       note: >-
-        The Android app sends Kaspersky each VPN session's incoming and outgoing traffic, without saying
-        whether that's tied to your account or how long it's kept.
-      sources: [vpn-statement-windows, android-data]
+        Outside the EU, UK, Brazil, Vietnam and California, the Android app sends Kaspersky how much traffic each VPN
+        session used, without saying whether that's tied to your account or how long it's kept.
+      sources: [vpn-statement-windows, android-data, android-data-eu]
     source_ip:
       value: null
       evidence: claimed
@@ -176,8 +177,10 @@ criteria:
       value: []
       sources: [windows-account, android-account]
     payment:
-      value: [card, app_store]
-      note: Visa, Mastercard, Eurocard and American Express on its website, or in the iOS and Android apps.
+      value: [card, bank, app_store]
+      note: >-
+        Visa, Mastercard, Eurocard and American Express on its website, or in the iOS and Android apps. Bank transfer
+        and other methods depend on where you are.
       sources: [nexway-faq, app-store]
     deletion:
       value: self
@@ -202,13 +205,15 @@ criteria:
     kill_switch:
       value: app
       note: >-
-        Off by default. Kaspersky says data goes over the open connection while split tunnelling
-        reconnects, even with the kill switch on.
-      sources: [kill-switch-windows, kill-switch-android, split-tunnel-windows]
+        Off by default. Even with it on, Kaspersky says data goes over the open connection while split tunnelling
+        reconnects, and can on a Mac when you plug in or unplug the charger.
+      sources: [kill-switch-windows, kill-switch-android, split-tunnel-windows, mac-kill-switch]
     dns:
       value: null
-      note: Its help doesn't say whose DNS servers answer inside the tunnel.
-      sources: [protocols, windows-account]
+      note: >-
+        Its help doesn't say whose DNS servers answer inside the tunnel. With split tunnelling on Windows, it says DNS
+        requests can go outside it.
+      sources: [protocols, windows-account, split-tunnel-windows]
 
   infra:
     ram_only:
@@ -281,8 +286,10 @@ criteria:
   clients:
     platforms:
       value: [windows, macos, ios, android]
-      note: Routers need manual setup with its OpenVPN or WireGuard files.
-      sources: [product, routers]
+      note: >-
+        Routers need manual setup with its OpenVPN or WireGuard files. It isn't sold in India, and the iOS and Mac apps
+        may be missing from the App Store in Poland and Ukraine.
+      sources: [product, routers, regions]
     open_source:
       value: none
       sources: [eula]
@@ -417,6 +424,15 @@ refs:
   android-data:
     url: https://support.kaspersky.com/help/KSDE/Android_11.134/en-US/information_provision.html
     title: Kaspersky VPN for Android, information provision
+  android-data-eu:
+    url: https://support.kaspersky.com/ksec-for-android/11.134/142641
+    title: Kaspersky VPN for Android data provision (EU, UK, Brazil, Vietnam and California)
+  regions:
+    url: https://support.kaspersky.com/ksec/common/180571
+    title: Kaspersky VPN, unavailability in certain regions
+  mac-kill-switch:
+    url: https://support.kaspersky.com/ksec/common/249100
+    title: Kaspersky VPN, known issues on Mac
   android-terms:
     url: https://support.kaspersky.com/ksec-for-android/11.134/140386
     title: Kaspersky VPN for Android, terms of use
