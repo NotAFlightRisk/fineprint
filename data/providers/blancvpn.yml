@@ -121,8 +121,12 @@ criteria:
       sources: [protocols]
     kill_switch:
       value: null
-      note: It doesn't say whether its own apps have one. On Windows and Linux you connect with third-party clients.
-      sources: [windows, devices]
+      note: It doesn't say whether its own apps have one.
+      sources: [windows-app, devices]
+    bypass:
+      value: default
+      note: Its Android, iOS and Mac apps open Russian services like banks and shops outside the VPN until you turn that off.
+      sources: [russian-services, app-store]
     dns:
       value: null
       note: It doesn't say whose DNS servers answer inside the tunnel.
@@ -164,14 +168,13 @@ criteria:
         server, without saying which or offering it as a setting.
       sources: [policy]
     obfuscation:
-      value: [v2ray]
-      note: Its open source page also says it uses AmneziaWG in its apps.
-      sources: [protocols, open-source]
+      value: [v2ray, amneziawg]
+      sources: [protocols, open-source, app-store]
     port_forwarding: false
     split_tunnel:
       value: true
-      note: Its guide sets it up in third-party clients on Windows, iOS and Keenetic routers.
-      sources: [split]
+      note: In its own apps for Android, iOS and macOS, and in third-party clients on Windows and Keenetic routers.
+      sources: [russian-services, split]
     blocking: []
     data_cap:
       value: unlimited
@@ -180,11 +183,11 @@ criteria:
 
   clients:
     platforms:
-      value: [macos, ios, android, browser]
+      value: [windows, macos, ios, android, browser]
       note: >-
-        Extensions for Chrome, Firefox, Edge and Opera. Windows, Linux, routers and TVs use third-party
-        clients with its config files, and its Windows download is the Happ client.
-      sources: [about, devices, windows, app-store, play]
+        Extensions for Chrome, Firefox, Edge and Opera. The Windows app is a beta that only sets the system proxy, so
+        some programs skip the VPN. Linux and routers use third-party clients with its config files.
+      sources: [windows-app, about, devices, app-store, play]
     open_source:
       value: none
       note: The terms forbid reverse engineering the apps.
@@ -232,10 +235,10 @@ criteria:
     free_tier: false
     refund_days:
       value: 30
-      note: First purchase only and twice at most, with no refunds on crypto, prepaid card or gift card payments. App store purchases follow the store's rules.
+      note: Not on renewals, and twice at most, with no refunds on crypto, prepaid card or gift card payments. App store purchases follow the store's rules.
       sources: [terms]
     refund_terms:
-      value: [app_store_excluded, once_only]
+      value: [app_store_excluded]
       sources: [terms]
     cancel:
       value: self
@@ -300,6 +303,12 @@ refs:
   protocols:
     url: https://blancvpn.com/help/which-vpn-protocol-to-choose
     title: Which VPN protocol is the best?
+  russian-services:
+    url: https://blancvpn.mov/ru/help/rossiiskie-servisy-ne-rabotayut-s-vpn
+    title: BlancVPN, Russian services don't work with the VPN (Russian)
+  windows-app:
+    url: https://blancvpn.com/help/how-to-set-up-blancvpn-app-on-windows
+    title: How to set up BlancVPN app on Windows
   split:
     url: https://blancvpn.com/help/how-to-split-routing
     title: Split tunneling
