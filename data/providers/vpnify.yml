@@ -35,8 +35,8 @@ criteria:
       value: null
       note: >-
         GOVPN and JustVPN look related: their Google Play developers give the same Hong Kong address,
-        GOVPN's privacy policy names the address vpnify's used in 2020, and vpnify's blog suggests JustVPN
-        as an alternative. They're registered to differently named companies, so a shared owner isn't proven.
+        GOVPN's privacy policy names the address vpnify's used in 2020, and vpnify's blog suggests both
+        as alternatives. They're registered to differently named companies, so a shared owner isn't proven.
       sources: [play-govpn, play-justvpn, govpn-privacy, privacy-2020, blog-russia]
     acquisitions:
       value: null
@@ -164,7 +164,7 @@ criteria:
       sources: [about]
     countries:
       value: 23
-      note: As listed on Google Play. The App Store listing names fewer.
+      note: As listed on Google Play. The App Store listing names 17, including India, Japan and Australia, which aren't on Google Play's.
       sources: [play, app-store]
     server_countries:
       value: [US, GB, AT, BE, BG, CA, CZ, DK, FR, DE, HK, HU, IT, IE, NL, NO, PL, RO, SG, SK, ES, SE, CH]
@@ -190,10 +190,11 @@ criteria:
       sources: [blog-tiktok, apk]
     data_cap:
       value: unlimited
-      sources: [privacy]
+      note: Its terms say it can cut you off if your use is "above common consumption".
+      sources: [privacy, terms]
     censorship:
       value: [RU]
-      note: Its blog says it works in Russia, though Google Play warns it can't promise it works in every country.
+      note: Its blog says it works in Russia, though the same post says "some VPNs are blocked for non-compliance (like VPNIFY)", and Google Play warns it can't promise it works in every country.
       sources: [blog-russia, play]
 
   clients:
