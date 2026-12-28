@@ -215,8 +215,9 @@ criteria:
     virtual_locations:
       value: none
       evidence: claimed
-      note: It says every server is physically in the country you pick.
-      sources: [features]
+      note: >-
+        It says every server is physically in the country you pick, though IPinfo's 2025 test found that 9% of its 47 countries were virtual or couldn't be measured.
+      sources: [features, ipinfo-2025]
     servers:
       value: 8000
       note: Listed as more than 8,000.
@@ -361,6 +362,9 @@ criteria:
       sources: [freedom-hub, bandwidth-program]
 
 refs:
+  ipinfo-2025:
+    url: https://ipinfo.io/blog/vpn-location-mismatch-report
+    title: IPinfo, Should You Trust Your VPN Location? (December 2025, updated April 2026)
   play:
     url: https://play.google.com/store/apps/details?id=com.tunnelbear.android
     title: TunnelBear on Google Play

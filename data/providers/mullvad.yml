@@ -234,7 +234,8 @@ criteria:
       sources: [server-list, servers]
     virtual_locations:
       value: none
-      sources: [server-list]
+      note: IPinfo tested all 50 of its countries in 2025, and each one was where Mullvad says it is.
+      sources: [server-list, ipinfo-2025]
     servers:
       value: 563
       note: WireGuard servers on the list on 2026-12-21, 529 of them online. Leaves out 13 bridge servers.
@@ -397,6 +398,9 @@ criteria:
       sources: [privacy-policy]
 
 refs:
+  ipinfo-2025:
+    url: https://ipinfo.io/blog/vpn-location-mismatch-report
+    title: IPinfo, Should You Trust Your VPN Location? (December 2025, updated April 2026)
   about:
     url: https://mullvad.net/en/about
     title: About Mullvad

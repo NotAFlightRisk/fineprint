@@ -142,8 +142,9 @@ criteria:
       sources: [network]
     virtual_locations:
       value: null
-      note: It doesn't say whether any locations are virtual, and lists more countries than its marketing claims.
-      sources: [network]
+      note: >-
+        It doesn't say whether any locations are virtual, and lists more countries than its marketing claims. IPinfo's 2025 test found that 34% of its 76 countries were virtual or couldn't be measured.
+      sources: [network, ipinfo-2025]
     servers:
       value: null
       note: It lists 148 locations rather than servers, and its sign-up pop-up claims 200+ servers.
@@ -296,6 +297,9 @@ criteria:
       sources: [contact]
 
 refs:
+  ipinfo-2025:
+    url: https://ipinfo.io/blog/vpn-location-mismatch-report
+    title: IPinfo, Should You Trust Your VPN Location? (December 2025, updated April 2026)
   softoria:
     url: https://softoria.com/developing/
     title: Softoria, projects

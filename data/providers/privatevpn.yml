@@ -161,8 +161,8 @@ criteria:
       sources: [download]
     virtual_locations:
       value: null
-      note: The server list doesn't say whether any location is virtual.
-      sources: [server-list]
+      note: The server list doesn't say whether any location is virtual. IPinfo's 2025 test found that 13% of its 62 countries were virtual or couldn't be measured.
+      sources: [server-list, ipinfo-2025]
     servers:
       value: 200
       note: It says "over 200 servers".
@@ -301,6 +301,9 @@ criteria:
       sources: [faq]
 
 refs:
+  ipinfo-2025:
+    url: https://ipinfo.io/blog/vpn-location-mismatch-report
+    title: IPinfo, Should You Trust Your VPN Location? (December 2025, updated April 2026)
   home:
     url: https://privatevpn.com/
     title: PrivateVPN home page

@@ -198,7 +198,8 @@ criteria:
       sources: [status, server-api]
     virtual_locations:
       value: none
-      sources: [status]
+      note: IPinfo tested all 41 of its countries in 2025, and each one was where IVPN says it is.
+      sources: [status, ipinfo-2025]
     servers:
       value: 89
       sources: [status, server-api]
@@ -369,6 +370,9 @@ criteria:
       sources: [contact]
 
 refs:
+  ipinfo-2025:
+    url: https://ipinfo.io/blog/vpn-location-mismatch-report
+    title: IPinfo, Should You Trust Your VPN Location? (December 2025, updated April 2026)
   home:
     url: https://www.ivpn.net/en/
     title: IVPN homepage

@@ -135,7 +135,8 @@ criteria:
       sources: [server-status]
     virtual_locations:
       value: null
-      sources: [server-status]
+      note: It doesn't say whether any are virtual. A 2018 study found signs that some servers weren't where it says.
+      sources: [server-status, imc-2018]
     servers:
       value: 61
       note: Servers on the status list on 2026-12-21, 36 shared and 25 for dedicated IPs.
@@ -287,6 +288,9 @@ criteria:
       sources: [contact-us]
 
 refs:
+  imc-2018:
+    url: https://www.cs.uic.edu/~ckanich/papers/khan2018anempirical.pdf
+    title: An Empirical Analysis of the Commercial VPN Ecosystem (IMC 2018, PDF)
   home:
     url: https://www.vpnuk.net/
     title: VPNUK homepage

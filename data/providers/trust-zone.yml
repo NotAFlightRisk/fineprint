@@ -142,7 +142,8 @@ criteria:
       note: It doesn't say whether it owns or rents its servers.
     virtual_locations:
       value: null
-      note: It doesn't say whether any of its locations are virtual.
+      note: It doesn't say whether any of its locations are virtual. IPinfo's 2025 test found that 18% of its 39 countries were virtual or couldn't be measured.
+      sources: [ipinfo-2025]
     servers:
       value: 166
       sources: [servers]
@@ -270,6 +271,9 @@ criteria:
     activism: false
 
 refs:
+  ipinfo-2025:
+    url: https://ipinfo.io/blog/vpn-location-mismatch-report
+    title: IPinfo, Should You Trust Your VPN Location? (December 2025, updated April 2026)
   pq-post:
     url: https://trust.zone/post/trust.zone-vpn-adopts-post-quantum-encryption
     title: Trust.Zone VPN prepares to move to post-quantum encryption (4 December 2026)

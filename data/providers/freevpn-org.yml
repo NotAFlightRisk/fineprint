@@ -156,8 +156,8 @@ criteria:
       sources: [actmobile, privacy]
     virtual_locations:
       value: null
-      note: Google Play advertises "thousands of virtual locations" without saying which ones, or where they really are.
-      sources: [play]
+      note: Google Play advertises "thousands of virtual locations" without saying which ones, or where they really are. A 2022 study found that some servers weren't in the country it gave for them.
+      sources: [play, vpnalyzer-2022]
     servers:
       value: 1000
       evidence: claimed
@@ -270,6 +270,9 @@ criteria:
       sources: [faq, contact]
 
 refs:
+  vpnalyzer-2022:
+    url: https://www.ndss-symposium.org/wp-content/uploads/2022-285-paper.pdf
+    title: "VPNalyzer: Systematic Investigation of the VPN Ecosystem (NDSS 2022, PDF)"
   home:
     url: https://freevpnapp.org/
     title: Free VPN for iPhone, Android, Windows, Mac & Linux

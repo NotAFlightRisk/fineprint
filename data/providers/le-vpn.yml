@@ -146,8 +146,8 @@ criteria:
       sources: [servers]
     virtual_locations:
       value: null
-      note: It lists servers in places like China, Iraq and Venezuela without saying whether any are virtual.
-      sources: [servers]
+      note: It lists servers in places like China, Iraq and Venezuela without saying whether any are virtual. A 2018 study found signs that some of its countries were really in the same place.
+      sources: [servers, imc-2018]
     servers:
       value: null
       sources: [servers]
@@ -301,6 +301,9 @@ criteria:
       sources: [contact]
 
 refs:
+  imc-2018:
+    url: https://www.cs.uic.edu/~ckanich/papers/khan2018anempirical.pdf
+    title: An Empirical Analysis of the Commercial VPN Ecosystem (IMC 2018, PDF)
   post-quantum:
     url: https://www.le-vpn.com/post-quantum-encryption/
     title: Post-Quantum VPN Encryption, Now in Our Apps (November 2026)
