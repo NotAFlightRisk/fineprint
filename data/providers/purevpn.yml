@@ -161,6 +161,13 @@ criteria:
             the saved password was left as an accepted risk.
           handled: poorly
           source: trustwave-2018
+        - date: 2018-04-18
+          summary: >-
+            VerSprite found flaws in the Mac and Windows apps that let any program on the computer take it over
+            (CVE-2018-6822 and CVE-2018-10204). PureVPN replied the same day, but the Mac fix it sent didn't work, and it
+            said twice that the Windows one was fixed when it wasn't.
+          handled: poorly
+          source: versprite-2018
         - date: 2017-10-06
           summary: >-
             An FBI affidavit in a cyberstalking case said PureVPN linked a customer to his home and work
@@ -176,7 +183,7 @@ criteria:
             within two days.
           handled: well
           source: cso-2013
-      sources: [anagogistis-2025, advisory-2025, baloch-2023, trustwave-2018, securityaffairs-2018, torrentfreak-2017, doj-2017, cso-2013, techcrunch-2013]
+      sources: [versprite-mac-2018, anagogistis-2025, advisory-2025, baloch-2023, trustwave-2018, securityaffairs-2018, torrentfreak-2017, doj-2017, cso-2013, techcrunch-2013]
 
   account:
     email:
@@ -388,6 +395,12 @@ criteria:
       sources: [features, refund-31, support-ticket]
 
 refs:
+  versprite-2018:
+    url: https://github.com/VerSprite/research/blob/master/advisories/VS-2018-021.md
+    title: VerSprite, PureVPN for Windows Privilege Escalation Vulnerability (April 2018)
+  versprite-mac-2018:
+    url: https://github.com/VerSprite/research/blob/master/advisories/VS-2018-002.md
+    title: VerSprite, PureVPN for MacOS Root Privilege Escalation Vulnerability (February 2018)
   play:
     url: https://play.google.com/store/apps/details?id=com.gaditek.purevpnics
     title: PureVPN on Google Play
