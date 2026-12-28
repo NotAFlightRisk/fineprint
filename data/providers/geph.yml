@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Geph
 icon: geph.png
-checked: 2026-12-21
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -63,11 +63,10 @@ criteria:
         token that changes daily, so connections aren't tied to the account.
       sources: [no-logs, mizaru]
     bandwidth:
-      value: null
-      note: >-
-        The policy doesn't say whether data use is kept per account. The Basic plan is capped at
-        5,000 MB.
-      sources: [no-logs, broker-prices]
+      value: aggregate
+      evidence: claimed
+      note: Its server code keeps a running total for each account, which the policy doesn't mention.
+      sources: [broker-bandwidth, no-logs]
     source_ip:
       value: temporary
       evidence: claimed
@@ -99,30 +98,49 @@ criteria:
       evidence: verified
       note: >-
         Both were commissioned by the Open Technology Fund. Atredis covered the protocols, server
-        software and configuration and the clients; Include Security retested its app findings in May 2023.
-      sources: [otf-2025, otf-2023, audit-2023-retest]
+        software and configuration and the clients. Of its 13 findings, both high-severity ones were fixed, five
+        weren't and two only partly. Include Security retested its app findings in May 2023.
+      sources: [audit-2025, otf-2025, otf-2023, audit-2023-retest]
     report:
       value: none
       note: The policy says it had received no legal requests for user data as of 24 April 2026, and that any would be documented.
       sources: [non-cooperation]
     canary: none
     bug_bounty: false
-    incidents: []
+    incidents:
+      value:
+        - date: 2026-09-11
+          summary: >-
+            Someone copied most of its account database, using a password Geph had put on GitHub by mistake in 2021.
+            That got them every account secret in plain text, login times, payment records and 1,053 gift card
+            recipients' email addresses. Geph cut them off the same day, published a full report two days later and
+            asked everyone to replace their secret.
+          handled: well
+          source: breach-2026
+      sources: [breach-2026]
 
   account:
     email:
       value: none
-      note: Signing up solves a puzzle and gives you an account secret.
-      sources: [broker-protocol]
+      note: Signing up solves a puzzle and gives you an account secret. Gift cards need the recipient's email address.
+      sources: [broker-protocol, breach-2026]
     personal_data:
       value: []
       sources: [broker-protocol, no-logs]
     payment:
-      value: [card, other_crypto, app_store]
+      value: [card, bitcoin, monero, other_crypto, app_store]
       note: >-
         Cards go through Stripe and crypto through ChangeNOW, with a €20 minimum, and Alipay and
-        WeChat Pay are also taken. The coins accepted aren't listed.
-      sources: [no-logs, buy-plus, app-store]
+        WeChat Pay are also taken.
+      sources: [no-logs, buy-plus, coins, app-store]
+    retention:
+      value: no_limit
+      note: The policy sets no limit on how long your payment history is kept.
+      sources: [no-logs]
+    deletion:
+      value: none
+      note: Switched off after the September 2026 breach, until most people have replaced their account secret.
+      sources: [breach-2026, broker-prices]
 
   security:
     protocols:
@@ -229,9 +247,9 @@ criteria:
     monthly:
       value: { amount: 5.99, currency: USD }
       note: >-
-        The US App Store's price, as its own plans are only priced once you sign in. The listing's
-        description still says €6 a month.
-      sources: [app-store]
+        The US App Store's price, as its own plans are only priced once you sign in. Its server code has those at €5
+        a month or €103.42 for two years.
+      sources: [app-store, broker-prices]
     best:
       value: { amount: 5.99, currency: USD }
       note: The App Store only lists the monthly plan.
@@ -262,8 +280,8 @@ criteria:
       note: >-
         It says "we don't log you, because we can't" and that servers can never link browsing to you
         even if fully compromised, but its policy keeps traffic and IP addresses for up to 24 hours,
-        and blind tokens only unlink your account.
-      sources: [app-store, home, no-logs]
+        and its 2025 audit says a compromised broker could link you to your browsing.
+      sources: [app-store, home, no-logs, audit-2025]
     affiliates: false
     review_sites: false
     activism:
@@ -322,11 +340,20 @@ refs:
   broker-prices:
     url: https://github.com/geph-official/geph5/blob/master/binaries/geph5-broker/src/rpc_impl.rs
     title: geph5 broker, price points and Basic data limit
+  broker-bandwidth:
+    url: https://github.com/geph-official/geph5/blob/master/binaries/geph5-broker/src/database/bandwidth.rs
+    title: geph5 broker, data used per account
+  breach-2026:
+    url: https://community.geph.io/t/topic/22227
+    title: 'Geph Security Incident Report: September 11, 2026'
+  coins:
+    url: https://github.com/geph-official/geph-website/blob/master/src/routes/%5Blang%5D/portal/pay_crypto/SupportedCurrencies.ts
+    title: geph-website, cryptocurrencies it takes
   buy-plus:
     url: https://github.com/geph-official/geph-website/blob/master/src/routes/%5Blang%5D/portal/BuyPlus.svelte
     title: geph-website, user portal Plus purchase
   session-code:
-    url: https://github.com/geph-official/geph5/blob/master/binaries/geph5-client/src/session.rs
+    url: https://github.com/geph-official/geph5/blob/master/binaries/geph5-client/src/session/handshake.rs
     title: geph5 client, exit session handshake
   route-code:
     url: https://github.com/geph-official/geph5/blob/master/libraries/geph5-broker-protocol/src/route.rs
