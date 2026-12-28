@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: SwitchVPN
 icon: switchvpn.png
-checked: 2026-12-21
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -179,6 +179,9 @@ criteria:
       value: false
       note: Everyone on a server shares its IP address.
       sources: [dedicated-ip]
+    streaming:
+      value: [netflix, iplayer, prime_video, hulu]
+      sources: [streaming]
     data_cap:
       value: unlimited
       sources: [order]
@@ -337,6 +340,9 @@ refs:
   port-forwarding:
     url: https://help.switchvpn.net/en/articles/2083151-how-do-i-enable-vpn-port-forwarding
     title: How do I enable VPN port forwarding?
+  streaming:
+    url: https://switchvpn.net/blog/how-to-watch-hulu-in-china/
+    title: How to watch Hulu in China
   bittorrent:
     url: https://help.switchvpn.net/en/articles/1620294-how-to-set-up-vpn-on-bittorrent-with-port-forwarding
     title: How to set up VPN on BitTorrent with port forwarding
