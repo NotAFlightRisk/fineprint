@@ -52,7 +52,7 @@ criteria:
     timestamps:
       value: temporary
       evidence: claimed
-      note: The connection history is kept for 24 hours, then deleted.
+      note: The connection history is kept for 24 hours, then deleted. It can also collect how often and when you use it, with no time limit given.
       sources: [user-agreement]
     bandwidth:
       value: aggregate
@@ -89,9 +89,9 @@ criteria:
       sources: [signup, crx]
     personal_data: []
     payment:
-      value: [card]
-      note: The user agreement also mentions unnamed "online payment systems". Prices are only shown once you're signed in.
-      sources: [user-agreement]
+      value: [card, paypal]
+      note: PayPal comes from an old help page. Prices are only shown once you're signed in.
+      sources: [user-agreement, paypal-problems]
     retention:
       value: no_limit
       note: Accounts stay in its database for good.
@@ -112,6 +112,12 @@ criteria:
       value: null
       note: The Chrome listing promises a kill switch for Premium, but the extension has no setting for one.
       sources: [cws, crx]
+    bypass:
+      value: some
+      note: >-
+        The extension opens every .dev site outside the VPN, with no setting to stop it, so those sites see your real
+        IP address. WebRTC, which video calls use, goes outside it too unless you turn on WebRTC Hide IP.
+      sources: [crx]
     dns:
       value: first_party
       evidence: claimed
@@ -126,12 +132,12 @@ criteria:
       note: The site says 700 servers and the Chrome listing says over 2,500.
       sources: [features, cws]
     countries:
-      value: 65
+      value: 59
       evidence: claimed
       note: The free plan gets 3 of them. The Chrome listing claims over 70 countries.
       sources: [crx, cws]
     server_countries:
-      value: [CA, DE, FR, JP, NL, SG, ES, SE, CH, LT, GB, US, IN, BE, HK, AT, IL, PL, IT, SI, IS, IM, RO, DK, TR, IE, RU, ZA, NO, AU, MD, SK, UA, CZ, BG, FI, HU, PT, KZ, RS, GR, EE, BR, MX, LV, KR, NG, AE, TH, VN, MY, KH, PH, BD, OM, KW, SA, PK, BH, IQ, MM, NP, AR, CO, CL]
+      value: [CA, DE, FR, JP, NL, SG, ES, SE, CH, LT, GB, US, IN, BE, HK, AT, IL, PL, IT, SI, IS, RO, DK, TR, IE, RU, ZA, NO, AU, MD, SK, UA, CZ, BG, FI, HU, PT, RS, GR, EE, BR, MX, LV, KR, NG, AE, TH, VN, MY, KH, PH, OM, BH, IQ, MM, NP, AR, CO, CL]
       sources: [crx]
 
   features:
@@ -241,6 +247,9 @@ criteria:
       sources: [contact]
 
 refs:
+  paypal-problems:
+    url: https://dotvpn.com/en/support/paypal-problems/
+    title: DotVPN help, problem with the PayPal payment
   about:
     url: https://dotvpn.com/en/about/
     title: About DotVPN
