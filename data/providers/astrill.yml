@@ -77,7 +77,7 @@ criteria:
     canary: none
     bug_bounty:
       value: true
-      note: Pays in Bitcoin at its discretion, with no published amounts. The apps are out of scope and reporters may never disclose.
+      note: Pays in Bitcoin at its discretion, with no published amounts. The apps are out of scope, and reporters can't ever disclose without its written consent.
       sources: [bug-bounty]
     disclosure:
       value: true
@@ -95,6 +95,10 @@ criteria:
       value: [card, paypal, bank, app_store, bitcoin, monero, other_crypto]
       note: The FAQ also lists Alipay and WeChat Pay. Other crypto includes Ethereum, Dash and PIVX, and the App Store plan works on iOS only.
       sources: [pricing, faq, kill-switch, ios-plan]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it needs it, with no set time.
+      sources: [privacy-policy]
     deletion:
       value: self
       note: Requested from the member zone and done within 7 days.
@@ -110,6 +114,10 @@ criteria:
       evidence: claimed
       note: OpenWeb pairs X25519 with ML-KEM-768 and WireGuard adds a pre-shared key, with nothing to switch on. StealthVPN and OpenVPN don't have it yet.
       sources: [post-quantum]
+    bypass:
+      value: default
+      note: A study published in 2022 found that it only sent your browser through the VPN by default. The desktop apps still have a setting for that, and Astrill doesn't say if it's on.
+      sources: [vpnalyzer-2022, openweb]
     kill_switch:
       value: app
       note: On desktop and Android, not iOS. On Windows, App Guard can also block chosen apps when the VPN drops, even with Astrill closed. A study published in 2022 found that the desktop apps still leaked with it on.
@@ -167,6 +175,13 @@ criteria:
       value: true
       note: On selected servers, one preset port on a shared IP or any port on a paid dedicated IP. Not on iOS.
       sources: [port-forwarding, guide-android-servers]
+    custom_dns:
+      value: true
+      sources: [guide-android-dns]
+    auto_connect:
+      value: true
+      note: On open Wi-Fi in the Android app. It's off at first.
+      sources: [guide-android-drops]
     split_tunnel:
       value: true
       note: By app on Windows, Linux and Android, and by website on macOS and iOS.
@@ -194,6 +209,10 @@ criteria:
       value: none
       note: The apps are built in house and the terms forbid reverse engineering them.
       sources: [special, terms]
+    verifiable:
+      value: [signed]
+      note: Checksums for the Windows, Mac and Linux downloads.
+      sources: [download-windows, download-mac, download-linux]
     telemetry:
       value: opt_in
       evidence: claimed
@@ -202,7 +221,7 @@ criteria:
     trackers:
       value: 0
       evidence: tested
-      note: Version 4.5.4, checked against Exodus Privacy's tracker list.
+      note: Version 4.8.5, checked against Exodus Privacy's tracker list.
       sources: [play-android, exodus-signatures]
     fdroid:
       value: false
@@ -221,6 +240,15 @@ criteria:
         - platform: android
           date: 2026-12-24
           source: play-android
+        - platform: windows
+          date: 2025-02-07
+          source: download-windows
+        - platform: macos
+          date: 2025-02-07
+          source: download-mac
+        - platform: linux_gui
+          date: 2025-02-07
+          source: download-linux
     store_label:
       value: not_collected
       sources: [app-store]
@@ -271,6 +299,21 @@ criteria:
       sources: [faq, support]
 
 refs:
+  openweb:
+    url: https://www.astrill.com/features/vpn-protocols/openweb
+    title: OpenWeb protocol (Astrill)
+  download-windows:
+    url: https://www.astrill.com/download/windows
+    title: Astrill for Windows, with changelog and file hashes
+  download-mac:
+    url: https://www.astrill.com/download/mac
+    title: Astrill for Mac, with changelog and file hashes
+  guide-android-dns:
+    url: https://www.astrill.com/guide/android/dns
+    title: 'Astrill Android guide: DNS'
+  guide-android-drops:
+    url: https://www.astrill.com/guide/android/drops
+    title: 'Astrill Android guide: when the connection drops'
   vpnalyzer-2022:
     url: https://www.ndss-symposium.org/wp-content/uploads/2022-285-paper.pdf
     title: "VPNalyzer: Systematic Investigation of the VPN Ecosystem (NDSS 2022, PDF)"
