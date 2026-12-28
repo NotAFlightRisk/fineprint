@@ -140,13 +140,13 @@ criteria:
           summary: >-
             ZDI published a Windows app flaw that let any program on the computer take it over (CVE-2025-14400), of the same
             kind as one fixed in 2022. A researcher published one in the Linux app the same day (CVE-2025-65199). Windscribe
-            fixed both.
+            had fixed both by the end of November.
           handled: well
           source: zdi-25-1061
         - date: 2024-06-20
           summary: >-
             ZDI published another Windows app flaw that let any program take over the computer (CVE-2024-6141). Windscribe
-            fixed it within three weeks.
+            had already fixed it in a beta that May.
           handled: well
           source: zdi-24-820
         - date: 2023-06-01
@@ -157,8 +157,7 @@ criteria:
           source: greek-case
         - date: 2022-09-26
           summary: >-
-            ZDI published a Windows app flaw that let any program take over the computer (CVE-2022-41141). Windscribe fixed it
-            within six months or so of the report.
+            ZDI published a Windows app flaw that let any program take over the computer (CVE-2022-41141). Windscribe had an update out by then.
           handled: well
           source: zdi-22-1300
         - date: 2021-06-24
@@ -172,7 +171,7 @@ criteria:
         Flaws like the Windows ones were also published in 2018 and 2021, without a word on how Windscribe handled them.
         The Dutch seizure is dated to the month only. For the Greek case that's when Windscribe
         learnt of the charge.
-      sources: [dutch-seizure, greek-cyberinsider, ukraine-techradar, ukraine-followup, cve-2025-65199, cve-2018-11479, cve-2020-27518]
+      sources: [dutch-seizure, greek-cyberinsider, ukraine-techradar, ukraine-followup, cve-2025-65199, changelog-2024, cve-2018-11479, cve-2020-27518]
     disclosure:
       value: true
       sources: [vdp]
@@ -502,6 +501,9 @@ refs:
   zdi-22-1300:
     url: https://www.zerodayinitiative.com/advisories/ZDI-22-1300/
     title: ZDI-22-1300, Windscribe Local Privilege Escalation (26 September 2022)
+  changelog-2024:
+    url: https://github.com/Windscribe/Desktop-App/blob/90a5cc3c1f50f6545f83969c2ace6b4ac2c91c4e/client/common/changelog.txt
+    title: Windscribe desktop app changelog (June 2024)
   cve-2025-65199:
     url: https://nvd.nist.gov/vuln/detail/CVE-2025-65199
     title: CVE-2025-65199 (NVD)
