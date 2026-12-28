@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Sekai VPN
 icon: sekai-vpn.png
-checked: 2026-12-21
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -55,8 +55,8 @@ criteria:
       value: 'yes'
       evidence: claimed
       note: >-
-        Interlink keeps connection logs with no stated limit, and answers police inquiry letters naming one of its IP
-        addresses and a time with the account holder's name, address, email and phone number.
+        Interlink keeps connection logs with no stated limit. It answers police inquiry letters that name one of its IP
+        addresses and a time, though it says it can't hand over the logs themselves.
       sources: [police-faq, security-policy]
     bandwidth:
       value: null
@@ -103,6 +103,13 @@ criteria:
         Bank is Japanese direct debit. It can also go on an NTT phone bill, and the iOS app sells a weekly plan through
         Apple.
       sources: [price, payment, app-store]
+    retention:
+      value: no_limit
+      note: Its privacy page says it may keep using your details after your contract ends, without a time limit.
+      sources: [privacy]
+    two_factor:
+      value: true
+      sources: [two-factor]
 
   security:
     protocols:
@@ -175,27 +182,25 @@ criteria:
 
   clients:
     platforms:
-      value: [windows, macos, ios, browser]
-      note: >-
-        There's no phone app for Android or ChromeOS, which use the built-in VPN settings, but there are Android TV,
-        Fire TV and Fire tablet apps.
-      sources: [home, android-tv, sekai-browser]
+      value: [windows, macos, ios, android, browser]
+      note: The Android phone app came out in November 2026. There are Android TV, Fire TV and Fire tablet apps too.
+      sources: [home, android-app, android-tv, sekai-browser]
     open_source:
       value: none
       sources: [windows-app, mac-app]
     telemetry:
       value: null
       note: >-
-        The App Store listing declares no data collected and the Android TV app has no analytics SDK, only a form to
-        email an error report. Nothing says whether the Windows and Mac apps send any.
-      sources: [app-store, tv-apk]
+        The App Store listing declares no data collected, while the Android app's Google Play form lists diagnostics and
+        performance data. Nothing says whether you can turn that off, or whether the Windows and Mac apps send any.
+      sources: [app-store, play-data-safety]
     trackers:
       value: 0
       evidence: tested
       note: >-
-        Its only Android app is the Android TV one. Version 1.0.0, the build its own site still hands out, checked
-        against Exodus Privacy's tracker list. Google Play has had 1.0.3 since December 2026.
-      sources: [play-tv, exodus-signatures]
+        Version 1.0 of the phone app, checked against Exodus Privacy's tracker list. The Android TV app's 1.0.0 had none
+        either.
+      sources: [play, play-tv, exodus-signatures]
     fdroid:
       value: false
       sources: [android-tv]
@@ -207,6 +212,9 @@ criteria:
         - platform: ios
           date: 2024-03-04
           source: app-store
+        - platform: android
+          date: 2026-11-25
+          source: play
     store_label:
       value: not_collected
       sources: [app-store]
@@ -313,7 +321,7 @@ refs:
     url: https://support.interlink.or.jp/manual/sekaivpn/26.md?view
     title: Setting up the HTTPS connection on iOS
   windows-app:
-    url: https://support.interlink.or.jp/manual/sekaivpn/36.md?view
+    url: https://support.interlink.or.jp/manual/sekaivpn/33.md?view
     title: Using the Sekai VPN Windows app
   mac-app:
     url: https://support.interlink.or.jp/manual/sekaivpn/16.md?view
@@ -369,6 +377,18 @@ refs:
   ip-aws:
     url: https://bgp.he.net/ip/18.159.95.7
     title: doc.skv.moe (18.159.95.7), announced by Amazon (AS16509)
+  play:
+    url: https://play.google.com/store/apps/details?id=com.interlink.sekaivpn
+    title: Sekai VPN on Google Play
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.interlink.sekaivpn
+    title: Sekai VPN's Google Play data safety form
+  android-app:
+    url: https://support.interlink.or.jp/manual/sekaivpn/59.md?view
+    title: Installing and using the Sekai VPN Android app (in Japanese)
+  two-factor:
+    url: https://faq.interlink.or.jp/qa/254.md?view
+    title: Two-step verification for Interlink's My Menu (in Japanese)
   play-tv:
     url: https://play.google.com/store/apps/details?id=com.interlink.androidtvapp
     title: Sekai VPN for Android TV on Google Play
