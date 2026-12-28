@@ -71,8 +71,10 @@ criteria:
     policy: https://belkavpn.com/privacy-policy
     shared:
       value: partners
-      note: Its policy uses Google Analytics and affiliate cookies on the website.
-      sources: [policy]
+      note: >-
+        Its policy uses Google Analytics and affiliate cookies on the website. It says other companies only process
+        payments and website analytics, but the Android app includes Amplitude, Firebase Analytics and Sentry.
+      sources: [policy, play]
 
   transparency:
     audits: []
@@ -99,10 +101,14 @@ criteria:
         The order page takes cards through Stripe. The policy also mentions PayPal, Google Pay and cryptocurrency
         without naming which coins.
       sources: [order, policy, app-store]
+    retention:
+      value: set_period
+      note: Up to two years after you last used it.
+      sources: [policy]
     deletion:
-      value: on_request
-      note: Its Play listing says you can ask for your data to be deleted.
-      sources: [play]
+      value: self
+      note: From the account dashboard, which emails you a link to confirm.
+      sources: [home, app-store]
 
   security:
     protocols:
@@ -153,8 +159,8 @@ criteria:
     obfuscation:
       value: null
       note: >-
-        The homepage promises a "stealth mode" but describes it as limiting apps' connections while the VPN is off,
-        and says nothing of how it works.
+        The homepage says its "stealth mode" hides that you use a VPN, without saying how, and elsewhere describes
+        it as limiting apps' connections while the VPN is off.
       sources: [home]
     port_forwarding: false
     split_tunnel:
@@ -191,7 +197,7 @@ criteria:
       value: [macos, ios, android, browser]
       note: >-
         The Mac app is the iOS app from the App Store. Windows uses the OpenVPN or WireGuard apps with config files.
-        The Edge extension hasn't been updated since 2020.
+        The Edge extension hasn't been updated since 2020, and Microsoft says it may be removed soon.
       sources: [app-store, play, chrome, edge, desktop-openvpn, desktop-wireguard]
     open_source: none
     telemetry:
