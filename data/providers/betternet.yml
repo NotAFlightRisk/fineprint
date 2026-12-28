@@ -104,8 +104,10 @@ criteria:
     policy: https://www.pango.co/legal/vpn-products-privacy-notice
     shared:
       value: partners
-      note: Ad networks such as AdMob, Unity Ads and InMobi get free users' advertising IDs and IP addresses.
-      sources: [privacy-policy]
+      note: >-
+        Ad networks such as AdMob, Unity Ads and InMobi get free users' advertising IDs and IP addresses. Its Google Play
+        form says your email address is shared for advertising too.
+      sources: [privacy-policy, play-data-safety]
 
   transparency:
     audits:
@@ -124,7 +126,13 @@ criteria:
     canary: none
     bug_bounty: false
     incidents:
-      value: []
+      value:
+        - date: 2020-05-06
+          summary: >-
+            Researchers found that someone on the same network could make the app download a fake update, and so install
+            malware. Betternet had fixed it on 14 April, and there was no sign of anyone using it.
+          handled: well
+          source: sc-2020
       note: >-
         A 2016 study of Android VPN apps found 14 tracking libraries in the free app, and 13 antivirus
         engines flagged it as malware.
@@ -404,6 +412,12 @@ refs:
   no-logs-faq:
     url: https://support.betternet.co/en/faq-s/general-questions/do-you-keep-logs-of-when-i-m-browsing
     title: Do you keep logs of when I'm browsing?
+  sc-2020:
+    url: https://www.scworld.com/news/vulnerabilities-in-two-vpns-opened-door-to-fake-malicious-updates
+    title: SC Media, Vulnerabilities in two VPNs opened door to fake, malicious updates (May 6, 2020)
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.freevpnintouch&hl=en
+    title: Betternet data safety on Google Play
   csiro-2016:
     url: https://research.csiro.au/isp/wp-content/uploads/sites/106/2016/08/paper-1.pdf
     title: Ikram et al., An analysis of the privacy and security risks of Android VPN permission-enabled apps (IMC 2016)
