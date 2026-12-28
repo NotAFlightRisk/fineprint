@@ -13,8 +13,9 @@ criteria:
       note: >-
         The terms pair this name with the registration number and Fo Tan address of Future Ideal
         Hong Kong Limited, a separate company set up in 2023. The Android app on Google Play is
-        listed under Britto App Centers, a US individual, and links NotVPN's privacy policy.
-      sources: [terms, privacy, register-dreamfii, register-future-ideal, app-store, play]
+        listed under Britto App Centers, a US individual, and its policy gives a Gmail address
+        without naming a company.
+      sources: [terms, privacy, register-dreamfii, register-future-ideal, app-store, play, android-policy]
     owner:
       value: null
       note: Who owns Dreamfii HK Limited isn't public.
@@ -29,8 +30,9 @@ criteria:
       value: [FAST VPN, Free VPN, Super VPN, Flash VPN, Secure VPN, Rabbit VPN]
       note: >-
         Named in 2020 as sharing UFO VPN's servers, log database and payment recipient, with
-        Dreamfii receiving their sales. Whether they still share an owner isn't known.
-      sources: [register-2020, wls-2020]
+        Dreamfii receiving their sales. Whether they still share an owner isn't known. Dreamfii also makes Red
+        Browser, which can send your whole iPhone through its proxies.
+      sources: [register-2020, wls-2020, red-browser]
     acquisitions:
       value: null
       note: No sale is on record, but the terms give another company's registration number.
@@ -51,7 +53,7 @@ criteria:
     traffic:
       value: null
       note: >-
-        It claims none, but its privacy policy hasn't changed since 2018, and under it the logs exposed
+        It claims none, but its privacy policy is still dated 2018, and under it the logs exposed
         in 2020 held some records of sites visited, which UFO VPN said were anonymised.
       sources: [privacy, no-log, register-2020]
     dns:
@@ -91,7 +93,7 @@ criteria:
   transparency:
     audits:
       value: []
-      note: Its site calls its encryption "audited", but no audit is published.
+      note: Its site calls its encryption "audited" and mentions "annual third-party checks", but none are published.
       sources: [uk-server]
     report: none
     canary: none
@@ -102,7 +104,8 @@ criteria:
           summary: >-
             An open Elasticsearch database of user logs, shared with six sister apps, held IP
             addresses, connection times, session tokens and what researchers said were plain-text
-            passwords. UFO VPN didn't answer the first warning, only closed it after its host was told on
+            passwords. Across the seven, it also had some names, home addresses, payment details and sites
+            visited. UFO VPN didn't answer the first warning, only closed it after its host was told on
             14 July, blamed COVID-19 staffing, and called the logs anonymous, which the researchers
             disputed. A newer copy appeared at another address days later and was wiped by a
             "Meow" attack.
@@ -233,7 +236,7 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-12-18
+          date: 2026-12-22
           source: play
         - platform: ios
           date: 2026-12-20
@@ -283,10 +286,10 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        It sells "military-grade encryption", calls its encryption "audited" and its no-logs policy
-        "verified" with nothing published to back either, and calls itself zero-logs under the same
-        policy its 2020 log exposure contradicted.
-      sources: [home, uk-server, server-japan, privacy, register-2020]
+        It says it never logs your IP address or timestamps, while its Android app's policy collects connection
+        timestamps and session lengths. It also calls its encryption "audited" and its no-logs policy "verified" with
+        nothing published to back either, and claims zero logs under the same policy as its 2020 log exposure.
+      sources: [uk-server, server-japan, android-policy, privacy, register-2020]
     affiliates:
       value: null
       note: It paid affiliates 65 to 80% of a first purchase as recently as June 2025, but that programme's page is gone.
@@ -300,6 +303,9 @@ criteria:
       sources: [faq]
 
 refs:
+  red-browser:
+    url: https://apps.apple.com/us/app/red-browser-private-web-proxy/id6463730341
+    title: Red Browser, by Dreamfii HK Limited, on the App Store
   android-policy:
     url: https://ufovpn.io/download/androidnew/privacypolicy
     title: UFO VPN Android app privacy policy (22 November 2024)
@@ -365,7 +371,7 @@ refs:
     title: 'UFO VPN: Ultra Fast Secure VPN on the App Store (US)'
   play:
     url: https://play.google.com/store/apps/details?id=com.ufovpn.connect.velnet
-    title: 'UFO VPN : Fastest Secure Proxy on Google Play'
+    title: 'UFO VPN: Secure Fast VPN Proxy on Google Play'
   play-data-safety:
     url: https://play.google.com/store/apps/datasafety?id=com.ufovpn.connect.velnet
     title: UFO VPN data safety on Google Play
