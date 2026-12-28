@@ -112,7 +112,7 @@ criteria:
       value: []
       sources: [privacy-data, dashboard-guide]
     payment:
-      value: [card, paypal, app_store]
+      value: [card, paypal, other_crypto, app_store]
       note: >-
         Apple Pay, Google Pay, Russian bank cards and crypto too, without saying which coins. Crypto
         payments can't be refunded.
@@ -128,8 +128,8 @@ criteria:
   security:
     protocols:
       value: [other]
-      note: It only says "a fast open source protocol". The Android app runs sing-box, and its code names VLESS.
-      sources: [about, apk]
+      note: Other is VLESS, which it moved to in December 2023. The Android app runs it through sing-box.
+      sources: [tg-vless, apk]
     post_quantum:
       value: none
       note: Nothing is published about how its connections are encrypted.
@@ -158,7 +158,7 @@ criteria:
       sources: [offer]
     servers:
       value: 135
-      note: '"Over 135 servers" in its Windows app guide, updated 2026-10-12.'
+      note: '"Over 135 servers" in its Windows app guide, updated 2026-10-13.'
       sources: [windows-locations]
     countries:
       value: 37
@@ -256,7 +256,7 @@ criteria:
       value: { amount: 3.99, currency: EUR }
       sources: [pricing]
     best:
-      value: { amount: 3.15, currency: EUR }
+      value: { amount: 3.17, currency: EUR }
       note: 37.99 EUR a year.
       sources: [pricing]
     best_term:
@@ -357,6 +357,9 @@ refs:
   windows-split:
     url: https://sotavpn.com/en/guides/windows-app#split-tunnel
     title: Sota Connect for Windows - Split tunnelling
+  tg-vless:
+    url: https://t.me/sotavpn/44
+    title: Sota moves to VLESS (Telegram, December 2023)
   windows-guide:
     url: https://sotavpn.com/en/guides/windows-app
     title: 'Sota Connect for Windows: a tour of the app and its settings'
