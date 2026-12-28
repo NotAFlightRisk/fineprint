@@ -45,9 +45,9 @@ criteria:
       value: AT
       sources: [terms, impressum]
     entities:
-      value: [AT, GI]
-      note: Safing ICS Technologies GmbH is in Austria. Its owner also holds IVPN Limited in Gibraltar.
-      sources: [register, ivpn-acquisition, ivpn-legal]
+      value: [AT, GI, CH]
+      note: Safing ICS Technologies GmbH is in Austria. Its owner also holds IVPN Limited in Gibraltar, and Privatus GmbH in Switzerland, which publishes IVPN's Android app.
+      sources: [register, ivpn-acquisition, ivpn-legal, ivpn-android]
 
   logging:
     traffic:
@@ -61,6 +61,7 @@ criteria:
     timestamps:
       value: none
       evidence: claimed
+      note: It says it stores no records of what you do on SPN, without mentioning connection times by name.
       sources: [policy, terms]
     bandwidth:
       value: none
@@ -341,6 +342,9 @@ refs:
   ivpn-services:
     url: https://www.ivpn.net/en/services/
     title: IVPN Privacy Stack - Services Overview
+  ivpn-android:
+    url: https://www.ivpn.net/en/apps-android/
+    title: IVPN for Android
   ivpn-legal:
     url: https://www.ivpn.net/en/legal-process-guidelines/
     title: IVPN Law Enforcement Legal Process Guidelines
