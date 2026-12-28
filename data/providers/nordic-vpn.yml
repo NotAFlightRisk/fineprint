@@ -27,8 +27,8 @@ criteria:
       sources: [about, rdap]
     team:
       value: anonymous
-      note: Nobody is named on its site, in its terms or on its GitHub.
-      sources: [about, contacts, offer]
+      note: Its blog has a head of IT called "Alex Nordic", but nothing on its site or in its terms says who runs or owns it.
+      sources: [blog-author, about, contacts, offer]
     sister_brands:
       value: null
       note: It talks about "our services" and servers since 2019 without naming any other brand.
@@ -274,6 +274,9 @@ criteria:
       sources: [contacts]
 
 refs:
+  blog-author:
+    url: https://nordic-vpn.com/blog/authors/alex-nordic/
+    title: Alex Nordic, author page on the Nordic VPN blog (Russian)
   home:
     url: https://nordic-vpn.com/en/
     title: Nordic VPN homepage (English)
