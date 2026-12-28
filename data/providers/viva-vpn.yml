@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Viva VPN
 icon: viva-vpn.png
-checked: 2026-12-21
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -58,8 +58,8 @@ criteria:
     timestamps:
       value: null
       note: >-
-        The app reports which servers you tried and whether they worked, and that's kept for 2 days. The policy
-        doesn't say whether those reports include times.
+        The app reports which servers you tried, whether they worked and how long it took, and that's kept for 2 days
+        before it's cut down to hourly totals. The policy doesn't say whether those reports include times.
       sources: [policy]
     bandwidth:
       value: temporary
@@ -111,6 +111,12 @@ criteria:
       sources: [apk]
     post_quantum: null
     kill_switch: null
+    bypass:
+      value: null
+      note: >-
+        Its servers can send the Android app a list of apps to leave outside the VPN, and the app doesn't show you which.
+        Whether there's anything on that list isn't known.
+      sources: [apk]
     dns: null
 
   infra:
@@ -133,7 +139,7 @@ criteria:
     port_forwarding: null
     split_tunnel:
       value: false
-      note: The Android app can't leave chosen apps outside the VPN.
+      note: The Android app has no setting to leave apps outside the VPN.
       sources: [apk]
     blocking: null
 
@@ -149,8 +155,8 @@ criteria:
       value: null
       note: >-
         The app sends reports on whether its connections worked, which its servers can switch off. The policy doesn't
-        say whether you can.
-      sources: [policy]
+        say whether you can, or mention the Google Analytics and Crashlytics that its terms list.
+      sources: [policy, terms]
     trackers:
       value: 3
       evidence: tested
@@ -162,7 +168,7 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-10-01
+          date: 2026-12-24
           source: play
 
   pricing:
@@ -180,7 +186,7 @@ criteria:
       note: Nothing renews.
     free_tier:
       value: true
-      note: Ad-supported, through AdMob and a long list of ad resellers.
+      note: You watch an ad to start a session, and sessions have a limit that it doesn't publish.
       sources: [policy, app-ads]
     refund_days:
       value: null
@@ -192,7 +198,8 @@ criteria:
       value: true
       note: >-
         It sells "military-grade encryption". Its Play form says no data is shared with third parties, while
-        its policy says AdMob in the app may collect your advertising ID and IP address.
+        its policy says AdMob in the app may collect your advertising ID and IP address. The form also says your data can't
+        be deleted, while the policy says to ask.
       sources: [home, play-data-safety, policy]
     affiliates: false
     review_sites: false
