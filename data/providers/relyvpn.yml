@@ -20,7 +20,7 @@ criteria:
       sources: [app-store-2019]
     team:
       value: anonymous
-      note: No leadership is named. The Apple developer account behind the apps is in an individual's name.
+      note: No leadership is named.
       sources: [terms, downloads]
     sister_brands: []
     acquisitions:
@@ -101,6 +101,10 @@ criteria:
       value: [card, app_store, other_crypto]
       note: WeChat Pay and Alipay too, which the table has no option for. Crypto is USDT and non-refundable.
       sources: [pricing, refunds]
+    retention:
+      value: no_limit
+      note: Payment and support records stay for as long as it says accounting, tax, fraud and legal claims need them.
+      sources: [policy]
     deletion:
       value: on_request
       sources: [data-requests]
@@ -168,7 +172,7 @@ criteria:
   clients:
     platforms:
       value: [windows, macos, ios, android]
-      note: Android is a direct APK with no Play listing. Apple silicon Macs use the iOS app.
+      note: Android is a direct APK with no Play listing. One Mac App Store app covers Apple silicon and Intel Macs.
       sources: [home, downloads]
     open_source:
       value: none
@@ -194,6 +198,9 @@ criteria:
           date: 2026-12-06
           source: app-store
       note: The Mac app is the same App Store listing as the iOS one.
+    tv:
+      value: [apple_tv]
+      sources: [app-store]
     store_label:
       value: not_linked
       sources: [app-store]
