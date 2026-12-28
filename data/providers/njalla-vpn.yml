@@ -92,8 +92,8 @@ criteria:
       sources: [contact]
     incidents:
       value: []
-      note: Njalla's legal fights have been over domains it holds for customers, not the VPN or customer data.
-      sources: [another-win, eu-watchlist]
+      note: Njalla's legal fights have been over domains it holds for customers, not the VPN. Some of them wanted to know who the customer was.
+      sources: [another-win, eu-watchlist, threats, subpoena-2019]
     disclosure:
       value: false
       note: There's no security.txt or disclosure policy, so security bugs go to its contact form.
@@ -218,7 +218,9 @@ criteria:
       sources: [vpn]
     refund_days:
       value: 0
-      note: The terms say payments are final unless Njalla decides otherwise.
+      note: >-
+        The terms say payments are final unless Njalla decides otherwise. You can withdraw within 14 days, but not once
+        you've asked for the service to start.
       sources: [tos-payments, tos-signup]
 
   ethics:
@@ -289,6 +291,12 @@ refs:
   sustainability:
     url: https://njal.la/blog/sustainability/
     title: Sustainability à la Njalla
+  threats:
+    url: https://njal.la/blog/about-those-threats/
+    title: Njalla, about those threats
+  subpoena-2019:
+    url: https://njal.la/blog/iceicebaby/
+    title: Njalla, ICE ICE BABY (October 2019)
   another-win:
     url: https://njal.la/blog/another-win/
     title: Another win for Njalla and press freedom!
