@@ -151,6 +151,10 @@ criteria:
       value: on_request
       note: Through the support form. App Store subscribers have no account to delete.
       sources: [cancel, device-limits]
+    two_factor:
+      value: false
+      note: Its 2025 audit flagged the lack of it, and the August 2025 retest had it down as something to add later.
+      sources: [audit-2025]
 
   security:
     protocols:
@@ -192,7 +196,7 @@ criteria:
       note: The pricing page says 400+. Guardian's region list counted 642 on 2026-12-03.
       sources: [pricing, regions-api]
     countries:
-      value: 43
+      value: 44
       sources: [locations, regions-api]
 
   features:
