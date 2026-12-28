@@ -91,7 +91,14 @@ criteria:
     report: none
     canary: none
     bug_bounty: false
-    incidents: []
+    incidents:
+      value: []
+      grade: ok
+      note: >-
+        In January 2025 a researcher tied Brocode, which ran uVPN then, to a group of 122 Chrome extensions, this one
+        included, that used fake translations to climb the store's search results. He said some of the others had been
+        caught spying on users or injecting ads, but not this one, so it's graded ok rather than good.
+      sources: [palant-2025, terms-2026-11]
     disclosure:
       value: false
       note: There's no security.txt or vulnerability disclosure page on its site.
@@ -260,6 +267,9 @@ criteria:
       sources: [home, support]
 
 refs:
+  palant-2025:
+    url: https://palant.info/2025/01/08/how-extensions-trick-cws-search/
+    title: Wladimir Palant, How extensions trick CWS search (January 2025)
   home:
     url: https://uvpn.me/
     title: uVPN homepage
