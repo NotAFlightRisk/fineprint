@@ -78,12 +78,15 @@ criteria:
     canary: none
     bug_bounty:
       value: false
-      note: Its disclosure policy promises credit and no legal action, but no payment.
-      sources: [security-policy]
+      note: The disclosure policy it deleted in December 2026 offered credit, but no payment.
+      sources: [policy-removed]
     incidents: []
     disclosure:
-      value: true
-      sources: [security-policy]
+      value: false
+      note: >-
+        It deleted its disclosure policy on 21 December 2026, with the message "AI-generated security reports are a
+        waste of time."
+      sources: [policy-removed]
 
   account:
     email:
@@ -323,9 +326,9 @@ refs:
   pubspec:
     url: https://github.com/OrchidTechnologies/orchid/blob/master/gui-orchid/pubspec.yaml
     title: Orchid app dependencies (pubspec.yaml)
-  security-policy:
-    url: https://github.com/OrchidTechnologies/orchid/blob/master/SECURITY.md
-    title: Orchid security policy
+  policy-removed:
+    url: https://github.com/OrchidTechnologies/orchid/commit/356a1543e7d70c5789e8331c8ae1c9abf711b555
+    title: Orchid's disclosure policy being deleted (21 December 2026)
   directory:
     url: https://eth.blockscout.com/address/0x918101FB64f467414e9a785aF9566ae69C3e22C5?tab=logs
     title: Orchid's stake directory contract on Ethereum (Blockscout)
