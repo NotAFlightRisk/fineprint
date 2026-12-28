@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Turbo VPN
 icon: turbo-vpn.png
-checked: 2026-12-21
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -148,11 +148,11 @@ criteria:
     kill_switch:
       value: app
       evidence: claimed
-      sources: [kill-switch, help-kill-switch]
+      sources: [home, kill-switch, help-kill-switch]
     dns:
       value: first_party
       evidence: claimed
-      sources: [help-leaks]
+      sources: [help-leaks, download]
 
   infra:
     ram_only:
@@ -163,12 +163,12 @@ criteria:
       note: It doesn't say whether it owns or rents its servers.
     virtual_locations:
       value: null
-      note: It doesn't say whether any locations are virtual. Its help centre puts location mismatches down to geolocation databases.
-      sources: [servers, help-geolocation]
+      note: It doesn't say whether any locations are virtual.
+      sources: [servers]
     servers:
       value: 21000
       note: Its download page also claims 24,000 servers in over 45 countries.
-      sources: [servers, download]
+      sources: [home, download]
     countries:
       value: 80
       note: It advertises 111 locations, counting cities.
@@ -180,8 +180,8 @@ criteria:
   features:
     connections:
       value: 10
-      note: The Gold plan allows 10 devices and Platinum 20. Older pages and the press page still say 5, and the free version allows 1.
-      sources: [help-devices, pricing, download, press]
+      note: The Gold plan allows 10 devices and Platinum 20. The free version allows 1.
+      sources: [pricing, download]
     multihop:
       value: true
       note: Gold and Platinum plans only, on iOS since version 4.2.0 and Android since 4.3.0.
@@ -193,7 +193,7 @@ criteria:
     port_forwarding: false
     split_tunnel:
       value: true
-      sources: [split-tunnel, help-subscription]
+      sources: [home, split-tunnel]
     blocking: []
     dedicated_ip:
       value: true
@@ -246,7 +246,7 @@ criteria:
   pricing:
     monthly:
       value: { amount: 11.99, currency: USD }
-      sources: [pricing, help-pricing]
+      sources: [pricing]
     best:
       value: { amount: 3.33, currency: USD }
       note: $89.99 for two years plus three free months.
@@ -297,7 +297,8 @@ criteria:
   other:
     support:
       value: [live_chat, email]
-      sources: [money-back, servers]
+      note: There's no help centre any more, and links to the old one open the homepage.
+      sources: [about, download]
 
 refs:
   home:
@@ -313,23 +314,23 @@ refs:
     url: https://turbovpn.com/aboutus
     title: About Turbo VPN
   press:
-    url: https://turbovpn.com/press-room
-    title: Turbo VPN press room
+    url: https://web.archive.org/web/20261027094918/https://turbovpn.com/press-room
+    title: Turbo VPN press room (archived October 2026)
   no-logs:
-    url: https://turbovpn.com/features/no-logs
-    title: No Log VPN
+    url: https://web.archive.org/web/20261123093303/https://turbovpn.com/features/no-logs
+    title: No Log VPN (archived November 2026)
   encryption:
-    url: https://turbovpn.com/features/encryption
-    title: VPN encryption
+    url: https://web.archive.org/web/20261214065849/https://turbovpn.com/features/encryption
+    title: VPN encryption (archived December 2026)
   kill-switch:
-    url: https://turbovpn.com/features/automatic-kill-switch
-    title: Automatic Kill Switch
+    url: https://web.archive.org/web/20261112074721/https://turbovpn.com/features/automatic-kill-switch
+    title: Automatic Kill Switch (archived November 2026)
   split-tunnel:
-    url: https://turbovpn.com/features/spilt-tunneling
-    title: Split Tunneling VPN
+    url: https://web.archive.org/web/20261112074701/https://turbovpn.com/features/spilt-tunneling
+    title: Split Tunneling VPN (archived November 2026)
   servers:
-    url: https://turbovpn.com/vpn-server
-    title: Turbo VPN servers
+    url: https://web.archive.org/web/20261112080249/https://turbovpn.com/vpn-server
+    title: Turbo VPN servers (archived November 2026)
   download:
     url: https://turbovpn.com/download
     title: Download Turbo VPN
@@ -340,47 +341,41 @@ refs:
     url: https://turbovpn.com/gift-card
     title: Gift card redemption and plans
   affiliate:
-    url: https://turbovpn.com/affiliate-program
-    title: Turbo VPN Affiliate Program
+    url: https://web.archive.org/web/20261219215032/https://turbovpn.com/affiliate-program
+    title: Turbo VPN Affiliate Program (archived December 2026)
   masa-2024:
     url: https://appdefensealliance.dev/reports/free.vpn.unblock.proxy.turbovpn_1718020800000000.pdf
     title: NCC Group, MASA letter of assessment for TurboVPN 5.0.8.1 (June 2024)
   masa-2025:
-    url: https://turbovpn.com/blog/reaffirming-security-turbo-vpn-android-once-more-passes-mobile-application-security-assessment
-    title: 'Reaffirming Security: Turbo VPN Android Once More Passes Mobile Application Security Assessment (September 2025)'
+    url: https://web.archive.org/web/20260928150933/https://turbovpn.com/blog/reaffirming-security-turbo-vpn-android-once-more-passes-mobile-application-security-assessment
+    title: 'Reaffirming Security: Turbo VPN Android Once More Passes Mobile Application Security Assessment (September 2025, archived September 2026)'
   multihop-ios:
-    url: https://turbovpn.com/blog/upgrade-your-privacy-on-ios-turbo-vpn-4-2-0-introduces-multihop-and-static-ip
-    title: 'Upgrade Your Privacy on iOS: Turbo VPN 4.2.0 Introduces Multihop and Static IP'
+    url: https://web.archive.org/web/20261024085224/https://turbovpn.com/blog/upgrade-your-privacy-on-ios-turbo-vpn-4-2-0-introduces-multihop-and-static-ip
+    title: 'Upgrade Your Privacy on iOS: Turbo VPN 4.2.0 Introduces Multihop and Static IP (archived October 2026)'
   multihop-android:
-    url: https://turbovpn.com/blog/understanding-double-vpn-benefits-use-cases-and-how-it-works
-    title: 'Understanding Double VPN: Benefits, Use Cases, and How It Works'
+    url: https://web.archive.org/web/20260816065456/https://turbovpn.com/blog/understanding-double-vpn-benefits-use-cases-and-how-it-works
+    title: 'Understanding Double VPN: Benefits, Use Cases, and How It Works (archived August 2026)'
   help-protocols:
-    url: https://support.turbovpn.com/hc/en-sg/articles/900004830483-How-to-change-protocols
-    title: How to change protocols?
+    url: https://web.archive.org/web/20250810162459/https://support.turbovpn.com/hc/en-sg/articles/900004830483-How-to-change-protocols
+    title: How to change protocols? (archived August 2025)
   help-leaks:
-    url: https://support.turbovpn.com/hc/en-sg/articles/40008639227161-Will-Turbo-VPN-leak-my-data
-    title: Will Turbo VPN leak my data?
+    url: https://web.archive.org/web/20251009174912/https://support.turbovpn.com/hc/en-sg/articles/40008639227161-Will-Turbo-VPN-leak-my-data
+    title: Will Turbo VPN leak my data? (archived October 2025)
   help-kill-switch:
-    url: https://support.turbovpn.com/hc/en-sg/articles/4406028638489-Kill-Switch-Turbo-VPN
-    title: Kill Switch Turbo VPN
+    url: https://web.archive.org/web/20250709005038/https://support.turbovpn.com/hc/en-sg/articles/4406028638489-Kill-Switch-Turbo-VPN
+    title: Kill Switch Turbo VPN (archived July 2025)
   help-devices:
-    url: https://support.turbovpn.com/hc/en-sg/articles/900004773543-How-many-devices-can-be-connected-to-Turbo-VPN-simultaneously-and-how
-    title: How many devices can be connected to Turbo VPN simultaneously and how?
+    url: https://web.archive.org/web/20251231030414/https://support.turbovpn.com/hc/en-sg/articles/900004773543-How-many-devices-can-be-connected-to-Turbo-VPN-simultaneously-and-how
+    title: How many devices can be connected to Turbo VPN simultaneously and how? (archived December 2025)
   help-payments:
-    url: https://support.turbovpn.com/hc/en-sg/articles/900007186423-What-Payment-Methods-does-Turbo-VPN-offer
-    title: What Payment Methods does Turbo VPN offer?
-  help-pricing:
-    url: https://support.turbovpn.com/hc/en-sg/articles/39918850235929-How-much-does-Turbo-VPN-premium-cost
-    title: How much does Turbo VPN premium cost?
+    url: https://web.archive.org/web/20250810162634/https://support.turbovpn.com/hc/en-sg/articles/900007186423-What-Payment-Methods-does-Turbo-VPN-offer
+    title: What Payment Methods does Turbo VPN offer? (archived August 2025)
   help-refund:
-    url: https://support.turbovpn.com/hc/en-sg/articles/900007190943-What-is-Turbo-VPN-s-refund-policy
-    title: What is Turbo VPN's refund policy?
+    url: https://web.archive.org/web/20250810164534/https://support.turbovpn.com/hc/en-sg/articles/900007190943-What-is-Turbo-VPN-s-refund-policy
+    title: What is Turbo VPN's refund policy? (archived August 2025)
   help-subscription:
-    url: https://support.turbovpn.com/hc/en-sg/articles/900004773383-What-do-I-get-with-my-Turbo-VPN-subscription
-    title: What do I get with my Turbo VPN subscription?
-  help-geolocation:
-    url: https://support.turbovpn.com/hc/en-sg/articles/39732137594137-Why-does-Google-show-a-different-location-than-my-Turbo-VPN-server
-    title: Why does Google show a different location than my Turbo VPN server?
+    url: https://web.archive.org/web/20250907021319/https://support.turbovpn.com/hc/en-sg/articles/900004773383-What-do-I-get-with-my-Turbo-VPN-subscription
+    title: What do I get with my Turbo VPN subscription? (archived September 2025)
   register:
     url: https://data.gov.sg/api/action/datastore_search?resource_id=d_3f960c10fed6145404ca7b821f263b87&q=201812738K
     title: Innovative Connecting Pte. Limited (UEN 201812738K), ACRA corporate entities dataset
@@ -412,35 +407,32 @@ refs:
     url: https://www.petsymposium.org/foci/2025/foci-2025-0008.php
     title: 'Mixon-Baca, Knockel and Crandall, Hidden Links: Analyzing Secret Families of VPN Apps (FOCI 2025)'
   help-delete:
-    url: https://support.turbovpn.com/hc/en-sg/articles/25301437350553-How-to-delete-my-Turbo-VPN-account
-    title: How to delete my Turbo VPN account?
+    url: https://web.archive.org/web/20251009172337/https://support.turbovpn.com/hc/en-sg/articles/25301437350553-How-to-delete-my-Turbo-VPN-account
+    title: How to delete my Turbo VPN account? (archived October 2025)
   help-streaming-servers:
-    url: https://support.turbovpn.com/hc/en-sg/articles/39997801995545-What-is-the-difference-between-a-general-server-and-a-streaming-server
-    title: What is the difference between a general server and a streaming server
+    url: https://web.archive.org/web/20250907023057/https://support.turbovpn.com/hc/en-sg/articles/39997801995545-What-is-the-difference-between-a-general-server-and-a-streaming-server
+    title: What is the difference between a general server and a streaming server (archived September 2025)
   help-prime-video:
-    url: https://support.turbovpn.com/hc/en-sg/articles/39698353653913-Connected-but-can-t-watch-Amazon-Prime-Video
-    title: Connected but can't watch Amazon Prime Video
+    url: https://web.archive.org/web/20251009174836/https://support.turbovpn.com/hc/en-sg/articles/39698353653913-Connected-but-can-t-watch-Amazon-Prime-Video
+    title: Connected but can't watch Amazon Prime Video (archived October 2025)
   help-smart-dns:
-    url: https://support.turbovpn.com/hc/en-sg/articles/40041648952089-What-is-Turbo-VPN-s-smart-DNS
-    title: What is Turbo VPN's smart DNS?
+    url: https://web.archive.org/web/20250907012947/https://support.turbovpn.com/hc/en-sg/articles/40041648952089-What-is-Turbo-VPN-s-smart-DNS
+    title: What is Turbo VPN's smart DNS? (archived September 2025)
   help-refund-play:
-    url: https://support.turbovpn.com/hc/en-sg/articles/4407708546969-Can-I-get-my-refund-if-I-purchased-the-Turbo-VPN-from-Google-Play-Store
-    title: Can I get my refund if I purchased the Turbo VPN from Google Play Store?
+    url: https://web.archive.org/web/20250810162349/https://support.turbovpn.com/hc/en-sg/articles/4407708546969-Can-I-get-my-refund-if-I-purchased-the-Turbo-VPN-from-Google-Play-Store
+    title: Can I get my refund if I purchased the Turbo VPN from Google Play Store? (archived August 2025)
   help-refund-apple:
-    url: https://support.turbovpn.com/hc/en-sg/articles/4407708595737-Can-I-get-my-refund-if-I-purchased-Turbo-VPN-from-Apple-Store
-    title: Can I get my refund if I purchased Turbo VPN from Apple Store?
+    url: https://web.archive.org/web/20251009182126/https://support.turbovpn.com/hc/en-sg/articles/4407708595737-Can-I-get-my-refund-if-I-purchased-Turbo-VPN-from-Apple-Store
+    title: Can I get my refund if I purchased Turbo VPN from Apple Store? (archived October 2025)
   help-trial:
-    url: https://support.turbovpn.com/hc/en-sg/articles/39919795382297-Does-Turbo-VPN-offer-a-free-trial
-    title: Does Turbo VPN offer a free trial?
+    url: https://web.archive.org/web/20250810152618/https://support.turbovpn.com/hc/en-sg/articles/39919795382297-Does-Turbo-VPN-offer-a-free-trial
+    title: Does Turbo VPN offer a free trial? (archived August 2025)
   help-cancel:
-    url: https://support.turbovpn.com/hc/en-sg/articles/900004773563-How-to-unsubscribe-Turbo-VPN
-    title: How to unsubscribe Turbo VPN?
+    url: https://web.archive.org/web/20251009181408/https://support.turbovpn.com/hc/en-sg/articles/900004773563-How-to-unsubscribe-Turbo-VPN
+    title: How to unsubscribe Turbo VPN? (archived October 2025)
   help-cancel-website:
-    url: https://support.turbovpn.com/hc/en-sg/articles/900004829423-How-to-unsubscribe-Website
-    title: How to unsubscribe? (Website)
+    url: https://web.archive.org/web/20251009163937/https://support.turbovpn.com/hc/en-sg/articles/900004829423-How-to-unsubscribe-Website
+    title: How to unsubscribe? (Website, archived October 2025)
   free-vpn:
     url: https://turbovpn.com/free-vpn
     title: Turbo VPN free VPN
-  money-back:
-    url: https://turbovpn.com/money-back-guarantee
-    title: Turbo VPN 30-day money-back guarantee
