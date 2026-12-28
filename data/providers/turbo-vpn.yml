@@ -110,14 +110,22 @@ criteria:
     canary: none
     bug_bounty: false
     incidents:
-      value: []
+      value:
+        - date: 2026-08-07
+          summary: >-
+            TechRadar found that the Windows app could show websites your real IP address while it said it was connected,
+            and that one of its protocols left out everything but the browser. Turbo VPN fixed both within the week, in
+            two updates, but didn't answer when asked how long that protocol had been like that.
+          handled: well
+          source: techradar-2026
       grade: ok
       note: >-
         In 2025 researchers found the Android apps shared a hard-coded Shadowsocks password that lets an
         eavesdropper decrypt users' traffic, and sent location data its policy says it doesn't collect.
         In 2022 AppEsteem found the app adding its own root certificate, which could let whoever holds it read encrypted
-        traffic. No response or fix from the company is on record for either, so it's graded ok rather than good.
-      sources: [hidden-links-2025, root-cert-2022]
+        traffic. In 2023 others found that a hostile Wi-Fi network could make its Windows, Mac and iPhone apps send traffic
+        outside the VPN (TunnelCrack). We found no response or fix for any of the three, so it's graded ok rather than good.
+      sources: [hidden-links-2025, root-cert-2022, tunnelcrack]
 
   account:
     email:
@@ -139,9 +147,12 @@ criteria:
 
   security:
     protocols:
-      value: [openvpn, ikev2, other]
-      note: Other is L2TP/IPsec and ShadowsocksR. In 2025 researchers found the OpenVPN option couldn't be selected in the Android app.
-      sources: [help-protocols, encryption, play, hidden-links-2025]
+      value: [openvpn, ikev2, proprietary, other]
+      note: >-
+        Other is L2TP/IPsec and ShadowsocksR. The Windows app also has two of its own, Lepus and LinkSentinel, and
+        TechRadar found next to nothing published about them. In 2025 researchers found the OpenVPN option couldn't be
+        selected in the Android app.
+      sources: [help-protocols, encryption, play, hidden-links-2025, techradar-2026]
     post_quantum:
       value: none
       note: Nothing is published about its key exchange.
@@ -156,8 +167,10 @@ criteria:
       sources: [help-leaks, download]
     ipv6:
       value: leaks
-      note: Studies in 2022 and 2025 both found it leaking, the second one on Android and iPhone too.
-      sources: [vpnalyzer-2022, ipv6-2025]
+      note: >-
+        Studies in 2022 and 2025 both found it leaking, the second one on Android and iPhone too. TechRadar found the
+        same on Windows in August 2026, and that version 3.7.0.0 stops it there.
+      sources: [vpnalyzer-2022, ipv6-2025, techradar-2026]
 
   infra:
     ram_only:
@@ -312,6 +325,12 @@ refs:
   ipv6-2025:
     url: https://arxiv.org/pdf/2512.19698
     title: Smoothing Rough Edges of IPv6 in VPNs (December 2025, PDF)
+  techradar-2026:
+    url: https://www.techradar.com/vpn/vpn-services/exclusive-turbo-vpn-releases-emergency-windows-update-after-techradar-uncovers-persistent-ip-leaks
+    title: TechRadar on the Turbo VPN Windows app's IP leaks (7 August 2026)
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: "Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)"
   root-cert-2022:
     url: https://appleinsider.com/articles/22/04/20/surfshark-turbovpn-and-more-are-secretly-undermining-security
     title: AppleInsider on AppEsteem's root certificate findings (20 April 2022)
