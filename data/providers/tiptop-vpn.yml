@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: TipTop VPN
 icon: tiptop-vpn.png
-checked: 2026-12-19
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -73,9 +73,9 @@ criteria:
     shared:
       value: partners
       note: >-
-        The policy only names payment and support providers, but Google Play says the app shares app interactions
-        for analytics, and the Android app carries ad networks.
-      sources: [policy, play-data-safety, exodus]
+        The policy only names payment and support providers, but its cookie policy lets third parties track you for ads,
+        Google Play says the app shares app interactions for analytics, and the Android app carries ad networks.
+      sources: [policy, terms, play-data-safety, exodus]
 
   transparency:
     audits: []
@@ -101,6 +101,14 @@ criteria:
       value: [card, app_store, other_crypto]
       note: Crypto includes USDT. Also Google Pay, Apple Pay and e-wallets.
       sources: [price, support]
+    retention:
+      value: no_limit
+      note: It keeps your details for as long as its policy's purposes need, without giving any times.
+      sources: [policy]
+    deletion:
+      value: on_request
+      note: Going by its Google Play form.
+      sources: [play-data-safety]
 
   security:
     protocols:
@@ -150,6 +158,9 @@ criteria:
       value: all
       note: Its FAQ allows torrents as long as they don't break its terms or the law where the server is.
       sources: [support, locations]
+    streaming:
+      value: [netflix]
+      sources: [play]
     data_cap:
       value: unlimited
       sources: [locations]
@@ -174,7 +185,7 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-11-27
+          date: 2026-12-25
           source: play
         - platform: ios
           date: 2024-07-11
