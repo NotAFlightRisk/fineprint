@@ -156,6 +156,13 @@ criteria:
       sources: [bug-report]
     incidents:
       value:
+        - date: 2026-10-21
+          summary: >-
+            Mullvad published five flaws in its desktop apps between May and October 2026, all fixed. One could leak traffic
+            from Linux on Windows (WSL) outside the VPN when it reconnected, and one in the Mac installer could let another
+            user of the computer take it over (CVE-2026-32323).
+          handled: well
+          source: advisories
         - date: 2026-05-15
           summary: A third-party write-up showed users got exit IPs at the same relative spot on every server, so sites could often link someone who switched servers. Mullvad disclosed it five days later and its fix reached every server by 30 October 2026.
           handled: well
@@ -164,6 +171,10 @@ criteria:
           summary: A Reddit user found DNS queries leaking on Android around reconnects. The root cause is in Android; Mullvad confirmed it, published details and shipped a partial workaround in May 2024.
           handled: well
           source: android-dns-leak
+        - date: 2023-12-10
+          summary: A flaw in the Windows app let any user of the computer take it over (CVE-2023-50446). Mullvad fixed it in version 2023.6.
+          handled: well
+          source: cve-2023-50446
         - date: 2023-04-18
           summary: Swedish police searched the Gothenburg office with a warrant, at Germany's request, to seize customer data. They left with nothing, as none was stored.
           handled: well
@@ -482,6 +493,12 @@ refs:
   bug-report:
     url: https://mullvad.net/en/help/how-report-bug-or-vulnerability
     title: How to report a bug or vulnerability
+  advisories:
+    url: https://github.com/mullvad/mullvadvpn-app/security/advisories
+    title: Mullvad VPN app security advisories
+  cve-2023-50446:
+    url: https://nvd.nist.gov/vuln/detail/CVE-2023-50446
+    title: CVE-2023-50446 (NVD)
   exit-ip:
     url: https://mullvad.net/en/blog/exit-ip-fingerprinting-between-vpn-servers
     title: Exit IP fingerprinting between VPN servers
