@@ -19,9 +19,9 @@ criteria:
       note: The Android app was released in September 2022, and the iOS app in February 2023.
       sources: [play-listing, app-store]
     team:
-      value: anonymous
-      note: Octohide and Digiteka name nobody who runs them.
-      sources: [why-octohide, contacts]
+      value: partial
+      note: Its site names nobody, but Lithuania's company data names Digiteka's director.
+      sources: [why-octohide, contacts, okredo]
     sister_brands: []
     acquisitions: []
     funding:
@@ -163,7 +163,7 @@ criteria:
       sources: [servers]
     countries:
       value: 47
-      note: Its marketing says 60+ locations. The server list has 66 cities and regions in 47 countries, one of them labelled a test region.
+      note: The same page claims servers in "more than 60 countries", but lists 65 locations in 47.
       sources: [servers]
     server_countries:
       value: [AR, BR, CA, CO, US, AT, BE, BG, HR, CZ, EE, FI, FR, DE, HU, IE, IT, LV, LT, LU, MD, NL, NO, PL, PT, RO, RU, RS, SK, ES, SE, CH, UA, GB, GE, HK, IN, IL, JP, KZ, MY, SG, TH, TR, VN, AU, ZA]
@@ -233,7 +233,7 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-11-24
+          date: 2026-12-22
           source: play-listing
         - platform: ios
           date: 2026-12-04
@@ -265,8 +265,8 @@ criteria:
       value: true
       note: >-
         Unlimited data, but you watch an ad before connecting, which unlocks 24 hours. Some locations are VIP
-        only unless you watch more ads.
-      sources: [why-octohide, vip-options]
+        only unless you watch more ads, and five are only for paying users.
+      sources: [why-octohide, vip-options, servers]
     refund_days:
       value: 0
       note: All sales are final unless the law says otherwise. App store purchases follow the store's own rules.
@@ -289,8 +289,9 @@ criteria:
       value: true
       note: >-
         It sells itself as an audited no-logs VPN that saves no connection records, timestamps or IP histories.
-        Its policy keeps your IP and connection times for 14 days, and the only audits are of the Android app.
-      sources: [home, why-octohide, privacy-policy, masa-third-year]
+        Its policy keeps your IP and connection times for 14 days, and the only audits are of the Android app. It
+        also says no location is "premium-only", while its server list marks five as "Only paid VIP".
+      sources: [home, why-octohide, privacy-policy, masa-third-year, servers]
     affiliates: false
     review_sites: false
     activism: false
@@ -319,6 +320,9 @@ refs:
   register:
     url: https://www.registrucentras.lt/jar/p/dok.php?kod=300661638
     title: Centre of Registers, UAB "Digiteka" (300661638) filings
+  okredo:
+    url: https://okredo.com/en-lt/company/uab-digiteka-300661638
+    title: UAB Digiteka on Okredo (Lithuanian register data)
   play-listing:
     url: https://play.google.com/store/apps/details?id=octohide.vpn&hl=en
     title: Octohide VPN on Google Play
