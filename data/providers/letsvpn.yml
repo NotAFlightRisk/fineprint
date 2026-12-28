@@ -69,8 +69,8 @@ criteria:
     policy: https://letsvpn.world/privacy
     shared:
       value: partners
-      note: The policy says nothing is shared with third parties, but its Play-signed Android build 2.17.4 from June 2026 (Play now has 2.32.0) ships AppsFlyer and Firebase Analytics.
-      sources: [privacy, play]
+      note: The policy says nothing is shared with third parties, but its Play-signed Android build 2.17.4 from June 2026 (Play now has 2.32.0) ships AppsFlyer and Firebase Analytics. Its signup terms allow third-party cookies for adverts too.
+      sources: [privacy, play, user-terms]
 
   transparency:
     audits:
@@ -129,8 +129,8 @@ criteria:
       sources: [help-modes]
     bypass:
       value: default
-      note: Its smart mode decides which apps and sites go through the VPN. Safe mode sends everything.
-      sources: [help-modes, help-tiers]
+      note: Its smart mode decides which apps and sites go through the VPN. Safe mode sends everything, but needs the Platinum plan.
+      sources: [help-modes, help-tiers, help-benefits]
     dns:
       value: null
       note: It doesn't say whose DNS servers the apps use.
@@ -148,12 +148,13 @@ criteria:
       note: It publishes no server list, and only Platinum plans can pick a country.
       sources: [help-tiers]
     servers:
-      value: null
-      note: No server count is published.
+      value: 3000
+      note: Its help centre said more than 3,000 in June 2023, with nothing newer.
+      sources: [help-servers]
     countries:
-      value: null
-      note: No country list is published, though Platinum plans can pick from several.
-      sources: [help-tiers]
+      value: 30
+      note: It says 30 or more, but doesn't list them. Only Platinum plans can pick one.
+      sources: [help-benefits, ceo-apology]
 
   features:
     connections:
@@ -177,7 +178,7 @@ criteria:
   clients:
     platforms:
       value: [windows, macos, ios, android]
-      note: Android covers TVs too, and there's a HarmonyOS build.
+      note: Android covers TVs too. Newer Huawei phones and computers can only run it through someone else's compatibility tool.
       sources: [help-download, help-harmonyos]
     open_source:
       value: none
@@ -185,8 +186,8 @@ criteria:
       sources: [user-terms]
     telemetry:
       value: null
-      note: The privacy policy says crash and interaction data only leave the device if you upload them, but both app stores list analytics and diagnostics collection, and its 2024 Android app shipped Firebase Analytics, Crashlytics, Umeng and AppsFlyer. Nothing says whether you can turn it off.
-      sources: [privacy, user-terms, play-data-safety, app-store, apk-2024]
+      note: The privacy policy says crash and interaction data only leave the device if you upload them, but that includes your IP address. Both app stores list analytics and diagnostics collection, and its 2024 Android app shipped Firebase Analytics, Crashlytics, Umeng and AppsFlyer. Nothing says whether you can turn it off.
+      sources: [privacy, help-logs, user-terms, play-data-safety, app-store, apk-2024]
     fdroid: false
     releases:
       value:
@@ -312,6 +313,15 @@ refs:
   help-download:
     url: https://intercom.help/letsvpn-world/en/articles/2925752-how-to-download-letsvpn
     title: How to download LetsVPN
+  help-benefits:
+    url: https://intercom.help/letsvpn-world/en/articles/7146716
+    title: 青铜会员和铂金会员权益 (what Bronze and Platinum include)
+  help-servers:
+    url: https://intercom.help/letsvpn-world/en/articles/7875747
+    title: 切换服务器线路 (switching servers, June 2023)
+  help-logs:
+    url: https://intercom.help/letsvpn-world/en/articles/2800791
+    title: LetsVPN, what's in a log file
   help-harmonyos:
     url: https://intercom.help/letsvpn-world/en/articles/10264389
     title: HarmonyOS NEXT 如何下载快连 VPN
