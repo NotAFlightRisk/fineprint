@@ -152,7 +152,14 @@ criteria:
             code history, and published a timeline a week after containing it.
           handled: well
           source: incident-2026
-      sources: [incident-2026, incident-2026-news]
+        - date: 2022-04-20
+          summary: >-
+            AppEsteem found that the app added its own root certificate to people's computers, which could let whoever
+            holds it read their encrypted traffic. Surfshark said it had fixed what AppEsteem raised, and that July
+            announced it was dropping IKEv2 on Windows, the reason for the certificate.
+          handled: well
+          source: root-cert-2022
+      sources: [incident-2026, incident-2026-news, ikev2-windows]
     disclosure:
       value: true
       sources: [security-txt]
@@ -375,6 +382,12 @@ criteria:
       sources: [contact]
 
 refs:
+  root-cert-2022:
+    url: https://appleinsider.com/articles/22/04/20/surfshark-turbovpn-and-more-are-secretly-undermining-security
+    title: AppleInsider on AppEsteem's root certificate findings (20 April 2022)
+  ikev2-windows:
+    url: https://surfshark.com/blog/surfshark-removes-ikev2-windows
+    title: Surfshark is removing the IKEv2 protocol from Windows (11 July 2022)
   privacy:
     url: https://surfshark.com/privacy
     title: Surfshark privacy policy (last updated 1 December 2026)

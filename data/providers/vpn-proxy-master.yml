@@ -101,9 +101,10 @@ criteria:
       grade: ok
       note: >-
         In 2025 researchers decrypted its traffic using a Shadowsocks password hard-coded into the Android app,
-        and found the app sent location data its policy says it doesn't collect. No response or fix from the
-        company is on record, so it's graded ok rather than good.
-      sources: [hidden-links-2025]
+        and found the app sent location data its policy says it doesn't collect. In 2022 AppEsteem found it adding its
+        own root certificate, which could let whoever holds it read encrypted traffic. No response or fix from the
+        company is on record for either, so it's graded ok rather than good.
+      sources: [hidden-links-2025, root-cert-2022]
     disclosure:
       value: false
       note: There's no security.txt or disclosure policy, so security bugs go to its general support address.
@@ -297,6 +298,9 @@ criteria:
       sources: [contact]
 
 refs:
+  root-cert-2022:
+    url: https://appleinsider.com/articles/22/04/20/surfshark-turbovpn-and-more-are-secretly-undermining-security
+    title: AppleInsider on AppEsteem's root certificate findings (20 April 2022)
   home:
     url: https://vpnproxymaster.com/
     title: VPN Proxy Master homepage
