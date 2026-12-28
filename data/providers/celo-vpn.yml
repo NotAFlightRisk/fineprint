@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Celo VPN
 icon: celo-vpn.png
-checked: 2026-12-19
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -47,16 +47,17 @@ criteria:
     dns:
       value: none
       evidence: claimed
-      sources: [terms]
+      note: The terms and policy rule out logging your traffic and browsing history, without naming DNS requests.
+      sources: [terms, privacy]
     timestamps:
       value: none
       evidence: claimed
       note: It does keep the times you log in to the website's client area.
-      sources: [terms, faq]
+      sources: [home, faq]
     bandwidth:
-      value: none
-      evidence: claimed
-      sources: [terms]
+      value: null
+      note: The terms and policy don't mention it. The terms used to say it kept no server logs at all.
+      sources: [terms, privacy, terms-old]
     source_ip:
       value: temporary
       evidence: claimed
@@ -91,9 +92,17 @@ criteria:
       note: Your name is optional. A postal address is needed only to pay by card.
       sources: [faq, privacy]
     payment:
-      value: [card, paypal, app_store]
-      note: It also says it takes crypto, without saying which coins. The iOS app sells in-app subscriptions.
+      value: [card, paypal, app_store, other_crypto]
+      note: It doesn't say which coins it takes. The iOS app sells in-app subscriptions.
       sources: [faq, home, app-store]
+    retention:
+      value: no_limit
+      note: Account details are kept "as needed", without any times.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      note: The terms say to contact it to close your account, while its Google Play form says data can't be deleted.
+      sources: [terms, play-data-safety]
     two_factor:
       value: true
       sources: [two-factor]
@@ -120,9 +129,11 @@ criteria:
       evidence: claimed
       sources: [home, pricing]
     hosting:
-      value: null
-      note: It says it runs a dedicated network and servers, without saying whether it owns them.
-      sources: [features]
+      value: rented
+      note: >-
+        It says it has a "dedicated network and servers", but their addresses all belong to hosting companies, like
+        HostHatch, RamNode and FranTech.
+      sources: [server-details, ip-hosthatch, ip-ramnode, ip-frantech, features]
     virtual_locations:
       value: none
       evidence: claimed
@@ -162,6 +173,10 @@ criteria:
       value: [ads, trackers, malware]
       note: Runs on its servers and is always on.
       sources: [home, features]
+    torrenting:
+      value: some
+      note: Its help centre marks which servers allow it. Sydney, Phoenix and Atlanta don't.
+      sources: [server-details]
     data_cap:
       value: unlimited
       sources: [pricing]
@@ -212,7 +227,8 @@ criteria:
   pricing:
     monthly:
       value: { amount: 6, currency: USD }
-      sources: [pricing]
+      note: On its website. The iOS app charges $9.99 a month, or $79.99 a year.
+      sources: [pricing, app-store]
     best:
       value: { amount: 4.83, currency: USD }
       note: $58 a year.
@@ -243,9 +259,9 @@ criteria:
       note: It promises "100% Anonymous" and "military grade encryption", while its own app listings say a VPN doesn't make you anonymous.
       sources: [home, app-store]
     affiliates:
-      value: null
-      note: Its client area has an affiliates section, but the terms are behind a login.
-      sources: [affiliates]
+      value: true
+      note: It promises "competitive commissions", without saying how much.
+      sources: [affiliate-program, affiliates]
     review_sites: false
     activism: false
 
@@ -264,9 +280,12 @@ refs:
   about:
     url: https://celo.net/about-us/
     title: About Celo
-  terms:
+  terms-old:
     url: https://celo.net/terms-and-conditions/
-    title: Terms and conditions
+    title: Celo VPN's old terms and conditions, no longer linked from its site
+  terms:
+    url: https://celo.net/terms/
+    title: Celo VPN terms and conditions
   privacy:
     url: https://celo.net/privacy-policy/
     title: Privacy policy
@@ -324,6 +343,21 @@ refs:
   downloads:
     url: https://support.celo.net/article/downloads/
     title: Downloads
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.celovpn
+    title: Celo VPN's Google Play data safety form
+  ip-hosthatch:
+    url: https://bgp.he.net/ip/103.73.64.165
+    title: au1.celo.net (103.73.64.165), announced by HostHatch (AS63473)
+  ip-ramnode:
+    url: https://bgp.he.net/ip/168.235.104.54
+    title: us2.celo.net (168.235.104.54), announced by RamNode (AS3842)
+  ip-frantech:
+    url: https://bgp.he.net/ip/104.244.72.2
+    title: ch1.celo.net (104.244.72.2), announced by FranTech Solutions (AS53667)
+  affiliate-program:
+    url: https://celo.net/vpn-affiliate/
+    title: Celo VPN affiliate program
   affiliates:
     url: https://web.archive.org/web/20200922040547/https://celo.net/members/affiliates.php
     title: Celo VPN client area, affiliates (Wayback Machine)
