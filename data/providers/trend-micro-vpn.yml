@@ -5,7 +5,7 @@ checked: 2026-12-21
 
 criteria:
   identity:
-    website: https://www.trendmicro.com/en_us/forHome/products/trend-micro-vpn.html
+    website: https://trendlife.com/en-us/products/vpn
     legal_entity:
       value: Trend Micro Incorporated
       note: >-
@@ -73,8 +73,9 @@ criteria:
       value: null
       note: >-
         The iOS and Mac notices list an IP address as collected for traffic routing, and the main notice
-        puts one in crash and issue logs. None says which address or for how long.
-      sources: [notice-ios, notice-mac, notice]
+        puts one in crash and issue logs. None says which address or for how long. Its privacy notice for all of its
+        products says it may keep IP addresses "for a certain period".
+      sources: [notice-ios, notice-mac, notice, global-notice]
     proven:
       value: []
       note: No audit has been published.
@@ -144,6 +145,13 @@ criteria:
       value: [card, paypal, app_store]
       note: The online store also takes Google Pay, and the apps sell plans in-app.
       sources: [payment-methods, purchase]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it has a business need, with no set time.
+      sources: [global-notice]
+    deletion:
+      value: on_request
+      sources: [global-notice]
     two_factor:
       value: true
       sources: [account-help]
@@ -193,8 +201,8 @@ criteria:
   features:
     connections:
       value: 1
-      note: The $29.95 plan covers one device. The 5-device plan is $59.95 a year.
-      sources: [product]
+      note: The $29.95 plan covers one device. Five are $59.95 a year on its site, or $39.99 through the App Store.
+      sources: [shop, app-store]
     multihop:
       value: false
       sources: [how-to]
@@ -267,12 +275,12 @@ criteria:
     best:
       value: { amount: 2.5, currency: USD }
       note: USD from the US site. $29.95 a year for one device.
-      sources: [product]
+      sources: [shop]
     best_term: 12
     renewal_increase:
-      value: 0
-      note: The page lists $29.95 as the renewal price too, and the terms say it renews at the then-current renewal price.
-      sources: [product, renewal-terms]
+      value: null
+      note: It renews at whatever the renewal price is by then, and the shop doesn't say what that is now.
+      sources: [shop, renewal-terms]
     free_tier:
       value: false
       note: Only a 7-day free trial.
@@ -295,11 +303,11 @@ criteria:
     misleading_claims:
       value: true
       note: Promises you can "stay anonymous" and have "bank-grade data encryption".
-      sources: [product, support]
+      sources: [product, shop, support]
     affiliates:
       value: true
-      note: The product page links to an affiliate signup through CJ.
-      sources: [product]
+      note: The shop links to an affiliate signup through CJ.
+      sources: [shop]
     review_sites: false
     activism: false
 
@@ -332,8 +340,14 @@ refs:
     url: https://www.trendmicro.com/content/dam/trendmicro/global/en/global/docs/legal/certification/en-global-iso-27001-certificate.pdf
     title: SGS ISO/IEC 27001 certificate for Trend Micro
   product:
-    url: https://www.trendmicro.com/en_us/forHome/products/trend-micro-vpn.html
-    title: Trend Micro VPN
+    url: https://trendlife.com/en-us/products/vpn
+    title: Trend Micro VPN (TrendLife)
+  shop:
+    url: https://shop.trendlife.com/en-us/products/trend-micro-vpn.asp
+    title: Trend Micro VPN in the TrendLife shop (US)
+  global-notice:
+    url: https://www.trendmicro.com/content/dam/trendmicro/global/en/core/docs/trust-center/notice/en-english-global-privacy-notice.pdf
+    title: Trend Micro Global Privacy Notice (27 June 2025, PDF)
   support:
     url: https://helpcenter.trendlife.com/en-us/product-support/vpn-proxy-one-pro/
     title: Trend Micro VPN Proxy One Pro support
