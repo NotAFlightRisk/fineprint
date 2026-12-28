@@ -222,6 +222,10 @@ criteria:
         It has no kill switch of its own and points you to Android's block connections without VPN and
         iOS Connect On Demand, with nothing like that for Windows. Traffic pauses while it reconnects.
       sources: [connection-security]
+    bypass:
+      value: default
+      note: On Windows it only covers apps that use its proxy, such as most browsers, unless you turn on VPN mode.
+      sources: [windows-legacy, vpnalyzer-2022]
     dns:
       value: third_party
       note: Lookups go through the tunnel to unnamed third-party resolvers.
@@ -377,6 +381,9 @@ refs:
   windows-legacy:
     url: https://psiphon.ca/en/faq.html
     title: Psiphon help, including Psiphon for Windows (Legacy)
+  vpnalyzer-2022:
+    url: https://www.ndss-symposium.org/wp-content/uploads/2022-285-paper.pdf
+    title: "VPNalyzer: Systematic Investigation of the VPN Ecosystem (NDSS 2022, PDF)"
   home:
     url: https://psiphon.ca/en/index.html
     title: Psiphon home page
