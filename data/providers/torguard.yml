@@ -218,8 +218,10 @@ criteria:
   clients:
     platforms:
       value: [windows, macos, linux_gui, ios, android, router, browser]
-      note: The browser extensions are SSL proxies for the browser alone. Routers get its OpenWrt apps from GitHub.
-      sources: [downloads, github]
+      note: >-
+        The stable desktop apps date from February 2024, and rebuilt versions of all the apps are in public beta. The
+        browser extensions are SSL proxies for the browser alone, and routers get its OpenWrt apps from GitHub.
+      sources: [downloads, github, ios-beta]
     open_source:
       value: some
       note: Only router and server tools are on GitHub, with no licence. The desktop and mobile apps' code isn't published.
@@ -256,7 +258,7 @@ criteria:
           date: 2025-08-01
           source: downloads
         - platform: browser
-          date: 2024-08-21
+          date: 2026-03-13
           source: downloads
     store_label:
       value: not_linked
@@ -384,6 +386,9 @@ refs:
   stealth:
     url: https://torguard.net/stealth-vpn/
     title: Stealth VPN
+  ios-beta:
+    url: https://blog.torguard.net/introducing-torguard-vpn-3-0-for-iphone-and-ipad/
+    title: Introducing TorGuard VPN 3.0 for iPhone and iPad (November 2026)
   downloads:
     url: https://torguard.net/downloads/
     title: TorGuard downloads
