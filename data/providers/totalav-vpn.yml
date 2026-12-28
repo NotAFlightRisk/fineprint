@@ -22,7 +22,7 @@ criteria:
       sources: [companies-house]
     team:
       value: partial
-      note: Point Wild names its executives, but nobody running TotalAV or its VPN.
+      note: Point Wild names its executives, including who runs its consumer side, but TotalAV itself names nobody.
       sources: [point-wild-team]
     sister_brands:
       value: [Hotspot Shield, Betternet, Touch VPN, UltraVPN, VPN 360, OVPN, VPN in Touch, VeePee VPN]
@@ -72,7 +72,7 @@ criteria:
       value: null
       note: >-
         The privacy policy mentions collecting the time and date of visits, and the processor list has
-        IPVanish handling "connect data" for Total VPN, without saying what that covers or how long it's kept.
+        IPVanish and Norton both handling "connect data" for its VPNs, without saying what that covers or how long it's kept.
       sources: [privacy-policy, third-party]
     bandwidth:
       value: null
@@ -80,8 +80,8 @@ criteria:
     source_ip:
       value: null
       note: >-
-        The privacy policy says it collects IP addresses, and the processor list has IPVanish handling them
-        for Total VPN, without saying whether that's the one you connect from or how long it's kept.
+        The privacy policy says it collects IP addresses, and the processor list has IPVanish and Norton handling
+        them for its VPNs, without saying whether that's the one you connect from or how long it's kept.
       sources: [privacy-policy, third-party]
     proven: []
     policy: https://legal.totalav.com/privacy
@@ -100,7 +100,7 @@ criteria:
       sources: [point-wild-reports]
     report:
       value: none
-      note: Point Wild publishes Pango's transparency reports, but none for TotalAV.
+      note: Point Wild has one from Pango, for 2023, but none for TotalAV.
       sources: [point-wild-reports]
     canary: none
     bug_bounty: false
@@ -130,9 +130,17 @@ criteria:
       note: The privacy policy says signing up collects details like your name, phone number and postal address, without saying which you have to give.
       sources: [privacy-policy]
     payment:
-      value: [card, paypal, gift_card]
+      value: [card, paypal, app_store, gift_card]
       note: Also Apple Pay and Google Pay. Gift cards only work in some countries.
-      sources: [terms]
+      sources: [terms, help-refunds]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says its business needs it, with no set time.
+      sources: [privacy-policy]
+    deletion:
+      value: on_request
+      note: Through a form on its data privacy page.
+      sources: [data-privacy]
 
   security:
     protocols:
@@ -219,7 +227,7 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-12-03
+          date: 2026-12-23
           source: play-listing
         - platform: ios
           date: 2025-12-10
@@ -234,8 +242,8 @@ criteria:
   pricing:
     monthly:
       value: { amount: 9.99, currency: USD }
-      note: Total VPN on its own, for one device. Internet Security, which bundles it with the antivirus, is $11.99.
-      sources: [totalvpn-matrix, renewal-usd]
+      note: Total VPN on its own, for one or two devices. It's $7.99 in the App Store. Internet Security, which bundles it with the antivirus, is $11.99.
+      sources: [totalvpn-matrix, app-store, renewal-usd]
     best:
       value: { amount: 3.25, currency: USD }
       note: >-
@@ -259,6 +267,10 @@ criteria:
     refund_terms:
       value: [app_store_excluded]
       sources: [help-refunds]
+    trial_days:
+      value: 7
+      note: Only for Total VPN on Google Play, and it needs a monthly subscription.
+      sources: [play-listing]
     cancel:
       value: self
       sources: [help-cancel, terms]
@@ -270,8 +282,8 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: It says the VPN will "leave no digital footprints, making your activities anonymous".
-      sources: [vpn-page]
+      note: Total VPN's site says you'll "leave no digital footprints, making your activities anonymous and impossible to track".
+      sources: [totalvpn-home, vpn-page]
     affiliates:
       value: true
       sources: [affiliates]
@@ -296,6 +308,9 @@ refs:
   privacy-policy:
     url: https://legal.totalav.com/privacy
     title: TotalAV privacy policy
+  data-privacy:
+    url: https://legal.totalav.com/data-privacy
+    title: TotalAV, Your Privacy & Data
   terms:
     url: https://legal.totalav.com/terms
     title: TotalAV terms of service
