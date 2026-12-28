@@ -68,7 +68,9 @@ criteria:
       sources: [policy]
     shared:
       value: partners
-      note: The terms promise not to sell or share your data, but its Play listing says device IDs are shared for analytics and advertising.
+      note: >-
+        The terms promise not to sell or share your data, but also say it'll give your personal details to any police
+        or government agency that asks. Its Play listing says device IDs are shared for analytics and advertising.
       sources: [terms, play-data-safety]
 
   transparency:
@@ -121,7 +123,10 @@ criteria:
       sources: [home]
 
   infra:
-    ram_only: null
+    ram_only:
+      value: null
+      note: The homepage mentions "baremetal RAM servers" when it's talking about speed, but not whether anything's written to disk.
+      sources: [home]
     hosting:
       value: null
       note: >-
@@ -205,6 +210,9 @@ criteria:
         - platform: android
           date: 2026-12-04
           source: play
+        - platform: windows
+          date: 2026-11-07
+          source: apps
     store_label:
       value: not_collected
       sources: [app-store]
@@ -228,7 +236,7 @@ criteria:
       note: >-
         100GB a month with no account, on Android and Windows. In exchange you join its network sharing
         programme, which routes traffic its servers start through your connection. A registered Free VPN+ plan
-        gives 2GB a day.
+        gives 2GB a day, and it asks you to review the app first.
       sources: [free-vpn, free-terms]
     refund_days:
       value: 0
@@ -251,9 +259,10 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        It sells "military grade" encryption and "100% anonymous" free use, and says it owns all of its
-        residential network while its rotating IPs run through home users' devices.
-      sources: [free-android, residential, faq]
+        It sells "military grade" encryption and "100% anonymous" free use with "no ads", though its own free plan
+        page lists ads. It also says it owns all of its residential network while its rotating IPs run through home
+        users' devices.
+      sources: [free-android, free-vpn, residential, faq]
     affiliates:
       value: true
       sources: [home]
@@ -261,6 +270,14 @@ criteria:
     activism: false
 
   other:
+    concerns:
+      value:
+        - title: Free plan uses your home connection
+          summary: >-
+            On the free plan with no account, its servers can send traffic out through your connection, so it leaves
+            from your IP address. The terms put it at a 10% chance at any time, and say the traffic is filtered.
+          severity: serious
+          source: free-terms
     support:
       value: [tickets, email]
       note: Live chat is promised for enterprise customers only.
