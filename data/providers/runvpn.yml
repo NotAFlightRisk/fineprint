@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: RunVPN
 icon: runvpn.png
-checked: 2026-12-19
+checked: 2026-12-28
 
 criteria:
   identity:
@@ -110,15 +110,18 @@ criteria:
   security:
     protocols:
       value: [other]
-      note: VLESS with REALITY through Xray. Its site also says it uses AmneziaWG by default, but the Android app doesn't include it.
-      sources: [vless, amneziawg, apk]
+      note: >-
+        VLESS with REALITY through Xray, which one of its pages calls the default. Its blog says that's AmneziaWG, but
+        the Android app doesn't include it.
+      sources: [vless, protocols-blog, apk]
     post_quantum:
       value: null
       note: It doesn't say anything about its key exchange beyond TLS 1.3.
       sources: [vless]
     kill_switch:
-      value: null
-      note: It doesn't advertise one.
+      value: app
+      note: On Windows it's a setting you turn on, and the Chrome extension has one built in. It doesn't mention one for Android.
+      sources: [windows, chrome, android]
     dns:
       value: null
       note: It says DNS goes through the tunnel, without saying whose servers answer it.
@@ -151,7 +154,7 @@ criteria:
     multihop: false
     obfuscation:
       value: [v2ray]
-      note: V2Ray here is VLESS with REALITY through Xray, which it sells as hard to spot on networks that inspect traffic.
+      note: V2Ray here is VLESS with REALITY through Xray.
       sources: [vless, apk]
     port_forwarding: false
     split_tunnel:
@@ -250,7 +253,7 @@ criteria:
       note: >-
         Its homepage says it doesn't record traffic destinations and Google Play promises "No activity
         logs", while the policy keeps a fingerprint of each connection's destination with your IP address
-        for 30 days.
+        for 30 days. The homepage also says "No ads or trackers", but the Android app has three.
       sources: [home, play, privacy]
     affiliates: false
     review_sites: false
@@ -283,9 +286,12 @@ refs:
   vless:
     url: https://runvpn.app/protocols/vless-reality/
     title: 'VLESS-Reality protocol: how it works'
-  amneziawg:
-    url: https://runvpn.app/protocols/amneziawg/
-    title: 'AmneziaWG protocol: WireGuard speed, better stability'
+  protocols-blog:
+    url: https://runvpn.app/blog/vpn-protocols-explained/
+    title: 'VPN protocols explained (RunVPN blog)'
+  windows:
+    url: https://runvpn.app/windows/
+    title: RunVPN for Windows
   dns-leak:
     url: https://runvpn.app/blog/dns-leak-test/
     title: "DNS Leak Test: How to Check Your VPN Isn't Exposing Your Traffic"
