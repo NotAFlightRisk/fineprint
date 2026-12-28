@@ -70,13 +70,19 @@ criteria:
     source_ip:
       value: none
       evidence: claimed
-      note: It says it doesn't keep your IP address "in a way that is tied to your identity or your activity".
-      sources: [privacy-policy, no-log]
+      note: >-
+        It says it doesn't keep your IP address "in a way that is tied to your identity or your activity". An older help
+        page says that WireGuard stores it on the server.
+      sources: [privacy-policy, no-log, help-protocols]
     proven:
       value: []
       note: No audit, court case or raid has tested the no-logs claim that we could find.
       sources: [no-log, faq]
     policy: https://privatevpn.com/privacy-policy/
+    shared:
+      value: partners
+      note: Through its website, to Google, SalesMANAGO and other advertising or analytics tags, if you accept its cookies.
+      sources: [privacy-policy]
 
   transparency:
     audits:
@@ -110,7 +116,7 @@ criteria:
             two were still open when it published in March 2018.
           handled: poorly
           source: versprite-004
-      sources: [versprite-004, versprite-005]
+      sources: [versprite-004, versprite-005, versprite-006]
 
   account:
     email:
@@ -125,6 +131,10 @@ criteria:
       value: [card, paypal, app_store, bitcoin]
       note: Cards go through Stripe, Apple Pay or Google Pay. Bitcoin payments can't be refunded.
       sources: [terms, faq]
+    retention:
+      value: set_period
+      note: Generally up to two years after you last dealt with it, or seven for accounting records.
+      sources: [privacy-policy]
     deletion:
       value: self
       sources: [delete-account]
@@ -240,7 +250,8 @@ criteria:
           source: app-store
     store_label:
       value: not_linked
-      sources: [app-store]
+      note: Though the policy says that crash reports carry an identifier tied to your account.
+      sources: [app-store, privacy-policy]
     tv:
       value: [apple_tv, android_tv, fire_tv]
       note: The Fire TV app is sideloaded.
@@ -280,8 +291,11 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: Promises to make you "100% anonymous", and that your activity "can never be seized by governments or hacked by cyber criminals".
-      sources: [apps, download]
+      note: >-
+        Promises to make you "100% anonymous", and that your activity "can never be seized by governments or hacked by
+        cyber criminals". Its Linux page says it has "no obligation to cooperate with government agencies in providing
+        data on our customers", while its no-log page says it can hand over the account and billing details it holds.
+      sources: [apps, download, linux, no-log]
     affiliates:
       value: true
       note: Runs its own affiliate programme, plus a referral scheme that pays in free days.
@@ -379,6 +393,15 @@ refs:
   versprite-004:
     url: https://github.com/VerSprite/research/blob/master/advisories/VS-2018-004.md
     title: VerSprite advisory VS-2018-004, PrivateVPN for macOS
+  versprite-006:
+    url: https://github.com/VerSprite/research/blob/master/advisories/VS-2018-006.md
+    title: VerSprite advisory VS-2018-006, PrivateVPN for macOS
+  help-protocols:
+    url: https://help.privatevpn.com/en/articles/302314-understanding-vpn-protocols-which-one-is-the-right-one-for-you
+    title: Understanding VPN protocols (PrivateVPN help)
+  linux:
+    url: https://privatevpn.com/download/linux/
+    title: PrivateVPN for Linux
   versprite-005:
     url: https://github.com/VerSprite/research/blob/master/advisories/VS-2018-005.md
     title: VerSprite advisory VS-2018-005, PrivateVPN for macOS
