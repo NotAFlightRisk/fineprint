@@ -70,7 +70,7 @@ criteria:
       value: null
       note: >-
         The policy doesn't say whether it keeps your IP address, but it collects your internet provider and
-        may work out your approximate location from your IP address.
+        may take your location from your phone's GPS or work it out from your IP address.
       sources: [policy]
     proven: []
     policy: https://free-vpn.club/privacy-policy.html
@@ -191,8 +191,8 @@ criteria:
       note: Nothing renews.
     free_tier:
       value: true
-      note: Unlimited traffic, it says.
-      sources: [play]
+      note: Unlimited traffic, it says, though the terms can cut you off for "unfair usage".
+      sources: [play, terms]
     refund_days:
       value: null
       grade: na
