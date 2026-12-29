@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Toggle VPN
 icon: toggle-vpn.svg
-checked: 2026-12-21
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -58,12 +58,12 @@ criteria:
     dns:
       value: none
       evidence: claimed
-      note: The policy rules out logging internet activity and browsing history, without mentioning DNS by name.
-      sources: [policy]
+      sources: [ios, policy]
     timestamps:
-      value: null
-      note: The policy doesn't mention connection times.
-      sources: [policy]
+      value: none
+      evidence: claimed
+      note: The policy doesn't mention connection times, but its iOS and Windows pages say it doesn't record them.
+      sources: [ios, windows, policy]
     bandwidth:
       value: none
       evidence: claimed
@@ -132,10 +132,8 @@ criteria:
       note: Nothing is published about its key exchange.
     kill_switch:
       value: system
-      note: >-
-        On Android it uses the system's always-on VPN and block-without-VPN settings. What the other apps' kill
-        switch does isn't described.
-      sources: [android, windows]
+      note: On Android it uses the system's always-on VPN and block-without-VPN settings. The iOS one is said to block the internet if the VPN drops.
+      sources: [android, ios]
     dns:
       value: first_party
       evidence: claimed
@@ -162,7 +160,8 @@ criteria:
     countries:
       value: 29
       evidence: claimed
-      sources: [servers]
+      note: Its Windows page says 32.
+      sources: [servers, windows]
     server_countries:
       value: [US, GB, CA, AU, FR, CH, NL, AT, DE, SE, DK, NO, FI, BE, JP, KR, SG, HK, TR, BR, IN, PL, ES, IT, HU, LT, CZ, PT, MX]
       sources: [servers]
@@ -183,6 +182,10 @@ criteria:
     blocking:
       value: [ads, trackers]
       sources: [download, play]
+    torrenting:
+      value: some
+      note: It says its P2P servers are set up for file sharing, without naming them.
+      sources: [servers]
     data_cap:
       value: unlimited
       sources: [servers, download]
@@ -220,7 +223,7 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-12-21
+          date: 2026-12-28
           source: app-store
         - platform: android
           date: 2026-12-16
@@ -264,7 +267,8 @@ criteria:
       sources: [refund, terms]
     trial_days:
       value: 7
-      sources: [pricing]
+      note: On its website. Google Play and the App Store give three days.
+      sources: [pricing, play, app-store]
     cancel:
       value: self
       sources: [cancel]
@@ -330,7 +334,7 @@ refs:
     title: Toggle VPN data safety on Google Play
   app-store:
     url: https://apps.apple.com/us/app/toggle-vpn-for-movies-sport/id6744531647
-    title: Toggle VPN for Movies & Sport on the App Store (US)
+    title: 'Toggle VPN: Secure Internet on the App Store (US)'
   app-store-eu:
     url: https://apps.apple.com/de/app/toggle-vpn-for-movies-sport/id6744531647?l=en-GB
     title: Toggle VPN on the App Store (Germany), with Toggle Corp.'s trader details
