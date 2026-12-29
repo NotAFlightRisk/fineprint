@@ -79,6 +79,10 @@ criteria:
         auditor or scope named.
       sources: [audit-announcement]
     policy: https://trust.zone/privacy
+    shared:
+      value: service_providers
+      note: Payment companies and its distributor. Its optional breach check sends your email address to Enzoic, but only once you agree.
+      sources: [privacy-policy]
 
   transparency:
     audits:
