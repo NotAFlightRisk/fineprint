@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: EasyLight VPN
 icon: easylight-vpn.png
-checked: 2026-12-14
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -75,8 +75,8 @@ criteria:
     policy: https://easylightvpn.com/en/legal/privacy-policy
     shared:
       value: partners
-      note: The policy only mentions service providers, but its Play form shares device IDs and diagnostics for analytics, and the app carries Firebase Analytics and AppMetrica.
-      sources: [policy, datasafety, play-world]
+      note: Its main app says on Google Play that it shares nothing, while its newer one shares device IDs, crash logs and diagnostics. The app carries Firebase Analytics and AppMetrica.
+      sources: [policy, datasafety-5m, datasafety, play-world]
 
   transparency:
     audits:
@@ -93,7 +93,7 @@ criteria:
           summary: >-
             Connections broke on 20 January and took days to restore while it rebuilt its blocking workarounds, then
             waves of blocks from Russia's media regulator hit its servers in March and its sign-in in April. It
-            posted updates on Telegram and gave Gold subscribers three extra days for January.
+            posted updates on Telegram and gave Gold subscribers three extra days for January and 14 for March.
           handled: well
           source: outage-post
       sources: [outage-post, rkn-post, update-2-8-1195]
@@ -128,7 +128,7 @@ criteria:
   security:
     protocols:
       value: [other]
-      note: Xray, which it moved to in 2024.
+      note: Xray. Its config files moved to it in April 2024, with the Android app to follow.
       sources: [xray-post]
     post_quantum:
       value: null
@@ -207,7 +207,7 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-12-12
+          date: 2026-12-18
           source: play
     tv:
       value: [android_tv]
@@ -235,9 +235,9 @@ criteria:
       note: Google Play purchases follow Google's own refund rules.
       sources: [refund-ru, refund]
     refund_terms:
-      value: [usage_limit, app_store_excluded]
-      note: The Russian terms rule out a refund once you've partly used the plan.
-      sources: [refund-ru, refund]
+      value: [usage_limit, app_store_excluded, once_only]
+      note: Only the first payment for a plan can be refunded, and the Russian terms rule it out once you've partly used it.
+      sources: [refund-ru, refund, agreement]
     trial_days:
       value: 14
       note: The trial doesn't renew into a paid plan.
@@ -314,7 +314,7 @@ refs:
     title: EasyLight VPN on easylight.tech, archived December 2023
   xray-post:
     url: https://t.me/EasyLightTech/27
-    title: EasyLight finishes moving to Xray (April 2024, Russian)
+    title: EasyLight moves its config files to Xray (April 2024, Russian)
   exclusions-post:
     url: https://t.me/EasyLightTech/112
     title: EasyLight for Android 2.8.1133 adds exclusions (April 2025, Russian)
