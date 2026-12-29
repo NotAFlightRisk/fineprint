@@ -112,6 +112,10 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto]
       note: Crypto goes through CoinGate, and crypto payments can't be refunded.
       sources: [pricing, terms, app-store]
+    retention:
+      value: no_limit
+      note: Records with personal details are erased once "they're no longer required", with no set time.
+      sources: [privacy]
     deletion:
       value: on_request
       sources: [privacy]

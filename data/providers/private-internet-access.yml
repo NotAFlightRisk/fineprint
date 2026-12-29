@@ -189,6 +189,10 @@ criteria:
         Paymentwall. The privacy policy still mentions crypto through BitPay, but the payments page
         doesn't list it.
       sources: [payments, gift-cards, privacy-policy]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it needs it, unless you tell it otherwise, with no set time.
+      sources: [privacy-policy]
     deletion:
       value: on_request
       note: Through a support ticket or live chat.

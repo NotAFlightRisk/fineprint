@@ -116,6 +116,10 @@ criteria:
       value: [app_store, card, paypal]
       note: The web checkout only offers cards and Klarna. The terms also list PayPal and Alipay.
       sources: [terms, checkout]
+    retention:
+      value: no_limit
+      note: Kept while you have an account, or for as long as the law or a dispute calls for. Payment records for its AI chat are kept for seven years.
+      sources: [policy]
     deletion:
       value: self
       sources: [delete-account]

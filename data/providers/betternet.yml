@@ -151,6 +151,10 @@ criteria:
     payment:
       value: [card, paypal, app_store]
       sources: [cancel-renewal, refund-policy]
+    retention:
+      value: no_limit
+      note: It keeps your details for as long as it needs them, or as long as you have an account.
+      sources: [privacy-policy]
 
   security:
     protocols:

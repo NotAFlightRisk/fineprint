@@ -109,6 +109,10 @@ criteria:
       value: [card, paypal, app_store]
       note: The website takes cards, Apple Pay, Google Pay and PayPal, charged in your own currency where it's supported and in USD elsewhere.
       sources: [payment-methods, currencies, app-store]
+    retention:
+      value: no_limit
+      note: It keeps your details for as long as it needs them, or as long as you have an account.
+      sources: [privacy]
     deletion:
       value: self
       sources: [delete-account]

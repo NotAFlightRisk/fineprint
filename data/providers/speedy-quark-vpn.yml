@@ -102,6 +102,10 @@ criteria:
       value: [card, app_store, other_crypto]
       note: Cards go through Stripe, and crypto through Cryptomus without naming coins.
       sources: [subscribe, play, app-store]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it needs it, with no set time.
+      sources: [policy]
     deletion:
       value: on_request
       note: By email.

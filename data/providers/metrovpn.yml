@@ -95,6 +95,10 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto]
       note: Also local options such as Pix, SBP, Doku and GCash.
       sources: [checkout, payments]
+    retention:
+      value: no_limit
+      note: Account details may be kept while the account is active and for "a reasonable period afterward".
+      sources: [privacy, android-privacy, io-privacy]
     deletion:
       value: self
       note: In the Android app. The policy says to email support.

@@ -98,6 +98,10 @@ criteria:
     personal_data:
       value: []
       sources: [privacy-data, signup]
+    retention:
+      value: no_limit
+      note: Kept while you have an account, then for as long as it says it needs it, with no set time.
+      sources: [privacy]
     deletion:
       value: self
       sources: [xeovo-2]

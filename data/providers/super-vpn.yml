@@ -109,6 +109,10 @@ criteria:
       value: [app_store, bank]
       note: The Android app also sells one-off top-ups paid in a browser, including by Russia's SBP bank transfers.
       sources: [play, app-store, apk]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it needs it, with no set time.
+      sources: [privacy, app-privacy]
     deletion:
       value: on_request
       sources: [app-privacy]

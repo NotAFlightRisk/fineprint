@@ -108,6 +108,10 @@ criteria:
       value: [card, app_store, gift_card]
       note: Cards and wallets through Stripe. Codes bought from partner stores can be redeemed for a plan.
       sources: [payment-methods, redeem]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it needs it, with no set time.
+      sources: [policy]
     deletion:
       value: self
       sources: [account-delete]

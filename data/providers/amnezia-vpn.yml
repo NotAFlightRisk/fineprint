@@ -127,6 +127,10 @@ criteria:
       value: [card, bank, app_store, bitcoin, other_crypto]
       note: Bank is Russia's SBP system. Other crypto includes USDT and ETH.
       sources: [pay, terms, app-store]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it needs it, with no set time.
+      sources: [policy]
     deletion:
       value: on_request
       note: By emailing its privacy address.

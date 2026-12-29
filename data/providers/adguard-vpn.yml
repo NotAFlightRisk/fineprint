@@ -127,6 +127,10 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto]
       note: Crypto runs through CryptoCloud and covers BTC, ETH, LTC and USDT, among others.
       sources: [pricing, pricing-us, play]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it needs it, or until you withdraw consent, with no set time.
+      sources: [privacy-policy]
     deletion:
       value: self
       sources: [privacy-policy]

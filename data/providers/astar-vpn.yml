@@ -89,6 +89,10 @@ criteria:
         Through Paymentwall and FasterPay. The extension also carries Alipay, UnionPay, Tenpay, Bitcoin,
         WebMoney, QIWI and Perfect Money logos, but loads the methods on offer from Astar's server.
       sources: [terms, crx]
+    retention:
+      value: no_limit
+      note: Account details are kept while the account is active and for "a reasonable period" after it closes.
+      sources: [policy]
     deletion:
       value: on_request
       sources: [policy]

@@ -108,6 +108,10 @@ criteria:
       value: [card, app_store, other_crypto]
       note: Visa, Mastercard and Russia's Mir cards, plus USDT and other unnamed crypto.
       sources: [home, play, app-store]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it needs it, with no set time.
+      sources: [policy]
     deletion:
       value: on_request
       note: The policy says you can delete your account at any time, but only explains doing it by emailing support.

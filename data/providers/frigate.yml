@@ -105,6 +105,10 @@ criteria:
       value: [card, bank, app_store]
       note: Its website takes Visa, Mastercard and Mir cards, and Russia's SBP bank transfers.
       sources: [home, app-store]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it needs it, with no set time.
+      sources: [privacy]
     deletion:
       value: on_request
       sources: [privacy]
