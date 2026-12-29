@@ -1,0 +1,313 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Connecta VPN
+icon: connecta-vpn.svg
+checked: 2026-12-29
+
+criteria:
+  identity:
+    website:
+      value: https://connectavps.com
+      note: The site is in Russian only.
+      sources: [home]
+    legal_entity:
+      value: null
+      note: The terms are with "Connecta VPN" and name no company or person.
+      sources: [terms, privacy]
+    owner:
+      value: null
+      note: It doesn't say who owns it.
+      sources: [about]
+    founded:
+      value: 2024
+      evidence: claimed
+      note: Its Telegram channel was made in October 2026, and its website's domain was registered that November.
+      sources: [about, telegram, rdap]
+    team:
+      value: anonymous
+      note: >-
+        It only says that it's a small team. Its own guide to choosing a VPN says that a reliable one is open about who
+        owns it.
+      sources: [about, guide]
+    sister_brands:
+      value: []
+      sources: [about]
+    acquisitions: []
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
+
+  jurisdiction:
+    hq:
+      value: KZ
+      evidence: claimed
+      note: It says it works under Kazakh law, without naming a company there. It's sold in roubles to people in Russia.
+      sources: [about, terms, home]
+    entities:
+      value: null
+      note: It names no registered company.
+      sources: [terms]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    dns:
+      value: null
+      note: The policy rules out keeping the sites you visit, but doesn't mention DNS lookups.
+      sources: [privacy]
+    timestamps:
+      value: null
+      note: >-
+        The policy doesn't mention them. RemnaWave, the panel its router installer is built for, keeps when you were
+        last online and on which server.
+      sources: [privacy, router-code, remnawave-schema]
+    bandwidth:
+      value: aggregate
+      evidence: claimed
+      note: Your account shows how much you've used, and its public reply to a bad review gave that customer's total.
+      sources: [home, review-reply]
+    source_ip:
+      value: null
+      note: >-
+        The policy says it takes your IP address at signup, but not whether it keeps the ones you connect from.
+        RemnaWave, the panel its router installer is built for, keeps those of your last 24 subscription refreshes
+        unless that's switched off.
+      sources: [privacy, router-code, remnawave-schema, remnawave-history]
+    proven: []
+    policy: https://connectavps.com/privacy-policy.html
+    shared:
+      value: partners
+      note: The website loads Google Analytics. The policy says that the account pages don't.
+      sources: [privacy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+
+  account:
+    email:
+      value: optional
+      note: You can sign up through its Telegram bot instead. Paying on the website needs one.
+      sources: [trial, payments]
+    personal_data: []
+    payment:
+      value: [card, bank, other_crypto]
+      note: Bank is Russia's SBP. It doesn't say which coins it takes.
+      sources: [payments]
+    deletion:
+      value: on_request
+      note: Through Telegram support. Until then, the policy lets it keep your account data.
+      sources: [privacy]
+
+  security:
+    protocols:
+      value: [other]
+      note: VLESS with REALITY.
+      sources: [vless, terms]
+    post_quantum:
+      value: null
+      note: It doesn't say.
+    kill_switch:
+      value: system
+      grade: ok
+      note: >-
+        Only on routers, where its software blocks traffic by default when the VPN drops. On phones and computers it's
+        down to the third-party app, so it's graded ok rather than good.
+      sources: [router-readme, about]
+    bypass:
+      value: some
+      note: Russian sites and services open outside the VPN and see your real IP address, and you can't turn that off in the phone and computer apps.
+      sources: [routing]
+    dns:
+      value: third_party
+      note: >-
+        Its router software uses Google's, or Yandex's and Google's for sites that skip the VPN. It doesn't say whose
+        the phone and computer apps get.
+      sources: [router-code]
+    ipv6:
+      value: blocked
+      note: On its router software. It doesn't say what happens on phones and computers.
+      sources: [router-code]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+      sources: [vless]
+    countries:
+      value: 16
+      note: Including Russia and Hong Kong.
+      sources: [vless]
+    server_countries:
+      value: [AL, CH, DE, FI, FR, HK, IE, JP, KZ, LV, NL, PL, RU, SG, TR, US]
+      sources: [vless]
+
+  features:
+    connections:
+      value: 3
+      note: On both plans. You can pay for up to seven more, from 35 roubles a month each.
+      sources: [pricing, terms]
+    multihop:
+      value: null
+      note: It doesn't say how Premium's extra connections for Russia's restricted mobile networks are routed.
+      sources: [pricing]
+    obfuscation:
+      value: [v2ray]
+      note: REALITY, which makes the connection look like an ordinary visit to a website.
+      sources: [vless]
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: By device rather than app, on its router software. The third-party apps have their own settings.
+      sources: [router, router-readme]
+    blocking:
+      value: [ads]
+      sources: [router-readme]
+    dedicated_ip:
+      value: true
+      note: In the Netherlands, for an extra fee. It's sold for ChatGPT and Claude.
+      sources: [dedicated-ip]
+    data_cap:
+      value: unlimited
+      sources: [pricing, terms]
+    censorship:
+      value: [RU]
+      sources: [home]
+
+  clients:
+    platforms:
+      value: [router]
+      note: An installer for OpenWrt routers. Everything else uses third-party apps such as Happ and INCY.
+      sources: [router, about]
+    open_source:
+      value: all
+      grade: ok
+      note: >-
+        The router installer is its only app, and that's on GitHub without a licence. Phones and computers use someone
+        else's app, and Happ isn't open source, so it's graded ok rather than good.
+      sources: [router-readme, happ]
+    telemetry:
+      value: none
+      note: The router installer's code has none. It does send Connecta an ID made from the router's hardware address, for the device limit.
+      sources: [router-code]
+    trackers:
+      value: null
+      grade: na
+      note: It has no Android app of its own.
+      sources: [about]
+    fdroid: false
+    releases:
+      value:
+        - { platform: router, date: 2026-12-29, source: router-code }
+
+  pricing:
+    monthly:
+      value: { amount: 180, currency: RUB }
+      note: 30 days of Standard. Premium is 250 roubles, and adds connections for Russia's restricted mobile networks.
+      sources: [pricing]
+    best:
+      value: { amount: 125.65, currency: RUB }
+      note: 1,507.80 roubles for a year of Standard.
+      sources: [pricing]
+    best_term: 12
+    renewal_increase:
+      value: 0
+      sources: [trial]
+    free_tier:
+      value: false
+      sources: [trial]
+    refund_days:
+      value: 14
+      note: You don't need a reason, but it can refuse repeat refunds or suspected fraud.
+      sources: [terms]
+    trial_days:
+      value: 7
+      note: Of Premium, without a card.
+      sources: [trial]
+
+  ethics:
+    misleading_claims:
+      value: false
+      note: It's told its customers that a VPN doesn't make you fully anonymous.
+      sources: [anonymity]
+    affiliates:
+      value: false
+      note: Its referral scheme pays 30% of what your friends top up, but only as account balance.
+      sources: [pricing]
+    review_sites:
+      value: false
+      note: Its "best VPN" page is a buying guide, and says that it isn't an independent ranking.
+      sources: [guide]
+    activism: false
+
+refs:
+  home:
+    url: https://connectavps.com/
+    title: Connecta VPN homepage (Russian)
+  about:
+    url: https://connectavps.com/o-servise
+    title: About Connecta and its official contacts (Russian)
+  privacy:
+    url: https://connectavps.com/privacy-policy.html
+    title: Privacy policy (8 December 2026, Russian)
+  terms:
+    url: https://connectavps.com/public-offer.html
+    title: Public offer (24 October 2026, Russian)
+  pricing:
+    url: https://connectavps.com/tarify
+    title: Plans and prices (Russian)
+  trial:
+    url: https://connectavps.com/vpn-s-probnym-periodom
+    title: Free trial, and what renewing costs (Russian)
+  payments:
+    url: https://connectavps.com/vpn-s-oplatoy-kartoy-mir
+    title: Ways to pay (Russian)
+  vless:
+    url: https://connectavps.com/vless
+    title: VLESS with REALITY, and the country list (Russian)
+  routing:
+    url: https://connectavps.com/blog/marshrutizaciya-v-happ
+    title: What goes through the VPN and what doesn't (Russian)
+  guide:
+    url: https://connectavps.com/luchshiy-vpn
+    title: Connecta's guide to choosing a VPN (Russian)
+  router:
+    url: https://connectavps.com/vpn-dlya-routera
+    title: Connecta on OpenWrt routers (Russian)
+  router-readme:
+    url: https://github.com/Connecta-VPS/ConnectaRouter
+    title: ConnectaRouter on GitHub (Russian)
+  router-code:
+    url: https://github.com/Connecta-VPS/ConnectaRouter/blob/e1ccd6c295b5235118fd5dfa0c95698d9cb5399e/install.sh
+    title: ConnectaRouter's installer, version 2026122902
+  remnawave-schema:
+    url: https://github.com/remnawave/backend/blob/6853666801d6d1925b6aec55824106100485777a/prisma/schema.prisma
+    title: RemnaWave panel database schema
+  remnawave-history:
+    url: https://github.com/remnawave/backend/blob/6853666801d6d1925b6aec55824106100485777a/src/modules/user-subscription-request-history/commands/count-and-delete-subscription-request-history/count-and-delete-subscription-request-history.handler.ts
+    title: RemnaWave keeps the last 24 subscription requests per user
+  telegram:
+    url: https://t.me/s/connecta_news?before=17
+    title: The first posts in Connecta's Telegram channel (Russian)
+  anonymity:
+    url: https://t.me/connecta_news/41
+    title: "Connecta on Telegram, Myth: a VPN makes you fully anonymous (Russian)"
+  dedicated-ip:
+    url: https://t.me/connecta_news/64
+    title: Connecta on Telegram, dedicated IP addresses (24 December 2026, Russian)
+  happ:
+    url: https://github.com/Happ-proxy/happ-android
+    title: Happ for Android on GitHub, releases only
+  rdap:
+    url: https://rdap.verisign.com/com/v1/domain/connectavps.com
+    title: connectavps.com registration record (RDAP)
+  review-reply:
+    url: https://vpnstatus.site/vpn/connecta-vpn
+    title: Connecta's official replies on VPN Status, 22 November 2026 (Russian)
