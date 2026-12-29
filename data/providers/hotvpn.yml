@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: HotVPN
 icon: hotvpn.png
-checked: 2026-12-19
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -49,10 +49,8 @@ criteria:
   logging:
     traffic:
       value: null
-      note: >-
-        The policy says it doesn't build a browsing history from your traffic or collect what you send, without
-        saying whether its servers log the sites you reach.
-      sources: [privacy]
+      note: The policy says it doesn't build a browsing history from your traffic or collect what you send, without saying whether its servers log the sites you reach. Older terms inside the Android app say it keeps no "direct logs" of what you do online.
+      sources: [privacy, apk]
     dns:
       value: null
       note: Its servers handle your DNS requests, and the policy doesn't say whether they're kept.
@@ -70,10 +68,8 @@ criteria:
       sources: [privacy]
     source_ip:
       value: null
-      note: >-
-        It doesn't say whether its connection records include your IP address. AdMob and Firebase use it to work out
-        your country or region.
-      sources: [privacy]
+      note: It doesn't say whether its connection records include your IP address. AdMob and Firebase use it to work out your country or region, and an older policy inside the Android app says error logs may include it.
+      sources: [privacy, apk]
     proven: []
     policy: https://hotvpn.pro/privacypolicy/
     shared:
@@ -101,6 +97,10 @@ criteria:
       value: []
       note: It's free.
       sources: [play]
+    deletion:
+      value: none
+      note: Its Google Play form says there's no way to ask for your data to be deleted.
+      sources: [play-data-safety]
 
   security:
     protocols:
@@ -197,8 +197,8 @@ criteria:
       note: Nothing renews.
     free_tier:
       value: true
-      note: Ad-supported.
-      sources: [home]
+      note: Ad-supported, and you watch an ad to double the speed.
+      sources: [home, apk]
     refund_days:
       value: null
       grade: na
