@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Jantit
 icon: vpn-jantit.png
-checked: 2026-12-19
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -10,8 +10,8 @@ criteria:
       sources: [home]
     legal_entity:
       value: null
-      note: Its policy and terms name no company, only VPN Jantit at a postal address in Magelang, Indonesia.
-      sources: [policy]
+      note: Its policy and terms name no company, only VPN Jantit.
+      sources: [policy, terms]
     owner:
       value: null
       note: Nobody behind it is named.
@@ -38,8 +38,8 @@ criteria:
     hq:
       value: ID
       evidence: claimed
-      note: Its policy gives a postal address in Magelang, Central Java, but names no company there or anywhere else.
-      sources: [policy]
+      note: Its terms are under Indonesian law, but it names no company there or anywhere else.
+      sources: [terms]
     entities:
       value: null
       note: It names no company in any country.
@@ -100,6 +100,10 @@ criteria:
         Bank is QRIS, Indonesia's QR code payments from bank and e-wallet apps. It also takes cryptocurrency,
         without saying which coins.
       sources: [policy, home]
+    retention:
+      value: on_close
+      note: Payment records are kept for as long as accounting and disputes need them, and connection logs for "a limited period".
+      sources: [policy]
     deletion:
       value: on_request
       note: You email it to close the account.
@@ -144,6 +148,10 @@ criteria:
       value: 10
       note: Two on a free account, and one for WireGuard on either.
       sources: [premium-vs-free]
+    dedicated_ip:
+      value: true
+      note: With a private server, from $6 a month.
+      sources: [home]
     multihop: false
     obfuscation:
       value: [v2ray]
@@ -208,7 +216,7 @@ criteria:
       sources: [premium-vs-free]
     refund_days:
       value: 0
-      note: Unused time goes back as points, never money.
+      note: Unused time goes back as points, not money, unless a paid account breaks and they can't fix it. You have 7 days to ask then.
       sources: [terms]
     free_data:
       value: unlimited
@@ -218,10 +226,8 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: >-
-        It promises to unblock any content your ISP blocks, and pitches itself for staying anonymous while it
-        logs each user's data use and devices.
-      sources: [home, premium-vs-free]
+      note: It promises to unblock any content your ISP blocks, while its terms say it may not work with every site.
+      sources: [premium-vs-free, terms]
     affiliates: false
     review_sites: false
     activism: false
