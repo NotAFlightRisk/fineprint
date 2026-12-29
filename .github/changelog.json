@@ -1,6 +1,8 @@
 {
-  "commit": "a7197228fd6692aa9527b906036e47ac52e6bc75",
+  "commit": "fe33617829cc7eee029d5180588e49ce2de3449e",
   "entries": [
+    {"date":"2026-12-29","commit":"fe33617","pr":1846,"id":"tegant-vpn","name":"Tegant VPN","checked":true,"changes":[{"key":"logging.timestamps","from":"Not logged (claimed)","to":"Unknown"},{"key":"logging.source_ip","grade":"good"},{"key":"security.kill_switch","from":"Unknown","to":"None","grade":"bad"},{"key":"features.split_tunnel","from":"Unknown","to":"No"},{"key":"features.auto_connect","from":"Not checked","to":"No"},{"key":"ethics.misleading_claims","from":"No","to":"Yes","grade":"bad"}]},
+    {"date":"2026-12-29","commit":"a89973d","pr":1845,"id":"astar-vpn","name":"Astar VPN","checked":true,"changes":[{"key":"security.dns"},{"key":"ethics.misleading_claims","grade":"bad"}]},
     {"date":"2026-12-29","commit":"a719722","pr":1844,"id":"eventvpn","name":"EventVPN","checked":true,"changes":[{"key":"transparency.audits","grade":"ok"},{"key":"transparency.disclosure","from":"No","to":"Yes","grade":"good"}]},
     {"date":"2026-12-29","commit":"e51827e","pr":1842,"id":"vpn-jantit","name":"VPN Jantit","checked":true,"changes":[{"key":"identity.legal_entity"},{"key":"jurisdiction.hq"},{"key":"account.retention","from":"Not checked","to":"Deleted when you close the account","grade":"good"},{"key":"features.dedicated_ip","from":"Not checked","to":"Yes"},{"key":"pricing.refund_days","grade":"bad"},{"key":"ethics.misleading_claims","grade":"bad"}]},
     {"date":"2026-12-29","commit":"4a22262","pr":1843,"id":"vpn-private","name":"VPN Private","checked":true,"changes":[{"key":"security.dns","from":"Unknown","to":"Someone else's","grade":"bad"}]},
