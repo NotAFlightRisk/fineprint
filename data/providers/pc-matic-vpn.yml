@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: PC Matic VPN
 icon: pc-matic-vpn.png
-checked: 2026-12-21
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -189,9 +189,10 @@ criteria:
       note: On Windows, for apps and websites.
       sources: [kb-setup, kb-website]
     blocking:
-      value: null
-      note: The Windows app has a Threat Protection setting, but PC Matic doesn't say what it blocks.
-      sources: [kb-windows, kb-stealth-disconnect]
+      value: [malware]
+      evidence: claimed
+      note: Malicious site blocking is on both plans. It doesn't say how it works.
+      sources: [product, kb-windows]
     torrenting:
       value: all
       note: Both plans protect torrent clients, and nothing limits it to certain servers.
@@ -265,10 +266,10 @@ criteria:
       sources: [tiers-2026]
     refund_days:
       value: 30
-      note: First purchases only. Renewals and app store purchases aren't refunded.
-      sources: [refund]
+      note: First purchases only, and not once you've set it up, though the terms say no questions asked. Renewals and app store purchases aren't refunded.
+      sources: [refund, terms]
     refund_terms:
-      value: [app_store_excluded, once_only]
+      value: [usage_limit, app_store_excluded, once_only]
       sources: [refund]
     cancel:
       value: self
@@ -277,10 +278,8 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: >-
-        It promises to make you "anonymous" with "military-grade encryption", and calls itself the fastest
-        VPN in the world off an unnamed third party's test.
-      sources: [product]
+      note: Its VPN page says "We also don't log anything", connection times included, while its policy lists connection timestamps and your IP address. Its store listing promises to make you "anonymous".
+      sources: [product, privacy, play]
     affiliates:
       value: true
       sources: [affiliates]
@@ -363,9 +362,6 @@ refs:
   kb-router:
     url: https://knowledgebase.pcmatic.com/article/525-install-vpn-on-router-stealth-only
     title: Install VPN on router (Stealth only)
-  kb-stealth-disconnect:
-    url: https://knowledgebase.pcmatic.com/article/527-stealth-vpn-disconnect-internet
-    title: Stealth VPN disconnects the internet
   kb-home:
     url: https://knowledgebase.pcmatic.com/
     title: PC Matic Home Support knowledge base
