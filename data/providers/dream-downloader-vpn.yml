@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN - Proxy Master (Dream Downloader)
 icon: dream-downloader-vpn.png
-checked: 2026-12-21
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -29,7 +29,7 @@ criteria:
       sources: [contact, terms, app-store-eu]
     sister_brands:
       value: []
-      note: Dream Downloader's other apps are a sticker maker, a GIF maker and a business card scanner.
+      note: Dream Downloader's other apps are a GIF maker and a business card scanner.
       sources: [developer-apps]
     acquisitions:
       value: []
@@ -132,7 +132,9 @@ criteria:
       note: The policy says the servers are under its "exclusive control", but not whether it owns or rents them.
       sources: [policy]
     virtual_locations:
-      value: null
+      value: none
+      evidence: claimed
+      sources: [policy]
     servers:
       value: null
       note: The listing only promises "global" servers.
@@ -170,9 +172,7 @@ criteria:
       note: The app's source code isn't published.
     telemetry:
       value: null
-      note: >-
-        The app carries Firebase Analytics and AdMob, and the App Store label declares identifiers used to track you.
-        Nothing says whether the analytics can be turned off.
+      note: The app carries Firebase Analytics and AdMob. The policy calls the analytics anonymous, while the App Store label links your purchases, user ID and device ID to you. Nothing says whether it can be turned off.
       sources: [policy, app-store]
     trackers:
       value: null
