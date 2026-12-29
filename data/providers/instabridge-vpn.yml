@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Instabridge VPN
 icon: instabridge-vpn.png
-checked: 2026-12-26
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -97,9 +97,7 @@ criteria:
     incidents:
       value: []
       grade: ok
-      note: >-
-        A 2026 study of 281 free Android VPNs caught the app sending some of its own data unencrypted. No response or fix
-        is on record, so it's graded ok rather than good.
+      note: A 2026 study of 281 free Android VPNs caught the app sending some of its own data unencrypted, and your phone's advertising ID. No response or fix is on record, so it's graded ok rather than good.
       sources: [ndss-2026]
     disclosure:
       value: false
@@ -188,7 +186,7 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-12-23
+          date: 2026-12-29
           source: play
 
   pricing:
@@ -217,9 +215,7 @@ criteria:
       sources: [apk]
     refund_days:
       value: 2
-      note: >-
-        The terms give you 48 hours, or 30 days if it's Instabridge's fault you can't use it. Its Pro page promises a
-        30-day money-back guarantee.
+      note: The terms give you 48 hours, or 30 days if it's Instabridge's fault you can't use it. In the EU, EEA and UK it's 14 days, but it'll ask you to give that up when you buy. Its Pro page promises a 30-day money-back guarantee.
       sources: [terms, pro]
     refund_terms:
       value: [usage_limit]
@@ -237,9 +233,7 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: >-
-        Its Pro page promises "No hidden fees" and a 30-day money-back guarantee, but the checkout adds 34.53%
-        in taxes and fees and the terms only give you 48 hours to change your mind.
+      note: Its Pro page promises "No hidden fees" and a 30-day money-back guarantee, but the checkout adds 34.53% in taxes and fees, and the terms only give most people 48 hours to change their mind.
       sources: [pro, checkout, terms]
     affiliates: false
     review_sites: false
