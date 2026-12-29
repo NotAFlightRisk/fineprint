@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: MaxiVPN
 icon: maxivpn.png
-checked: 2026-12-21
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -22,14 +22,12 @@ criteria:
       sources: [app-store]
     team:
       value: anonymous
-      note: Its homepage promises a "non-hidden team", but neither it nor VPNWholesaler names anyone.
-      sources: [home, vw-about]
+      note: Its homepage promises a "non-hidden team", but only a copyright agent is named, in the terms.
+      sources: [home, vw-about, terms]
     sister_brands:
       value: []
-      note: >-
-        Keenow, which calls MaxiVPN its newer product, closed in December 2024 and moved its paying
-        users across. Webistics also sells the same VPN network to other companies' brands.
-      sources: [keenow, vw-home]
+      note: Keenow, which calls MaxiVPN its newer product, closed in December 2024 and moved its paying users across. Webistics also sells the same VPN network to other companies' brands, and VPN99, sold by Shopcut, gives the same address and phone number on Google Play.
+      sources: [keenow, vw-home, vpn99-play, play]
     acquisitions:
       value: []
       sources: [terms]
@@ -57,19 +55,19 @@ criteria:
       note: Lookups made through the VPN aren't logged. Lookups to its DNS from outside the VPN are kept for 7 days.
       sources: [vw-logging, privacy]
     timestamps:
-      value: 'yes'
+      value: "yes"
       evidence: claimed
       note: >-
         Its own policy keeps personal data until you ask for it to be deleted. The VPNWholesaler
         network it runs on says up to 12 months.
       sources: [privacy, vw-logging]
     bandwidth:
-      value: 'yes'
+      value: "yes"
       evidence: claimed
       note: Kept per session, for abuse checks and its fair usage policy.
       sources: [privacy, vw-logging]
     source_ip:
-      value: 'yes'
+      value: "yes"
       evidence: claimed
       note: The IP you connect from is kept alongside your connection times.
       sources: [privacy, vw-logging]
@@ -133,9 +131,10 @@ criteria:
         its apps do.
       sources: [windows-app, android-app, privacy-anonymity]
     dns:
-      value: null
-      note: The apps point DNS at two resolvers on Scaleway and Microsoft servers, without saying who runs them.
-      sources: [android-app, dns-primary, dns-secondary]
+      value: first_party
+      evidence: claimed
+      note: VPNWholesaler, whose network it runs on, says it has its own. The apps point at two resolvers on Scaleway and Microsoft servers.
+      sources: [vw-home, android-app, dns-primary, dns-secondary]
 
   infra:
     ram_only:
@@ -143,7 +142,8 @@ criteria:
       note: It doesn't say whether its servers run from RAM.
     hosting:
       value: null
-      note: It doesn't say whether it owns any of its servers.
+      note: It doesn't say whether it owns any of its servers. It claims access to millions of residential IP addresses, without saying whose they are.
+      sources: [borderless]
     virtual_locations:
       value: null
       note: It doesn't say whether any locations, China among them, are virtual.
@@ -157,7 +157,57 @@ criteria:
       note: The location list on its homepage has 48.
       sources: [home]
     server_countries:
-      value: [US, CA, MX, CO, BR, CL, AR, SA, AE, IL, ZA, GB, BE, FR, NL, IE, LU, DE, CH, DK, IT, CZ, 'NO', MD, AT, RS, ES, SE, PL, HU, LV, FI, BG, GR, RO, TR, RU, UA, IN, KR, CN, JP, HK, MY, TW, SG, AU, NZ]
+      value:
+        [
+          US,
+          CA,
+          MX,
+          CO,
+          BR,
+          CL,
+          AR,
+          SA,
+          AE,
+          IL,
+          ZA,
+          GB,
+          BE,
+          FR,
+          NL,
+          IE,
+          LU,
+          DE,
+          CH,
+          DK,
+          IT,
+          CZ,
+          "NO",
+          MD,
+          AT,
+          RS,
+          ES,
+          SE,
+          PL,
+          HU,
+          LV,
+          FI,
+          BG,
+          GR,
+          RO,
+          TR,
+          RU,
+          UA,
+          IN,
+          KR,
+          CN,
+          JP,
+          HK,
+          MY,
+          TW,
+          SG,
+          AU,
+          NZ,
+        ]
       note: The homepage claims 49 countries, but its list has 48.
       sources: [home]
 
@@ -180,9 +230,10 @@ criteria:
       value: false
       sources: [android-app, windows-app]
     blocking:
-      value: [ads]
-      note: An AdBlock switch in the apps, with no word on how it works.
-      sources: [windows-app]
+      value: [ads, malware]
+      evidence: claimed
+      note: An AdBlock switch in the apps, with no word on how it works. The Chrome extension says it blocks malicious sites too.
+      sources: [windows-app, purchase]
     torrenting:
       value: some
       note: The homepage says it supports torrenting on designated P2P servers.
@@ -323,7 +374,7 @@ refs:
     title: VPNWholesaler, supported platforms and protocols
   keenow:
     url: https://www.keenow.com/
-    title: 'Keenow VPN has been retired. Please migrate to MaxiVPN.'
+    title: "Keenow VPN has been retired. Please migrate to MaxiVPN."
   app-store:
     url: https://apps.apple.com/us/app/maxivpn-fastest-vpn-proxy/id1497922505
     title: MaxiVPN on the App Store (US)
@@ -348,3 +399,6 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  vpn99-play:
+    url: https://play.google.com/store/apps/details?id=com.vpn99
+    title: VPN99 by Shopcut LLC on Google Play
