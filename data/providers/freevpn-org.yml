@@ -108,7 +108,8 @@ criteria:
             theirs and warned him it would act if he wrote about it, and the data was leaked on a hacking forum.
           handled: poorly
           source: databreaches
-      sources: [databreaches, hibp]
+      note: In 2023 researchers found that a hostile Wi-Fi network could make its Mac and iPhone apps send traffic outside the VPN (TunnelCrack). We found no response or fix from FreeVPN.org.
+      sources: [databreaches, hibp, tunnelcrack]
     disclosure:
       value: true
       sources: [security-txt, trust]
@@ -386,3 +387,6 @@ refs:
   masa-2026:
     url: https://cert.appdefensealliance.org/certifications/10292/report/download
     title: TAC Infosec, MASA compliance report for Free VPN for Android 4.056 (October 2026)
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: 'Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)'

@@ -148,7 +148,8 @@ criteria:
             no full fix for Android.
           handled: well
           source: blind-path-statement
-      sources: [cve-2026-2638, hidden-links-2025]
+      note: In 2023 researchers found that a hostile Wi-Fi network could make its Mac and iPhone apps send traffic outside the VPN (TunnelCrack). We found no response or fix from X-VPN.
+      sources: [cve-2026-2638, hidden-links-2025, tunnelcrack]
     disclosure:
       value: true
       sources: [bug-bounty]
@@ -569,3 +570,6 @@ refs:
   ghostguard:
     url: https://apps.apple.com/us/app/ghostguard-best-vpn-proxy/id1550242560
     title: GhostGuard - BEST VPN PROXY on the App Store (US)
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: 'Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)'

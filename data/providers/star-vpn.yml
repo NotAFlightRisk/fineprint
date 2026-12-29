@@ -91,6 +91,9 @@ criteria:
       sources: [home]
     incidents:
       value: []
+      grade: ok
+      note: In 2023 researchers found that a hostile Wi-Fi network could make its Windows, Mac and iPhone apps send traffic outside the VPN (TunnelCrack). We found no response or fix from Star VPN, so it's graded ok rather than good.
+      sources: [tunnelcrack]
     disclosure:
       value: false
       note: There's no security.txt or disclosure policy on its site.
@@ -299,3 +302,6 @@ refs:
   now-vpn-star:
     url: https://play.google.com/store/apps/details?id=com.nord.star.vpn
     title: Star VPN on Google Play, from Now VPN's developer Star Core Studio
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: 'Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)'
