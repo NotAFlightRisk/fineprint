@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPNHouse
 icon: vpnhouse.png
-checked: 2026-12-26
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -100,7 +100,7 @@ criteria:
 
   account:
     email:
-      value: required
+      value: optional
       note: The free mobile apps work without an account, but paid plans are tied to an email address.
       sources: [app-store, windows]
     personal_data: []
@@ -214,13 +214,13 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-12-18
+          date: 2026-12-26
           source: app-store
         - platform: android
-          date: 2026-12-21
+          date: 2026-12-28
           source: play
         - platform: browser
-          date: 2026-05-09
+          date: 2026-12-29
           source: chrome-extension
     store_label:
       value: tracking
@@ -253,6 +253,9 @@ criteria:
       value: self
       note: From the account page. App store subscriptions follow the store's rules.
       sources: [refund-policy]
+    free_data:
+      value: unlimited
+      sources: [unlimited-post, ios-page]
 
   ethics:
     misleading_claims:
@@ -270,8 +273,9 @@ criteria:
 
   other:
     support:
-      value: [email]
-      sources: [policy]
+      value: [email, live_chat]
+      note: Live chat is on Telegram.
+      sources: [policy, referral-terms]
 
 refs:
   home:
