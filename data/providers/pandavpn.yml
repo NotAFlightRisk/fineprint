@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: PandaVPN
 icon: pandavpn.png
-checked: 2026-12-19
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -53,14 +53,17 @@ criteria:
     dns:
       value: none
       evidence: claimed
-      sources: [privacy-policy]
+      note: That's from its FAQ, as the policy doesn't mention DNS.
+      sources: [faq-privacy]
     timestamps:
       value: null
-      note: The policy rules out activity and DNS logs but doesn't say whether connection times are kept.
+      note: The policy rules out activity logs but doesn't say whether connection times are kept.
       sources: [privacy-policy]
     bandwidth:
       value: null
-      note: The policy doesn't say whether data use is counted per account.
+      note: >-
+        The app's own data counter stays in your device's memory, but the policy doesn't say whether the servers count it
+        per account.
       sources: [privacy-policy]
     source_ip:
       value: null
@@ -92,8 +95,8 @@ criteria:
     personal_data: []
     payment:
       value: [card, paypal, app_store, bitcoin, other_crypto]
-      note: Other crypto includes USDT, and some regions get local wallets or UnionPay.
-      sources: [faq-billing, faq-privacy]
+      note: Other crypto is USDT. Some regions get Alipay, local wallets or bank transfers too.
+      sources: [payment-methods]
     deletion:
       value: self
       sources: [faq-billing]
@@ -101,8 +104,8 @@ criteria:
   security:
     protocols:
       value: [wireguard, proprietary]
-      note: Automatic picks between WireGuard and its own PandaVPN protocol. The CLI docs mention OpenVPN but don't list it as a mode.
-      sources: [faq-app, faq-cli]
+      note: Automatic picks between WireGuard and its own PandaVPN protocol.
+      sources: [connection-modes]
     post_quantum: none
     kill_switch:
       value: app
@@ -128,10 +131,14 @@ criteria:
       sources: [server-locations]
     servers:
       value: 6000
-      sources: [server-locations, home]
+      evidence: claimed
+      note: >-
+        Only PandaVPN Lite's App Store listing gives a number, 6,000+. Its site counts 219 locations on one page and 232
+        on another.
+      sources: [lite, server-locations, home]
     countries:
       value: 102
-      note: Countries and territories in its server table on 2026-12-19, including Hong Kong, Taiwan and Puerto Rico.
+      note: Countries and territories in its server table on 2026-12-29, including Hong Kong, Taiwan and Puerto Rico.
       sources: [server-locations]
     server_countries:
       value: [AE, AL, AM, AO, AR, AT, AU, AZ, BA, BD, BE, BG, BH, BR, BY, CA, CH, CL, CO, CR, CY, CZ, DE, DK, DZ, EC, EE, EG, ES, FI, FR, GB, GE, GH, GR, GT, HK, HR, HU, ID, IE, IL, IN, IQ, IS, IT, JO, JP, KE, KG, KH, KR, KZ, LA, LT, LU, LV, LY, MA, MD, ME, MK, MM, MN, MX, MY, MZ, NG, NL, NO, NP, NZ, OM, PA, PE, PH, PK, PL, PR, PT, PY, QA, RO, RS, RU, SA, SE, SG, SI, SK, TH, TJ, TN, TR, TT, TW, UA, US, UY, UZ, VN, ZA]
@@ -144,34 +151,36 @@ criteria:
       sources: [terms, pricing, faq-billing]
     multihop: false
     obfuscation:
-      value: [shadowsocks]
-      note: Its own PandaVPN protocol is built on Shadowsocks.
-      sources: [faq-cli]
+      value: null
+      note: It doesn't say whether its own PandaVPN protocol disguises your traffic.
+      sources: [connection-modes]
     port_forwarding:
       value: false
       note: Some servers are marked for BitTorrent, but there's no port forwarding.
       sources: [faq-app]
     split_tunnel:
       value: true
-      note: By the region of the site or service rather than by app, only with its own protocol, and not in the TV apps. The CLI has a GFWList mode and Chinese DNS examples, though the terms say it isn't offered in mainland China.
-      sources: [faq-app, faq-cli, terms]
+      note: >-
+        By app on Android and Android TV. Elsewhere it's by the region or address of the site, and only with its own
+        protocol. The CLI has a GFWList mode, though the terms say it isn't offered in mainland China.
+      sources: [split-tunnelling, faq-cli, terms]
     blocking:
       value: [ads]
       note: Android and iOS only.
       sources: [faq-privacy]
     torrenting:
       value: some
-      note: A BitTorrent server group allows it, and servers tagged NO BitTorrent don't.
-      sources: [faq-app, server-locations]
+      note: Only on its BitTorrent server group.
+      sources: [faq-app]
     data_cap:
       value: unlimited
       sources: [home]
     streaming:
-      value: [netflix, disney_plus, hulu, max]
-      sources: [home, server-locations]
+      value: [netflix, disney_plus, max]
+      sources: [server-locations]
     custom_dns:
       value: true
-      note: In the Android app.
+      note: In the Android app, and only for lookups outside the tunnel.
       sources: [play]
 
   clients:
@@ -181,7 +190,7 @@ criteria:
       sources: [download-linux, download-windows, download-ios, faq-getting-started]
     open_source:
       value: none
-      note: Its GitHub repository holds only a readme, and the terms forbid reverse engineering the apps.
+      note: Its GitHub repository only hosts downloads, and the terms forbid reverse engineering the apps.
       sources: [github, terms]
     telemetry:
       value: null
@@ -210,7 +219,7 @@ criteria:
           date: 2026-12-15
           source: appstore
         - platform: android
-          date: 2026-12-11
+          date: 2026-12-23
           source: play
     store_label:
       value: linked
@@ -218,6 +227,10 @@ criteria:
     tv:
       value: [android_tv, apple_tv]
       sources: [release-notes]
+    verifiable:
+      value: [signed]
+      note: Its GitHub releases list a SHA-256 checksum for every file.
+      sources: [github]
 
   pricing:
     monthly:
@@ -248,18 +261,15 @@ criteria:
     trial_days:
       value: 3
       note: Only for first-time subscribers to a yearly plan through Google Play or the App Store.
-      sources: [faq-billing, play]
+      sources: [free-trial]
     cancel:
       value: self
       sources: [terms]
 
   ethics:
     misleading_claims:
-      value: true
-      note: >-
-        Its Play listing calls its no-logs policy "verified" with no audit published, and its site promises
-        "complete anonymity" and that "no one can snoop your data".
-      sources: [play, server-locations, home]
+      value: false
+      sources: [home, play, appstore]
     affiliates:
       value: true
       sources: [affiliates]
@@ -286,12 +296,12 @@ refs:
     title: Terms of Service (archived May 2026)
   privacy-policy:
     url: https://www.pandavpnpro.com/privacy-policy
-    title: Privacy Policy
+    title: Privacy Policy (last updated 10 December 2026)
   pricing:
     url: https://www.pandavpnpro.com/pricing
     title: Pricing
   server-locations:
-    url: https://www.pandavpnpro.com/server-details
+    url: https://www.pandavpnpro.com/vpn-servers
     title: VPN server locations
   affiliates:
     url: https://www.pandavpnpro.com/affiliate-program
@@ -305,6 +315,18 @@ refs:
   faq-app:
     url: https://www.pandavpnpro.com/faq/product-app-behavior
     title: Product and app behaviour FAQ
+  connection-modes:
+    url: https://www.pandavpnpro.com/faq/connection/connection-modes
+    title: Connection modes FAQ
+  split-tunnelling:
+    url: https://www.pandavpnpro.com/faq/connection/split-tunneling
+    title: Split tunnelling FAQ
+  payment-methods:
+    url: https://www.pandavpnpro.com/faq/account-billing/payment-methods
+    title: Payment methods FAQ
+  free-trial:
+    url: https://www.pandavpnpro.com/faq/account-billing/free-trial
+    title: Free locations and 3-day trial FAQ
   faq-cli:
     url: https://www.pandavpnpro.com/faq/cli
     title: PandaVPN CLI FAQ
@@ -326,6 +348,9 @@ refs:
   appstore:
     url: https://apps.apple.com/us/app/id1450910298
     title: PandaVPN on the App Store
+  lite:
+    url: https://apps.apple.com/us/app/pandavpn-lite-vpn-proxy/id1466932207
+    title: PandaVPN Lite on the App Store
   play:
     url: https://play.google.com/store/apps/details?id=com.pandavpn.androidproxy
     title: PandaVPN on Google Play
