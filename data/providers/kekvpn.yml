@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: KekVPN
 icon: kekvpn.svg
-checked: 2026-12-26
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -64,9 +64,7 @@ criteria:
       sources: [privacy-data]
     source_ip:
       value: null
-      note: >-
-        The connection statistics leave it out, but the policy says its backend uses your IP address for security and
-        doesn't say whether its 30-day server logs include it.
+      note: The connection statistics leave it out, and keep the country, region and internet provider worked out from it for up to 30 days. The policy also says its backend uses your IP address for security, without saying whether its 30-day server logs include it.
       sources: [privacy-data, privacy-retention]
     proven: []
     policy: https://kekvpn.com/privacy
@@ -196,7 +194,7 @@ criteria:
     trackers:
       value: 0
       evidence: tested
-      note: Version 2.2.1, checked against Exodus Privacy's tracker list.
+      note: Version 2.2.2, checked against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
     releases:
@@ -205,7 +203,7 @@ criteria:
           date: 2026-12-22
           source: app-store
         - platform: android
-          date: 2026-12-09
+          date: 2026-12-21
           source: play
     store_label:
       value: linked
@@ -213,6 +211,10 @@ criteria:
     tv:
       value: [android_tv, apple_tv]
       sources: [faq]
+    verifiable:
+      value: [signed]
+      note: A SHA-256 checksum for the Android APK on GitHub.
+      sources: [android-releases]
 
   pricing:
     monthly:
@@ -331,10 +333,13 @@ refs:
     title: Apps by Stix LLC on Google Play
   android:
     url: https://play.google.com/store/apps/details?id=com.kekvpn.app
-    title: KekVPN for Android 2.2.1, on Xray-core
+    title: KekVPN for Android 2.2.2, on Xray-core
   android-vpn:
     url: https://developer.android.com/reference/android/net/VpnService.Builder#allowFamily(int)
     title: Android's VPN API, which blocks IPv6 unless an app sets it up
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  android-releases:
+    url: https://github.com/KekVPN/android/releases
+    title: KekVPN for Android releases on GitHub, with checksums
