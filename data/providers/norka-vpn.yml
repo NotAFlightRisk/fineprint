@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Norka VPN
 icon: norka-vpn.png
-checked: 2026-12-21
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -172,6 +172,9 @@ criteria:
       value: null
     blocking:
       value: null
+    torrenting:
+      value: banned
+      sources: [terms]
 
   clients:
     platforms:
@@ -199,10 +202,10 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-12-14
+          date: 2026-12-29
           source: app-store
         - platform: android
-          date: 2026-11-12
+          date: 2026-12-27
           source: play
     store_label:
       value: tracking
@@ -229,13 +232,17 @@ criteria:
       evidence: claimed
       sources: [play, home]
     refund_days:
-      value: null
-      note: Store purchases follow Apple's and Google's rules, and the terms say nothing on refunds for the website.
+      value: 2
+      note: For plans bought on its website, and it decides whether to pay out. Store purchases follow Apple's and Google's rules.
       sources: [terms]
     cancel:
       value: self
       note: From your account on its website, or in the App Store or Google Play.
       sources: [faq]
+    trial_days:
+      value: 3
+      note: Once, in the phone apps.
+      sources: [faq, app-store]
 
   ethics:
     misleading_claims:
