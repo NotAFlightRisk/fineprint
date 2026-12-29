@@ -1,6 +1,8 @@
 {
-  "commit": "6d19a7fa03f3cf9153f4a908e6df9582943e1123",
+  "commit": "8e9760b89a3ef71742e663bd6ccad1e44487328d",
   "entries": [
+    {"date":"2026-12-29","commit":"690d2b4","pr":1865,"id":"nymvpn","name":"NymVPN","changes":[{"key":"logging.shared","from":"Not checked","to":"Only to run the service","grade":"good"}]},
+    {"date":"2026-12-29","commit":"1da8786","pr":1866,"id":"trust-zone","name":"Trust.Zone","changes":[{"key":"logging.shared","from":"Not checked","to":"Only to run the service","grade":"good"}]},
     {"date":"2026-12-29","commit":"36c36f0","pr":1863,"id":"easylight-vpn","name":"EasyLight VPN","checked":true,"changes":[{"key":"logging.shared","grade":"bad"},{"key":"transparency.incidents","grade":"good"},{"key":"security.protocols","grade":"bad"},{"key":"features.obfuscation","grade":"good"},{"key":"clients.releases","grade":"good"},{"key":"pricing.refund_terms","added":["Once per customer"],"grade":"ok"}]},
     {"date":"2026-12-29","commit":"504555b","pr":1864,"id":"vpnhouse","name":"VPNHouse","checked":true,"changes":[{"key":"account.email","from":"Required","to":"Optional","grade":"ok"},{"key":"clients.releases","grade":"good"},{"key":"pricing.free_data","from":"Not checked","to":"Unlimited"},{"key":"other.support","added":["Live chat"]}]},
     {"date":"2026-12-29","commit":"2a41717","pr":1862,"id":"pc-matic-vpn","name":"PC Matic VPN","checked":true,"changes":[{"key":"features.blocking","from":"Unknown","to":"Malware (claimed)"},{"key":"pricing.refund_days","grade":"good"},{"key":"pricing.refund_terms","added":["Only if you've barely used it"],"grade":"ok"},{"key":"ethics.misleading_claims","grade":"bad"}]},
