@@ -1,20 +1,18 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Super VPN
 icon: super-vpn.png
-checked: 2026-12-21
+checked: 2026-12-29
 
 criteria:
   identity:
     website:
-      value: https://www.supershell.me
+      value: https://www.fastv.mobi
+      note: The website its apps link to. Its older one, supershell.me, was just a parked domain by 29 December 2026.
       sources: [home]
     legal_entity:
       value: TOPAPPS TECH PTE. LTD.
-      note: >-
-        It sells the apps on Google Play and the App Store, signs the privacy policy the apps link to, and is
-        in the website's footer. The website's own policy and terms name Hotspot VPN Pte. Ltd. and Hotspot VPN
-        Ltd instead.
-      sources: [play, app-store, app-privacy, home, privacy, terms, register]
+      note: It sells the apps on Google Play and the App Store, and its name is on their privacy policy and terms. VPN Super Inc., a different company, sued it in January 2026 over the names of its apps.
+      sources: [play, app-store, app-privacy, terms, register, court-2026]
     owner:
       value: null
       note: Who owns TOPAPPS TECH isn't public.
@@ -55,28 +53,28 @@ criteria:
     traffic:
       value: none
       evidence: claimed
-      sources: [privacy]
+      sources: [app-privacy]
     dns:
       value: none
       evidence: claimed
-      sources: [privacy]
+      sources: [app-privacy]
     timestamps:
       value: aggregate
       evidence: claimed
       note: Whether you connected on a given day, and to which location, but not the time.
-      sources: [privacy]
+      sources: [app-privacy]
     bandwidth:
       value: aggregate
       evidence: claimed
       note: A running total of the data each user transfers.
-      sources: [privacy]
+      sources: [app-privacy]
     source_ip:
       value: none
       evidence: claimed
       note: It keeps the country and ISP you connect from instead.
-      sources: [privacy]
+      sources: [app-privacy]
     proven: []
-    policy: https://www.supershell.me/about/privacy.html
+    policy: https://www.fastv.mobi/about/privacy.html
     shared:
       value: partners
       note: Free users get ads from AdMob, Facebook, Unity, Vungle and Smaato, which the policy says can collect data about you themselves.
@@ -90,20 +88,18 @@ criteria:
     incidents:
       value: []
       grade: ok
-      note: >-
-        A 2026 study of 281 free Android VPNs caught this app and its Privacy Guard sister sending some of their own data
-        unencrypted. No response or fix is on record, so it's graded ok rather than good.
-      sources: [ndss-2026]
+      note: A 2026 study of 281 free Android VPNs caught this app and its Privacy Guard sister sending some of their own data unencrypted. No fix is on record, and its Google Play data safety form still says "Data isn't encrypted", so it's graded ok rather than good.
+      sources: [ndss-2026, play-data-safety]
     disclosure:
       value: false
-      note: Neither of its websites has a security.txt, and nothing says how to report a security bug.
+      note: Its website has no security.txt, and nothing says how to report a security bug.
       sources: [home, app-privacy]
 
   account:
     email:
       value: optional
       note: The apps work without an account, though the Android app has an optional email or Google sign-in.
-      sources: [play, privacy, apk]
+      sources: [play, app-privacy, apk]
     personal_data: []
     payment:
       value: [app_store, bank]
@@ -112,7 +108,7 @@ criteria:
     retention:
       value: no_limit
       note: Kept for as long as it says it needs it, with no set time.
-      sources: [privacy, app-privacy]
+      sources: [app-privacy]
     deletion:
       value: on_request
       sources: [app-privacy]
@@ -143,7 +139,7 @@ criteria:
     hosting:
       value: null
       note: The policy says its servers are in data centres, without saying whether it owns or rents them.
-      sources: [privacy]
+      sources: [app-privacy]
     virtual_locations:
       value: null
       note: It doesn't say where its servers physically sit.
@@ -174,19 +170,21 @@ criteria:
       sources: [apk]
     blocking:
       value: null
-      note: Its websites say it blocks ads and malicious sites, a setting the Android app doesn't have.
+      note: Its website says it blocks ads and malicious sites, a setting the Android app doesn't have.
       sources: [home, apk]
+    torrenting:
+      value: banned
+      note: Google Play says it doesn't provide "any P2P (peer to peer) service".
+      sources: [play]
     data_cap:
       value: unlimited
-      note: The terms let it suspend anyone using well above the average user's bandwidth for long periods.
-      sources: [terms, app-privacy]
+      note: The policy says it may get in touch with anyone using more data than thousands of others put together.
+      sources: [play, app-privacy]
 
   clients:
     platforms:
       value: [ios, android]
-      note: >-
-        On iOS the same company sells it as VPN - Fast & Secure VPN ™, from a twin website at fastv.mobi. Its
-        bundle ID is com.hotspotvpn.super4-ios.
+      note: It's called VPN Proxy Speed - Free VPN ™ on Google Play these days, with Super VPN dropped from the name. On iOS the same company sells it as VPN - Fast & Secure VPN ™, with the bundle ID com.hotspotvpn.super4-ios.
       sources: [play, app-store]
     open_source: none
     telemetry:
@@ -195,7 +193,7 @@ criteria:
         The policy collects usage statistics, connection diagnostics and crash reports "with your permission".
         The Android app carries Firebase Analytics, Yandex AppMetrica and MyTracker alongside a dozen ad networks,
         and the iOS app's labels say device identifiers are used to track you.
-      sources: [privacy, apk, app-store]
+      sources: [app-privacy, apk, app-store]
     trackers:
       value: 19
       evidence: tested
@@ -209,7 +207,7 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-11-17
+          date: 2026-12-21
           source: play
         - platform: ios
           date: 2026-12-18
@@ -237,7 +235,7 @@ criteria:
     free_tier:
       value: true
       note: Ad-supported.
-      sources: [privacy]
+      sources: [app-privacy]
     refund_days:
       value: 30
       note: For 1 and 2-year plans. Plans of up to 6 months get 7 days, and the 1-day and 1-week plans can't be refunded.
@@ -268,14 +266,11 @@ criteria:
 
 refs:
   home:
-    url: https://www.supershell.me/
-    title: VPN Free Super homepage
-  privacy:
-    url: https://www.supershell.me/about/privacy.html
-    title: Privacy Policy (Hotspot VPN Pte. Ltd.)
+    url: https://www.fastv.mobi/
+    title: Fast & Secure VPN ™ homepage
   terms:
-    url: https://www.supershell.me/about/tos.html
-    title: Terms of Services (Hotspot VPN Ltd)
+    url: https://www.fastv.mobi/about/tos.html
+    title: Terms of Service for its Android apps (17 November 2026)
   app-privacy:
     url: https://www.fastv.mobi/about/privacy.html
     title: Privacy Policy linked from the apps (TOPAPPS TECH PTE LTD)
@@ -284,10 +279,10 @@ refs:
     title: TOPAPPS TECH PTE. LTD. (UEN 202226773N), ACRA corporate entities dataset
   play:
     url: https://play.google.com/store/apps/details?id=com.supervpn.vpn.free.proxy&hl=en
-    title: VPN Proxy Speed - Super VPN on Google Play
+    title: VPN Proxy Speed - Free VPN ™ on Google Play
   play-data-safety:
     url: https://play.google.com/store/apps/datasafety?id=com.supervpn.vpn.free.proxy&hl=en
-    title: VPN Proxy Speed - Super VPN data safety on Google Play
+    title: VPN Proxy Speed - Free VPN ™ data safety on Google Play
   play-2020:
     url: https://web.archive.org/web/20200414162428/https://play.google.com/store/apps/details?hl=en&id=com.supervpn.vpn.free.proxy
     title: Super VPN on Google Play, by Hotspot VPN & Proxy Master (archived April 2020)
@@ -315,3 +310,6 @@ refs:
   ndss-2026:
     url: https://www.ndss-symposium.org/wp-content/uploads/2026-s1573-paper.pdf
     title: 'Wang et al., MVPNalyzer: Auditing the Security & Privacy of Mobile VPNs (NDSS 2026), Table VI'
+  court-2026:
+    url: https://www.govinfo.gov/content/pkg/USCOURTS-cand-5_26-cv-00615/pdf/USCOURTS-cand-5_26-cv-00615-0.pdf
+    title: VPN Super Inc. v. TopApps Tech Pte Ltd, order (N.D. Cal., 2026)
