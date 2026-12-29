@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Hoxx VPN
 icon: hoxx-vpn.png
-checked: 2026-12-21
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -47,9 +47,7 @@ criteria:
     traffic:
       value: 'yes'
       evidence: claimed
-      note: >-
-        Its EULA says it keeps logs of the websites you visit for an unlimited time, deleting them only at its
-        discretion, and helps the authorities with them.
+      note: Its EULA says it keeps logs of the websites you visit for an unlimited time, deleting them only at its discretion, and helps the authorities with them. The FAQ says it's for "a certain period of time".
       sources: [eula, faq-abuse, apk]
     dns:
       value: 'yes'
@@ -112,7 +110,7 @@ criteria:
       sources: [policy]
     deletion:
       value: self
-      note: You can close the account from the app, though the EULA says its logs stay on the servers afterwards.
+      note: You can close the account from the app. The FAQ says most of its logs get wiped after "a certain period of time", but the EULA says they stay on the servers.
       sources: [faq-account, eula]
 
   security:
@@ -139,12 +137,12 @@ criteria:
     virtual_locations: null
     servers:
       value: null
-      note: The store listings say over 100 servers.
-      sources: [play, app-store]
+      note: Its Chrome listing says over 100, while the phone app listings just say several countries.
+      sources: [chrome, play, app-store]
     countries:
       value: null
-      note: The pricing page says 50+ locations on the free plan and more on Premium.
-      sources: [pricing]
+      note: The pricing page says 50+ locations on the free plan and more on Premium, while Google Play says Premium has "nearly 50".
+      sources: [pricing, play]
 
   features:
     connections:
@@ -175,9 +173,7 @@ criteria:
   clients:
     platforms:
       value: [windows, macos, ios, android, browser]
-      note: >-
-        The Chrome, Firefox and Edge extensions are a proxy for that browser alone, and were last
-        updated in early 2025. The Android, iPhone and Mac apps were updated in November 2026.
+      note: The Chrome, Firefox and Edge extensions are a proxy for that browser alone, and were last updated in early 2025. The Mac app was updated in November 2026, and the Android and iPhone ones in December.
       sources: [download, chrome, amo, edge, play, app-store, mac-app-store]
     open_source:
       value: null
@@ -201,10 +197,10 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-11-26
+          date: 2026-12-21
           source: play
         - platform: ios
-          date: 2026-11-24
+          date: 2026-12-28
           source: app-store
         - platform: macos
           date: 2026-11-12
@@ -248,10 +244,8 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: >-
-        It promises end-to-end encryption from your browser to the site and says nobody can know what
-        you're doing, while it keeps logs of the sites you visit for the authorities.
-      sources: [faq-general, faq-abuse, play]
+      note: It promises end-to-end encryption from your browser to the site, and its Chrome listing says that stops other people knowing what you're doing, while it keeps logs of the sites you visit for the authorities.
+      sources: [faq-general, faq-abuse, chrome]
     affiliates:
       value: false
       sources: [faq-general]
