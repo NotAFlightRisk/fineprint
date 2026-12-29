@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Ben's VPN
 icon: bens-vpn.png
-checked: 2026-12-19
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -9,11 +9,9 @@ criteria:
       value: https://bensvpn.com
       sources: [home]
     legal_entity:
-      value: CODE ASSET LTD
-      note: >-
-        A London company formed in June 2025, also VanyaVPN's. The App Store seller and Google Play developer is
-        KONDAKOV&GORIN LLC, Bebra VPN's company.
-      sources: [terms, offer, register, app-store, play]
+      value: KONDAKOV&GORIN LLC
+      note: An Arizona company, also Bebra VPN's, named as the App Store seller and Google Play developer. Its terms named CODE ASSET LTD, a London company, until late 2026 and now name nobody.
+      sources: [app-store, play, company, offer, register]
     owner:
       value: null
       note: >-
@@ -22,15 +20,16 @@ criteria:
       sources: [company, register-psc]
     founded:
       value: 2022
-      sources: [about]
+      note: Its own claim. The iPhone app's first version is from March 2023.
+      sources: [about, app-store]
     team:
       value: partial
       note: Its site says it doesn't publish staff names, but KONDAKOV&GORIN LLC names Vladimir Kondakov as co-founder and head of security.
       sources: [about, company]
     sister_brands:
       value: [Bebra VPN, VanyaVPN]
-      note: KONDAKOV&GORIN LLC lists all three as its products, and VanyaVPN's site also names CODE ASSET LTD.
-      sources: [company, vanya-offer]
+      note: KONDAKOV&GORIN LLC lists all three as its products.
+      sources: [company]
     acquisitions: []
     funding:
       value: [subscriptions]
@@ -38,12 +37,12 @@ criteria:
 
   jurisdiction:
     hq:
-      value: GB
-      sources: [terms, register]
+      value: US
+      sources: [app-store, play]
     entities:
-      value: [GB, US]
-      note: CODE ASSET LTD in London, and KONDAKOV&GORIN LLC in Arizona for the app stores.
-      sources: [register, app-store, play]
+      value: [US, GB]
+      note: KONDAKOV&GORIN LLC in Arizona, and CODE ASSET LTD in London, which its terms no longer name.
+      sources: [app-store, play, register]
 
   logging:
     traffic:
@@ -53,14 +52,12 @@ criteria:
     dns:
       value: none
       evidence: claimed
-      note: The policy says neither its app analytics nor its per-account traffic counters include DNS queries.
-      sources: [policy, refunds]
+      sources: [policy]
     timestamps:
-      value: null
-      note: >-
-        The policy says its anonymous analytics leave out connection times, but also that it processes per-account
-        connection-activity counters and when they were updated, without saying how long it keeps them.
-      sources: [policy, personal-data]
+      value: 'yes'
+      evidence: claimed
+      note: Its business accounts show when each person last connected, and the policy keeps counters of each account's connections and when they were updated. It doesn't say for how long.
+      sources: [policy, business]
     bandwidth:
       value: aggregate
       evidence: claimed
@@ -68,14 +65,14 @@ criteria:
       sources: [policy, refunds]
     source_ip:
       value: null
-      note: The policy leaves IP addresses out of its app analytics, but doesn't say whether its servers keep them.
-      sources: [policy]
+      note: The app says the servers see your IP address, and the policy doesn't say whether it's kept.
+      sources: [policy, play]
     proven: []
     policy: https://bensvpn.com/app-privacy-policy
     shared:
       value: partners
-      note: Its site uses Google Analytics and pixels, and the apps send analytics to Firebase and App Center.
-      sources: [policy]
+      note: Its site uses Google Analytics, AdRoll, Facebook and Twitter, partly for ads, and its apps report to Firebase and App Center. It calls all of it anonymous.
+      sources: [policy, cookie-policy]
 
   transparency:
     audits: []
@@ -99,11 +96,16 @@ criteria:
     personal_data: []
     payment:
       value: [card, bank, app_store, other_crypto]
-      note: Cards through Stripe or Russian Mir cards, bank is Russia's SBP, and crypto is offered without naming coins or a processor.
-      sources: [buy, android]
+      note: Cards through Stripe or Russian Mir cards, and bank is Russia's SBP. USDT is the only coin it names, and only for businesses.
+      sources: [buy, android, business-plans]
+    retention:
+      value: no_limit
+      note: Kept for no longer than it says it needs it, with no set time.
+      sources: [personal-data]
     deletion:
-      value: on_request
-      sources: [policy]
+      value: self
+      note: There's a delete button on the app's account screen.
+      sources: [play]
 
   security:
     protocols:
@@ -133,7 +135,8 @@ criteria:
       sources: [locations]
     hosting:
       value: null
-      note: It doesn't say who runs its servers.
+      note: It doesn't name its hosting providers, and says they may keep connection logs of their own.
+      sources: [law-enforcement]
     virtual_locations:
       value: null
       note: >-
@@ -176,9 +179,9 @@ criteria:
       note: The terms bar "spikes" in bandwidth use that affect other users.
       sources: [home, terms]
     censorship:
-      value: [RU]
-      note: It says the app gets round the whitelists on Russia's mobile networks by itself, though one clause of its terms says it doesn't offer the service in Russia.
-      sources: [blog-not-working, terms]
+      value: [CN, IR, RU, TM]
+      note: It says it works in all four, though its terms say it isn't available in Iran, and one clause says the same of Russia.
+      sources: [blog-not-working, android, terms]
 
   clients:
     platforms:
@@ -194,10 +197,8 @@ criteria:
     telemetry:
       value: forced
       evidence: claimed
-      note: >-
-        The policy says the apps send device details, crash reports, session lengths, server use and UI interactions,
-        and names Firebase and App Center. Nothing offers a way to turn it off.
-      sources: [policy]
+      note: The app says it sends device, network, connection and error reports, along with your mobile carrier and signs of another VPN, and the policy names Firebase and App Center. Nothing offers a way to turn it off.
+      sources: [policy, play]
     trackers:
       value: 0
       evidence: tested
@@ -234,7 +235,7 @@ criteria:
       sources: [plans, home]
     best_term:
       value: 30
-      sources: [home, business]
+      sources: [home, business-plans]
     renewal_increase:
       value: 25
       note: It renews at $57 every two years without the free months, which is $2.38 a month.
@@ -329,7 +330,7 @@ refs:
   plans:
     url: https://api.bensvpn.com/web/v1/order/plans
     title: Ben's VPN plan prices (the data its pricing table loads)
-  business:
+  business-plans:
     url: https://bensvpn.com/business
     title: Ben's VPN for business
   partners:
@@ -341,9 +342,6 @@ refs:
   register-psc:
     url: https://find-and-update.company-information.service.gov.uk/company/16508808/persons-with-significant-control
     title: CODE ASSET LTD persons with significant control, Companies House
-  vanya-offer:
-    url: https://vanyavpn.com/offer
-    title: Договор оферты, Дядя Ваня VPN (22 October 2026)
   play:
     url: https://play.google.com/store/apps/details?id=com.bensvpn.android.client
     title: Ben's VPN on Google Play
@@ -365,3 +363,12 @@ refs:
   blog-not-working:
     url: https://bensvpn.com/blog/vpn-not-working
     title: "3 causes of a VPN not working: network, account and server"
+  law-enforcement:
+    url: https://bensvpn.com/law-enforcement
+    title: Ben's VPN on law enforcement requests
+  cookie-policy:
+    url: https://bensvpn.com/app-cookie-policy
+    title: Ben's VPN cookie policy
+  business:
+    url: https://bensvpn.com/blog/vpn-for-business
+    title: Ben's VPN on setting up a business account

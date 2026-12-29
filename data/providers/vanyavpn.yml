@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VanyaVPN
 icon: vanyavpn.png
-checked: 2026-12-19
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -10,11 +10,9 @@ criteria:
       note: Sold in Russian as Дядя Ваня VPN.
       sources: [home]
     legal_entity:
-      value: CODE ASSET LTD
-      note: >-
-        A London company formed in June 2025. The iPhone app is sold by KONDAKOV&GORIN LLC, Bebra VPN's company, the Mac
-        app by KONDAKOV OOO, and the Google Play developer is Vladimir Kondakov in Russia.
-      sources: [offer, app-policy, register, app-store, mac-app-store, play]
+      value: KONDAKOV&GORIN LLC
+      note: An Arizona company, also Bebra VPN's, which sells the iPhone app. The Google Play developer is Vladimir Kondakov, its co-founder, in Russia. Its terms named CODE ASSET LTD, a London company, until late 2026 and now name nobody.
+      sources: [app-store, company, play, offer, register]
     owner:
       value: null
       note: >-
@@ -30,8 +28,8 @@ criteria:
       sources: [about, company]
     sister_brands:
       value: [Bebra VPN, Ben's VPN]
-      note: KONDAKOV&GORIN LLC lists all three as its products, and Ben's VPN's site also names CODE ASSET LTD.
-      sources: [company, bensvpn]
+      note: KONDAKOV&GORIN LLC lists all three as its products.
+      sources: [company]
     acquisitions: []
     funding:
       value: [subscriptions]
@@ -39,12 +37,12 @@ criteria:
 
   jurisdiction:
     hq:
-      value: GB
-      sources: [offer, register]
+      value: US
+      sources: [app-store, company]
     entities:
-      value: [GB, US]
-      note: CODE ASSET LTD in London, and KONDAKOV&GORIN LLC in Arizona for the iPhone app. The Mac app's seller, KONDAKOV OOO, gives no country.
-      sources: [register, app-store, mac-app-store]
+      value: [US, GB]
+      note: KONDAKOV&GORIN LLC in Arizona, and CODE ASSET LTD in London, which its terms no longer name. The Mac app's seller, KONDAKOV OOO, gives no country.
+      sources: [app-store, register, mac-app-store]
 
   logging:
     traffic:
@@ -54,14 +52,12 @@ criteria:
     dns:
       value: none
       evidence: claimed
-      note: The policy says neither its app analytics nor its per-account traffic counters include DNS queries.
-      sources: [app-policy, policy]
+      sources: [app-policy]
     timestamps:
-      value: null
-      note: >-
-        The policy says its anonymous analytics leave out connection times, but also that it processes per-account
-        connection-activity counters and when they were updated, without saying how long it keeps them.
-      sources: [app-policy, policy]
+      value: 'yes'
+      evidence: claimed
+      note: Its business accounts show when each person last connected, and the policy keeps counters of each account's connections and when they were updated. It doesn't say for how long.
+      sources: [app-policy, business]
     bandwidth:
       value: aggregate
       evidence: claimed
@@ -75,8 +71,8 @@ criteria:
     policy: https://vanyavpn.com/app-privacy-policy
     shared:
       value: partners
-      note: Besides payment and email processors, its site runs Yandex Metrica and its apps report to Firebase and Sentry, which it calls anonymous.
-      sources: [app-policy]
+      note: Besides payment and email processors, its site uses Yandex Metrica and sometimes Google and Facebook ads, and its apps report to Firebase and Sentry. It calls all of it anonymous.
+      sources: [app-policy, cookie-policy]
 
   transparency:
     audits: []
@@ -100,11 +96,16 @@ criteria:
     personal_data: []
     payment:
       value: [card, bank, app_store, other_crypto]
-      note: Cards through Stripe or Russian cards, bank is Russia's SBP, and crypto goes through Cryptomus without naming coins.
-      sources: [buy, help, app-terms]
+      note: Cards through Stripe or Russian cards, bank is Russia's SBP, and crypto goes through Cryptomus. USDT is the only coin it names, and only for businesses.
+      sources: [buy, help, app-terms, business]
+    retention:
+      value: no_limit
+      note: Kept for no longer than it says it needs it, with no set time.
+      sources: [policy]
     deletion:
-      value: on_request
-      sources: [app-policy]
+      value: self
+      note: There's a delete button on the app's account screen.
+      sources: [app-store]
 
   security:
     protocols:
@@ -118,8 +119,8 @@ criteria:
       note: Nothing is published about its key exchange.
     kill_switch:
       value: null
-      note: Nothing says its apps have one.
-      sources: [app]
+      note: Nothing says its apps have one. Its router app keeps the network offline while it isn't working.
+      sources: [app, keenetic]
     dns:
       value: third_party
       note: The Android app resolves through Cloudflare, Quad9 and OpenDNS inside the tunnel.
@@ -131,7 +132,8 @@ criteria:
       note: It doesn't say how its servers are run.
     hosting:
       value: null
-      note: It doesn't say who runs its servers.
+      note: It doesn't name its hosting providers, and says they may keep connection logs of their own.
+      sources: [law-enforcement]
     virtual_locations:
       value: null
       note: It doesn't say whether any locations are virtual, though its list includes Vatican City, Somalia and Yemen.
@@ -163,16 +165,16 @@ criteria:
     port_forwarding: false
     split_tunnel:
       value: true
-      note: By site, IP address or app, plus a mode that sends Russian sites around the VPN.
-      sources: [play, company]
+      note: By site or IP address, by app on Android only, and there's a mode that sends Russian sites around the VPN.
+      sources: [play, company, android]
     blocking: []
     data_cap:
       value: unlimited
       sources: [home]
     censorship:
-      value: [RU]
+      value: [CN, IR, RU, TM]
       note: It says the app gets round the whitelists on Russia's mobile networks by itself.
-      sources: [white-list]
+      sources: [white-list, android]
 
   clients:
     platforms:
@@ -188,9 +190,7 @@ criteria:
     telemetry:
       value: forced
       evidence: claimed
-      note: >-
-        The app says it sends device, network, connection and error reports to run the service, and the policy names
-        Sentry and Firebase. Nothing offers a way to turn it off.
+      note: The app says it sends device, network, connection and error reports, along with your mobile carrier and signs of another VPN, and the policy names Sentry and Firebase. Nothing offers a way to turn it off.
       sources: [app-policy, play]
     trackers:
       value: 0
@@ -202,6 +202,10 @@ criteria:
       value: [openvpn]
       note: The .ovpn files are meant for routers.
       sources: [router]
+    verifiable:
+      value: [signed]
+      note: SHA-256 checksums, for the Linux downloads only.
+      sources: [app]
     releases:
       value:
         - platform: ios
@@ -217,9 +221,9 @@ criteria:
       value: not_linked
       sources: [app-store]
     tv:
-      value: [android_tv]
+      value: [android_tv, apple_tv]
       note: Android TV 10 or newer. Samsung and LG TVs need a router or an Android TV box.
-      sources: [android-tv]
+      sources: [android-tv, app-store]
 
   pricing:
     monthly:
@@ -264,9 +268,9 @@ criteria:
 
   other:
     support:
-      value: [email]
-      note: Also on Telegram, around the clock.
-      sources: [contacts]
+      value: [live_chat, email]
+      note: The chat is in the app, and it also answers on Telegram, around the clock.
+      sources: [contacts, play]
 
 refs:
   home:
@@ -341,9 +345,6 @@ refs:
   contacts:
     url: https://vanyavpn.com/contacts
     title: Контакты, Дядя Ваня VPN
-  bensvpn:
-    url: https://bensvpn.com/
-    title: Ben's VPN homepage
   play:
     url: https://play.google.com/store/apps/details?id=com.vanyavpn.android.client
     title: VanyaVPN on Google Play
@@ -356,3 +357,18 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  law-enforcement:
+    url: https://vanyavpn.com/law-enforcement
+    title: VanyaVPN on law enforcement requests
+  cookie-policy:
+    url: https://vanyavpn.com/app-cookie-policy
+    title: VanyaVPN cookie policy
+  business:
+    url: https://vanyavpn.com/en/business
+    title: VanyaVPN for business
+  android:
+    url: https://vanyavpn.com/en/vpn/android
+    title: VanyaVPN for Android
+  keenetic:
+    url: https://vanyavpn.com/en/router/keenetic
+    title: VanyaVPN on Keenetic routers
