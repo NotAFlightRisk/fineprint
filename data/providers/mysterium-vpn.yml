@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Mysterium VPN
 icon: mysterium-vpn.svg
-checked: 2026-12-14
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -71,12 +71,20 @@ criteria:
     source_ip:
       value: none
       evidence: claimed
-      note: Traffic passes through a second node before the residential exit, so the exit's operator never sees your IP, Mysterium says.
+      note: >-
+        Traffic passes through a second node before the residential exit, so the exit's operator never sees your IP,
+        Mysterium says. The policy does allow server logs with your IP address for security and debugging, which it says it can't tie to you.
       sources: [policy, double-vpn, original-ip]
     proven:
       value: []
       sources: [nologs]
     policy: https://www.mysteriumvpn.com/privacy-policy-vpn
+    shared:
+      value: partners
+      note: >-
+        The policy lists Google Analytics, Microsoft Clarity, Facebook, LinkedIn, Reddit, X and OpenAI's ads among the
+        companies that may get your data, plus two affiliate firms.
+      sources: [policy]
 
   transparency:
     audits:
@@ -109,6 +117,11 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto]
       note: Crypto goes through CoinGate, which takes Ethereum and others besides Bitcoin. Apple Pay and Google Pay too.
       sources: [payment-methods]
+    retention:
+      value: set_period
+      note: >-
+        Account details go within 30 days of closing it, or after two years without a login. Payment records stay for 10 years.
+      sources: [policy]
     deletion:
       value: on_request
       note: Through live chat, with proof of payment. An older article describing a button in the app is out of date.
@@ -144,8 +157,10 @@ criteria:
       sources: [about, new-servers]
     virtual_locations:
       value: null
-      note: Residential exits sit wherever their operators live. Mysterium doesn't say whether any data-centre locations are virtual.
-      sources: [locations]
+      note: >-
+        Residential exits sit wherever their operators live. Its features page calls its locations "virtual", but it doesn't
+        say whether any data-centre ones really sit in another country.
+      sources: [locations, features]
     servers:
       value: 24000
       note: 24,000+ IPs, 17,000+ of them residential. The Basic plan only gets 6,700+ data-centre IPs.
@@ -194,7 +209,7 @@ criteria:
       evidence: claimed
       note: >-
         The apps send Firebase Analytics, Crashlytics and Sentry reports with no setting to turn them off.
-        The policy says diagnostics carry no unique identifiers, but the app sets a Firebase user ID.
+        The policy says diagnostics carry no unique identifiers, but the app sets a Firebase user ID. Usage data is kept for 12 months.
       sources: [policy, analytics-code]
     fdroid:
       value: false
@@ -209,6 +224,15 @@ criteria:
         - platform: ios
           date: 2026-12-25
           source: app-store
+        - platform: windows
+          date: 2026-12-24
+          source: windows-releases
+        - platform: android
+          date: 2026-12-24
+          source: play
+        - platform: linux_cli
+          date: 2026-11-16
+          source: cli-releases
     store_label:
       value: linked
       sources: [app-store]
@@ -390,3 +414,12 @@ refs:
   support-contact:
     url: https://help.mysteriumvpn.com/en/articles/8954758-how-can-i-reach-mysterium-vpn-support
     title: How can I reach Mysterium VPN support
+  play:
+    url: https://play.google.com/store/apps/details?id=com.mysteriumvpn.android&hl=en
+    title: Mysterium VPN on Google Play
+  windows-releases:
+    url: https://github.com/mysteriumnetwork/mysterium-vpn/releases
+    title: Mysterium VPN releases on GitHub
+  cli-releases:
+    url: https://github.com/mysteriumnetwork/mysteriumvpncli/releases
+    title: Mysterium VPN CLI releases on GitHub
