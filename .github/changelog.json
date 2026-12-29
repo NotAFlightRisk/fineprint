@@ -1,6 +1,7 @@
 {
-  "commit": "fe33617829cc7eee029d5180588e49ce2de3449e",
+  "commit": "dd14ae4a1dc1d91753a2db0ed8e6dfe0e63263b3",
   "entries": [
+    {"date":"2026-12-29","commit":"196f162","pr":1847,"id":"vpn-lumos","name":"VPN Lumos","checked":true,"changes":[{"key":"identity.legal_entity"},{"key":"identity.founded"},{"key":"jurisdiction.hq"},{"key":"logging.timestamps","grade":"bad"},{"key":"account.personal_data","grade":"good"},{"key":"account.payment","added":["Card"],"grade":"bad"},{"key":"security.protocols","grade":"good"},{"key":"infra.virtual_locations"},{"key":"features.obfuscation","from":"Unknown","to":"Shadowsocks (claimed)","grade":"good"},{"key":"clients.platforms","added":["macOS"]},{"key":"clients.trackers","grade":"bad"},{"key":"pricing.refund_days","grade":"bad"},{"key":"pricing.cancel","grade":"good"}]},
     {"date":"2026-12-29","commit":"fe33617","pr":1846,"id":"tegant-vpn","name":"Tegant VPN","checked":true,"changes":[{"key":"logging.timestamps","from":"Not logged (claimed)","to":"Unknown"},{"key":"logging.source_ip","grade":"good"},{"key":"security.kill_switch","from":"Unknown","to":"None","grade":"bad"},{"key":"features.split_tunnel","from":"Unknown","to":"No"},{"key":"features.auto_connect","from":"Not checked","to":"No"},{"key":"ethics.misleading_claims","from":"No","to":"Yes","grade":"bad"}]},
     {"date":"2026-12-29","commit":"a89973d","pr":1845,"id":"astar-vpn","name":"Astar VPN","checked":true,"changes":[{"key":"security.dns"},{"key":"ethics.misleading_claims","grade":"bad"}]},
     {"date":"2026-12-29","commit":"a719722","pr":1844,"id":"eventvpn","name":"EventVPN","checked":true,"changes":[{"key":"transparency.audits","grade":"ok"},{"key":"transparency.disclosure","from":"No","to":"Yes","grade":"good"}]},
