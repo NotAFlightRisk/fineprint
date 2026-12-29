@@ -1,6 +1,8 @@
 {
-  "commit": "9b14b5b6b050f83bf5ea8fbebb7eea45d51c72f2",
+  "commit": "001ee472c5126c55a455a3b776d1c40533ffa423",
   "entries": [
+    {"date":"2026-12-29","commit":"001ee47","pr":1868,"id":"kekvpn","name":"KekVPN","checked":true,"changes":[{"key":"logging.source_ip"},{"key":"security.protocols","grade":"bad"},{"key":"security.kill_switch","grade":"bad"},{"key":"security.dns"},{"key":"security.ipv6","grade":"good"},{"key":"features.obfuscation","grade":"good"},{"key":"features.split_tunnel"},{"key":"features.blocking"},{"key":"clients.open_source","grade":"bad"},{"key":"clients.trackers","grade":"good"},{"key":"clients.releases","grade":"good"},{"key":"clients.verifiable","from":"Not checked","to":"Signed downloads","grade":"ok"}]},
+    {"date":"2026-12-29","commit":"70b7116","pr":1869,"id":"mix-vpn","name":"Mix VPN","checked":true,"changes":[{"key":"identity.acquisitions"},{"key":"logging.timestamps","grade":"bad"},{"key":"clients.telemetry","grade":"bad"}]},
     {"date":"2026-12-29","commit":"9b14b5b","pr":1867,"id":"nordvpn","name":"NordVPN","changes":[{"key":"logging.shared","from":"Not checked","to":"Ad or analytics partners","grade":"bad"}]},
     {"date":"2026-12-29","commit":"690d2b4","pr":1865,"id":"nymvpn","name":"NymVPN","changes":[{"key":"logging.shared","from":"Not checked","to":"Only to run the service","grade":"good"}]},
     {"date":"2026-12-29","commit":"1da8786","pr":1866,"id":"trust-zone","name":"Trust.Zone","changes":[{"key":"logging.shared","from":"Not checked","to":"Only to run the service","grade":"good"}]},
