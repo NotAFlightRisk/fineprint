@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN99
 icon: vpn99.png
-checked: 2026-12-21
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -25,8 +25,8 @@ criteria:
       sources: [terms-2018, app-store]
     team:
       value: anonymous
-      note: Only its EU representative is named.
-      sources: [policy]
+      note: Only its EU representative and a copyright agent are named.
+      sources: [policy, terms]
     sister_brands:
       value: [NoCatch VPN, Trust VPN, VPN Fast]
       note: >-
@@ -35,10 +35,8 @@ criteria:
       sources: [app-store-dev, nocatch-play, maxivpn-play]
     acquisitions:
       value: null
-      note: >-
-        Its terms named 99TECH LP, an English partnership, until 2019, then Lillioz Software Ltd of
-        Cyprus, and Shopcut since at least 2024. Whether any of these was a sale isn't public.
-      sources: [terms-2018, terms-2021, terms]
+      note: Its terms named 99TECH LP, an English partnership, until 2019, then Lillioz Software Ltd of Cyprus, and Shopcut since at least 2024. In August 2024 Shopcut said on Google Play that it was "under a new management". Whether any of these was a sale isn't public.
+      sources: [terms-2018, terms-2021, terms, play]
     funding:
       value: [subscriptions]
       sources: [pricing, home]
@@ -134,16 +132,14 @@ criteria:
   security:
     protocols:
       value: [wireguard, openvpn, ikev2]
-      note: The Android app only offers OpenVPN and WireGuard. IKEv2 is in the Windows app.
+      note: The Android app only offers OpenVPN and WireGuard, going by an older version (1.81). IKEv2 is in the Windows app.
       sources: [windows-app, play, servers]
     post_quantum:
       value: none
       sources: [windows-app]
     kill_switch:
       value: app
-      note: >-
-        Only the Windows app has one, as an optional setting that's off by default. The Android app
-        has an always-connect setting instead.
+      note: Only the Windows app has one, as an optional setting that's off by default. The Android app, going by an older version (1.81), has an always-connect setting instead.
       sources: [windows-app, play]
     dns:
       value: first_party
@@ -187,11 +183,8 @@ criteria:
       sources: [windows-app]
     obfuscation:
       value: [shadowsocks, v2ray]
-      note: >-
-        On Windows: Shadowsocks (Stealth Mode), Xray (XST), NaiveProxy (StealthUP) and OpenVPN over
-        TLS. Version 1.81 of the Android app has none of them, though the help centre says XST is on
-        every platform.
-      sources: [windows-app, servers, xst]
+      note: 'On Windows: Shadowsocks (Stealth Mode), Xray (XST), NaiveProxy (StealthUP) and OpenVPN over TLS. The iPhone app has XST and StealthUP too, and the help centre says XST is on every platform.'
+      sources: [windows-app, servers, xst, app-store]
     port_forwarding:
       value: false
       sources: [windows-app]
@@ -212,6 +205,10 @@ criteria:
         Its help centre has guides for getting past the firewalls in Russia, the UAE and Saudi
         Arabia, and points users in China and Iran to its Stealth profiles.
       sources: [xst, uae, saudi, config-generator]
+    torrenting:
+      value: some
+      note: Its server list has P2P servers in Canada and the Netherlands.
+      sources: [servers]
 
   clients:
     platforms:
@@ -224,9 +221,7 @@ criteria:
     telemetry:
       value: forced
       evidence: claimed
-      note: >-
-        The policy says the apps report feature usage that may be linked to you, and the Android app
-        includes Firebase Analytics, AppsFlyer, Affise and Facebook's SDK. No setting turns it off.
+      note: The policy says the apps report feature usage that may be linked to you, and version 1.81 of the Android app included Firebase Analytics, AppsFlyer, Affise and Facebook's SDK. No setting turned it off.
       sources: [policy, play]
     fdroid: false
     manual_config:
@@ -275,15 +270,16 @@ criteria:
       sources: [play]
     refund_days:
       value: null
-      note: >-
-        The pricing page promises a 30-day money-back guarantee, and an older set of terms still on
-        the site gives 7 days on monthly plans. The current terms say refunds are at its sole
-        discretion.
-      sources: [pricing, ru-terms, terms]
+      note: The pricing page promises a 30-day money-back guarantee and Google Play one within 24 hours, while the terms say refunds are at its sole discretion.
+      sources: [pricing, play, terms]
     cancel:
       value: self
       note: From the My Services menu in your account, or by asking support.
       sources: [terms]
+    trial_days:
+      value: 3
+      note: In the iPhone app.
+      sources: [app-store]
 
   ethics:
     misleading_claims:
@@ -313,9 +309,6 @@ refs:
   terms:
     url: https://vpn99.net/en/terms
     title: VPN99 Terms of Service
-  ru-terms:
-    url: https://vpn99.net/ru/terms
-    title: Terms and Conditions of Use (Russian site)
   policy:
     url: https://vpn99.net/en/privacy-policy
     title: VPN99 Privacy Policy
