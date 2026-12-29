@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Free VPN LTD
 icon: free-vpn-ltd.png
-checked: 2026-12-21
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -16,7 +16,7 @@ criteria:
       note: >-
         Registered in England and Wales in March 2023. The same director's earlier Free VPN LTD, set up in
         June 2021, was struck off in December 2022.
-      sources: [privacy, register, register-2021]
+      sources: [privacy, register, register-2021, register-2021-officers, register-officers]
     owner:
       value: null
       grade: na
@@ -67,9 +67,7 @@ criteria:
       sources: [privacy, terms]
     bandwidth:
       value: null
-      note: >-
-        The terms say server logs record bandwidth use without saying whether that's per user or for how long,
-        and an account using over 250GB in a month can be slowed down.
+      note: The terms say server logs record bandwidth use, partly to find abusive users, and an account using over 250GB in a month can be slowed down. They don't say how long the logs are kept.
       sources: [terms]
     source_ip:
       value: temporary
@@ -152,10 +150,7 @@ criteria:
     open_source: none
     telemetry:
       value: null
-      note: >-
-        The App Store label declares analytics, diagnostics and identifiers, some used to track you across other
-        companies' apps, and the policy says device details are collected for analytics. Nothing says whether it
-        can be turned off.
+      note: The App Store label declares analytics, diagnostics, identifiers and location, some used to track you across other companies' apps, and the policy says device details are collected for analytics. Nothing says whether it can be turned off.
       sources: [app-store, privacy]
     trackers:
       value: null
@@ -175,13 +170,11 @@ criteria:
   pricing:
     monthly:
       value: null
-      note: >-
-        The App Store lists premium at $3.99, $4.99, $12.99 and $89.99 without saying how long each lasts,
-        plus $17.99 for two months.
+      note: The App Store has a weekly plan at $4.99 and two months at $17.99. It also lists $3.99, $12.99 and $89.99 without saying how long they last.
       sources: [app-store]
     best:
       value: null
-      note: Plan lengths aren't published, apart from $17.99 for two months.
+      note: Only the $4.99 weekly plan and the $17.99 two-month one say how long they last.
       sources: [app-store]
     best_term: null
     renewal_increase: null
@@ -245,3 +238,6 @@ refs:
   register-2021:
     url: https://find-and-update.company-information.service.gov.uk/company/13438185/filing-history
     title: Companies House, FREE VPN LTD (13438185) filing history, dissolved 2022
+  register-2021-officers:
+    url: https://find-and-update.company-information.service.gov.uk/company/13438185/officers
+    title: Companies House, FREE VPN LTD (13438185) officers
