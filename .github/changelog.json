@@ -1,6 +1,8 @@
 {
-  "commit": "d7147103613ec484d23da2a2d1e064afdbc72add",
+  "commit": "c148ad95004b29178521519a376f65e46330c053",
   "entries": [
+    {"date":"2026-12-29","commit":"e51827e","pr":1842,"id":"vpn-jantit","name":"VPN Jantit","checked":true,"changes":[{"key":"identity.legal_entity"},{"key":"jurisdiction.hq"},{"key":"account.retention","from":"Not checked","to":"Deleted when you close the account","grade":"good"},{"key":"features.dedicated_ip","from":"Not checked","to":"Yes"},{"key":"pricing.refund_days","grade":"bad"},{"key":"ethics.misleading_claims","grade":"bad"}]},
+    {"date":"2026-12-29","commit":"4a22262","pr":1843,"id":"vpn-private","name":"VPN Private","checked":true,"changes":[{"key":"security.dns","from":"Unknown","to":"Someone else's","grade":"bad"}]},
     {"date":"2026-12-29","commit":"380ecf0","pr":1841,"id":"wire-vpn","name":"WireVPN","checked":true,"changes":[{"key":"identity.owner"},{"key":"identity.sister_brands"},{"key":"transparency.incidents","grade":"bad"},{"key":"features.obfuscation"}]},
     {"date":"2026-12-29","commit":"cda0789","pr":1840,"id":"eeagle-vpn","name":"eEagle VPN","checked":true,"changes":[{"key":"logging.shared","grade":"bad"},{"key":"account.personal_data","added":["Name"],"grade":"bad"},{"key":"account.deletion","grade":"ok"},{"key":"features.obfuscation"},{"key":"pricing.monthly"},{"key":"pricing.refund_days","from":"Unknown","to":"30 days","grade":"good"}]},
     {"date":"2026-12-29","commit":"5104df2","pr":1839,"id":"vsem-vpn","name":"Vsem VPN","checked":true,"changes":[{"key":"identity.legal_entity"},{"key":"identity.owner","from":"Unknown","to":"Doesn't apply"},{"key":"identity.sister_brands"},{"key":"jurisdiction.entities"},{"key":"pricing.free_tier"},{"key":"ethics.review_sites","grade":"good"}]},
