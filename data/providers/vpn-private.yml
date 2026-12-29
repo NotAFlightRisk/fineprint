@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Private
 icon: vpn-private.png
-checked: 2026-12-26
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -119,7 +119,9 @@ criteria:
     kill_switch:
       value: null
     dns:
-      value: null
+      value: third_party
+      note: The Android app sends lookups to Cloudflare and Google.
+      sources: [aptoide]
 
   infra:
     ram_only:
