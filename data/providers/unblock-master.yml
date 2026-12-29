@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Unblock Master VPN
 icon: unblock-master.png
-checked: 2026-12-19
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -9,9 +9,9 @@ criteria:
       value: https://www.unblockmaster.com/en/
       sources: [home]
     legal_entity:
-      value: Yuix Networks Inc.
-      note: Belize company number 171104, per the terms of NameOcean, a domain registrar Yuix also runs.
-      sources: [policy, nameocean-terms]
+      value: Derinworks LLC
+      note: A Wyoming company it moved to in 2026. Both app stores still list their old one in Belize, Yuix Networks Inc., as the seller.
+      sources: [policy, nameocean-about, nameocean-terms, app-store, play]
     owner:
       value: null
       sources: [yuix, nameocean-about]
@@ -24,8 +24,8 @@ criteria:
       sources: [yuix, play]
     sister_brands:
       value: [Lifetime Premium VPN]
-      note: Yuix's other VPN app, sold on iOS for a one-time payment and under the same privacy policy.
-      sources: [policy, developer-apps]
+      note: Yuix's other VPN app, sold on iOS for a one-time payment.
+      sources: [developer-apps]
     acquisitions:
       value: []
       sources: [yuix]
@@ -35,12 +35,12 @@ criteria:
 
   jurisdiction:
     hq:
-      value: BZ
-      sources: [nameocean-terms, play]
+      value: US
+      sources: [policy, nameocean-terms]
     entities:
-      value: [BZ]
-      note: Yuix says it was founded in Istanbul, and the Play listing gives a Turkish phone number with its Belize City address.
-      sources: [nameocean-about, play]
+      value: [US, BZ]
+      note: Derinworks LLC in Wyoming, and Yuix Networks Inc. in Belize for the app stores. The Play listing gives a Turkish phone number.
+      sources: [policy, nameocean-about, play]
 
   logging:
     traffic:
@@ -53,7 +53,7 @@ criteria:
       note: The listing says it doesn't record the sites you visit.
       sources: [policy, app-store]
     timestamps:
-      value: 'yes'
+      value: "yes"
       evidence: claimed
       note: The hours each set of VPN keys connected are kept with the IP addresses for 3 days, to stop shared subscriptions.
       sources: [policy]
@@ -63,7 +63,7 @@ criteria:
       note: A monthly total of the data you move through the VPN, for your plan's traffic limits.
       sources: [policy]
     source_ip:
-      value: 'yes'
+      value: "yes"
       evidence: claimed
       note: The IP addresses each set of VPN keys connected from are kept for 3 days, rounded to the hour.
       sources: [policy]
@@ -95,22 +95,25 @@ criteria:
     incidents:
       value: []
     disclosure:
-      value: false
-      note: There's no security.txt or vulnerability disclosure page on its site.
-      sources: [home, faq]
+      value: true
+      sources: [security-txt]
 
   account:
     email:
-      value: none
-      note: The listing says you don't need an account to start.
-      sources: [app-store]
+      value: optional
+      note: The apps work without an account. You only need one to use a plan bought on its website.
+      sources: [policy]
     personal_data:
       value: []
       sources: [app-store]
     payment:
-      value: [app_store]
-      note: Only sold as in-app subscriptions on the App Store and Google Play.
-      sources: [app-store, play]
+      value: [card, app_store]
+      note: Its website takes cards, Apple Pay and Google Pay through Stripe.
+      sources: [pricing-page, app-store, play]
+    deletion:
+      value: self
+      note: From the website dashboard or the app.
+      sources: [policy]
 
   security:
     protocols:
@@ -151,9 +154,9 @@ criteria:
 
   features:
     connections:
-      value: null
-      note: One subscription covers iPhone, iPad and Mac, with no device limit given.
-      sources: [app-store]
+      value: 5
+      note: For plans bought on its website. The app store ones cover iPhone, iPad and Mac, with no limit given.
+      sources: [terms, app-store]
     multihop:
       value: null
     obfuscation:
@@ -169,9 +172,9 @@ criteria:
       note: Malware and phishing blocking, plus optional ad and tracker blocking, added in November 2026.
       sources: [app-store]
     data_cap:
-      value: unlimited
-      note: The plans are sold as unlimited, though the policy counts each month's traffic to apply plan limits it doesn't put a figure on.
-      sources: [app-store, policy]
+      value: 200
+      note: A month, for plans bought on its website, and then it slows to 5 Mbit/s. The app store ones are sold as unlimited, though the policy says there are plan limits.
+      sources: [terms, app-store, policy]
     censorship:
       value: [CN, RU, IR, AE, TR]
       note: The home page says customers use it daily in China, Russia, Iran, the UAE and Türkiye.
@@ -208,11 +211,11 @@ criteria:
     monthly:
       value: { amount: 7.99, currency: USD }
       note: The US App Store price. There's also a $3.99 weekly plan.
-      sources: [app-store]
+      sources: [app-store, pricing-page]
     best:
       value: { amount: 4.17, currency: USD }
       note: $49.99 a year.
-      sources: [app-store]
+      sources: [app-store, pricing-page]
     best_term:
       value: 12
       sources: [app-store]
@@ -224,17 +227,20 @@ criteria:
       note: A 7-day free trial, then a subscription.
       sources: [app-store]
     refund_days:
-      value: null
-      note: It's only sold through the app stores, so refunds follow Apple's and Google's processes.
-      sources: [apple-refund, play-refund]
+      value: 30
+      note: For plans bought on its website. Refunds from the App Store and Google Play follow their own rules.
+      sources: [terms, apple-refund, play-refund]
     trial_days:
       value: 7
-      note: On the monthly and yearly plans.
-      sources: [home, app-store]
+      note: On the apps' monthly and yearly plans. The website gives three days.
+      sources: [home, app-store, terms]
     cancel:
       value: self
-      note: From the App Store or Google Play subscription settings.
-      sources: [app-store, play]
+      note: In the App Store, Google Play or the website's dashboard.
+      sources: [app-store, play, terms]
+    refund_terms:
+      value: [app_store_excluded]
+      sources: [terms]
 
   ethics:
     misleading_claims:
@@ -273,7 +279,7 @@ refs:
     title: Unblock Master VPN FAQ
   policy:
     url: https://www.unblockmaster.com/en/privacy-policy/
-    title: Yuix Networks privacy policy (Unblock Master and Lifetime Premium VPN)
+    title: Unblock Master VPN privacy policy (Derinworks LLC)
   app-store:
     url: https://apps.apple.com/us/app/id1384170220
     title: Unblock Master VPN on the App Store (description, in-app purchases and privacy label)
@@ -291,10 +297,10 @@ refs:
     title: Yuix Networks home page (its projects)
   nameocean-about:
     url: https://nameocean.net/about-us/
-    title: NameOcean, About Us (Yuix Networks Inc., founded in Istanbul)
+    title: NameOcean, About Us, on moving from Yuix Networks to Derinworks LLC
   nameocean-terms:
     url: https://nameocean.net/terms/
-    title: NameOcean terms and conditions (Yuix Networks Inc., Belize company 171104)
+    title: NameOcean terms and conditions (Derinworks LLC, a Wyoming company)
   ipw-best:
     url: https://www.ipaddress.world/best-vpn-app/
     title: ipaddress.world, Best iPhone/iPad VPN Apps Compared
@@ -307,3 +313,12 @@ refs:
   secureshark-policy:
     url: https://web.archive.org/web/20251206191247/https://securesharkvpn.com/privacy-policy/
     title: SecureShark VPN's privacy policy, which Unblock Master's Google Play listing links (archived December 2025)
+  terms:
+    url: https://www.unblockmaster.com/en/terms/
+    title: Unblock Master VPN terms
+  pricing-page:
+    url: https://www.unblockmaster.com/accounts/pricing/
+    title: Unblock Master VPN pricing
+  security-txt:
+    url: https://www.unblockmaster.com/.well-known/security.txt
+    title: Unblock Master VPN security.txt
