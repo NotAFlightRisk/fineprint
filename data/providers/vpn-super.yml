@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Super
 icon: vpn-super.png
-checked: 2026-12-11
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -17,9 +17,7 @@ criteria:
       sources: [terms, privacy, play, app-store]
     owner:
       value: Super Unlimited Inc.
-      note: >-
-        It signs VPN Super's privacy notice and presents the app as its own. Who owns it isn't public, and
-        VPN Super isn't among the apps the Tech Transparency Project tied to Chinese owners in 2025.
+      note: It signs VPN Super's privacy notice and presents the app as its own. Its site shows its investors' logos and has a WndrCo partner on the board, but not who owns how much. VPN Super isn't among the apps the Tech Transparency Project tied to Chinese owners in 2025.
       sources: [privacy, super-unlimited, ttp-2025, ttp-spot-check-2025]
     founded:
       value: 2018
@@ -92,8 +90,15 @@ criteria:
       sources: [masa-2026]
     report: none
     canary: none
-    bug_bounty: false
-    incidents: []
+    bug_bounty:
+      value: null
+      note: Its security.txt is headed "Security and Bug Bounty contact", without saying whether it pays.
+      sources: [security-txt]
+    incidents:
+      value: []
+      grade: ok
+      note: In 2023 researchers found that a hostile Wi-Fi network could make its iPhone app send traffic outside the VPN (TunnelCrack). We found no response or fix from VPN Super, so it's graded ok rather than good.
+      sources: [tunnelcrack]
     disclosure:
       value: true
       note: Its security.txt gives a security email address at Super Unlimited.
@@ -132,8 +137,15 @@ criteria:
       note: In the iOS, Android, Windows and Mac apps, off until you turn it on.
       sources: [kill-switch, app-features]
     dns:
-      value: null
-      note: It doesn't say whose DNS servers the apps use.
+      value: first_party
+      evidence: claimed
+      note: It says all DNS goes through its own servers.
+      sources: [kill-switch]
+    ipv6:
+      value: blocked
+      evidence: claimed
+      note: On Windows it's blocked, since VPN Super "doesn't support IPv6 yet". Its download page says it goes through the tunnel on every platform.
+      sources: [windows-kill-switch, download]
 
   infra:
     ram_only:
@@ -241,8 +253,8 @@ criteria:
       sources: [pricing-guide, terms]
     free_tier:
       value: true
-      note: Ad-supported, with fewer locations.
-      sources: [free-vpn, play, servers]
+      note: Ad-supported with fewer locations, and only in the iPhone, iPad and Android phone apps.
+      sources: [free-vpn, play, servers, supported-devices]
     refund_days:
       value: 30
       note: Website purchases only, and only the first payment. App store purchases aren't refunded by VPN Super.
@@ -386,3 +398,9 @@ refs:
   masa-2026:
     url: https://cert.appdefensealliance.org/certifications/10255/report/download
     title: TAC Infosec, MASA compliance report for VPN - Super Unlimited Proxy for Android 2.23.0 (May 2026)
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: 'Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)'
+  windows-kill-switch:
+    url: https://vpnsuper.com/support-articles/desktop-kill-switch-local-network
+    title: VPN Super on its Windows kill switch, IPv6 and your local network
