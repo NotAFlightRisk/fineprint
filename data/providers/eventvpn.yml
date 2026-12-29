@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: EventVPN
 icon: eventvpn.png
-checked: 2026-12-26
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -89,7 +89,7 @@ criteria:
         A design review and white-box test of the iOS and macOS apps and their sign-in system, in calendar
         weeks 9 and 10, dated to the end of week 10. It found 13 issues, including an IPv6 leak and a kill
         switch bypass, all fixed or mitigated by April 2026.
-      sources: [audit-cure53-2026, audits-page]
+      sources: [audit-cure53-2026]
     report:
       value: none
       note: ExpressVPN's transparency reports don't cover EventVPN.
@@ -101,9 +101,9 @@ criteria:
       sources: [bug-bounty]
     incidents: []
     disclosure:
-      value: false
-      note: There's no security.txt on eventvpn.com, and ExpressVPN's bug bounty only covers ExpressVPN's own apps and domains.
-      sources: [bug-bounty]
+      value: true
+      note: Through its owner Kape's programme, which covers anything Kape owns or runs.
+      sources: [kape-vdp, eventvpn-launch, kape-holding-2023]
 
   account:
     email:
@@ -291,9 +291,6 @@ refs:
   audit-cure53-2026:
     url: https://cure53.de/pentest-report_expressvpn-eventvpn.pdf
     title: Cure53, EventVPN architecture and software pentest (2026)
-  audits-page:
-    url: https://www.expressvpn.com/security-audit-reports
-    title: ExpressVPN security audit reports
   transparency-2026:
     url: https://www.expressvpn.com/blog/transparency-report-h1-2026/
     title: 'ExpressVPN transparency report: January to June 2026'
@@ -321,3 +318,6 @@ refs:
   safety-detectives:
     url: https://www.safetydetectives.com/
     title: Safety Detectives homepage
+  kape-vdp:
+    url: https://www.kape.com/vulnerability-disclosure-program/
+    title: Kape vulnerability disclosure programme
