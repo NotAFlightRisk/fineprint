@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Symlex VPN
 icon: symlex-vpn.svg
-checked: 2026-12-19
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -62,12 +62,12 @@ criteria:
     timestamps:
       value: aggregate
       evidence: claimed
-      note: Keeps the day each account connected, though not the time.
+      note: Keeps the day each account connected, though not the time, apart from its very first login.
       sources: [privacy-policy]
     bandwidth:
       value: aggregate
       evidence: claimed
-      note: Keeps a running total of the data each account uses, and may contact heavy users about it.
+      note: Keeps how much data each account uses by day and on which server, and may contact heavy users about it.
       sources: [privacy-policy]
     source_ip:
       value: none
@@ -78,8 +78,8 @@ criteria:
     policy: https://symlexvpn.com/privacy-policy/
     shared:
       value: partners
-      note: Its website uses Google Analytics and Google Ads, and the Android app carries AppsFlyer, Facebook, Firebase Analytics and AdMob.
-      sources: [privacy-policy, apk]
+      note: Its website uses Google Analytics and Google Ads, and the Android app carries AppsFlyer, Facebook, Firebase Analytics and AdMob. Google Play's form says your email address is shared too, for analytics.
+      sources: [privacy-policy, apk, play-data-safety]
 
   transparency:
     audits:
@@ -107,7 +107,8 @@ criteria:
       sources: [checkout, terms, apk]
     deletion:
       value: on_request
-      sources: [privacy-policy, snap]
+      note: You can ask for it in the app.
+      sources: [privacy-policy, snap, app-store]
 
   security:
     protocols:
@@ -143,16 +144,14 @@ criteria:
       sources: [servers]
     servers:
       value: null
-      note: It claims 1,000+ servers, while its server list shows 175.
+      note: It claims 1,000+ servers, while its server list shows 174.
       sources: [features, servers]
     countries:
-      value: 77
-      note: >-
-        It advertises 100+ locations. Its list names 74 countries, filing Toronto, Vancouver, Montreal and
-        Quebec under the US, Dublin under the UK and Tirana under Spain.
+      value: 76
+      note: It advertises 100+ locations. Its list names 73 countries, filing Toronto, Vancouver, Montreal and Quebec under the US, Dublin under the UK and Tirana under Spain.
       sources: [servers]
     server_countries:
-      value: [AL, AR, AU, AT, AZ, BH, BD, BE, BO, BR, BG, KH, CA, CL, CO, CR, CY, CZ, DK, EC, EG, EE, FI, FR, DE, GH, GR, GT, HK, HU, IN, ID, IQ, IE, IL, IT, JP, KZ, KE, KR, LT, LU, MY, MX, MD, MA, MM, NP, NL, NG, NO, OM, PK, PE, PH, PL, PT, PR, QA, RO, RU, SA, RS, SG, ZA, ES, SE, CH, TW, TH, TR, GB, UA, AE, US, UZ, VN]
+      value: [AL, AR, AU, AT, AZ, BH, BD, BE, BR, BG, KH, CA, CL, CO, CR, CY, CZ, DK, EC, EG, EE, FI, FR, DE, GH, GR, GT, HK, HU, IN, ID, IQ, IE, IL, IT, JP, KZ, KE, KR, LT, LU, MY, MX, MD, MA, MM, NP, NL, NG, NO, OM, PK, PE, PH, PL, PT, PR, QA, RO, RU, SA, RS, SG, ZA, ES, SE, CH, TW, TH, TR, GB, UA, AE, US, UZ, VN]
       note: Its Cyprus server is listed as Cyprus North.
       sources: [servers]
 
@@ -170,9 +169,10 @@ criteria:
       note: Premium only.
       sources: [features, pricing]
     blocking:
-      value: [ads]
-      note: A DNS-based ad-free mode.
-      sources: [features]
+      value: [ads, trackers, malware]
+      evidence: claimed
+      note: A DNS-based ad-free mode, which it says helps with malware and trackers too.
+      sources: [features, worldwide]
     data_cap:
       value: unlimited
       note: It may get in touch if an account uses far more data than others.
@@ -198,7 +198,7 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-12-13
+          date: 2026-12-24
           source: play
         - platform: ios
           date: 2026-12-17
@@ -222,8 +222,8 @@ criteria:
       sources: [pricing]
     best:
       value: { amount: 2.22, currency: USD }
-      note: $59.99 for 27 months, a two-year plan with 3 months added. A $499.99 lifetime plan is also sold.
-      sources: [pricing, lifetime]
+      note: $59.99 for 27 months, a two-year plan with 3 months added. It also sells 10 years for $249.99 and a $499.99 lifetime plan, neither refundable.
+      sources: [pricing, lifetime, ten-year, refund]
     best_term:
       value: 27
       sources: [pricing]
@@ -358,3 +358,6 @@ refs:
   lobbymax:
     url: https://symlexvpn.com/how-to-choose-vpn-server-for-warzone/
     title: Symlex VPN, how to choose a VPN server for Warzone (LobbyMax)
+  ten-year:
+    url: https://pay.symlexvpn.com/checkout/23463
+    title: Symlex VPN checkout, 10 year plan
