@@ -101,6 +101,10 @@ criteria:
     payment:
       value: [app_store]
       sources: [privacy, play, app-store]
+    retention:
+      value: no_limit
+      note: Kept while the account is active or for as long as it says it needs it. Payment and support records can be kept for longer.
+      sources: [privacy]
     deletion:
       value: on_request
       note: By email, and it answers within 30 days. Its Google Play form says your data can't be deleted.

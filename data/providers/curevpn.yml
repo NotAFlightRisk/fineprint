@@ -96,6 +96,10 @@ criteria:
       value: [card, paypal, app_store]
       note: The policy also names Stripe and Paddle as processors.
       sources: [checkout, policy]
+    retention:
+      value: on_close
+      note: Payment records stay for as long as accounting and tax rules need them, and support messages for "a limited period".
+      sources: [policy]
     deletion:
       value: on_request
       sources: [policy]

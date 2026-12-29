@@ -121,6 +121,10 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto, gift_card]
       note: Also local e-wallets such as WebMoney, DANA and GCash through third-party processors.
       sources: [help-payments]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it needs it, with no set time. Deleting the account removes the rest, unless the law says to keep it.
+      sources: [privacy]
     deletion:
       value: on_request
       sources: [privacy, help-delete]

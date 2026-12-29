@@ -97,6 +97,10 @@ criteria:
       value: [card, paypal, app_store, bitcoin, other_crypto]
       note: Other crypto is USDT. Some regions get Alipay, local wallets or bank transfers too.
       sources: [payment-methods]
+    retention:
+      value: no_limit
+      note: Account details are generally kept while the account is active, and billing records for longer, with no set time.
+      sources: [privacy-policy]
     deletion:
       value: self
       sources: [faq-billing]

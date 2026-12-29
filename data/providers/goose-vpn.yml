@@ -105,6 +105,10 @@ criteria:
       value: [card, paypal, bank, app_store]
       note: Bank is iDEAL, for the Netherlands. App store covers subscriptions through Apple and Google Play.
       sources: [payment-faq, signup, refund]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it needs it, with no set time.
+      sources: [privacy]
     deletion:
       value: on_request
       note: Support deletes the account and its data when you ask by live chat or email.

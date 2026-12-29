@@ -105,6 +105,10 @@ criteria:
       value: [card, paypal, bitcoin, other_crypto]
       note: Visa, Google Pay, PayPal, Bitcoin, Ether and USDT are listed; the checkout itself only shows once an account exists.
       sources: [home, network]
+    retention:
+      value: on_close
+      note: Apart from anything it needs for legal and accounting reasons.
+      sources: [policy]
     deletion:
       value: on_request
       sources: [policy]

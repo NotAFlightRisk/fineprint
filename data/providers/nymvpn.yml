@@ -117,6 +117,10 @@ criteria:
       value: [card, app_store, bitcoin, lightning, monero, other_crypto, cash]
       note: Other crypto includes Zcash, Litecoin, Ether, USDT and its own NYM token, which takes 50% off. It also takes GNU Taler.
       sources: [pricing, refund]
+    retention:
+      value: set_period
+      note: There are no accounts, but it keeps accounting records for 10 years and Stripe keeps payment details for at least five.
+      sources: [privacy-policy]
     deletion:
       value: self
       note: From the app. The account ID stays on a blockchain for good, though it holds no personal details.

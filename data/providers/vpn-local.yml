@@ -107,6 +107,10 @@ criteria:
       value: [card, paypal, bitcoin, other_crypto, app_store]
       note: Crypto, through Heleket, is for one-off keys only, not subscriptions.
       sources: [payment, play-usa, app-store]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it needs it, with no set time.
+      sources: [app-policy]
     deletion:
       value: on_request
       note: There are no accounts as such, but the site's policy lets you ask for your data to be erased.

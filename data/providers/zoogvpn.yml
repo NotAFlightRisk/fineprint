@@ -113,6 +113,10 @@ criteria:
       value: [card, paypal, bank, app_store, bitcoin, other_crypto]
       note: Bank transfers go through Paymentwall. Only card and PayPal payments can be refunded.
       sources: [pricing, refund, terms]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it needs it, with no set time.
+      sources: [privacy-policy]
 
   security:
     protocols:
