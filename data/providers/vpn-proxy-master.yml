@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Proxy Master
 icon: vpn-proxy-master.png
-checked: 2026-12-19
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -23,8 +23,8 @@ criteria:
       sources: [ttp-2025, ttp-spot-check-2025]
     founded:
       value: 2018
-      note: The Android app was on Google Play by December 2018, published then by Innovative Connecting.
-      sources: [about, press, play-2018]
+      note: Going by its website. The Android app was on Google Play by December 2018, published then by Innovative Connecting, but the iPhone app has been on the App Store since 2015.
+      sources: [about, press, play-2018, app-store-ios]
     team:
       value: partial
       note: The privacy policy names a data protection officer, and TTP named a director of Lemon Clove from its 2025 filings. Nobody else is named.
@@ -72,8 +72,8 @@ criteria:
       sources: [privacy, help-logs]
     timestamps:
       value: null
-      note: Its help centre says connection times aren't stored, but the terms log "access attempts" for security and diagnostics without saying what that covers or for how long.
-      sources: [help-logs, terms]
+      note: Its help centre and the iPhone app's policy say connection times aren't kept, but the terms log "access attempts" for security and diagnostics without saying what that covers or for how long.
+      sources: [help-logs, terms, ios-privacy]
     bandwidth:
       value: null
       note: It doesn't say whether it records how much data you use.
@@ -185,6 +185,10 @@ criteria:
       note: Its ShadowsocksR mode was found to use the deprecated rc4-md5 cipher, with a password hard-coded into the Android app.
       sources: [servers, play, hidden-links-2025]
     port_forwarding: false
+    torrenting:
+      value: some
+      note: Its server list marks which locations are P2P-friendly, and the features page mentions BitTorrent on Premium.
+      sources: [servers, features]
     split_tunnel:
       value: true
       note: Android only.
@@ -231,7 +235,7 @@ criteria:
           date: 2026-12-10
           source: app-store-ios
         - platform: android
-          date: 2026-12-17
+          date: 2026-12-24
           source: play
         - platform: macos
           date: 2026-11-24
@@ -288,7 +292,7 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: Its plans are sold as "100% Anonymous and Untraceble", and it promises "military-grade" encryption.
+      note: Its plans are sold as "100% Anonymous", and it promises "military-grade" encryption.
       sources: [features, play]
     affiliates:
       value: true
@@ -319,8 +323,8 @@ refs:
     url: https://vpnproxymaster.com/privacy-policy
     title: Privacy Policy (effective 30 April 2025)
   ios-terms:
-    url: https://web.archive.org/web/20260911205341/https://vpnproxymaster.com/ios/terms_of_use.html
-    title: Terms of Service for the iOS app (effective 30 April 2025, archived September 2026)
+    url: https://vpnproxymaster.com/ios/terms_of_use.html
+    title: Terms of Service for the iOS app (effective 30 April 2025)
   about:
     url: https://vpnproxymaster.com/aboutus
     title: About VPN Proxy Master
@@ -444,3 +448,6 @@ refs:
   help-smart-dns:
     url: https://support.vpnproxymaster.com/hc/en-us/articles/4410773040025-What-is-Smart-DNS-iOS
     title: What is Smart DNS (iOS)?
+  ios-privacy:
+    url: https://vpnproxymaster.com/ios/privacy_policy.html
+    title: Privacy Policy for the iOS app
