@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: URnetwork
 icon: urnetwork.png
-checked: 2026-12-21
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -66,14 +66,16 @@ criteria:
       evidence: claimed
       note: >-
         Transfer contracts, recording which member device carried your traffic, when and how many bytes, are
-        kept 91 days by default, and 300 days or more while a payment or dispute still needs them. The days you
-        connected are kept for 400.
+        kept 91 days by default, up to 300 while a payment or dispute still needs them, and longer if a payment is
+        still going through. The days you connected are kept for 400.
       sources: [retention, privacy, db-schema]
     bandwidth:
       value: 'yes'
       evidence: claimed
-      note: Byte counts per transfer contract are kept 91 days by default, and 300 days or more while a payment or dispute still needs them.
-      sources: [retention, db-schema]
+      note: >-
+        Byte counts per transfer contract are kept 91 days by default, up to 300 while a payment or dispute still needs
+        them, and longer if a payment is still going through.
+      sources: [privacy, retention, db-schema]
     source_ip:
       value: temporary
       evidence: claimed
@@ -174,14 +176,15 @@ criteria:
     bypass:
       value: default
       note: >-
-        With the kill switch off, as it ships, SSH, other unlisted low ports, torrents and unrecognised encrypted
-        protocols go out over your own connection. Email sent on port 25 always does, even with it on.
+        With the kill switch off, as it ships, SSH, other unlisted low ports, and retries from encrypted torrents and
+        unrecognised encrypted protocols go out over your own connection. Email sent on port 25 always does, even with
+        it on.
       sources: [ip-security]
     dns:
       value: third_party
       note: >-
-        Cloudflare, Quad9 or DNS.SB over DNS over HTTPS, reached through the exit. A brief window at startup
-        also sends lookups over your own connection.
+        Cloudflare, Quad9 or DNS.SB over DNS over HTTPS, reached through the exit. The Fast DNS on connect setting, off
+        by default, sends lookups over your own connection while the tunnel starts.
       sources: [tm-dns, tour-android]
     ipv6:
       value: tunnelled
@@ -194,12 +197,16 @@ criteria:
       sources: [providers-coverage]
     hosting:
       value: null
-      note: Exits are members' devices on their own connections. BringYour runs the relay in between and doesn't say whose hardware it's on.
-      sources: [providers-coverage]
+      note: >-
+        Exits are members' devices, most of them on hosting networks rather than home connections. BringYour runs the
+        relay in between and doesn't say whose hardware it's on.
+      sources: [providers-coverage, faq-providers]
     virtual_locations:
-      value: none
-      note: Locations come from the address BringYour sees, so a member can't just declare a city, though it's an estimate.
-      sources: [faq-location]
+      value: null
+      note: >-
+        It places exits by the address it sees, so a member can't just declare a city. IPinfo's own measurements in
+        December 2026 put 86 of 93 countries where URnetwork says, with four somewhere else and three unverified.
+      sources: [faq-location, ipinfo, providers-coverage]
     servers:
       value: 68720
       note: Member devices providing on 2026-12-28, not servers BringYour runs.
@@ -289,7 +296,7 @@ criteria:
           date: 2026-11-30
           source: appstore
         - platform: android
-          date: 2026-12-20
+          date: 2026-12-28
           source: fdroid
         - platform: browser
           date: 2026-11-29
@@ -339,10 +346,10 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        Its Google Play and F-Droid listings say "We keep no logs", but its policy keeps records of when you used it
-        and how much, for 91 days. The homepage also says no single node sees the full path, while its
-        docs say BringYour's relay can read traffic from the browser extension, web app and proxies.
-      sources: [play, fdroid, privacy, home, threat-model]
+        Its Google Play listing says "We keep no logs", but its policy keeps records of when you used it and how much,
+        for 91 days. The homepage also says no single node sees the full path, while its docs say BringYour's relay can
+        read traffic from the browser extension, web app and proxies.
+      sources: [play, privacy, home, threat-model]
     affiliates: false
     review_sites: false
     activism: false
@@ -358,7 +365,7 @@ refs:
     title: URnetwork, The Privacy Network
   privacy:
     url: https://ur.io/privacy
-    title: URnetwork privacy policy (December 27, 2026)
+    title: URnetwork privacy policy (December 28, 2026)
   terms:
     url: https://ur.io/terms
     title: URnetwork terms of service
@@ -392,6 +399,12 @@ refs:
   faq-audited:
     url: https://ur.io/docs/faq#has-urnetwork-been-audited
     title: Has URnetwork been audited? (FAQ)
+  faq-providers:
+    url: https://ur.io/docs/faq#who-are-the-providers
+    title: Who are the providers? (FAQ)
+  ipinfo:
+    url: https://ipinfo.io/vpn/urnetwork
+    title: IPinfo's measurements of URnetwork's locations (December 2026)
   faq-sharing:
     url: https://ur.io/docs/faq#do-i-have-to-share-my-internet-to-use-it
     title: Do I have to share my internet to use it? (FAQ)
@@ -487,7 +500,7 @@ refs:
     title: URnetwork security.txt
   audit-page:
     url: https://ur.io/audit
-    title: URnetwork completes first independent security audit with Cure53 (November 2026)
+    title: URnetwork completes independent security audit with Cure53 (November 2026)
   audit-cure53-2026:
     url: https://ur.io/audits/cure53-urn-01-2026-11.pdf
     title: Cure53, Pentest-Report URnetwork Cryptography & Protocols (November 2026)
