@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Yoga VPN
 icon: yoga-vpn.png
-checked: 2026-12-26
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -22,10 +22,10 @@ criteria:
       sources: [play, play-2017]
     team:
       value: anonymous
-      note: No one is named as running it, though the Google Play developer account went by Sarah Hawken until late 2026.
+      note: No one is named as running it.
       sources: [play-dev]
     sister_brands:
-      value: []
+      value: [Yoga Easy VPN]
       sources: [play-dev]
     acquisitions:
       value: null
@@ -156,13 +156,14 @@ criteria:
       note: By app, on Android.
       sources: [play, apk]
     blocking: []
+    torrenting:
+      value: banned
+      sources: [apk]
 
   clients:
     platforms:
       value: [android]
-      note: >-
-        The same developer also has a lighter Yoga Easy VPN app for Android. An iOS app called Yoga VPN &
-        Blue Proxy Browser comes from a different company, NewStar Software.
+      note: An iOS app called Yoga VPN & Blue Proxy Browser comes from a different company, NewStar Software.
       sources: [play-dev, newstar-ios]
     open_source:
       value: none
@@ -216,9 +217,7 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: >-
-        The Play listing says it "will never upload your privacy information", while its data safety form
-        says it shares location, app activity and device IDs. The app's FAQ calls it "100% safe".
+      note: The Play listing says it "will never upload your privacy information", while its data safety form says it shares location, app activity and device IDs. The app's FAQ calls it "100% safe with unlimited usage", though time and data both use up credits.
       sources: [play, play-data-safety, apk]
     affiliates: false
     review_sites: false
