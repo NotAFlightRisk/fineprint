@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VMP VPN
 icon: vmp-vpn.png
-checked: 2026-12-19
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -53,7 +53,7 @@ criteria:
     traffic:
       value: none
       evidence: claimed
-      sources: [privacy]
+      sources: [privacy, no-logs]
     dns:
       value: none
       evidence: claimed
@@ -61,26 +61,22 @@ criteria:
       sources: [privacy]
     timestamps:
       value: null
-      note: >-
-        Its no-logs page says connection times aren't recorded, but the privacy policy collects "basic connection
-        diagnostics" without saying what they include or how long they're kept.
-      sources: [no-logs, privacy]
+      note: The policy collects "basic connection diagnostics" without saying what they include or how long they're kept, while its download page says there are no connection logs.
+      sources: [privacy, download]
     bandwidth:
       value: null
       note: It doesn't say whether it records how much data you use, though the terms let it limit accounts that use more than average.
       sources: [privacy, terms]
     source_ip:
       value: null
-      note: >-
-        Its no-logs page says your IP address isn't recorded, but the privacy policy collects "basic connection
-        diagnostics" without saying what they include.
-      sources: [no-logs, privacy]
+      note: The privacy policy collects "basic connection diagnostics" without saying whether that includes your IP address.
+      sources: [privacy]
     proven: []
     policy: https://vmpvpn.com/en/privacy-policy
     shared:
       value: partners
-      note: The policy only names payment processors, but the Android app carries Firebase Analytics and Facebook's SDK.
-      sources: [privacy, apk]
+      note: The policy only names payment processors, but the Android app carries Firebase Analytics and Facebook's SDK, and its Play listing says it shares which apps you have installed.
+      sources: [privacy, apk, play-data-safety]
 
   transparency:
     audits: []
@@ -138,9 +134,7 @@ criteria:
       sources: [feature-vpn, high-speed]
     countries:
       value: null
-      note: >-
-        Its servers page lists 19 countries on iPhone and iPad and 10 on other devices, while the Android app
-        ships with a list of 44.
+      note: Its servers page lists 19 countries on iPhone and iPad and 11 on other devices, while the Android app ships with a list of 44.
       sources: [servers, apk]
 
   features:
@@ -148,8 +142,9 @@ criteria:
       value: 10
       sources: [pricing, faq, checkout]
     multihop:
-      value: false
-      sources: [servers, app-store, play]
+      value: true
+      note: On Mac and Android.
+      sources: [download-macos, play]
     obfuscation:
       value: [v2ray]
       note: V2Ray here is VMPGuard, sold as a stealth protocol, which runs on Xray-core.
@@ -157,8 +152,8 @@ criteria:
     port_forwarding: false
     split_tunnel:
       value: true
-      note: On Android.
-      sources: [play, apk]
+      note: On Android and iOS.
+      sources: [play, apk, app-store]
     blocking:
       value: [ads, trackers, malware]
       evidence: claimed
@@ -168,13 +163,19 @@ criteria:
       value: unlimited
       note: The terms let it limit or suspend accounts that use more than average.
       sources: [pricing, terms]
+    auto_connect:
+      value: true
+      note: On Wi-Fi you don't trust, in the Android app.
+      sources: [play]
+    custom_dns:
+      value: true
+      note: In the Android app.
+      sources: [play]
 
   clients:
     platforms:
-      value: [windows, linux_gui, ios, android, browser]
-      note: >-
-        The browser extensions, for Chrome, Firefox, Edge and Opera, are proxies. Its macOS page has no Mac
-        download, and Apple lists the iPhone app as designed for iPad and not verified for macOS.
+      value: [windows, macos, linux_gui, ios, android, browser]
+      note: The browser extensions, for Chrome, Firefox, Edge and Opera, are proxies.
       sources: [download, download-linux, download-macos, app-store, chrome, firefox]
     open_source:
       value: none
@@ -182,10 +183,7 @@ criteria:
       sources: [terms]
     telemetry:
       value: null
-      note: >-
-        The Android app has a "Share anonymous usage data" switch and carries Firebase Analytics, Crashlytics and
-        Facebook's SDK. Its App Store label lists usage data and diagnostics, not linked to you, while the policy
-        only mentions basic connection diagnostics.
+      note: The Android app has a switch for sharing app usage and crash reports, and carries Firebase Analytics, Crashlytics and Facebook's SDK. Its App Store label lists usage data and diagnostics, not linked to you, while the policy only mentions basic connection diagnostics.
       sources: [apk, app-store, play-data-safety, privacy]
     trackers:
       value: 2
@@ -198,17 +196,26 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-12-15
+          date: 2026-12-21
           source: app-store
         - platform: android
-          date: 2026-12-14
+          date: 2026-12-29
           source: play
+        - platform: macos
+          date: 2026-12-28
+          source: download-macos
+        - platform: windows
+          date: 2026-12-28
+          source: download-windows
         - platform: browser
           date: 2026-12-14
           source: chrome
     store_label:
       value: not_linked
       sources: [app-store]
+    tv:
+      value: [android_tv]
+      sources: [play]
 
   pricing:
     monthly:
@@ -253,7 +260,7 @@ criteria:
       sources: [feature-vpn]
     affiliates:
       value: true
-      note: 30 to 50% of the first payment.
+      note: 40% of a new yearly plan or all of a first month, then 30% of every renewal.
       sources: [affiliate]
     review_sites: false
     activism: false
@@ -370,3 +377,6 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  download-windows:
+    url: https://vmpvpn.com/en/download-windows
+    title: Download Windows
