@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Lumos
 icon: vpn-lumos.png
-checked: 2026-12-19
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -24,7 +24,7 @@ criteria:
     founded:
       value: 2018
       note: The iOS app was released in May 2018, then sold as Secure Net.
-      sources: [app-store-lookup, our-apps]
+      sources: [app-store-lookup]
     team:
       value: partial
       note: Mode Mobile's team page names its CEO and CTO, though only by first name.
@@ -66,9 +66,7 @@ criteria:
     timestamps:
       value: 'yes'
       evidence: claimed
-      note: >-
-        OpenVPN servers log when you connect and disconnect, rotated by size rather than after a set time, and
-        both apps send connection events with your user ID to Amplitude and Firebase.
+      note: OpenVPN servers log when you connect and disconnect, rotated by size rather than after a set time, and both apps send connection events with your user ID to Amplitude and Firebase. Until March 2026 it sent per-user records to Datadog about every 20 minutes, which are kept for 18 months.
       sources: [policy-mode]
     bandwidth:
       value: temporary
@@ -104,11 +102,11 @@ criteria:
       sources: [play-data-safety]
     personal_data:
       value: []
-      note: The iOS policy's boilerplate mentions a name and phone number at registration, but the Android data safety form lists only an optional email.
-      sources: [policy-ios, play-data-safety]
+      sources: [policy-mode, play-data-safety]
     payment:
-      value: [app_store]
-      sources: [app-store, play]
+      value: [card, app_store]
+      note: By card on its website, or in the apps.
+      sources: [policy-mode, app-store, play]
     retention:
       value: set_period
       note: Account data goes when you delete the account, but transaction records are kept up to seven years for tax.
@@ -122,8 +120,8 @@ criteria:
     protocols:
       value: [openvpn, wireguard, proprietary]
       evidence: claimed
-      note: Only the iOS listing names them, including its own Thestral protocol.
-      sources: [app-store]
+      note: Thestral is its own, based on Shadowsocks.
+      sources: [policy-mode, app-store]
     post_quantum:
       value: none
       note: Nothing is published about its key exchange.
@@ -147,7 +145,8 @@ criteria:
       sources: [policy-mode]
     virtual_locations:
       value: null
-      note: It doesn't say whether any locations are virtual.
+      note: The terms say some locations may be virtual, without saying which.
+      sources: [terms-mode]
     servers:
       value: 1000
       evidence: claimed
@@ -163,8 +162,10 @@ criteria:
       note: It doesn't say how many devices a subscription covers.
     multihop: false
     obfuscation:
-      value: null
-      note: It doesn't say whether it disguises VPN traffic.
+      value: [shadowsocks]
+      evidence: claimed
+      note: Through Thestral, its own protocol based on Shadowsocks.
+      sources: [policy-mode]
     port_forwarding: false
     split_tunnel:
       value: null
@@ -179,7 +180,7 @@ criteria:
 
   clients:
     platforms:
-      value: [ios, android]
+      value: [ios, macos, android]
       sources: [app-store, play]
     open_source: none
     telemetry:
@@ -190,7 +191,7 @@ criteria:
       sources: [exodus, play-data-safety]
     trackers:
       value: 5
-      note: Version 1.69.5 from October 2025. The app's on 1.72.1 now.
+      note: Version 1.69.5 from October 2025. The app's on 1.72.2 now.
       sources: [exodus, play]
     fdroid: false
     releases:
@@ -228,15 +229,15 @@ criteria:
       sources: [app-store, play]
     refund_days:
       value: 0
-      note: The terms say there are no refunds once a subscription's been charged, so it's down to Apple or Google.
-      sources: [eula]
+      note: The terms say payments aren't refundable, so it's down to Apple or Google if you paid through them.
+      sources: [terms-mode]
     trial_days:
       value: 3
       note: On the monthly plan in the iOS app.
       sources: [app-store]
     cancel:
       value: self
-      note: In the App Store or Google Play.
+      note: In the App Store, Google Play or your account on its website.
       sources: [terms-mode]
 
   ethics:
@@ -273,11 +274,8 @@ refs:
   app-store-2022:
     url: https://web.archive.org/web/20220823164846/https://apps.apple.com/us/app/securenet-vpn-virtual-shield/id1373844471
     title: 'SecureNet: VPN Virtual Shield on the App Store (August 2022, archived)'
-  our-apps:
-    url: https://lumos.mobi/our-apps.html
-    title: Lumos, our apps
   eula:
-    url: https://lumos.mobi/eula/termsofuse.html
+    url: https://vpnlumos.com/terms-general
     title: Lumos LLC End-User License Agreement
   policy-mode:
     url: https://lemonrocks.it.com/lumos-privacy
@@ -285,12 +283,9 @@ refs:
   terms-mode:
     url: https://lemonrocks.it.com/lumos-terms
     title: Lumos VPN Terms of Service, Mode Mobile
-  policy-ios:
-    url: https://lumos.mobi/policy/onionvpn-policy.html
-    title: Lumos LLC privacy policy and data usage (linked from the iOS app)
   policy-android:
-    url: https://lumos.mobi/policy/index.html
-    title: LLC Lumos and Midpoint Security privacy policy (effective 20 June 2020, linked from the Android app)
+    url: https://vpnlumos.com/privacy-general
+    title: LLC Lumos and Midpoint Security privacy policy (effective 20 June 2020)
   app-store:
     url: https://apps.apple.com/us/app/vpn-lumos-open-connect-usa/id1373844471
     title: 'VPN Lumos: Open & Connect USA on the App Store (US)'
