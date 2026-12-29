@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Bitdefender VPN
 icon: bitdefender-vpn.png
-checked: 2026-12-19
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -288,11 +288,15 @@ criteria:
       note: The first year is $34.99, then $69.99 a year.
       sources: [pricing]
     free_tier:
-      value: null
+      value: true
       note: >-
-        A standard version with 200 MB a day per device comes with Bitdefender's security products. The
-        standalone app has a 7-day trial.
-      sources: [faq, play]
+        200 MB a day, in the iPhone app and with Bitdefender's security products. Google Play only mentions the 7-day
+        trial.
+      sources: [app-store, faq, play]
+    free_data:
+      value: 6
+      note: 200 MB a day.
+      sources: [app-store, faq]
     refund_days:
       value: 30
       sources: [pricing]

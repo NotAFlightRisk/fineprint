@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Phone Guardian VPN
 icon: phone-guardian-vpn.png
-checked: 2026-12-21
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -180,7 +180,7 @@ criteria:
   clients:
     platforms:
       value: [android, ios]
-      note: Its Web Guardian extensions for Chrome and Safari block phishing sites but aren't a VPN.
+      note: Its Web Guardian extensions for Chrome, Edge and Safari block phishing sites but aren't a VPN.
       sources: [home, play, app-store]
     open_source:
       value: none
@@ -206,7 +206,7 @@ criteria:
           date: 2026-12-26
           source: play
         - platform: ios
-          date: 2026-11-14
+          date: 2026-12-24
           source: app-store
     store_label:
       value: linked
@@ -266,7 +266,7 @@ refs:
     title: Phone Guardian homepage
   policy:
     url: https://sensortower.com/panel-privacy
-    title: Sensor Tower Panel Privacy Policy (last updated 2 December 2026)
+    title: Sensor Tower Panel Privacy Policy (last updated 28 December 2026)
   terms:
     url: https://sensortower.com/panel-terms
     title: Sensor Tower Panel Terms of Service
@@ -289,8 +289,8 @@ refs:
     url: https://play.google.com/store/apps/developer?id=ST+Advanced
     title: ST Advanced apps on Google Play
   app-store:
-    url: https://apps.apple.com/us/app/phone-guardian-safe-mobile-vpn/id1016814119
-    title: Phone Guardian Safe Mobile VPN on the App Store (US)
+    url: https://apps.apple.com/us/app/phone-guardian-vpn-security/id1016814119
+    title: 'Phone Guardian: VPN & Security on the App Store (US)'
   itunes-lookup:
     url: https://itunes.apple.com/lookup?id=1016814119&country=us
     title: App Store record for Phone Guardian (released 13 August 2015)
