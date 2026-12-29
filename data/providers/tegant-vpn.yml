@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Tegant VPN
 icon: tegant-vpn.svg
-checked: 2026-12-19
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -54,9 +54,8 @@ criteria:
       evidence: claimed
       sources: [policy]
     timestamps:
-      value: none
-      evidence: claimed
-      note: The policy rules out connection times and session lengths tied to your identity.
+      value: null
+      note: The policy rules out connection times tied to your identity, but its Xray servers keep connection logs for up to 7 days to catch BitTorrent, without saying what's in them.
       sources: [policy]
     bandwidth:
       value: null
@@ -67,6 +66,7 @@ criteria:
     source_ip:
       value: none
       evidence: claimed
+      note: That's while you're connected. Its API logs your IP address when the app signs in or unlocks free time, and keeps it for about a month.
       sources: [policy]
     proven: []
     policy: https://tegant.com/privacy/
@@ -105,8 +105,9 @@ criteria:
       value: none
       note: Nothing is published about its key exchange.
     kill_switch:
-      value: null
-      note: It doesn't say whether it has one.
+      value: none
+      note: It says so itself, and that your traffic goes over your normal connection until it reconnects.
+      sources: [best-android]
     dns:
       value: null
       note: >-
@@ -153,8 +154,9 @@ criteria:
       note: P2P and BitTorrent traffic is blocked on every server.
       sources: [terms]
     split_tunnel:
-      value: null
-      note: It doesn't say whether you can choose which apps use the VPN.
+      value: false
+      note: It says every app goes through the VPN, with no rules to set up.
+      sources: [split-tunnelling]
     blocking:
       value: [ads, malware]
       note: Premium only, at the DNS level.
@@ -162,6 +164,10 @@ criteria:
     torrenting:
       value: banned
       sources: [terms]
+    auto_connect:
+      value: false
+      note: It says it has no such feature.
+      sources: [no-auto-connect]
     data_cap:
       value: unlimited
       note: Some servers have a fair-usage quota, with no figure given, and show "Quota reached" once you hit it.
@@ -241,7 +247,10 @@ criteria:
       sources: [terms]
 
   ethics:
-    misleading_claims: false
+    misleading_claims:
+      value: true
+      note: It promises "zero logs" on the App Store, while its policy keeps connection logs on its Xray servers for up to 7 days.
+      sources: [app-store, policy]
     affiliates: false
     review_sites: false
     activism: false
@@ -292,3 +301,12 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  best-android:
+    url: https://tegant.com/articles/best-vpn-for-android/
+    title: Tegant on the best VPNs for Android
+  split-tunnelling:
+    url: https://tegant.com/articles/what-is-split-tunneling-vpn/
+    title: Tegant on split tunnelling
+  no-auto-connect:
+    url: https://tegant.com/articles/iphone-vpn-keeps-turning-on/
+    title: Tegant on an iPhone VPN that keeps turning on
