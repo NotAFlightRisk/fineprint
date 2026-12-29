@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Astar VPN
 icon: astar-vpn.png
-checked: 2026-12-19
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -111,8 +111,8 @@ criteria:
       sources: [crx, apk]
     dns:
       value: null
-      note: It doesn't say whose DNS servers answer your lookups. Its FAQ has a guide to dealing with DNS leaks on Android.
-      sources: [site]
+      note: It doesn't say whose DNS servers answer your lookups, though its Android app is set to Cloudflare out of the box, with AliDNS for Chinese sites.
+      sources: [site, apk]
 
   infra:
     ram_only: null
@@ -195,8 +195,8 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: Its site promises "4028-bit encryption technology", which doesn't exist.
-      sources: [site]
+      note: Its site promises "4028-bit encryption technology", which doesn't exist. Its Chrome Web Store listing says it doesn't collect your data, while its policy lists your email address and connection timestamps.
+      sources: [site, cws, policy]
     affiliates: false
     review_sites: false
     activism: false
