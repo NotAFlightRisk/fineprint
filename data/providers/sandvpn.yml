@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: SandVPN
 icon: sandvpn.png
-checked: 2026-12-14
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -50,15 +50,18 @@ criteria:
       note: The policy says it doesn't log DNS queries, while the add-ons' data sharing covers the address of every page you visit.
       sources: [policy]
     timestamps:
-      value: 'yes'
-      evidence: claimed
-      note: The policy and terms keep connection logs for at least a year, to hand to the authorities in a criminal investigation, without saying what's in them.
+      value: null
+      note: >-
+        Since December 2026 the policy says the servers don't record when you connect, but the apps report each successful
+        or failed connection with a random install ID and your country, kept for 12 months. You can turn that off in the
+        Android app.
       sources: [policy, terms]
     bandwidth: null
     source_ip:
-      value: null
-      note: The policy says it may collect your device's IP address and keeps connection logs for a year, but doesn't say whether the logs hold it.
-      sources: [policy, terms]
+      value: none
+      evidence: claimed
+      note: The servers don't record it, but your sign-up, sign-ins and payments are kept with your IP address for at least a year.
+      sources: [policy, about]
     proven: []
     policy: https://sandvpn.com/policy
     shared:
@@ -92,6 +95,10 @@ criteria:
     two_factor:
       value: true
       sources: [linux]
+    retention:
+      value: set_period
+      note: Sign-ins are kept for at least a year, with no upper limit given, and payments for up to ten.
+      sources: [about, policy]
     deletion:
       value: self
       sources: [policy]
@@ -105,7 +112,7 @@ criteria:
     kill_switch:
       value: system
       evidence: claimed
-      note: It says it's on by default, but on Linux you add it to the connect command.
+      note: On every plan, but on Linux you add it to the connect command.
       sources: [kill-switch, windows, linux]
     dns:
       value: third_party
@@ -115,11 +122,16 @@ criteria:
   infra:
     ram_only: null
     virtual_locations: null
+    servers:
+      value: 50
+      evidence: claimed
+      note: '"About fifty", per its About page.'
+      sources: [about]
     countries:
-      value: 35
+      value: 37
       sources: [locations]
     server_countries:
-      value: [AT, BE, HR, EE, FI, FR, DE, IS, IE, IT, NL, PL, PT, RO, RU, ES, SE, CH, TR, GB, BR, CA, MX, US, AU, HK, IN, JP, NZ, SG, KR, TH, IL, ZA, AE]
+      value: [AT, BE, BG, EE, FI, FR, DE, IS, IE, IT, LV, LT, NL, NO, PL, PT, RO, RU, ES, SE, CH, TR, GB, BR, CA, MX, US, AU, HK, IN, JP, SG, KR, TH, IL, ZA, AE]
       sources: [locations]
 
   features:
@@ -160,7 +172,7 @@ criteria:
       note: >-
         iPhone, iPad and Mac get a config file for WireGuard, OpenVPN Connect or V2Box rather than an app. The Chrome,
         Firefox and Edge extensions are proxies that only cover the browser.
-      sources: [apps, linux, pricing]
+      sources: [apps, linux, iphone]
     open_source: none
     telemetry:
       value: opt_out
@@ -179,15 +191,15 @@ criteria:
     manual_config:
       value: [wireguard, openvpn]
       note: Mainly for iPhone, iPad and Mac, which have no app.
-      sources: [pricing]
+      sources: [iphone]
     releases:
       value:
         - platform: android
           date: 2026-12-15
           source: play
         - platform: browser
-          date: 2026-12-15
-          source: chrome-web-store
+          date: 2026-12-18
+          source: firefox-addon
     tv:
       value: [android_tv]
       note: New in December 2026.
@@ -211,14 +223,14 @@ criteria:
       sources: [pricing]
     free_tier:
       value: true
-      note: France, Germany, the UK and the US, with ads in the Android app.
+      note: France, Germany, the Netherlands, the UK and the US, with ads in the Android app.
       sources: [free, play]
     refund_days:
       value: 30
-      note: Only on a first purchase of a plan longer than a month, paid by card or PayPal.
+      note: Only on a first purchase, paid by card or PayPal on its website.
       sources: [terms]
     refund_terms:
-      value: [once_only]
+      value: [once_only, app_store_excluded]
       sources: [terms]
     cancel:
       value: self
@@ -235,10 +247,10 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        It calls itself a "fast, secure & anonymous VPN" with "no activity logs", while its policy keeps connection logs
-        for at least a year. The add-ons' pop-ups ask to check the pages you visit for threats, without saying that they're
-        also shared for money.
-      sources: [home, apps, policy, chrome-web-store, firefox-addon]
+        Its About page lists how it earns money and says that there's "nothing to sell", but leaves out its browser add-ons,
+        whose policy shares the pages you visit "in exchange for financial support". Their pop-ups ask to check pages for
+        threats, without mentioning the money either.
+      sources: [about, policy, chrome-web-store, firefox-addon]
     affiliates:
       value: true
       sources: [affiliates]
@@ -254,10 +266,10 @@ criteria:
 refs:
   policy:
     url: https://sandvpn.com/policy
-    title: SandVPN Privacy Policy (17 November 2026)
+    title: SandVPN Privacy Policy (27 December 2026)
   terms:
     url: https://sandvpn.com/terms
-    title: SandVPN Terms & Conditions (30 July 2026)
+    title: SandVPN Terms & Conditions (27 December 2026)
   register:
     url: https://recherche-entreprises.api.gouv.fr/search?q=911698140
     title: Balthazar Robin (SIREN 911 698 140), sole trader, in France's open company data
@@ -273,6 +285,12 @@ refs:
   home:
     url: https://sandvpn.com/
     title: SandVPN homepage
+  about:
+    url: https://sandvpn.com/about
+    title: About SandVPN, what it keeps and how it earns money
+  iphone:
+    url: https://sandvpn.com/apps/iphone
+    title: SandVPN for iPhone and iPad, set up through other apps
   pricing:
     url: https://sandvpn.com/pricing
     title: SandVPN pricing
