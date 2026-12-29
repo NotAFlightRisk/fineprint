@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: SuperVPN
 icon: supervpn.png
-checked: 2026-12-19
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -11,9 +11,9 @@ criteria:
     legal_entity:
       value: NETWORKSUPER LTD
       note: >-
-        Google Play, the App Store and the website's footer all name it, while the privacy policy only says
-        SuperVPN. The company was dormant, as LUNASPEED LTD, until 2024.
-      sources: [play, app-store, home, register, register-filings]
+        Google Play, the App Store, the website and the privacy policy all name it. The company was dormant, as
+        LUNASPEED LTD, until 2024.
+      sources: [play, app-store, home, privacy, register, register-filings]
     owner:
       value: null
       grade: na
@@ -56,31 +56,36 @@ criteria:
 
   logging:
     traffic:
-      value: null
-      note: Its Play listing promises a "No-log policy", but the privacy policy doesn't say what's kept while you're connected.
-      sources: [play, privacy]
+      value: none
+      evidence: claimed
+      note: Only since 28 December 2026, when it replaced its whole privacy policy.
+      sources: [privacy]
     dns:
-      value: null
-      note: The privacy policy doesn't mention DNS requests.
+      value: none
+      evidence: claimed
       sources: [privacy]
     timestamps:
-      value: null
-      note: The policy's access logs cover your IP address, browser and operating system, without saying whether connection times are kept.
+      value: none
+      evidence: claimed
+      note: The policy rules them out when they're "tied to your identity".
       sources: [privacy]
     bandwidth:
-      value: null
-      note: The privacy policy doesn't say whether data use is recorded.
+      value: none
+      evidence: claimed
+      note: The policy rules it out when it's "tied to your identity".
       sources: [privacy]
     source_ip:
-      value: 'yes'
+      value: none
       evidence: claimed
-      note: The policy says the app collects access logs that include your IP address, without saying how long they're kept. Its payment partners take it too.
-      sources: [privacy]
+      note: Until late December 2026, the policy said that the app collected access logs with your IP address in them.
+      sources: [privacy, privacy-2026-12]
     proven: []
     policy: https://www.supervpn.best/privacy.html
     shared:
-      value: partners
-      note: The policy's service providers include analytics firms, and the free Android app shows ads.
+      value: null
+      note: >-
+        The policy says that only Google gets any data, for sign-in and payments, but doesn't mention the ads in the
+        free Android app.
       sources: [privacy, play]
 
   transparency:
@@ -111,19 +116,19 @@ criteria:
   account:
     email:
       value: optional
-      note: The apps work without an account. Logging in or buying VIP takes an email address.
-      sources: [privacy, play-data-safety]
+      note: No account is needed. If you do sign in, it's with Google.
+      sources: [privacy, play]
     personal_data:
       value: []
-      note: Google Play's data safety form also lists an optional phone number.
-      sources: [play-data-safety]
+      sources: [privacy, play-data-safety]
     payment:
       value: [app_store]
       note: VIP is bought inside the Android app. The iOS app has nothing to buy.
       sources: [play, app-store]
     deletion:
       value: on_request
-      sources: [privacy]
+      note: Only Google Play's data safety form mentions it.
+      sources: [play-data-safety]
 
   security:
     protocols:
@@ -190,8 +195,8 @@ criteria:
     telemetry:
       value: null
       note: >-
-        The policy mentions third parties for app diagnostics and analytics, and Play's data safety form lists
-        device IDs collected for analytics. Neither says whether you can opt out.
+        Google Play's data safety form now says that nothing's collected, while the policy doesn't mention crash reports
+        or usage data at all.
       sources: [privacy, play-data-safety]
     fdroid: false
     releases:
@@ -204,8 +209,7 @@ criteria:
           source: app-store
     store_label:
       value: not_collected
-      note: Its privacy policy says the app collects logs with your IP address.
-      sources: [app-store, privacy]
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -240,8 +244,8 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: Its Play listing promises a "No-log policy for full anonymity", while its privacy policy collects access logs with your IP address.
-      sources: [play, privacy]
+      note: Its Play listing promises "full anonymity", which no VPN can give you.
+      sources: [play]
     affiliates: false
     review_sites: false
     activism: false
@@ -260,7 +264,10 @@ refs:
     title: SuperVPN homepage
   privacy:
     url: https://www.supervpn.best/privacy.html
-    title: SuperVPN Privacy Policy (undated)
+    title: SuperVPN Privacy Policy (28 December 2026)
+  privacy-2026-12:
+    url: https://web.archive.org/web/20261222225246/https://www.supervpn.best/privacy.html
+    title: SuperVPN Privacy Policy, collecting access logs with your IP address (archived 22 December 2026)
   faq:
     url: https://supervpn.best/faq.html
     title: SuperVPN FAQ
