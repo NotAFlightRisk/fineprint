@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Bebra VPN
 icon: bebra-vpn.png
-checked: 2026-12-19
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -10,15 +10,16 @@ criteria:
       sources: [home]
     legal_entity:
       value: KONDAKOV&GORIN LLC
-      note: An Arizona company at a mailbox address in Lakeside. It's also the Google Play developer and the App Store seller.
-      sources: [terms, about, play, app-store]
+      note: An Arizona company at a mailbox address in Lakeside, named as the Google Play developer and App Store seller. Bebra's own terms don't name a company.
+      sources: [play, app-store, terms]
     owner:
       value: null
       note: KONDAKOV&GORIN LLC names Vladimir Kondakov as a co-founder, without saying who owns it.
       sources: [company]
     founded:
       value: 2022
-      sources: [about]
+      note: Its own claim. The iPhone app's first version is from September 2023.
+      sources: [about, app-store]
     team:
       value: partial
       note: Its own site names nobody, but its company's site names Vladimir Kondakov as co-founder and head of security.
@@ -35,11 +36,11 @@ criteria:
   jurisdiction:
     hq:
       value: US
-      sources: [terms]
+      sources: [play, app-store]
     entities:
       value: [US]
-      note: Its sister VanyaVPN sells through CODE ASSET LTD in London and, on the Mac App Store, KONDAKOV OOO.
-      sources: [terms, vanya-about, vanya-mac-app-store]
+      note: The Mac App Store seller of its sister VanyaVPN is KONDAKOV OOO, with no country given.
+      sources: [play, app-store, vanya-mac-app-store]
 
   logging:
     traffic:
@@ -49,14 +50,12 @@ criteria:
     dns:
       value: none
       evidence: claimed
-      note: The policy says neither its app analytics nor its per-account traffic counters include DNS queries.
-      sources: [policy, refunds]
-    timestamps:
-      value: null
-      note: >-
-        The policy says its anonymous analytics leave out connection times, but also that it processes per-account
-        connection-activity counters and when they were updated, without saying how long it keeps them.
       sources: [policy]
+    timestamps:
+      value: 'yes'
+      evidence: claimed
+      note: Its business accounts show when each person last connected, and the policy keeps counters of each account's connections and when they were updated. It doesn't say for how long.
+      sources: [policy, business]
     bandwidth:
       value: aggregate
       evidence: claimed
@@ -70,8 +69,8 @@ criteria:
     policy: https://bebra.ai/app-privacy-policy
     shared:
       value: partners
-      note: Besides payment and email processors, its site runs Google Analytics and its apps report to Firebase and App Center, which it calls anonymous.
-      sources: [policy]
+      note: Besides payment and email processors, its site uses Google Analytics, AdRoll, Facebook and Twitter, partly for ads, and its apps report to Firebase and App Center. It calls all of it anonymous.
+      sources: [policy, cookie-policy]
 
   transparency:
     audits: []
@@ -95,11 +94,16 @@ criteria:
     personal_data: []
     payment:
       value: [card, bank, app_store, other_crypto]
-      note: Cards through Stripe or Russian Mir cards, bank is Russia's SBP and Tinkoff Pay, and crypto goes through Cryptomus without naming coins.
-      sources: [buy, help]
+      note: Cards through Stripe or Russian Mir cards, bank is Russia's SBP and Tinkoff Pay, and crypto goes through Cryptomus. USDT is the only coin it names, and only for businesses.
+      sources: [buy, help, business-plans]
+    retention:
+      value: no_limit
+      note: Kept for no longer than it says it needs it, with no set time.
+      sources: [personal-data]
     deletion:
-      value: on_request
-      sources: [policy]
+      value: self
+      note: There's a delete button on the app's account screen.
+      sources: [play]
 
   security:
     protocols:
@@ -129,13 +133,14 @@ criteria:
       sources: [technologies]
     hosting:
       value: null
-      note: It doesn't say who runs its servers.
+      note: It doesn't name its hosting providers, and says they may keep connection logs of their own.
+      sources: [law-enforcement]
     virtual_locations:
       value: null
       note: It doesn't say whether any locations are virtual, though its list includes Vatican City, Somalia and Yemen.
       sources: [locations]
     servers:
-      value: 35960
+      value: 35980
       note: Its company's site says over 35,000 servers in 174 countries.
       sources: [home, company]
     countries:
@@ -162,19 +167,17 @@ criteria:
     port_forwarding: false
     split_tunnel:
       value: true
-      note: By site, IP address or app, plus a mode that sends Russian sites around the VPN.
-      sources: [home, play]
+      note: By site or IP address, by app on Android only, and there's a mode that sends Russian sites around the VPN.
+      sources: [home, play, ios]
     blocking: []
     data_cap:
       value: unlimited
       note: The terms let it impose usage limits to protect the service.
       sources: [help, terms]
     censorship:
-      value: [CN, RU, TM]
-      note: >-
-        Its FAQ says it works in Russia and Turkmenistan and that it was built for countries like Russia and China,
-        though its terms say it isn't offered in Russia.
-      sources: [help, technologies, terms]
+      value: [CN, IR, RU, TM]
+      note: It says it works in all four, though its terms say it isn't offered in Russia or Iran.
+      sources: [help, technologies, android, terms]
 
   clients:
     platforms:
@@ -188,9 +191,7 @@ criteria:
     telemetry:
       value: forced
       evidence: claimed
-      note: >-
-        The app says it sends device, network, connection and error reports to run the service, and the policy names
-        Firebase and App Center. Nothing offers a way to turn it off.
+      note: The app says it sends device, network, connection and error reports, along with your mobile carrier and signs of another VPN, and the policy names Firebase and App Center. Nothing offers a way to turn it off.
       sources: [policy, play]
     trackers:
       value: 0
@@ -214,9 +215,9 @@ criteria:
       value: linked
       sources: [app-store]
     tv:
-      value: [android_tv]
-      note: An APK you install yourself. Samsung and LG TVs need an Android TV box or a router.
-      sources: [android-tv]
+      value: [android_tv, apple_tv]
+      note: The Android TV app is an APK you install yourself. Samsung and LG TVs need an Android TV box or a router.
+      sources: [android-tv, app-store]
 
   pricing:
     monthly:
@@ -236,8 +237,8 @@ criteria:
       sources: [terms]
     free_tier:
       value: false
-      note: The trial is three days for 50 cents, then the monthly plan.
-      sources: [home, plans]
+      note: The trial is three days for 50 cents, or one day for 10 roubles, then the monthly plan.
+      sources: [home, plans, buy]
     refund_days:
       value: 14
       note: Only if the account used under 1 GB in the last 30 days, and never for crypto. App store purchases follow the store's rules.
@@ -247,8 +248,8 @@ criteria:
       sources: [refunds]
     trial_days:
       value: 3
-      note: Free only through the App Store when Apple offers it. The website's three days cost 10 roubles.
-      sources: [help, trial]
+      note: Free only through the App Store when Apple offers it. The website charges 50 cents for three days, or 10 roubles for one.
+      sources: [help, trial, buy]
     cancel:
       value: self
       sources: [help]
@@ -278,8 +279,8 @@ criteria:
           source: help
     support:
       value: [live_chat, email]
-      note: The chat is in the app, and it also answers on Telegram.
-      sources: [contacts, trial]
+      note: The chat is in the app and on the site, and it also answers on Telegram.
+      sources: [contacts, android]
 
 refs:
   home:
@@ -336,9 +337,6 @@ refs:
   vanya-mac-app-store:
     url: https://apps.apple.com/us/app/vanyavpn/id6444087613
     title: VanyaVPN by KONDAKOV OOO on the App Store (US)
-  vanya-about:
-    url: https://vanyavpn.com/about
-    title: О компании, Дядя Ваня VPN
   company-security-txt:
     url: https://kondakovgorin.us/.well-known/security.txt
     title: KONDAKOV&GORIN LLC security.txt
@@ -354,3 +352,24 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  law-enforcement:
+    url: https://bebra.ai/law-enforcement
+    title: Bebra VPN on law enforcement requests
+  cookie-policy:
+    url: https://bebra.ai/app-cookie-policy
+    title: Bebra VPN cookie policy
+  business:
+    url: https://bebra.ai/blog/vpn-for-business
+    title: Bebra VPN on setting up a business account
+  business-plans:
+    url: https://bebra.ai/business
+    title: Bebra VPN for business
+  personal-data:
+    url: https://bebra.ai/personal-data
+    title: Bebra VPN personal data processing policy
+  android:
+    url: https://bebra.ai/vpn/android
+    title: Bebra VPN for Android
+  ios:
+    url: https://bebra.ai/vpn/ios
+    title: Bebra VPN for iPhone
