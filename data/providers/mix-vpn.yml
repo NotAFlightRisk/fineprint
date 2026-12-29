@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Mix VPN
 icon: mix-vpn.png
-checked: 2026-12-26
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -33,10 +33,8 @@ criteria:
         - date: 2026-05-01
           acquirer: CONSILIORA NEXUS CONSULTING LTD
           source: app-store-may-2026
-      note: >-
-        The App Store listing moved from Guava Bravo Technology, LLC some time between 9 March and 1 May 2026. Neither
-        company says how they're connected, and Guava Bravo kept its Android app.
-      sources: [app-store-march-2026, app-store-may-2026, play]
+      note: The App Store listing moved from Guava Bravo Technology, LLC some time between 9 March and 1 May 2026. Neither company says how they're connected. Guava Bravo kept its Android app, and the iPhone listing's description still links Guava Bravo's policy.
+      sources: [app-store-march-2026, app-store-may-2026, play, app-store]
     funding:
       value: [subscriptions, ads]
       note: The free version shows full-screen ads.
@@ -62,7 +60,7 @@ criteria:
     timestamps:
       value: 'yes'
       evidence: claimed
-      note: The app reports when each connection starts and stops, and which server it used, under a random device ID. It's kept "as long as it is useful".
+      note: The app reports when each connection starts and stops, and which server it used, under a random device ID. It's kept "as long as it is useful". Google, AppMetrica and AppsFlyer are told when you connect and disconnect too.
       sources: [privacy]
     bandwidth:
       value: 'yes'
@@ -167,7 +165,7 @@ criteria:
     open_source: none
     telemetry:
       value: forced
-      note: What you tap in the app goes to Firebase, AppMetrica and AppsFlyer, and connection reports go to Mix VPN. You can only refuse ad tracking.
+      note: What you tap in the app, and when you connect and disconnect, goes to Firebase, AppMetrica and AppsFlyer. You can only refuse ad tracking.
       sources: [privacy]
     trackers:
       value: null
