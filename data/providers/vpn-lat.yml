@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN.lat
 icon: vpn-lat.png
-checked: 2026-12-26
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -10,7 +10,7 @@ criteria:
       sources: [home]
     legal_entity:
       value: Privacy Apps Latam Ltd.
-      note: The privacy policy only names VPN.lat, and still calls the app VPN Gratis Latinoamerica.
+      note: The privacy policy still calls the app VPN Gratis Latinoamerica in places.
       sources: [terms, privacy, app-store]
     owner:
       value: null
@@ -59,11 +59,10 @@ criteria:
       evidence: claimed
       sources: [privacy]
     timestamps:
-      value: null
-      note: >-
-        The homepage says it keeps no history of your connections, but the policy doesn't list connection
-        times among what it doesn't collect, and its crash logs include when you used the app.
-      sources: [home, privacy]
+      value: none
+      evidence: claimed
+      note: Since 29 December 2026 the policy says there's no record of when you connect. Crash logs can include when you used the app.
+      sources: [privacy, home]
     bandwidth:
       value: null
       note: It doesn't say whether data use is recorded.
@@ -71,13 +70,18 @@ criteria:
     source_ip:
       value: none
       evidence: claimed
-      note: The policy rules out logging your IP address when you connect. Crash logs sent through third parties can include it.
+      note: >-
+        The policy rules out logging your IP address when you connect. Crash logs sent through third
+        parties can include it, and any address looked up with its website's IP checker, your own
+        included, gets a public page.
       sources: [privacy]
     proven: []
     policy: https://vpn.lat/privacy-policy
     shared:
       value: partners
-      note: The policy names Firebase Analytics, Facebook and OneSignal among the third parties that may collect information that identifies you.
+      note: >-
+        AdMob, Unity Ads and Meta's ad network can use your advertising ID, IP address and what you do with
+        ads, and Firebase collects usage statistics.
       sources: [privacy]
 
   transparency:
@@ -165,8 +169,8 @@ criteria:
     telemetry:
       value: null
       note: >-
-        The policy names Firebase Analytics, Facebook and OneSignal, and the store listings say the apps
-        share crash logs, diagnostics and device IDs, some of it for advertising. Neither says whether you can opt out.
+        The policy says Firebase collects usage statistics and crash reports, and the store listings say the
+        apps share diagnostics and device IDs, some of it for advertising. Neither says whether you can opt out.
       sources: [privacy, play-data-safety, app-store]
     trackers:
       value: 6
