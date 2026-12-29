@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: RostamVPN
 icon: rostam-vpn.png
-checked: 2026-12-21
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -63,13 +63,13 @@ criteria:
     timestamps:
       value: 'yes'
       evidence: claimed
-      note: The time of each device's last connection, with no retention period given.
-      sources: [policy]
+      note: The time of each device's last connection, with no retention period given. Its published server code can also log the start and end of every session.
+      sources: [policy, server-readme]
     bandwidth:
       value: aggregate
       evidence: claimed
-      note: A running total of data carried per device.
-      sources: [policy]
+      note: A total of data carried per device. Its published server code can also log it for each session.
+      sources: [policy, server-readme]
     source_ip:
       value: 'yes'
       evidence: claimed
@@ -111,9 +111,9 @@ criteria:
         (NOWPayments) checkouts, but neither is shown publicly.
       sources: [policy, app-store, apk]
     deletion:
-      value: self
-      note: There's no account, but its Delete your data page erases what its servers hold for your device ID.
-      sources: [policy, help]
+      value: on_request
+      note: There's no account. To erase what's held for your device ID you email them, and they say it's done within 30 days.
+      sources: [policy, delete-page]
 
   security:
     protocols:
@@ -127,11 +127,10 @@ criteria:
       note: The handshake is Noise NK over X25519.
       sources: [source-readme]
     kill_switch:
-      value: null
-      note: >-
-        It has none of its own. The Android app points you to the system's "Block connections without VPN"
-        setting, and nothing's said for iOS.
-      sources: [apk]
+      value: app
+      evidence: claimed
+      note: In the Android and Windows apps. On iOS your traffic carries on without the VPN if it drops, going by Red Team's own test from October 2026.
+      sources: [apk, windows-page, ios-pentest]
     dns:
       value: null
       note: The Android app hands hostnames to its servers to resolve, without saying whose resolver they use.
@@ -173,7 +172,7 @@ criteria:
       sources: [policy, app-store]
     multihop:
       value: null
-      note: Traffic passes an entry point and then a back-end server, but nothing says whether the entry point can read it.
+      note: Traffic passes an entry point, which it says never sees it in the clear, and then a back-end server.
       sources: [red-network]
     obfuscation:
       value: [proprietary]
@@ -199,24 +198,18 @@ criteria:
 
   clients:
     platforms:
-      value: [android, ios]
-      note: >-
-        The Android app is no longer on Google Play, and comes as an APK from its own site, now under the name Rostam
-        Mobile Security.
-      sources: [home, apk, play-2026]
+      value: [android, ios, windows]
+      note: The Android app comes as an APK from its own site, under the name Rostam Mobile Security. It says its Google Play developer account was terminated in October 2026.
+      sources: [home, apk, windows-page, brand]
     open_source:
       value: some
-      note: >-
-        The Android app's source is on GitHub under Apache-2.0, last published at 6.8.5 under its old package name,
-        and the iOS app's isn't.
-      sources: [source, brand]
+      note: The Android app's source is on GitHub under Apache-2.0, last published at 6.8.5 under its old package name, and so is its server code. The iOS app's isn't.
+      sources: [source, brand, server-readme]
     telemetry:
       value: none
       evidence: claimed
-      note: >-
-        The policy says there's no analytics code, and the Android source links no ad or analytics SDK for
-        this brand. Its old Google Play listing said "Contains ads".
-      sources: [policy, build, play-2026]
+      note: The website's policy says there's no analytics code, and the Android source links no ad or analytics SDK for this brand. The policy inside the Android app still says that other companies may analyse how you use it.
+      sources: [policy, build, apk]
     trackers:
       value: 0
       evidence: tested
@@ -233,8 +226,8 @@ criteria:
       sources: [app-store]
     verifiable:
       value: [signed]
-      note: A SHA-256 checksum for the Android APK.
-      sources: [android-page]
+      note: SHA-256 checksums for the Android APK and the Windows installer.
+      sources: [android-page, windows-page]
 
   pricing:
     monthly:
@@ -362,3 +355,15 @@ refs:
   arin:
     url: https://rdap.arin.net/registry/ip/23.128.36.120
     title: ARIN record for 23.128.36.0/24, registered to Red Team LTD
+  windows-page:
+    url: https://rostam.app/windows/
+    title: Rostam for Windows
+  delete-page:
+    url: https://rostam.app/account/delete
+    title: RostamVPN, delete your account and data
+  ios-pentest:
+    url: https://github.com/RostamVPN/sec-audit/blob/main/WP4-rostamvpn-ios/PENTEST-REPORT.md
+    title: RostamVPN iOS penetration test report by Red Team Ltd (October 2026)
+  server-readme:
+    url: https://github.com/RostamVPN/redsocket_http/blob/main/README.md
+    title: redsocket_http README, the server code and what it can log
