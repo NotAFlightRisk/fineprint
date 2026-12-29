@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Vsem VPN
 icon: vsem-vpn.png
-checked: 2026-12-26
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -14,7 +14,9 @@ criteria:
       sources: [terms, play, register]
     owner:
       value: null
-      note: No parent company or owner is named.
+      grade: na
+      note: No parent company. Georgia's register lists one person as its only owner and director.
+      sources: [register-2026]
     founded:
       value: 2026
       note: The Android app came out in May 2026.
@@ -25,10 +27,8 @@ criteria:
       sources: [home, play]
     sister_brands:
       value: null
-      note: >-
-        PIPL NETWORK LLC, which sells Pipl VPN, was registered in Tbilisi at about the same time (code
-        404800827) and lists a phone number in the same range, but nothing published names a shared owner.
-      sources: [register, play, play-pipl]
+      note: PIPL NETWORK LLC, which sells Pipl VPN, applied to be registered a minute apart from it, from the same address. The register gives each one a different owner, and nothing published says they're run together.
+      sources: [register, register-pipl, register-2026, play-pipl]
     acquisitions: []
     funding:
       value: [subscriptions, ads]
@@ -185,8 +185,8 @@ criteria:
       note: Paid plans renew automatically, at a price that isn't published.
     free_tier:
       value: true
-      note: The free plan has a traffic limit and shows Yandex ads.
-      sources: [apk]
+      note: 100 GB of data, and it shows Yandex ads. It doesn't say whether that's a month or in total.
+      sources: [tg-launch, tg-limit, apk]
     refund_days: null
 
   ethics:
@@ -198,7 +198,10 @@ criteria:
         free, while the app sells subscriptions.
       sources: [play, play-data-safety, policy, apk]
     affiliates: false
-    review_sites: false
+    review_sites:
+      value: false
+      note: It gave a free subscription for life to anyone who tried it on a TV and left a review on Google Play.
+      sources: [tg-tv]
     activism: false
 
   other:
@@ -235,8 +238,8 @@ refs:
     url: https://play.google.com/store/apps/details?id=com.piplnetwork.piplvpn
     title: 'Pipl VPN: рабочий впн by PIPL NETWORK LLC on Google Play'
   register:
-    url: https://enreg.reestri.gov.ge/
-    title: Georgian public registry, entries 404800836 (VSEM NETWORK LLC) and 404800827 (PIPL NETWORK LLC)
+    url: https://enreg.reestri.gov.ge/_dea/main.php?c=app&m=show_app&app_id=2937161
+    title: VSEM NETWORK LLC (404800836) registration, Georgian public registry (January 2026)
   apk:
     url: https://d.apkpure.net/b/XAPK/com.vsemnetwork.vsemvpn?version=latest
     title: Vsem VPN 2.0.7 for Android (APKPure)
@@ -249,3 +252,12 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  register-pipl:
+    url: https://enreg.reestri.gov.ge/_dea/main.php?c=app&m=show_app&app_id=2937162
+    title: PIPL NETWORK LLC (404800827) registration, Georgian public registry (January 2026)
+  register-2026:
+    url: https://enreg.reestri.gov.ge/_dea/main.php?c=app&m=show_app&app_id=2967042
+    title: VSEM NETWORK LLC (404800836) register extract, Georgian public registry (March 2026)
+  tg-limit:
+    url: https://t.me/vsemvpn_app/12
+    title: VSEM VPN on its free data limit, Telegram post
