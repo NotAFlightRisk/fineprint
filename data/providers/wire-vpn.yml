@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: WireVPN
 icon: wire-vpn.png
-checked: 2026-12-26
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -17,11 +17,8 @@ criteria:
     owner:
       value: null
       grade: na
-      note: >-
-        No parent company. Zhihua Sheng is its sole director and only person with significant
-        control, holding 75% or more. In 2025 the Tech Transparency Project found he lives in China
-        and the company's accounts showed it dormant with £100 in assets.
-      sources: [ttp-2025, companies-house-officers, companies-house-psc]
+      note: No parent company. Zhihua Sheng is its sole director and only person with significant control, holding 75% or more. In 2025 the Tech Transparency Project found he lives in China, and the company still files dormant accounts, most recently in December 2026.
+      sources: [ttp-2025, companies-house-officers, companies-house-psc, companies-house-filings]
     founded:
       value: 2021
       note: WEILAI was incorporated in November 2021, and the iOS app came out in March 2022.
@@ -32,12 +29,8 @@ criteria:
       sources: [home, companies-house-officers]
     sister_brands:
       value: []
-      note: >-
-        WEILAI sells no other apps. The WireVPN site's iOS download link and most of its blog are for iSharkVPN,
-        sold by ROCKET NETWORK TECHNOLOGY CO., LTD, and TTP found a second "Wirevpn" iOS app with an identical
-        privacy policy on a developer account that now sells iSharkVPN, but no register ties iSharkVPN to WEILAI's
-        owner.
-      sources: [app-store-developer, play-developer, ttp-2025, downloads, ishark-lookup]
+      note: WEILAI sells no other apps. The WireVPN site's iOS download link is for iSharkVPN, sold by ROCKET NETWORK TECHNOLOGY CO., LTD, TTP found a second "Wirevpn" iOS app with an identical privacy policy on a developer account that now sells iSharkVPN, and Infoblox found that both use the same API endpoints. No register ties iSharkVPN to WEILAI's owner.
+      sources: [app-store-developer, play-developer, ttp-2025, downloads, ishark-lookup, infoblox]
     acquisitions:
       value: []
       sources: [app-store-lookup, companies-house]
@@ -94,14 +87,10 @@ criteria:
     incidents:
       value:
         - date: 2026-07-07
-          summary: >-
-            Infoblox reported that WireVPN's Windows builds, signed with WEILAI's certificate and talking to
-            WireVPN's own domains, behave like residential proxy software, turning PCs into exit nodes for other
-            people's traffic, and tied them to a malware operation running since 2022. WEILAI denied it and said
-            the files Infoblox examined aren't official WireVPN software.
+          summary: Infoblox reported that Windows files signed with WEILAI's certificate, and talking to WireVPN's own domains, behave like residential proxy software, which could turn PCs into exit nodes for other people's traffic. It tied them to a malware operation running since 2022. WEILAI denied it and said they aren't official WireVPN software, and Infoblox hasn't established that they are.
           handled: poorly
           source: infoblox
-      note: A 2026 study of free Android VPNs also caught its Android app sending some of its own data unencrypted.
+      note: A 2026 study of 281 free Android VPNs also caught its Android app sending some of its own data unencrypted, and your advertising ID.
       sources: [infoblox, hacker-news, ndss-2026]
     disclosure:
       value: false
@@ -170,8 +159,8 @@ criteria:
     multihop: false
     obfuscation:
       value: null
-      note: There's no setting for it, and its own relay protocol isn't published, so whether it's built to get past blocks isn't clear.
-      sources: [apk]
+      note: There's no setting for it, and its own relay protocol isn't published. A 2026 study could still tell it was a VPN with simple checks.
+      sources: [apk, ndss-2026]
     port_forwarding: false
     split_tunnel:
       value: false
