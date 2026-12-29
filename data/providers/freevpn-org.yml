@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Free VPN .org
 icon: freevpn-org.png
-checked: 2026-12-21
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -52,7 +52,8 @@ criteria:
     traffic:
       value: none
       evidence: claimed
-      sources: [privacy]
+      note: The CLI's FAQ says that it handles "VPN flow metadata", without saying what's in it or whether it's kept.
+      sources: [privacy, cli]
     dns:
       value: none
       evidence: claimed
@@ -172,8 +173,8 @@ criteria:
     servers:
       value: 1000
       evidence: claimed
-      note: Claimed as 1,000+ on the CLI page and the iOS listing, and as 800+ on Google Play.
-      sources: [cli, app-store, play]
+      note: Claimed as 1,000+ on the iOS listing, 800+ on Google Play and "thousands" on its homepage.
+      sources: [app-store, play, home]
     countries:
       value: 30
       evidence: claimed
@@ -198,7 +199,7 @@ criteria:
     split_tunnel:
       value: true
       note: Android only, by app.
-      sources: [home, play]
+      sources: [play]
     blocking:
       value: [ads, trackers]
       evidence: claimed

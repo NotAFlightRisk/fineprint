@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Defyx VPN
 icon: defyx-vpn.png
-checked: 2026-12-26
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -68,8 +68,8 @@ criteria:
     source_ip:
       value: null
       note: >-
-        Lookup services like freeipapi.com and ip.sb can get it when the app starts or connects. The policy doesn't say
-        whether Defyx keeps it.
+        Defyx and lookup services like freeipapi.com and ip.sb can get it when the app starts or connects. The policy
+        doesn't say whether Defyx keeps it.
       sources: [policy]
     proven:
       value: []
@@ -125,7 +125,7 @@ criteria:
       note: >-
         It picks a method for you. WireGuard is Cloudflare WARP's, other covers Psiphon, Xray and Outline, and its own
         protocols sit in a closed core.
-      sources: [github, dxcore]
+      sources: [github, dxcore, home]
     post_quantum:
       value: null
     kill_switch:
@@ -166,7 +166,7 @@ criteria:
       value: [shadowsocks, v2ray, proprietary]
       evidence: claimed
       note: Through Outline, Xray, Psiphon and its own closed core.
-      sources: [github, dxcore]
+      sources: [github, dxcore, home]
     split_tunnel:
       value: true
       note: By app, website, IP address or country.
@@ -183,7 +183,7 @@ criteria:
       sources: [download]
     open_source:
       value: some
-      note: The app is MIT-licensed, but DXcore, the part that makes the connections, is closed.
+      note: The app is GPL-3.0, but DXcore, the part that makes the connections, is closed.
       sources: [github, dxcore]
     telemetry:
       value: forced
@@ -203,20 +203,20 @@ criteria:
     releases:
       value:
         - platform: windows
-          date: 2026-12-25
+          date: 2026-12-27
           source: ms-store
         - platform: android
-          date: 2026-12-25
+          date: 2026-12-27
           source: play
         - platform: ios
-          date: 2026-12-22
+          date: 2026-12-28
           source: app-store
         - platform: macos
-          date: 2026-12-21
+          date: 2026-12-29
           source: app-store
         - platform: linux_gui
-          date: 2026-12-20
-          source: release-662
+          date: 2026-12-27
+          source: release-692
     store_label:
       value: tracking
       sources: [app-store]
@@ -292,7 +292,7 @@ refs:
     title: About DefyxVPN, Defyx Market
   github:
     url: https://github.com/UnboundTechCo/defyxVPN
-    title: UnboundTechCo/defyxVPN on GitHub (MIT)
+    title: UnboundTechCo/defyxVPN on GitHub (GPL-3.0)
   pubspec:
     url: https://github.com/UnboundTechCo/defyxVPN/blob/main/pubspec.yaml
     title: Defyx app dependencies, with Firebase Analytics, Crashlytics and google_mobile_ads
@@ -338,6 +338,6 @@ refs:
   ms-store:
     url: https://apps.microsoft.com/detail/9n0qtbzz4kx4
     title: Defyx VPN on the Microsoft Store
-  release-662:
-    url: https://github.com/UnboundTechCo/defyxVPN/releases/tag/v6.6.2
-    title: Defyx 6.6.2 for Android, Windows and Linux, GitHub release
+  release-692:
+    url: https://github.com/UnboundTechCo/defyxVPN/releases/tag/v6.9.2
+    title: Defyx 6.9.2 for Android, Windows and Linux, GitHub release

@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: CureVPN
 icon: curevpn.png
-checked: 2026-12-19
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -194,7 +194,7 @@ criteria:
   pricing:
     monthly:
       value: { amount: 4.99, currency: USD }
-      note: Sold as an early bird price, against a struck-through $8.99.
+      note: Sold as a Black Friday price, against a struck-through $8.99.
       sources: [pricing]
     best:
       value: { amount: 2, currency: USD }
@@ -211,8 +211,10 @@ criteria:
       sources: [terms, pricing]
     free_tier:
       value: true
-      note: One device and a handful of locations, with ads in the Android app.
-      sources: [pricing, terms]
+      note: >-
+        One device, with ads in the Android app. It's 10 countries on the pricing page and 6 locations on the download
+        one.
+      sources: [pricing, download, terms]
     refund_days:
       value: 7
       note: The pricing page shows a "30-day money-back guarantee", but the terms give seven days.
