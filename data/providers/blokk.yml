@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: BLOKK
 icon: blokk.svg
-checked: 2026-12-26
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -26,21 +26,17 @@ criteria:
         BLOKK launched in 2022 as an on-device tracker blocker. The help articles on its IP VPN went up in July 2025.
       sources: [play-2022, kb-dates]
     team:
-      value: partial
-      note: >-
-        Revoke names its board and executives, though its site warns some pages may be outdated. BLOKK's own pages and
-        MyPA name no one beyond a head of product quoted on the blog.
-      sources: [revoke-team, blog-free-vpns, jfsc-mypa]
+      value: public
+      note: Revoke names its executives, and MyPA's chief executive is Revoke's co-founder and chairman.
+      sources: [revoke-team, mypa]
     sister_brands:
       value: []
       note: Revoke's other app sends data requests to companies and isn't a VPN.
       sources: [revoke-about, app-store]
     acquisitions:
       value: null
-      note: >-
-        The Play developer changed from Revoke Limited to MyPA Limited after 20 April 2026. BLOKK says it's the same
-        team on both stores, but not who owns MyPA.
-      sources: [play-2026-04, play, jfsc-mypa, is-blokk-safe]
+      note: The Play developer changed from Revoke Limited to MyPA Limited after 20 April 2026. Revoke's co-founder runs MyPA, and BLOKK says it's the same team on both stores, but who owns MyPA isn't public.
+      sources: [play-2026-04, play, mypa, jfsc-mypa, is-blokk-safe]
     funding:
       value: [subscriptions]
       sources: [play]
@@ -57,10 +53,8 @@ criteria:
   logging:
     traffic:
       value: null
-      note: >-
-        The privacy policy dates from 2022, before the IP VPN, and says BLOKK only works on your device. It lists apps
-        installed and websites visited among the data it collects, which it says can't be linked to you.
-      sources: [privacy, faq-ip-vpn]
+      note: Its site promises no activity logs for the IP VPN. The privacy policy dates from 2022, before the IP VPN, and lists apps installed and websites visited among the data it collects, which it says can't be linked to you.
+      sources: [vpn-page, privacy, faq-ip-vpn]
     dns:
       value: null
       note: >-
@@ -144,8 +138,8 @@ criteria:
       sources: [faq-ip-vpn]
     dns:
       value: null
-      note: Lookups are filtered on the device, but BLOKK doesn't say who answers them through the IP VPN.
-      sources: [faq-how]
+      note: The Android app uses OpenDNS unless you set your own, but BLOKK doesn't say whether that's so through the IP VPN.
+      sources: [play, faq-how]
 
   infra:
     ram_only:
@@ -193,30 +187,31 @@ criteria:
       value: [ads, trackers, malware]
       note: On the device, including scam and phishing lists. It's free and works without the IP VPN.
       sources: [home, faq-how, faq-on-device]
+    data_cap:
+      value: unlimited
+      sources: [vpn-page]
+    custom_dns:
+      value: true
+      note: Up to two Private DNS servers, in the Android app.
+      sources: [play]
 
   clients:
     platforms:
       value: [android, ios]
-      note: >-
-        The FAQ says the IP VPN is still coming to iOS, though the App Store listing already advertises worldwide VPN
-        servers.
-      sources: [play, app-store, faq-ip-vpn]
+      note: The IP VPN came to iOS in August 2025.
+      sources: [play, app-store]
     open_source:
       value: none
       note: The terms forbid decompiling or reverse engineering the app.
       sources: [terms]
     telemetry:
       value: null
-      note: >-
-        The App Store label declares identifiers, usage and diagnostics for analytics, and Play's form declares app
-        interactions, installed apps, device IDs and crash logs. Nothing says whether it can be turned off.
-      sources: [app-store, play-datasafety]
+      note: The App Store label declares identifiers, usage and diagnostics for analytics, and Play's form declares app interactions, installed apps, device IDs and crash logs. The Android app asks you to agree to share anonymous usage data, but it isn't clear whether that covers all of it.
+      sources: [app-store, play-datasafety, play]
     trackers:
       value: 2
       evidence: tested
-      note: >-
-        Firebase Analytics and OneSignal, found by checking version 1.3.53 against Exodus Privacy's tracker
-        list.
+      note: Firebase Analytics and OneSignal, found by checking version 1.3.53 against Exodus Privacy's tracker list. It also includes Microsoft Clarity, which can record how you use an app and isn't on that list.
       sources: [play, exodus-signatures]
     fdroid: false
     releases:
@@ -318,9 +313,6 @@ refs:
   blog:
     url: https://blokkapp.com/blog/
     title: BLOKK blog
-  blog-free-vpns:
-    url: https://blokkapp.com/are-free-vpns-safe-the-truth-behind-free-vpns/
-    title: "Are Free VPNs Safe? The Truth Behind Free VPNs (2025-10-08)"
   is-blokk-safe:
     url: https://blokkapp.com/is-blokk-safe/
     title: Is BLOKK safe? Who makes it and how it works (2026-11-11)
@@ -360,3 +352,9 @@ refs:
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  mypa:
+    url: https://mypa.today/
+    title: MyPA home page (its CEO, address and company number)
+  vpn-page:
+    url: https://blokkapp.com/what-is-a-virtual-private-network/
+    title: What Is a Virtual Private Network? (BLOKK)
