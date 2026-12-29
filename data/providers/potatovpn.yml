@@ -92,10 +92,8 @@ criteria:
     incidents:
       value: []
       grade: ok
-      note: >-
-        2025 research found the Android app open to attacks that let someone on the network infer who you're
-        connecting to, the same as X-VPN's. No response from the company is on record, so it's graded ok rather than good.
-      sources: [hidden-links-2025]
+      note: 2025 research found the Android app open to attacks that let someone on the network infer who you're connecting to, the same as X-VPN's. In 2023 other researchers found that a hostile Wi-Fi network could make its iPhone app send traffic outside the VPN (TunnelCrack). No response from the company is on record for either, so it's graded ok rather than good.
+      sources: [hidden-links-2025, tunnelcrack]
     disclosure:
       value: true
       sources: [bug-bounty]
@@ -327,3 +325,6 @@ refs:
   register-history:
     url: https://recordowl.com/company/fastpotato-pte-ltd
     title: FREE VPN POTATO PTE. LTD. (201921476C) company history, from ACRA data
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: 'Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)'

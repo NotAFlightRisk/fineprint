@@ -186,7 +186,8 @@ criteria:
             logging off, deleted the logs and disclosed it.
           handled: well
           source: bulletin
-      sources: [bulletin]
+      note: In 2023 researchers found that a hostile Wi-Fi network could make its iPhone app send traffic outside the VPN (TunnelCrack). We found no response from Psiphon, and the app's code still leaves local network traffic out of the VPN.
+      sources: [bulletin, tunnelcrack, ios-tunnel-code]
     disclosure:
       value: true
       sources: [security-policy]
@@ -540,3 +541,9 @@ refs:
   contact:
     url: https://psiphon.ca/en/faq.html#contact-us
     title: Contact us
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: 'Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)'
+  ios-tunnel-code:
+    url: https://github.com/Psiphon-Inc/psiphon-ios-vpn/blob/master/PsiApi/Sources/PsiApi/TunnelProviderManager.swift
+    title: Psiphon for iOS source, where it sets up the VPN

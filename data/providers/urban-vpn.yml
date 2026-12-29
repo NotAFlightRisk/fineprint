@@ -100,8 +100,8 @@ criteria:
             the Chrome and Edge stores that month, though Urban's is back on Chrome's.
           handled: poorly
           source: koi-2025
-      note: Urban disputed Koi's findings three days later, saying AI processing needs explicit opt-in. Its current policy lists AI prompts and replies among the data it collects and sells in de-identified form. Urban, its parent BIScience and Google were sued in California in December 2026, and that case is still open.
-      sources: [koi-2025, hackernews-2025, urban-response, policy, rapoport-2026]
+      note: Urban disputed Koi's findings three days later, saying AI processing needs explicit opt-in. Its current policy lists AI prompts and replies among the data it collects and sells in de-identified form. Urban, its parent BIScience and Google were sued in California in December 2026, and that case is still open. In 2023 researchers also found that a hostile Wi-Fi network could make its Mac app send traffic outside the VPN (TunnelCrack), and we found no response to that.
+      sources: [koi-2025, hackernews-2025, urban-response, policy, rapoport-2026, tunnelcrack]
 
   account:
     email:
@@ -372,3 +372,6 @@ refs:
   china:
     url: https://www.urban-vpn.com/locations/china-vpn/
     title: China VPN
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: 'Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)'

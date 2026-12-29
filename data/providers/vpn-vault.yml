@@ -85,7 +85,11 @@ criteria:
     report: none
     canary: none
     bug_bounty: false
-    incidents: []
+    incidents:
+      value: []
+      grade: ok
+      note: In 2023 researchers found that a hostile Wi-Fi network could make its iPhone app send traffic outside the VPN (TunnelCrack). We found no response or fix from VPN Vault, so it's graded ok rather than good.
+      sources: [tunnelcrack]
     disclosure:
       value: false
       note: There's no security.txt or disclosure policy on its site.
@@ -319,3 +323,6 @@ refs:
   mac-app:
     url: https://apps.apple.com/us/app/vpn-proxy-vault-unlimited/id1447391761
     title: VPN Proxy Vault Unlimited on the Mac App Store
+  tunnelcrack:
+    url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
+    title: 'Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)'
