@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Cool VPN Pro
 icon: cool-vpn-pro.png
-checked: 2026-12-21
+checked: 2026-12-29
 
 criteria:
   identity:
@@ -30,10 +30,8 @@ criteria:
       sources: [ttp-2025, home]
     sister_brands:
       value: [Cool VPN Lite]
-      note: >-
-        Cool VPN Lite comes from the same Google Play developer. CTECH Global also used to sell Now VPN on iOS,
-        which World Creation Technology Limited of Hong Kong took over, and TTP found no link between the two.
-      sources: [play-lite, ttp-2025]
+      note: Cool VPN Lite comes from the same Google Play developer. CTECH Global also used to sell Now VPN on iOS, which World Creation Technology Limited of Hong Kong took over. TTP found no link between the two, though the policy of Star VPN, another World Creation app, has CTECH's name on it.
+      sources: [play-lite, ttp-2025, star-policy]
     acquisitions: []
     funding:
       value: [subscriptions, ads]
@@ -106,16 +104,14 @@ criteria:
       note: Kept for as long as it says it needs it, with no set time.
       sources: [privacy]
     deletion:
-      value: on_request
-      note: By email, handled within 30 days.
-      sources: [privacy, play-data-safety]
+      value: self
+      note: In the Android app, and you've got 7 days to change your mind. The policy says to email them, which takes up to 30 days.
+      sources: [apk, privacy, play-data-safety]
 
   security:
     protocols:
       value: [wireguard, other]
-      note: >-
-        Other is Shadowsocks, Trojan, VLESS and TUIC. The Android app's protocol menu also has OpenVPN entries, but
-        its APK carries no OpenVPN code.
+      note: Other is Shadowsocks, Trojan, VLESS and TUIC.
       sources: [apk]
     post_quantum:
       value: none
@@ -123,7 +119,7 @@ criteria:
       sources: [help, features]
     kill_switch:
       value: null
-      note: The Android app has a kill switch screen, but nothing published says how it works.
+      note: The Android app has a kill switch setting in its code, but it looks to be hidden.
       sources: [apk]
     dns:
       value: null
@@ -245,9 +241,7 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: >-
-        Its store listings promise a "100% Secure free VPN" that leaves you "absolutely anonymous", and its features
-        page advertises Meshnet and threat protection, which the Android app doesn't have.
+      note: Google Play promises a "100% Secure free VPN" and the App Store that you're "absolutely anonymous". Its features page advertises Meshnet and threat protection, which the Android app doesn't have.
       sources: [play, app-store, features, apk]
     affiliates:
       value: true
@@ -326,3 +320,6 @@ refs:
   play-lite:
     url: https://play.google.com/store/apps/details?id=com.cool.vpn.lite
     title: Cool VPN Lite on Google Play, by HOPE DEVE PTE. LTD.
+  star-policy:
+    url: https://www.vpn131.com/privacyPolicy
+    title: Star VPN's privacy policy, with CTECH Global's copyright line
