@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Secure VPN (Secure Signal)
 icon: secure-signal-vpn.png
-checked: 2026-12-21
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -18,9 +18,9 @@ criteria:
       note: It doesn't say who owns Secure Signal Inc. 2025 research found no links between its Android app and other VPN families.
       sources: [hidden-links-2025]
     founded:
-      value: null
-      note: The Android app already had over a million installs on Google Play by July 2018.
-      sources: [play-2018]
+      value: 2018
+      note: The Android app came out on Google Play in March 2018.
+      sources: [play]
     team:
       value: anonymous
       note: The privacy policy gives a data protection officer's email address, but no name.
@@ -65,12 +65,15 @@ criteria:
       evidence: claimed
       note: >-
         It says it keeps no connection timestamps, but counts connection attempts and successful connections by
-        the hour, along with your country and app version.
-      sources: [privacy]
+        the hour, along with your country and app version. The terms on its older site say it may collect the times
+        you connect.
+      sources: [privacy, old-terms]
     bandwidth:
       value: null
-      note: It doesn't say whether it records how much data you use.
-      sources: [privacy]
+      note: >-
+        Its privacy policy doesn't say. The terms on its older site, which is still up, say it may collect how much
+        data you use each day.
+      sources: [privacy, old-terms]
     source_ip:
       value: none
       evidence: claimed
@@ -173,8 +176,9 @@ criteria:
       value: null
       note: >-
         The app carries Firebase Analytics and Google's ad SDK, and the policy collects device details, your
-        advertising ID and usage events, without mentioning a way to opt out.
-      sources: [privacy, apk, play-data-safety]
+        advertising ID and usage events, without mentioning a way to opt out. A 2026 study caught the app sending
+        that ID.
+      sources: [privacy, apk, play-data-safety, ndss-2026]
     trackers:
       value: 2
       evidence: tested
@@ -185,23 +189,25 @@ criteria:
     releases:
       value:
         - platform: android
-          date: 2026-12-14
+          date: 2026-12-29
           source: play
 
   pricing:
     monthly:
       value: null
-      note: VIP plans are only sold inside the Android app, and no prices are published.
-      sources: [apk]
+      note: >-
+        VIP is only sold in the app. Google Play lists purchases from $1.99 to $59.99, without saying which is
+        which.
+      sources: [play]
     best:
       value: null
-      note: No prices are published.
+      note: It doesn't publish its plan prices.
     best_term:
       value: null
-      note: No prices are published.
+      note: It doesn't publish its plan prices.
     renewal_increase:
       value: null
-      note: No prices are published.
+      note: It doesn't publish its plan prices.
     free_tier:
       value: true
       note: Ad-supported, with no data or time limit. Paying unlocks the remaining servers and more bandwidth.
@@ -245,6 +251,9 @@ refs:
   terms:
     url: https://www.securesignal.app/terms.html
     title: Secure Signal Terms of Service (last updated January 2024)
+  old-terms:
+    url: https://secure.free-signal.com/Terms%20of%20Service.html
+    title: Secure VPN's older terms and privacy policy
   play:
     url: https://play.google.com/store/apps/details?id=com.fast.free.unblock.secure.vpn
     title: Secure VPN－Safer Internet on Google Play
@@ -278,6 +287,9 @@ refs:
   hidden-links-2025:
     url: https://www.petsymposium.org/foci/2025/foci-2025-0008.php
     title: 'Mixon-Baca, Knockel and Crandall, Hidden Links: Analyzing Secret Families of VPN Apps (FOCI 2025)'
+  ndss-2026:
+    url: https://www.ndss-symposium.org/wp-content/uploads/2026-s1573-paper.pdf
+    title: 'Wang et al., MVPNalyzer: Auditing the Security & Privacy of Mobile VPNs (NDSS 2026), Table VI'
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
