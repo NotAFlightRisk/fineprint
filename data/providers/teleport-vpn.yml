@@ -67,13 +67,18 @@ criteria:
       evidence: claimed
       sources: [privacy]
     proven: []
-    policy: https://teleportvpn.app/privacy-policy
+    policy:
+      value: https://teleportvpn.app/privacy-policy
+      note: >-
+        The one its site links. The App Store's privacy section links a general policy for Digital Hero's apps, which
+        doesn't mention VPN logs.
+      sources: [home, app-store, maker-privacy]
     shared:
       value: partners
       note: >-
-        The policy names Google's Firebase for analytics. It doesn't mention the free version's ads, which the App Store
-        label says may use your usage data.
-      sources: [privacy, app-store]
+        The policy names Google's Firebase for analytics, but not the free version's ads. Digital Hero's general app
+        policy says device identifiers let third parties show you personalised ads.
+      sources: [privacy, maker-privacy, app-store]
 
   transparency:
     audits: []
@@ -269,6 +274,9 @@ refs:
   maker-terms:
     url: https://www.digitalhero.tech/terms-of-usage
     title: Digital Hero Applications Terms of Usage (last updated 29 September 2026)
+  maker-privacy:
+    url: https://www.digitalhero.tech/application-privacy-policy
+    title: Digital Hero Applications Privacy Policy, linked from the App Store
   support:
     url: https://www.digitalhero.tech/application-support
     title: Digital Hero application support

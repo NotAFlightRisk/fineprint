@@ -83,8 +83,10 @@ criteria:
     proven: []
     policy:
       value: https://privacy.rynvpn.com/privacypolicy.html
-      note: The one the Android app links. Its site and the App Store use a different one, which doesn't cover VPN connections.
-      sources: [data-safety, policy, app-store-ie]
+      note: >-
+        The one the Android app links. The App Store's privacy section links a 2023 version of it, and its site has a
+        different one that doesn't cover VPN connections.
+      sources: [data-safety, app-store, app-policy-2023, policy]
     shared:
       value: partners
       note: >-
@@ -236,7 +238,8 @@ criteria:
     best_term: 12
     renewal_increase:
       value: null
-      note: It doesn't say what its plans renew at.
+      note: The Android app's terms only say that plans renew at "the then-current price".
+      sources: [android-terms]
     free_tier:
       value: true
       note: In short sessions, which you extend by watching an ad.
@@ -244,9 +247,9 @@ criteria:
     refund_days:
       value: 30
       note: >-
-        For new users buying on its site. The terms say cancelling after you buy is only "on our discretion for
-        exceptional situations".
-      sources: [pricing, terms]
+        For new users buying on its site. The site's terms say cancelling after you buy is only "on our discretion for
+        exceptional situations", and the Android app's say fees are non-refundable unless the law or Google says otherwise.
+      sources: [pricing, terms, android-terms]
     refund_terms:
       value: [once_only, app_store_excluded]
       note: Refunds for Google Play subscriptions follow Google's own rules.
@@ -299,6 +302,12 @@ refs:
   app-policy:
     url: https://privacy.rynvpn.com/privacypolicy.html
     title: Ryn VPN Privacy Policy, linked from the Android app (last updated 1 May 2025)
+  app-policy-2023:
+    url: https://www.kalagato.ai/ryn-vpn-privacy-policy
+    title: Ryn VPN Privacy Policy on KalaGato's site (last updated 17 July 2023)
+  android-terms:
+    url: https://www.kalagato.ai/ryn-vpn-terms-of-service
+    title: Ryn VPN Terms of Service for the Android app (last updated 16 November 2026)
   policy:
     url: https://www.rynvpn.com/en/privacy-policy
     title: Ryn VPN website Privacy Policy (effective 1 January 2024)

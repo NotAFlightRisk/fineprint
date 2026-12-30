@@ -26,7 +26,12 @@ criteria:
       value: partial
       note: Its site names nobody, but India's company register lists the LLP's two designated partners.
       sources: [terms, register]
-    sister_brands: []
+    sister_brands:
+      value: []
+      note: >-
+        It shares a help desk account and most of its privacy policy with App VPN, which is sold by a different
+        Ahmedabad firm.
+      sources: [tickets, app-vpn-support, privacy, app-vpn-privacy]
     acquisitions: []
     funding:
       value: [subscriptions, ads]
@@ -314,6 +319,12 @@ refs:
   privacy:
     url: https://vpnproxymaster.app/privacy-policy/
     title: VPNFast Privacy Policy
+  app-vpn-support:
+    url: https://support.vpnproxy.me/support/tickets/new
+    title: Submit a ticket, App VPN Help & Support, on the same Freshdesk account
+  app-vpn-privacy:
+    url: https://vpnproxy.me/privacy-policy.html
+    title: App VPN Privacy Policy
   terms:
     url: https://vpnproxymaster.app/terms-of-use/
     title: VPNFast Terms of Use
