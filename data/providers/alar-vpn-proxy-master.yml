@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Proxy Master (Alar Invest)
 icon: alar-vpn-proxy-master.png
-checked: 2026-12-26
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -137,6 +137,10 @@ criteria:
       sources: [app-store]
     data_cap:
       value: unlimited
+      sources: [app-store]
+    auto_connect:
+      value: true
+      note: Through a Connect on Demand switch, which reconnects on any network rather than just untrusted Wi-Fi.
       sources: [app-store]
 
   clients:
