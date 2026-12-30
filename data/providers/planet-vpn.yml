@@ -158,6 +158,10 @@ criteria:
       value: all
       note: Premium only.
       sources: [servers]
+    dedicated_ip:
+      value: true
+      note: Sold separately as Personal VPN, for $6.90 a month or $39 a year, and only through another VPN app.
+      sources: [personal]
     data_cap:
       value: unlimited
       sources: [help-included]
@@ -290,6 +294,9 @@ refs:
   plans:
     url: https://freevpnplanet.com/plans/
     title: Planet VPN plans and pricing
+  personal:
+    url: https://personal.freevpnplanet.com/
+    title: Planet VPN's Personal VPN, with a dedicated IP
   refund:
     url: https://freevpnplanet.com/refund/
     title: Planet VPN refund policy (November 27, 2026)
