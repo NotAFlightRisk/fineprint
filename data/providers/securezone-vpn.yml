@@ -1,0 +1,259 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Securezone VPN
+icon: securezone-vpn.png
+checked: 2026-12-30
+
+criteria:
+  identity:
+    website:
+      value: https://securezonevpn.app
+      note: On the App Store it's called VPN Super Fast Securezone Best.
+      sources: [home, itunes-lookup]
+    legal_entity:
+      value: Digitapp Studios Yazılım Sanayi ve Ticaret Limited Şirketi
+      sources: [terms, app-store-ie]
+    owner:
+      value: null
+      note: It doesn't say who owns the company.
+      sources: [company]
+    founded:
+      value: 2021
+      note: The app came out in August 2021.
+      sources: [itunes-lookup]
+    team:
+      value: anonymous
+      note: Its terms only mention the "Securezone Team".
+      sources: [terms, company]
+    sister_brands:
+      value: []
+      sources: [developer]
+    funding:
+      value: [subscriptions, ads]
+      sources: [itunes-lookup]
+
+  jurisdiction:
+    hq:
+      value: TR
+      note: The company is in İzmir, but its terms are governed by the laws of France.
+      sources: [terms, app-store-ie]
+    entities:
+      value: [TR]
+      sources: [app-store-ie]
+
+  logging:
+    traffic:
+      value: null
+      note: >-
+        The policy claims a "strict no logs policy", but adds that when it comes to "user activity online" it "may allow
+        some third-party requests in some conditions".
+      sources: [privacy]
+    dns:
+      value: null
+      note: The policy doesn't mention DNS requests.
+      sources: [privacy]
+    timestamps:
+      value: null
+      note: The policy doesn't mention connection times.
+      sources: [privacy]
+    bandwidth:
+      value: null
+      note: The policy doesn't mention how much data you use.
+    source_ip:
+      value: null
+      note: The policy doesn't mention your IP address.
+      sources: [privacy]
+    proven: []
+    policy: https://securezonevpn.app/content/vpn/privacy-policy.html
+    shared:
+      value: partners
+      note: >-
+        The policy doesn't say who gets the app's data, but its App Store label lists your identifiers, rough location
+        and usage as used for third-party advertising.
+      sources: [app-store, privacy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+
+  account:
+    email:
+      value: none
+      note: There's no sign-up.
+      sources: [app-store-ar]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [subscription]
+    retention:
+      value: set_period
+      note: >-
+        Personal data goes 12 months after you last open the app, or 90 days after a paid plan ends if that's later.
+        Records of your purchases are kept.
+      sources: [privacy]
+
+  security:
+    protocols:
+      value: [wireguard, openvpn]
+      evidence: claimed
+      note: Its site names both, but the app only calls its choices Protocol A, B, C and D.
+      sources: [home, app-store-ipad]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      note: Neither its site nor its App Store listing mentions one.
+      sources: [app-store-ipad]
+    dns:
+      value: null
+      note: Its site advertises "Private DNS", without saying whose servers it uses.
+      sources: [home]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: null
+      note: The policy says servers "may be provided by other websites or brokerage houses", without naming any.
+      sources: [privacy]
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    servers:
+      value: 3200
+      note: Its Arabic App Store listing says over 2,000.
+      sources: [home, app-store-ar]
+    countries:
+      value: 65
+      note: Its Arabic App Store listing says 68.
+      sources: [home, app-store-ar]
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices a subscription covers.
+      sources: [terms]
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel: false
+    blocking: []
+
+  clients:
+    platforms:
+      value: [ios]
+      note: For iPhone and iPad.
+      sources: [app-store-ipad, home]
+    open_source: none
+    telemetry:
+      value: null
+      note: >-
+        Its App Store label lists usage and crash data tied to your identity, and nothing says whether you can turn that
+        off.
+      sources: [app-store]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-26
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 8.99, currency: USD }
+      note: The cheaper of two monthly plans on the US App Store. The other is $14.99, and a weekly plan is $8.99 too.
+      sources: [app-store]
+    best:
+      value: { amount: 6.67, currency: USD }
+      note: $79.99 a year on the US App Store.
+      sources: [app-store]
+    best_term:
+      value: 12
+      sources: [app-store]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+      sources: [subscription]
+    free_tier:
+      value: true
+      note: With ads.
+      sources: [app-store]
+    refund_days:
+      value: null
+      note: Its terms don't give a refund window.
+      sources: [terms]
+    cancel:
+      value: self
+      note: Through the App Store, which bills for it.
+      sources: [subscription]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        It promises "Military-grade encryption" and "anonymous browsing wherever you go". Its Arabic App Store listing
+        says it developed the Lightway protocol from scratch, but that's ExpressVPN's.
+      sources: [home, app-store-ar, lightway]
+    affiliates:
+      value: true
+      note: The policy mentions affiliate cookies for customers sent by partners.
+      sources: [privacy]
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [home]
+
+refs:
+  home:
+    url: https://securezonevpn.app/
+    title: Securezone VPN homepage
+  privacy:
+    url: https://securezonevpn.app/content/vpn/privacy-policy.html
+    title: Securezone VPN Privacy Policy
+  terms:
+    url: https://securezonevpn.app/content/vpn/terms-of-use.html
+    title: Securezone VPN Terms of Use
+  subscription:
+    url: https://securezonevpn.app/content/vpn/about-subscription.html
+    title: Securezone VPN, about subscription
+  company:
+    url: https://digitappstudios.com/
+    title: Digitapp Studios homepage
+  app-store:
+    url: https://apps.apple.com/us/app/vpn-super-fast-securezone-best/id1574152935
+    title: VPN Super Fast Securezone Best on the App Store (US)
+  app-store-ipad:
+    url: https://apps.apple.com/us/app/vpn-super-fast-securezone-best/id1574152935?platform=ipad
+    title: VPN Super Fast Securezone Best on the App Store (US, iPad screenshots)
+  app-store-ie:
+    url: https://apps.apple.com/ie/app/vpn-super-fast-securezone-best/id1574152935
+    title: VPN Super Fast Securezone Best on the App Store (Ireland, with the trader's details)
+  app-store-ar:
+    url: https://apps.apple.com/sa/app/id1574152935?l=ar
+    title: Securezone VPN on the App Store (Saudi Arabia, in Arabic)
+  itunes-lookup:
+    url: https://itunes.apple.com/lookup?id=1574152935&country=us
+    title: App Store lookup for VPN Super Fast Securezone Best (release date and seller)
+  developer:
+    url: https://apps.apple.com/us/developer/digitapp-studios/id1574152937
+    title: Apps by Digitapp Studios on the App Store
+  lightway:
+    url: https://www.expressvpn.com/lightway
+    title: 'Lightway: A VPN Protocol by ExpressVPN'
