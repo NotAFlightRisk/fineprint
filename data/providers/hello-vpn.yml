@@ -114,6 +114,12 @@ criteria:
       value: app
       note: On Windows only, and off by default.
       sources: [kill-switch, download-windows]
+    bypass:
+      value: some
+      note: >-
+        On OpenVPN and IKEv2, the Android app leaves Google Play services out of the VPN, so Google sees your real IP
+        address.
+      sources: [apk]
     dns:
       value: null
       note: It doesn't say whose DNS servers the apps use.
