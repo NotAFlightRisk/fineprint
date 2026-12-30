@@ -214,6 +214,10 @@ criteria:
       value: [ads, trackers, malware]
       note: NetGuard. On iOS it only works with OpenVPN and WireGuard.
       sources: [netguard]
+    torrenting:
+      value: some
+      note: It agreed in 2022 to block BitTorrent on its US servers, to settle a piracy lawsuit.
+      sources: [tf-settlement]
     dedicated_ip:
       value: false
       sources: [help-ips]
