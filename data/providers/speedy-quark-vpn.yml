@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Speedy Quark VPN
 icon: speedy-quark-vpn.png
-checked: 2026-12-17
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -20,9 +20,9 @@ criteria:
       note: Going by Chinese corporate records the Tech Transparency Project cited in 2025.
       sources: [ttp-2025]
     founded:
-      value: 2020
-      note: The iOS app came out in March 2020.
-      sources: [app-store-lookup]
+      value: 2019
+      note: The Android app came out at the end of December 2019.
+      sources: [play]
     team:
       value: anonymous
       note: Nobody running it is named, only the companies.
@@ -115,15 +115,16 @@ criteria:
     protocols:
       value: [other]
       note: >-
-        The Android app is built on the open-source v2rayNG client and its Xray core. An article on its site describes
-        OpenVPN, WireGuard and IKEv2, without saying which of its apps use them.
-      sources: [apk, how-it-works]
+        The Android app is built on the open-source v2rayNG client and its Xray core, and the Windows one on Shadowsocks
+        for Windows. An article on its site describes OpenVPN, WireGuard and IKEv2, without saying which of its apps
+        use them.
+      sources: [apk, windows-app, how-it-works]
     post_quantum: null
     kill_switch:
       value: app
       evidence: claimed
-      note: On Android, Windows and Mac.
-      sources: [devices, download]
+      note: On Android and Mac. Its site says the Windows app matches mobile, but we found no sign of one in it.
+      sources: [devices, download, windows-app]
     dns: null
 
   infra:
@@ -148,9 +149,12 @@ criteria:
       sources: [subscribe, product]
     multihop: false
     obfuscation:
-      value: [v2ray]
-      sources: [apk]
-    port_forwarding: false
+      value: [v2ray, shadowsocks]
+      sources: [apk, windows-app]
+    port_forwarding:
+      value: null
+      note: Its own site calls support for it "unconfirmed".
+      sources: [how-it-works]
     split_tunnel:
       value: true
       evidence: claimed
@@ -160,20 +164,31 @@ criteria:
     data_cap:
       value: unlimited
       sources: [product]
+    streaming:
+      value: [netflix]
+      evidence: claimed
+      sources: [app-store]
+    auto_connect:
+      value: true
+      evidence: claimed
+      note: On untrusted networks on iPhone and iPad, and at startup on Windows.
+      sources: [devices, windows-app]
 
   clients:
     platforms:
       value: [windows, macos, ios, android]
-      note: The Mac app hasn't been updated since October 2023.
-      sources: [download, play, app-store, app-store-mac]
+      note: >-
+        The Windows app only sets the system proxy, so programs that ignore it skip the VPN. It, the Mac app and the
+        Android download on its site haven't been updated since 2023.
+      sources: [download, windows-app, play, app-store, app-store-mac]
     open_source: none
     telemetry:
       value: null
       note: >-
         The policy says it collects device details for install, retention and usage statistics, and the Android app
-        carries Firebase, Facebook and TalkingData analytics, with no word on turning them off. The Mac app's store
-        label lists usage and diagnostics data.
-      sources: [policy, apk, app-store-mac]
+        carries Firebase, Facebook and TalkingData analytics. An article on its site calls its diagnostics opt-in, but
+        neither privacy policy does. The Mac app's store label lists usage and diagnostics data.
+      sources: [policy, policy-play, apk, how-it-works, app-store-mac]
     trackers:
       value: 17
       evidence: tested
@@ -188,6 +203,9 @@ criteria:
         - platform: ios
           date: 2026-07-14
           source: app-store-lookup
+        - platform: windows
+          date: 2023-09-21
+          source: windows-app
         - platform: macos
           date: 2023-10-23
           source: app-store-mac
@@ -198,7 +216,8 @@ criteria:
   pricing:
     monthly:
       value: { amount: 11.99, currency: USD }
-      sources: [subscribe]
+      note: Its Google Play listing says $9.99.
+      sources: [subscribe, play]
     best:
       value: { amount: 4.99, currency: USD }
       note: $59.99 a year.
@@ -216,7 +235,8 @@ criteria:
     trial_days:
       value: 7
       evidence: claimed
-      sources: [app-store, play]
+      note: Three on the Mac app.
+      sources: [app-store, play, app-store-mac]
     refund_days:
       value: 30
       evidence: claimed
@@ -234,10 +254,11 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        Its site says it's "Incorporated in privacy-friendly jurisdiction with no mandatory data retention", but its apps
-        come from companies in Hefei, and China's cybersecurity law has network operators store logs for at least six
-        months. Its pricing page also sells "Military-grade encryption".
-      sources: [how-it-works, app-store, play, china-law, subscribe]
+        Its site says it's "Incorporated in privacy-friendly jurisdiction with no mandatory data retention", but
+        its apps come from companies in Hefei, and China's cybersecurity law has network operators store logs
+        for at least six months. Its pricing page also sells "Military-grade encryption", and the Windows app
+        says its protocol is "based on OpenVPN" when it runs on Shadowsocks.
+      sources: [how-it-works, app-store, play, china-law, subscribe, windows-app]
     affiliates: false
     review_sites: false
     activism: false
@@ -264,6 +285,9 @@ refs:
   download:
     url: https://www.quarkvpn.com/download/index
     title: QuarkVPN downloads
+  windows-app:
+    url: https://www.quarkvpn.com/download/windows
+    title: QuarkVPN for Windows 2.0.0, a modified Shadowsocks for Windows that sets the system proxy
   login:
     url: https://www.quarkvpn.com/sign/login
     title: Sign in to QuarkVPN
