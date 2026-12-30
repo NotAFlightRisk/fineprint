@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Fast
 icon: vpn-fast.png
-checked: 2026-12-21
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -53,7 +53,10 @@ criteria:
       sources: [home, privacy]
     dns:
       value: null
-      note: The policy doesn't say, and its "logs & metadata" could cover it.
+      note: >-
+        The site says it doesn't store what you look up, but the policy collects "logs & metadata" without saying
+        what's in them.
+      sources: [private-dns, privacy]
     timestamps:
       value: 'yes'
       evidence: claimed
@@ -88,8 +91,10 @@ criteria:
   account:
     email:
       value: optional
-      note: The policy treats an account as optional, but the website's checkout asks for an email.
-      sources: [privacy, checkout]
+      note: >-
+        The free and Basic plans work without an account, but Premium servers need one and the website's
+        checkout asks for an email.
+      sources: [help-account, help-account-windows, checkout]
     personal_data: []
     payment:
       value: [card, app_store]
@@ -107,8 +112,8 @@ criteria:
   security:
     protocols:
       value: [wireguard, ikev2, other]
-      note: Tom's Guide found WireGuard, IKEv2 and Shadowsocks in 2024. The site doesn't list them.
-      sources: [tomsguide-2024]
+      note: Its help centre lists WireGuard, IKEv2 and Shadowsocks, and Tom's Guide found the same three in 2024.
+      sources: [help-protocols, tomsguide-2024]
     post_quantum:
       value: null
       note: It says nothing about its key exchange.
@@ -119,8 +124,8 @@ criteria:
     dns:
       value: first_party
       evidence: claimed
-      note: The site says every server runs its own private DNS.
-      sources: [home]
+      note: The site says every server runs its own private DNS, but the pricing page leaves it out of the Basic plan.
+      sources: [private-dns, pricing]
 
   infra:
     ram_only:
@@ -134,8 +139,8 @@ criteria:
       note: It doesn't say whether any locations are virtual.
     servers:
       value: null
-      note: It claims "1500+ servers" without listing them.
-      sources: [home]
+      note: It claims "1500+ servers" without listing them, while its help centre says "over 300".
+      sources: [home, help-servers]
     countries:
       value: 105
       note: That's the places on its own server list, against the "190+ countries" it advertises.
@@ -158,13 +163,17 @@ criteria:
       value: true
       sources: [home]
     blocking:
-      value: [malware]
-      note: Sold as Threat Protection.
-      sources: [home]
+      value: [ads, malware]
+      note: Sold as Threat Protection. Only the Mac and Windows apps block ads.
+      sources: [home, threat-protection]
     data_cap:
       value: unlimited
       note: On Premium. The cheaper Basic plan doesn't include unlimited data, and doesn't say what its cap is.
       sources: [pricing]
+    dedicated_ip:
+      value: true
+      note: The site says to look for it in the app, but its pricing page doesn't list it.
+      sources: [dedicated-ip, pricing]
 
   clients:
     platforms:
@@ -172,7 +181,7 @@ criteria:
       note: >-
         On Android it's on Google Play as "VPN -super unlimited proxy vpn", though not in the US, and on Amazon's
         app store and Huawei's AppGallery, whose copy hasn't been updated since December 2024.
-      sources: [app-store, ms-store, cws, play, huawei, amazon]
+      sources: [app-store, mac-app, ms-store, cws, play, huawei, amazon]
     open_source: none
     telemetry:
       value: null
@@ -186,11 +195,14 @@ criteria:
         - platform: ios
           date: 2026-11-12
           source: app-store
+        - platform: macos
+          date: 2026-09-09
+          source: mac-app
         - platform: browser
           date: 2026-11-24
           source: cws
         - platform: windows
-          date: 2026-12-16
+          date: 2026-12-22
           source: ms-store
         - platform: android
           date: 2026-10-15
@@ -223,6 +235,14 @@ criteria:
       value: 0
       note: The terms make subscriptions non-refundable, apart from a 14-day window for EU and UK residents.
       sources: [terms, pricing]
+    trial_days:
+      value: 3
+      note: Started from the app, once per user.
+      sources: [help-trial, pricing]
+    cancel:
+      value: support
+      note: Windows subscriptions are cancelled by emailing support. App store ones cancel in the store.
+      sources: [help-cancel, terms, app-store]
     bundle:
       value: [identity_monitoring]
       note: Dark web monitoring, which alerts you when your email turns up in leaked data.
@@ -261,6 +281,33 @@ refs:
   help:
     url: https://support.vpnproxymaster.app/support/home
     title: VPNFast Help & FAQs
+  help-account:
+    url: https://support.vpnproxymaster.app/support/solutions/articles/81000413378
+    title: VPNFast help, accounts on iOS and Mac
+  help-account-windows:
+    url: https://support.vpnproxymaster.app/support/solutions/articles/81000421411
+    title: VPNFast help, accounts on Windows
+  help-protocols:
+    url: https://support.vpnproxymaster.app/support/solutions/articles/81000413379
+    title: VPNFast help, choosing a protocol on iOS and Mac
+  help-servers:
+    url: https://support.vpnproxymaster.app/support/solutions/articles/81000413370
+    title: VPNFast help, server locations on iOS and Mac
+  help-trial:
+    url: https://support.vpnproxymaster.app/support/solutions/articles/81000413357
+    title: VPNFast help, offers for first-time users
+  help-cancel:
+    url: https://support.vpnproxymaster.app/support/solutions/articles/81000421422
+    title: VPNFast help, cancelling a subscription on Windows
+  private-dns:
+    url: https://vpnproxymaster.app/private-dns-vpn/
+    title: VPNFast Private DNS
+  threat-protection:
+    url: https://vpnproxymaster.app/vpn-threat-protection/
+    title: VPNFast Threat Protection
+  dedicated-ip:
+    url: https://vpnproxymaster.app/dedicated-ip-vpn/
+    title: VPNFast Dedicated IP
   tickets:
     url: https://support.vpnproxymaster.app/support/tickets/new
     title: Submit a ticket, VPNFast Help & FAQs
@@ -285,6 +332,9 @@ refs:
   app-store-gb:
     url: https://apps.apple.com/gb/app/vpn-super-unlimited-proxy/id1492285103
     title: VPN super unlimited proxy on the App Store (UK), the same app
+  mac-app:
+    url: https://apps.apple.com/us/app/vpn-super-unlimited-fast-vpn/id6444276264
+    title: VPN - Super Unlimited, Fast VPN on the Mac App Store
   ms-store:
     url: https://apps.microsoft.com/detail/9p7d7llzgvc0
     title: VPNFast on the Microsoft Store
