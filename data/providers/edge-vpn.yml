@@ -105,6 +105,12 @@ criteria:
       value: app
       note: The Android app has a Kill Switch setting, which it doesn't describe anywhere.
       sources: [apk]
+    bypass:
+      value: some
+      note: >-
+        The Android app leaves itself out of the VPN, so the ad networks inside it see your real IP address. On
+        Shadowsocks, it leaves the Play Store out too.
+      sources: [apk]
     dns:
       value: null
       note: It doesn't say whose DNS servers answer inside the tunnel.
@@ -253,7 +259,7 @@ refs:
     title: Edge VPN on Google Play (archived November 2024)
   apk:
     url: https://apkpure.com/edge-vpn-super-fast-vpn-proxy/com.edgevpn.secure.proxy.unblock
-    title: Edge VPN for Android 1.8.7, whose APK carries ics-openvpn, shadowsocks-android, RevenueCat, Firebase, AppMetrica and ad SDKs
+    title: Edge VPN for Android 1.8.8, whose APK carries ics-openvpn, shadowsocks-android, RevenueCat, Firebase, AppMetrica and ad SDKs
   fasttec-ios:
     url: https://apps.apple.com/us/app/edgevpn-fast-vpn-proxy/id6448475881
     title: EdgeVPN - Fast VPN & Proxy by FastTec BV on the App Store (US)
