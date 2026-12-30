@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Generator
 icon: vpn-generator.png
-checked: 2026-12-26
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -31,6 +31,10 @@ criteria:
     acquisitions:
       value: []
       sources: [register]
+    funding:
+      value: [subscriptions]
+      note: Its paid VIP and PRO brigades help cover the free ones.
+      sources: [bot-terms, channel-pro]
 
   jurisdiction:
     hq:
@@ -69,8 +73,8 @@ criteria:
       evidence: claimed
       note: >-
         Its guide says the 10-week logs hold the IP address you connect from, and its server code writes it every
-        minute, though the privacy policy leaves it out. The user stats also keep your /24 network for 12 hours.
-      sources: [guide, wg-lea-rev, encrypted-logger, policy, endpoint-prefix, stats-ttl]
+        minute, though only an older privacy policy lists it. The user stats also keep your /24 network for 12 hours.
+      sources: [guide, wg-lea-rev, encrypted-logger, old-policy, policy, endpoint-prefix, stats-ttl]
     proven:
       value: [audit]
       note: >-
@@ -111,11 +115,17 @@ criteria:
       sources: [bot, bot-texts]
     personal_data:
       value: []
-      note: The bot asks for any picture to prove you're a person, and a team member approves it.
-      sources: [bot-texts, audit-2023]
+      note: >-
+        The bot asks for any picture, and only checks that the same one hasn't been sent in the last 90 days.
+        Its team gets a copy too, which is deleted after three days.
+      sources: [policy, bot-texts]
     payment:
       value: null
       note: VIP is paid through Tribute, a Telegram payment service, and it doesn't say which methods that takes.
+      sources: [bot-terms]
+    retention:
+      value: on_close
+      note: VIP payment records go when the subscription ends, unless the law says to keep them longer.
       sources: [bot-terms]
     deletion:
       value: on_request
@@ -209,9 +219,9 @@ criteria:
     platforms:
       value: []
       note: >-
-        Configs come from a Telegram bot and go into WireGuard, Outline, AmneziaVPN or a Reality client. The
-        policy treats Gate 19, an Android app from a Polish foundation that takes its keys, as separate software.
-      sources: [bot-texts, policy, gate19]
+        Its keys come from a Telegram bot and go into other apps, such as Outline or Hiddify. The policy treats
+        Gate 19, an Android app from a Polish foundation that takes its keys, as separate software.
+      sources: [guide, policy, gate19]
     open_source:
       value: null
       grade: na
@@ -229,9 +239,9 @@ criteria:
       sources: [profile]
     fdroid: false
     manual_config:
-      value: [wireguard]
-      note: Its Telegram bot hands out WireGuard configs, with AmneziaVPN and Outline keys as fallbacks.
-      sources: [bot-texts]
+      value: []
+      note: Its bot gives out Shadowsocks and VLESS keys for apps like Outline, not WireGuard or OpenVPN files.
+      sources: [guide, bot-keys]
 
   pricing:
     monthly:
@@ -299,6 +309,9 @@ refs:
   policy:
     url: https://vpngen.org/privacy/
     title: VPN Generator privacy policy (20 October 2026)
+  old-policy:
+    url: https://vpngen.org/IEDN_Privacy_Policy.pdf
+    title: Older IEDN privacy policy, still linked from the homepage's contact form
   bot-terms:
     url: https://cryptpad.fr/doc/#/2/doc/view/bhEQJpTotU+sMxbpB7VtxMwaQpUyBF0zETtW+oZQokI/
     title: VPN Generator bot's privacy summary and terms (Russian)
@@ -314,6 +327,9 @@ refs:
   channel-dec:
     url: https://t.me/vpngen/669
     title: VPN Generator on Telegram, state of free and VIP brigades (23 December 2026, Russian)
+  channel-pro:
+    url: https://t.me/vpngen/671
+    title: VPN Generator on Telegram, the PRO brigade launch (28 December 2026, Russian)
   gate19:
     url: https://play.google.com/store/apps/details?id=org.stayconnected.gate19&hl=en
     title: Gate 19 on Google Play (Fundacja Stay Connected)
@@ -344,6 +360,9 @@ refs:
   bot-texts:
     url: https://github.com/vpngen/embassy-tgbot/blob/main/res.go
     title: VPN Generator bot messages (Russian)
+  bot-keys:
+    url: https://github.com/vpngen/embassy-tgbot/blob/main/ministry.go
+    title: VPN Generator bot code that sends out the keys, with WireGuard commented out
   bot-welcome:
     url: https://github.com/vpngen/embassy-tgbot/blob/main/res.go#L86
     title: VPN Generator bot's welcome message (Russian)
@@ -406,4 +425,4 @@ refs:
     title: VPN Generator VM deployment, VMware Cloud Director provider
   audit-2023-retest:
     url: https://www.opentech.fund/wp-content/uploads/2024/05/OTF-2023-Q3-VPN-Generator-REMEDIATION-1.pdf
-    title: Include Security, VPN Generator remediation report (2023)
+    title: Include Security, VPN Generator remediation report (March 2024)
