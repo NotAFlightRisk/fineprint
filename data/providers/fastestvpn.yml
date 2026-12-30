@@ -200,6 +200,10 @@ criteria:
     blocking:
       value: [ads, malware]
       sources: [features]
+    torrenting:
+      value: some
+      note: The apps list its P2P servers separately.
+      sources: [windows-guide, android-setup]
     dedicated_ip:
       value: true
       note: $1.49 a month extra, in the US, Russia or Germany.
