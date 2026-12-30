@@ -227,6 +227,9 @@ criteria:
     auto_connect:
       value: true
       sources: [auto-connect-android, auto-connect-ios]
+    custom_dns:
+      value: true
+      sources: [windows-release-notes, mac-release-notes, android-release-notes, ios-release-notes]
 
   clients:
     platforms:
@@ -457,6 +460,12 @@ refs:
   ios-release-notes:
     url: https://hide.me/en/help/hide-me-vpn-for-apple-ios-release-notes/
     title: hide.me VPN for iOS release notes
+  windows-release-notes:
+    url: https://hide.me/en/help/hide-me-vpn-for-windows-release-notes/
+    title: hide.me VPN for Windows release notes
+  mac-release-notes:
+    url: https://hide.me/en/help/hide-me-vpn-for-macos-release-notes/
+    title: hide.me VPN for macOS release notes
   android-release-notes:
     url: https://hide.me/en/help/hide-me-vpn-for-android-release-notes/
     title: hide.me VPN for Android release notes
