@@ -1,0 +1,352 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Ryn VPN
+icon: ryn-vpn.png
+checked: 2026-12-30
+
+criteria:
+  identity:
+    website:
+      value: https://www.rynvpn.com/en
+      sources: [home]
+    legal_entity:
+      value: Human Data Systems Private Limited
+      note: >-
+        A New Delhi company that trades as KalaGato. The terms' liability clauses still name another company, Future
+        Encrypt Private Limited.
+      sources: [terms, policy, hds-register, inc42]
+    owner:
+      value: KalaGato
+      note: >-
+        A Delhi firm that buys up mobile apps. It began in 2017 as a data analytics company, and in 2022 it still had a
+        consumer intelligence arm.
+      sources: [home, yourstory, bw-disrupt]
+    founded:
+      value: 2018
+      evidence: claimed
+      note: Its About page says 2018. The iOS app came out in January 2020.
+      sources: [about, itunes]
+    team:
+      value: partial
+      note: Its site names nobody who runs it, but KalaGato's co-founder and CEO is named in the press.
+      sources: [about, yourstory]
+    sister_brands:
+      value: []
+      sources: [play-developer, app-store-developer]
+    funding:
+      value: [subscriptions, ads]
+      note: Free users watch ads to get more time.
+      sources: [app-store, home]
+
+  jurisdiction:
+    hq:
+      value: IN
+      sources: [about, terms, hds-register]
+    entities:
+      value: [IN, SG]
+      note: >-
+        Google Play's developer is HUMAN DATA SG PTE. LTD. in Singapore. The App Store seller, NPM Industries LLP, is a
+        partnership in Kerala that gives KalaGato's email address.
+      sources: [play, sg-register, app-store-ie, npm-register]
+
+  logging:
+    traffic:
+      value: aggregate
+      evidence: claimed
+      note: >-
+        The Android app's policy says it uses aggregate data about your activity for analytics, and never links the
+        sites or apps you use to you.
+      sources: [app-policy]
+    dns:
+      value: null
+      note: >-
+        The Android app's policy says DNS lookups are never linked to you, without saying whether they're collected. Its
+        site says they're "never logged".
+      sources: [app-policy, privacy-page]
+    timestamps:
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        The Android app's policy says it collects when you connect, along with the server and protocol, and gives no
+        time limit.
+      sources: [app-policy]
+    bandwidth:
+      value: aggregate
+      evidence: claimed
+      note: The Android app's policy says it collects the total data you've used.
+      sources: [app-policy]
+    source_ip:
+      value: null
+      note: >-
+        Its site's policy says error logs can include your IP address. Neither policy says whether the VPN servers
+        record it.
+      sources: [policy]
+    proven: []
+    policy:
+      value: https://privacy.rynvpn.com/privacypolicy.html
+      note: The one the Android app links. Its site and the App Store use a different one, which doesn't cover VPN connections.
+      sources: [data-safety, policy, app-store-ie]
+    shared:
+      value: partners
+      note: >-
+        Its Google Play listing says it may share your precise location and app activity with other companies for
+        analytics, and your device IDs for advertising too.
+      sources: [data-safety]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [about]
+
+  account:
+    email:
+      value: optional
+      note: >-
+        Buying on its site needs one. The Android app's policy says accounts need an email address or phone number, but
+        the app itself has no sign-up.
+      sources: [pricing, app-policy, android]
+    personal_data: []
+    payment:
+      value: [card, app_store]
+      sources: [pricing, terms, app-store-ie]
+    retention:
+      value: no_limit
+      note: The Android app's policy only says it keeps your data for as long as it needs to.
+      sources: [app-policy]
+    deletion:
+      value: null
+      note: The policy says you may have the right to have your data deleted, but its Google Play listing says it can't be.
+      sources: [app-policy, data-safety]
+
+  security:
+    protocols:
+      value: [openvpn, other]
+      evidence: claimed
+      note: >-
+        The iOS app says it's built on OpenVPN, and added V2Ray in late 2025. The Android app only uses Xray protocols
+        such as VLESS.
+      sources: [app-store, android]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      note: Its site lists one, but the Android app doesn't have it, and nothing says the iOS app does.
+      sources: [features, android]
+    dns:
+      value: third_party
+      note: The Android app sends DNS lookups to Cloudflare, or to AdGuard with its ad blocker on.
+      sources: [android]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    servers:
+      value: 1000
+      evidence: claimed
+      note: Its site says 1000+.
+      sources: [features]
+    countries:
+      value: 50
+      evidence: claimed
+      note: Its site says 50+.
+      sources: [features]
+
+  features:
+    connections:
+      value: 5
+      note: Its features page says 10.
+      sources: [pricing, features]
+    multihop: false
+    obfuscation:
+      value: [v2ray]
+      note: The iOS app also mentions a Stealth Protocol, without saying what it is.
+      sources: [android, app-store]
+    port_forwarding: false
+    split_tunnel:
+      value: false
+      note: Its site lists it, but the Android app doesn't have it.
+      sources: [features, android]
+    blocking:
+      value: [ads, trackers]
+      note: On paid plans, in the Android app.
+      sources: [play]
+    data_cap:
+      value: unlimited
+      evidence: claimed
+      sources: [features]
+    streaming:
+      value: [netflix, iplayer, disney_plus, prime_video, max, hulu]
+      evidence: claimed
+      sources: [streaming]
+
+  clients:
+    platforms:
+      value: [android, ios, macos]
+      note: The iOS app runs on Macs too.
+      sources: [home, app-store]
+    open_source:
+      value: none
+      note: The Android app is built on the open source Xray core, but its own code isn't published.
+      sources: [play]
+    telemetry:
+      value: null
+      note: >-
+        The Android app sends usage, crash and connection reports. You can change your ad choices, but it doesn't say
+        whether that stops them all.
+      sources: [data-safety, android]
+    trackers:
+      value: 10
+      evidence: tested
+      note: >-
+        Facebook Analytics, Facebook Login, Fyber, Google AdMob, Crashlytics, Firebase Analytics, IAB Open Measurement,
+        ironSource, Mintegral and Unity Ads, found by checking version 60.4.13 against Exodus Privacy's tracker list.
+      sources: [android, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-21
+          source: play
+        - platform: ios
+          date: 2026-12-02
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 4.99, currency: USD }
+      note: On its site. The App Store has monthly plans from $2.99 to $10.99.
+      sources: [pricing, app-store]
+    best:
+      value: { amount: 1.67, currency: USD }
+      note: $19.99 a year on its site. The App Store's yearly plans run from $39.99 to $69.99.
+      sources: [pricing, app-store]
+    best_term: 12
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+    free_tier:
+      value: true
+      note: In short sessions, which you extend by watching an ad.
+      sources: [play]
+    refund_days:
+      value: 30
+      note: >-
+        For new users buying on its site. The terms say cancelling after you buy is only "on our discretion for
+        exceptional situations".
+      sources: [pricing, terms]
+    refund_terms:
+      value: [once_only, app_store_excluded]
+      note: Refunds for Google Play subscriptions follow Google's own rules.
+      sources: [pricing, play]
+    trial_days:
+      value: 3
+      note: On the yearly plan. Other pages on its site say seven.
+      sources: [pricing, streaming]
+    cancel:
+      value: self
+      note: Through Google Play, if you subscribed there.
+      sources: [play]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its site promises "complete anonymity" and "a strict no-logs policy". The Android app's policy collects
+        connection times, servers and data used, and its Google Play listing says it's "not a guarantee of anonymity".
+      sources: [home, about, app-policy, play]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      note: Also a Telegram group.
+      sources: [about, home]
+
+refs:
+  home:
+    url: https://www.rynvpn.com/en
+    title: Ryn VPN homepage
+  about:
+    url: https://www.rynvpn.com/en/about
+    title: About Ryn VPN
+  features:
+    url: https://www.rynvpn.com/en/features
+    title: Ryn VPN Features
+  pricing:
+    url: https://www.rynvpn.com/en/checkout
+    title: Ryn VPN pricing
+  streaming:
+    url: https://www.rynvpn.com/en/streaming-vpn
+    title: Ryn VPN for streaming
+  privacy-page:
+    url: https://www.rynvpn.com/en/privacy-vpn
+    title: Ryn VPN for privacy
+  app-policy:
+    url: https://privacy.rynvpn.com/privacypolicy.html
+    title: Ryn VPN Privacy Policy, linked from the Android app (last updated 1 May 2025)
+  policy:
+    url: https://www.rynvpn.com/en/privacy-policy
+    title: Ryn VPN website Privacy Policy (effective 1 January 2024)
+  terms:
+    url: https://www.rynvpn.com/en/terms-of-service
+    title: Ryn VPN Terms of Service (last updated 1 January 2024)
+  play:
+    url: https://play.google.com/store/apps/details?id=com.secure.cryptovpn
+    title: 'Ryn VPN: Secure VPN Proxy on Google Play'
+  data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.secure.cryptovpn
+    title: Ryn VPN's data safety form on Google Play
+  play-developer:
+    url: https://play.google.com/store/apps/developer?id=ElQube+Tech
+    title: Apps by ElQube Tech on Google Play
+  android:
+    url: https://apkpure.net/ryn-vpn-secure-vpn-proxy/com.secure.cryptovpn
+    title: Ryn VPN for Android 60.4.13
+  app-store:
+    url: https://apps.apple.com/us/app/ryn-vpn-secure-vpn-master/id1493328027
+    title: 'RYN VPN: Secure VPN Master on the App Store (US)'
+  app-store-ie:
+    url: https://apps.apple.com/ie/app/fast-secure-proxy-ryn-vpn/id1493328027
+    title: 'Fast & Secure Proxy: Ryn VPN on the App Store (Ireland)'
+  itunes:
+    url: https://itunes.apple.com/lookup?id=1493328027
+    title: Apple's store record for RYN VPN
+  app-store-developer:
+    url: https://apps.apple.com/us/developer/npm-industries-llp/id1490742081
+    title: Apps by NPM Industries LLP on the App Store
+  hds-register:
+    url: https://www.tofler.in/human-data-systems-private-limited/company/U72100DL2013PTC247610
+    title: Human Data Systems Private Limited (U72100DL2013PTC247610), Indian register data via Tofler
+  npm-register:
+    url: https://www.tofler.in/npm-industries-llp/company/AAB-5065
+    title: NPM Industries LLP (AAB-5065), Indian register data via Tofler
+  sg-register:
+    url: https://data.gov.sg/api/action/datastore_search?resource_id=d_3f960c10fed6145404ca7b821f263b87&q=202109078R
+    title: Singapore company register, HUMAN DATA SG PTE. LTD. (202109078R)
+  inc42:
+    url: https://inc42.com/company/kalagato/
+    title: Inc42, KalaGato company profile
+  yourstory:
+    url: https://yourstory.com/2022/10/mobile-app-buyout-firm-kalagato-commits-100-million
+    title: YourStory, Mobile app buyout firm KalaGato commits $100 million for app acquisition (2022)
+  bw-disrupt:
+    url: https://www.bwdisrupt.com/article/kalagato-plans-to-invest-100-mn-in-app-acquisitions-450407
+    title: BW Disrupt, KalaGato Plans To Invest $100 Mn In App Acquisitions
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
