@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Paper VPN
 icon: paper-vpn.png
-checked: 2026-12-26
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -41,7 +41,10 @@ criteria:
       sources: [ge-register, terms-ru]
     entities:
       value: [GE, LV]
-      sources: [ge-register, lv-register]
+      note: >-
+        Its guide for iPhones in Russian also offers Paper Paper, a news app with the VPN built in. The seller
+        there is PEIPER TEKSTS OOO, with no country given.
+      sources: [ge-register, lv-register, help-ios-ru, paper-paper]
 
   logging:
     traffic:
@@ -290,6 +293,9 @@ refs:
   app-store:
     url: https://apps.apple.com/us/app/paper-vpn/id6460976587
     title: Paper VPN on the App Store (US)
+  paper-paper:
+    url: https://apps.apple.com/us/app/paper-paper/id1616404410
+    title: Paper Paper on the App Store (US, Russian)
   github:
     url: https://github.com/paperpaperru/papervpn
     title: Paper VPN Lite source code, a fork of the Outline client
@@ -302,6 +308,9 @@ refs:
   help-windows:
     url: https://papervpn.io/instructions/instructions-xray-windows
     title: Paper VPN guide for Windows
+  help-ios-ru:
+    url: https://papervpn.io/instructions/ru-instructions-xray-ios
+    title: Paper VPN guide for iPhone and iPad (Russian)
   help-macos:
     url: https://papervpn.io/instructions/instructions-xray-macos
     title: Paper VPN guide for macOS
