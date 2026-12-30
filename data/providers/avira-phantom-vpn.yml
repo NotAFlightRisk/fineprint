@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Avira Phantom VPN
 icon: avira-phantom-vpn.png
-checked: 2026-12-19
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -80,6 +80,10 @@ criteria:
       note: No no-logs audit, court case or raid has tested the claim.
       sources: [tracking-info, data-stored]
     policy: https://www.avira.com/en/privacy-policy/product
+    shared:
+      value: partners
+      note: Avira follows Gen's general privacy notice, which shares online identifiers with ad partners.
+      sources: [gen-privacy, privacy-centre]
 
   transparency:
     audits:
@@ -265,6 +269,10 @@ criteria:
       value: [app_store_excluded, once_only]
       note: Repeat purchases that were refunded before don't qualify.
       sources: [refund]
+    trial_days:
+      value: 7
+      note: On Android.
+      sources: [play-store]
     cancel:
       value: self
       sources: [auto-renewal]
@@ -322,6 +330,9 @@ refs:
   privacy-centre:
     url: https://www.avira.com/en/privacy-policy/homepage
     title: Privacy policy, homepage
+  gen-privacy:
+    url: https://privacy.gendigital.com/en/
+    title: Gen general privacy notice
   terms-of-sale:
     url: https://www.avira.com/en/avira-terms-of-sale
     title: Terms of sale (EMEA)
