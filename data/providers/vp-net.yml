@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VP.NET
 icon: vp-net.png
-checked: 2026-12-19
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -66,7 +66,9 @@ criteria:
     source_ip:
       value: none
       evidence: claimed
-      note: It says the link between your IP address and your VPN session only exists inside an Intel SGX enclave.
+      note: >-
+        It says the link between your IP address and your VPN session only exists inside an Intel SGX
+        enclave. It can still keep the IP address you ask for a login code or contact support from, to stop abuse.
       sources: [privacy-policy, technical]
     proven:
       value: []
@@ -78,7 +80,7 @@ criteria:
     policy: https://vp.net/l/en-US/privacy
     shared:
       value: partners
-      note: Only Google Analytics and ad measurement cookies on its website, if you accept them. It says it never sells data or shares it for advertising.
+      note: Only Google Analytics on its website, if you accept it. It says it never sells data or shares it for advertising.
       sources: [privacy-policy]
 
   transparency:
@@ -159,7 +161,7 @@ criteria:
       evidence: claimed
       sources: [server-list]
     servers:
-      value: 99
+      value: 102
       sources: [server-list]
     countries:
       value: 33
@@ -215,9 +217,10 @@ criteria:
         MIT, the Android repo has no licence, and the server enclave is only licensed for inspection.
       sources: [github, desktop-source, android-source, enclave-source]
     telemetry:
-      value: null
-      note: The desktop app stopped sending usage stats in version 3.7.1, but it doesn't say whether the mobile apps do.
-      sources: [changelog, privacy-policy]
+      value: opt_in
+      evidence: claimed
+      note: It says crash reports and debug logs only go when you choose to send them.
+      sources: [privacy-policy, changelog]
     trackers:
       value: 0
       evidence: tested
