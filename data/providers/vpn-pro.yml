@@ -1,0 +1,357 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: VPN Pro
+icon: vpn-pro.png
+checked: 2026-12-30
+
+criteria:
+  identity:
+    website:
+      value: https://vpn.pro
+      sources: [home]
+    legal_entity:
+      value: 9385-9585 Québec Inc
+      note: >-
+        The seller on both app stores. Its terms still name Upstate Media Inc, which ran the app when it was called
+        VPNify.
+      sources: [play, app-store-ie, terms, upstate-terms]
+    owner:
+      value: null
+      note: It doesn't say who owns the company.
+      sources: [about, play]
+    founded:
+      value: 2020
+      note: The iPhone app came out in May 2020 as VPNify, which isn't the vpnify app from Hong Kong.
+      sources: [app-store, upstate-terms]
+    team:
+      value: anonymous
+      sources: [about, security]
+    sister_brands:
+      value: null
+      note: >-
+        Its Android app and older site call it "EvoVPN" in one answer. EvoVPN is now sold by Enigma Digital Apps LLC, and
+        no link between them is stated.
+      sources: [old-site, android, evovpn]
+    acquisitions:
+      value: null
+      note: The app moved from Upstate Media Inc to its current company without any sale being announced.
+      sources: [upstate-terms, app-store]
+    funding:
+      value: [subscriptions, ads]
+      sources: [home]
+
+  jurisdiction:
+    hq:
+      value: CA
+      evidence: claimed
+      note: Its site says it's "operated out of Switzerland", but both app stores give its company's address in Quebec.
+      sources: [play, app-store-ie, about]
+    entities:
+      value: [CA]
+      sources: [play, app-store-ie]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy, terms]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [terms]
+    timestamps:
+      value: null
+      note: >-
+        Its blog says your "time connected" is recorded, without saying whether that's a running total or each session.
+        The policy doesn't mention it.
+      sources: [blog-history, privacy]
+    bandwidth:
+      value: aggregate
+      evidence: claimed
+      note: Its blog says "total bandwidth consumed" is recorded. The policy doesn't mention it.
+      sources: [blog-history, privacy]
+    source_ip:
+      value: none
+      evidence: claimed
+      note: It says your IP address is used while you're connected and never stored.
+      sources: [privacy, security]
+    proven: []
+    policy: https://vpn.pro/privacy-policy/
+    shared:
+      value: partners
+      note: >-
+        The policy only names payment companies, but free users see Google ads, and its App Store label says identifiers
+        are used to track you. Its Google Play form says no data is collected or shared.
+      sources: [privacy, app-store, android, play-data-safety]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [security]
+
+  account:
+    email:
+      value: optional
+      note: The free plan works without an account. Buying Premium on its site needs one.
+      sources: [security, checkout]
+    personal_data: []
+    payment:
+      value: [card, app_store]
+      sources: [security, app-store, play]
+    retention:
+      value: no_limit
+      note: Account and purchase records are kept "as long as necessary", with no set time.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      note: Its Google Play form says data can't be deleted.
+      sources: [privacy, play-data-safety]
+
+  security:
+    protocols:
+      value: [openvpn, ikev2]
+      note: >-
+        OpenVPN on Android and Windows, and IKEv2 on iPhone. Its blog says the Windows app uses WireGuard by default, but
+        version 2.0.0 only contains OpenVPN.
+      sources: [security, android-guide, iphone-guide, blog-wireguard, downloads]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+      sources: [security]
+    kill_switch:
+      value: app
+      evidence: claimed
+      sources: [security, windows-guide]
+    dns:
+      value: first_party
+      evidence: claimed
+      note: Its blog says it uses "our own localized hardware".
+      sources: [blog-dns]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+      sources: [servers]
+    virtual_locations:
+      value: null
+      note: It calls its locations "virtual" in places, without saying whether its servers are really in those countries.
+      sources: [torrenting, servers]
+    countries:
+      value: 36
+      note: Its checkout only says "30+ Global Locations".
+      sources: [servers, checkout]
+    server_countries:
+      value:
+        [
+          CA, US, BR, MX, CR, BE, BG, DE, FR, IE, IT, LU, NL, NO, PL, RO, SI, ES, SE, CH, GB, UA, RS, IN, IL, JP, MY, PH,
+          RU, SG, KR, TH, TR, AU, NZ, ZA,
+        ]
+      sources: [servers]
+
+  features:
+    connections:
+      value: unlimited
+      note: On Premium. Its checkout says 10 instead, and the free plan covers one.
+      sources: [devices, checkout]
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel: false
+    blocking:
+      value: [trackers]
+      evidence: claimed
+      sources: [blog-tracking, app-store]
+    torrenting:
+      value: null
+      note: Premium comes with "P2P & Torrent Support", but it doesn't say on which servers.
+      sources: [checkout]
+    data_cap:
+      value: unlimited
+      note: The terms bar "substantially excessive bandwidth".
+      sources: [checkout, terms]
+
+  clients:
+    platforms:
+      value: [windows, macos, ios, android]
+      note: A Linux app is "coming soon".
+      sources: [downloads]
+    open_source:
+      value: none
+      note: The Android app is built on the open source OpenVPN for Android, but its own code isn't published.
+      sources: [android, android-guide]
+    telemetry:
+      value: opt_out
+      evidence: claimed
+      note: Crash reports and performance data. The policy says you can opt out, but not how.
+      sources: [privacy]
+    trackers:
+      value: 3
+      evidence: tested
+      note: >-
+        Google AdMob, Crashlytics and Firebase Analytics, found by checking version 2.0.3 against Exodus Privacy's
+        tracker list.
+      sources: [android, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-23
+          source: app-store
+        - platform: android
+          date: 2026-09-27
+          source: play
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 4.99, currency: USD }
+      sources: [home, checkout]
+    best:
+      value: { amount: 4.17, currency: USD }
+      note: $49.99 a year on its site, or $59.99 on the US App Store.
+      sources: [home, app-store]
+    best_term:
+      value: 12
+      sources: [home]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+      sources: [checkout, terms]
+    free_tier:
+      value: true
+      note: With ads, one connection and fewer locations.
+      sources: [free-plan]
+    refund_days:
+      value: 7
+      sources: [terms]
+    refund_terms:
+      value: [app_store_excluded]
+      sources: [terms]
+    trial_days:
+      value: 14
+      note: On the yearly plan. The monthly plan gets 3 days.
+      sources: [checkout]
+    cancel:
+      value: self
+      note: Through the app store if you subscribed there.
+      sources: [faq]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its site calls it "The only 100% FREE, 100% fast & 100% anonymous VPN in the world". Its blog says it operates
+        "outside surveillance alliances", but its company is in Canada, one of the Five Eyes.
+      sources: [anonymous, blog-hacked, play]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      note: Also a contact form.
+      sources: [contact]
+
+refs:
+  home:
+    url: https://vpn.pro/
+    title: VPN Pro homepage
+  about:
+    url: https://vpn.pro/about/
+    title: About VPN Pro
+  privacy:
+    url: https://vpn.pro/privacy-policy/
+    title: VPN Pro Privacy Policy
+  terms:
+    url: https://vpn.pro/terms-of-use/
+    title: VPN Pro Terms of Use
+  security:
+    url: https://vpn.pro/security/
+    title: 'VPN Pro Security and Privacy: Encryption, No Logs and Limits'
+  servers:
+    url: https://vpn.pro/servers/
+    title: VPN Pro server locations
+  downloads:
+    url: https://vpn.pro/downloads/
+    title: VPN Pro downloads
+  faq:
+    url: https://vpn.pro/faqs/
+    title: VPN Pro FAQs
+  contact:
+    url: https://vpn.pro/contact/
+    title: VPN Pro contact page
+  checkout:
+    url: https://portal.vpn.pro/checkout
+    title: VPN Pro checkout
+  devices:
+    url: https://vpn.pro/unlimited-devices/
+    title: 'VPN Pro on Multiple Devices: Plans and Connection Limits'
+  free-plan:
+    url: https://vpn.pro/free-vpn/
+    title: 'Free VPN: Plans, Limits and Getting Started with VPN Pro'
+  anonymous:
+    url: https://vpn.pro/anonymous-browsing/
+    title: VPN Pro, Anonymous Browsing
+  torrenting:
+    url: https://vpn.pro/best-anonymous-vpn-for-torrenting/
+    title: VPN Pro, Best Anonymous VPN for Torrenting
+  android-guide:
+    url: https://vpn.pro/vpn-for-android/
+    title: VPN Pro for Android setup guide
+  iphone-guide:
+    url: https://vpn.pro/vpn-for-iphone/
+    title: VPN Pro for iPhone and iPad setup guide
+  windows-guide:
+    url: https://vpn.pro/vpn-for-windows/
+    title: VPN Pro for Windows setup guide
+  blog-history:
+    url: https://vpn.pro/blog/does-vpn-hide-browsing-history-what-stays-visible/
+    title: 'VPN Pro blog, Does VPN Hide Browsing History? (17 December 2026)'
+  blog-dns:
+    url: https://vpn.pro/blog/vpn-vs-dns-which-protects-you-and-when/
+    title: VPN Pro blog, VPN vs DNS (19 December 2026)
+  blog-hacked:
+    url: https://vpn.pro/blog/can-vpn-be-hacked-how-attacks-happen-and-how-to-stay-safe/
+    title: 'VPN Pro blog, Can VPN Be Hacked? (14 December 2026)'
+  blog-tracking:
+    url: https://vpn.pro/blog/anti-tracking-app-guide-what-it-blocks-and-what-it-misses/
+    title: VPN Pro blog, Anti Tracking App Guide (13 December 2026)
+  blog-wireguard:
+    url: https://vpn.pro/blog/wireguard-vpn-windows-how-to-install-and-connect/
+    title: VPN Pro blog, WireGuard VPN Windows (10 December 2026)
+  old-site:
+    url: https://getvpn.pro/
+    title: VPNPro's older homepage
+  upstate-terms:
+    url: https://upstate.media/apps/terms-of-use/
+    title: Upstate Media Inc, terms of use for its apps, VPNify included
+  app-store:
+    url: https://apps.apple.com/us/app/vpn-pro-fast-secure-proxy/id1483597926
+    title: VPN Pro on the App Store (US)
+  app-store-ie:
+    url: https://apps.apple.com/ie/app/vpn-pro-fast-secure-proxy/id1483597926
+    title: VPN Pro on the App Store (Ireland), with the trader's details
+  evovpn:
+    url: https://apps.apple.com/us/app/evovpn-unlimited-vpn-proxy/id1476009537
+    title: EvoVPN on the App Store (US)
+  play:
+    url: https://play.google.com/store/apps/details?id=com.richmedia.vpnpro
+    title: VPN Pro on Google Play
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.richmedia.vpnpro
+    title: VPN Pro data safety on Google Play
+  android:
+    url: https://apkpure.com/vpn-pro-%E2%80%93-fast-secure-proxy/com.richmedia.vpnpro
+    title: VPN Pro for Android 2.0.3
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
