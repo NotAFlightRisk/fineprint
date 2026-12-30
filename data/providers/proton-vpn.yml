@@ -267,6 +267,10 @@ criteria:
       value: some
       note: Only on its P2P servers, which need a paid plan.
       sources: [p2p, free-vpn, port-forwarding]
+    dedicated_ip:
+      value: true
+      note: Only on its business plans.
+      sources: [business]
     data_cap:
       value: unlimited
       sources: [pricing, free-vpn]
@@ -527,6 +531,9 @@ refs:
   pricing:
     url: https://protonvpn.com/pricing
     title: Proton VPN pricing
+  business:
+    url: https://proton.me/business/vpn
+    title: Proton VPN for Business
   affiliates:
     url: https://proton.me/partners/affiliates
     title: Proton affiliate program
