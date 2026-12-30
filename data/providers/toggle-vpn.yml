@@ -134,6 +134,12 @@ criteria:
       value: system
       note: On Android it uses the system's always-on VPN and block-without-VPN settings. The iOS one is said to block the internet if the VPN drops.
       sources: [android, ios]
+    bypass:
+      value: some
+      note: >-
+        The Android app always leaves 50 apps out of the VPN, mostly torrent and download apps, so anyone sharing the
+        same files sees your real IP address (version 1.24.15).
+      sources: [play]
     dns:
       value: first_party
       evidence: claimed
@@ -184,8 +190,8 @@ criteria:
       sources: [download, play]
     torrenting:
       value: some
-      note: It says its P2P servers are set up for file sharing, without naming them.
-      sources: [servers]
+      note: It says its P2P servers are set up for file sharing, but its Android app leaves torrent apps out of the VPN.
+      sources: [servers, play]
     data_cap:
       value: unlimited
       sources: [servers, download]
