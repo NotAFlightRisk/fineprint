@@ -78,8 +78,10 @@ criteria:
     policy: https://potatovpn.com/privacy-policy
     shared:
       value: partners
-      note: AdMob, Chartboost, Firebase and Google Analytics can collect data from you directly.
-      sources: [privacy]
+      note: >-
+        AdMob, Chartboost, Firebase and Google Analytics can collect data from you directly, and a 2026 study caught the
+        Android app sending your advertising ID.
+      sources: [privacy, ndss-2026]
 
   transparency:
     audits: []
@@ -328,3 +330,6 @@ refs:
   tunnelcrack:
     url: https://papers.mathyvanhoef.com/usenix2023-tunnelcrack.pdf
     title: 'Bypassing Tunnels: Leaking VPN Client Traffic by Abusing Routing Tables (TunnelCrack, 2023, PDF)'
+  ndss-2026:
+    url: https://www.ndss-symposium.org/wp-content/uploads/2026-s1573-paper.pdf
+    title: 'Wang et al., MVPNalyzer: Auditing the Security & Privacy of Mobile VPNs (NDSS 2026), Table VI'
