@@ -142,6 +142,12 @@ criteria:
         Sold as a Premium feature. On Android the app walks you through turning on the system's Always-on
         VPN and block settings.
       sources: [blog-tiktok, apk]
+    bypass:
+      value: some
+      note: >-
+        In 27 countries including the US and UK, the free Android app leaves itself out of the VPN by default, so the
+        ad networks inside it see your real IP address.
+      sources: [apk]
     dns:
       value: first_party
       evidence: claimed
@@ -328,7 +334,7 @@ refs:
     title: VPNIFY - Unlimited VPN on the App Store (US)
   apk:
     url: https://apkpure.com/vpnify-unlimited-vpn-proxy/com.vpn.free.hotspot.secure.vpnify
-    title: vpnify for Android 2.3.1, whose APK bundles OpenVPN, Shadowsocks, Firebase, AppMetrica and several ad SDKs
+    title: vpnify for Android 2.3.3, whose APK bundles OpenVPN, Shadowsocks, Firebase, AppMetrica and several ad SDKs
   play-govpn:
     url: https://play.google.com/store/apps/details?id=com.free.vpn.turbo.fast.secure.govpn&hl=en
     title: VPN secure fast proxy by GOVPN on Google Play (Nextgen Networks Slt Limited)
