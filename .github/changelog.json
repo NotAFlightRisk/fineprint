@@ -1,6 +1,7 @@
 {
-  "commit": "5887339ba3dfa5a2ac026ccaebaf77ad8560cd02",
+  "commit": "18a970e182eb69f49c8388fbdd33056f23a0b5aa",
   "entries": [
+    {"date":"2026-12-30","commit":"18a970e","pr":1915,"id":"connecta-vpn","name":"Connecta VPN","changes":[{"key":"security.bypass","grade":"bad"},{"key":"clients.platforms"},{"key":"clients.open_source","grade":"ok"}]},
     {"date":"2026-12-30","commit":"5887339","pr":1914,"id":"vpn-by-google","name":"VPN by Google","changes":[{"key":"identity.team","grade":"good"}]},
     {"date":"2026-12-30","commit":"23bbe85","pr":1913,"id":"vpn-generator","name":"VPN Generator","checked":true,"changes":[{"key":"identity.funding","from":"Not checked","to":"Subscriptions"},{"key":"logging.source_ip","grade":"bad"},{"key":"transparency.audits","grade":"ok"},{"key":"account.personal_data","grade":"good"},{"key":"account.retention","from":"Not checked","to":"Deleted when you close the account","grade":"good"},{"key":"clients.platforms"},{"key":"clients.manual_config","removed":["WireGuard"],"grade":"ok"}]},
     {"date":"2026-12-30","commit":"e68142b","pr":1912,"id":"btguard","name":"BTGuard","checked":true,"changes":[{"key":"logging.bandwidth","from":"Unknown","to":"Not logged (claimed)","grade":"good"},{"key":"logging.source_ip"},{"key":"account.payment","added":["App store"],"grade":"ok"},{"key":"clients.verifiable","from":"Not checked","to":"Signed downloads","grade":"ok"},{"key":"ethics.misleading_claims","grade":"bad"}]},
