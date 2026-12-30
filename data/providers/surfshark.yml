@@ -283,6 +283,10 @@ criteria:
     blocking:
       value: [ads, trackers, malware]
       sources: [clean-web, features-help]
+    torrenting:
+      value: some
+      note: Its server list marks most locations for P2P, but not Australia, Ireland, Mexico or some US cities, among others.
+      sources: [servers]
     dedicated_ip:
       value: true
       note: A paid add-on, one per account.
