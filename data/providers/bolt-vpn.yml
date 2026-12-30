@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Bolt VPN
 icon: bolt-vpn.svg
-checked: 2026-12-21
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -18,7 +18,9 @@ criteria:
       value: null
       sources: [galixo-ai, galixo-net]
     founded:
-      value: null
+      value: 2023
+      note: The Android app came out in July 2023.
+      sources: [play]
     team:
       value: anonymous
       note: None of Galixo's sites or store listings name anyone behind it.
@@ -74,11 +76,14 @@ criteria:
       value: []
     policy:
       value: https://boltvpn.org/privacypolicy
-      sources: [policy]
+      note: The Edge extension's listing links a separate one, which no longer loads.
+      sources: [policy, edge]
     shared:
       value: partners
-      note: The website's policy names only Stripe, but the iOS policy says the app shows personalised AdMob ads using your advertising ID.
-      sources: [policy, ios-policy]
+      note: >-
+        The website's policy names only Stripe, but the iOS policy says the app shows personalised AdMob ads using your
+        advertising ID, and a 2026 study caught the Android app sending yours to trackers.
+      sources: [policy, ios-policy, ndss-2026]
 
   transparency:
     audits:
@@ -165,10 +170,13 @@ criteria:
       sources: [pricing, home, features]
     multihop:
       value: null
+      note: Its IP address page lists Double VPN servers, but neither app listing mentions them.
+      sources: [ip-page, play, app-store]
     obfuscation:
       value: [shadowsocks]
       evidence: claimed
-      sources: [countries, play]
+      note: A 2026 study could still tell it was a VPN with simple checks.
+      sources: [countries, play, ndss-2026]
     port_forwarding:
       value: null
     split_tunnel:
@@ -204,22 +212,22 @@ criteria:
       value: null
       note: >-
         Both store labels list crash and usage analytics, and the Android app carries ad SDKs from Google, Meta, Unity,
-        Mintegral, Vungle, InMobi and Yandex. Nothing says the analytics can be turned off.
+        Mintegral, ironSource, Appodeal and Yandex. Nothing says the analytics can be turned off.
       sources: [play-data-safety, app-store, ios-policy, play]
     trackers:
-      value: 13
+      value: 14
       evidence: tested
       note: >-
-        Ad SDKs from AdMob, AppMonet, Facebook Ads, IAB Open Measurement, InMobi, Mintegral, Unity Ads and Yandex
-        Ads, plus Crashlytics, Facebook Analytics, Facebook Login, Facebook Share and Firebase Analytics, found by
-        checking version 2.8.1 against Exodus Privacy's tracker list. It also carries AppMetrica 6, whose new
+        Ad SDKs from AdMob, AppMonet, Appodeal, BidMachine, Facebook Ads, Fyber, IAB Open Measurement, ironSource,
+        Mintegral, Unity Ads and Yandex Ads, plus Crashlytics, Facebook Analytics and Firebase Analytics, found by
+        checking version 2.8.5 against Exodus Privacy's tracker list. It also carries AppMetrica 6, whose new
         package name the list doesn't catch yet.
       sources: [play, exodus-signatures]
     fdroid: false
     releases:
       value:
         - platform: android
-          date: 2026-12-17
+          date: 2026-12-27
           source: play
         - platform: ios
           date: 2026-12-21
@@ -304,6 +312,9 @@ refs:
   download:
     url: https://boltvpn.org/download
     title: Download Bolt VPN
+  ip-page:
+    url: https://boltvpn.org/tools/whatsmyip
+    title: Bolt VPN's IP address page, with a table of its features
   contact:
     url: https://boltvpn.org/contact-us
     title: Bolt VPN contact page
@@ -357,4 +368,4 @@ refs:
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
   ndss-2026:
     url: https://www.ndss-symposium.org/wp-content/uploads/2026-s1573-paper.pdf
-    title: 'Wang et al., MVPNalyzer: Auditing the Security & Privacy of Mobile VPNs (NDSS 2026), Table III'
+    title: 'Wang et al., MVPNalyzer: Auditing the Security & Privacy of Mobile VPNs (NDSS 2026), Tables III and VI'
