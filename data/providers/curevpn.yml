@@ -121,6 +121,12 @@ criteria:
       value: app
       evidence: claimed
       sources: [download]
+    bypass:
+      value: some
+      note: >-
+        The Android app leaves itself out of the VPN, so AdMob and OneSignal inside it see your real IP address
+        (version 1.0.9).
+      sources: [play]
     dns:
       value: null
       note: It doesn't say whose DNS servers the apps use.
