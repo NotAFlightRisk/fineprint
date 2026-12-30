@@ -256,9 +256,9 @@ criteria:
     multihop:
       value: null
       note: >-
-        The page's search data lists "Double VPN", but none of its visible pages or help articles
-        mention it.
-      sources: [product, protocols]
+        The Windows app dropped its Double VPN after version 5.25. The Mac help still describes one, but
+        that page is from October 2025.
+      sources: [windows-servers, double-vpn-windows, double-vpn-mac]
     obfuscation:
       value: [amneziawg]
       note: AmneziaWG, which Kaspersky calls "designed for stable connections in challenging networks", on Windows.
@@ -275,6 +275,10 @@ criteria:
       value: []
       note: Its help and product pages don't mention any blocklists in the VPN itself.
       sources: [windows-account, product]
+    torrenting:
+      value: some
+      note: The Windows app has a separate list of servers for torrenting.
+      sources: [windows-servers]
     data_cap:
       value: unlimited
       sources: [windows-account]
@@ -476,6 +480,15 @@ refs:
   purevpn-virtual:
     url: https://purevpn2.helpjuice.com/en_US/general-articles/important-announcement-we-are-removing-virtual-locations-from-the-purevpn-service
     title: PureVPN, removing virtual locations from the PureVPN service
+  windows-servers:
+    url: https://support.kaspersky.com/ksec-for-windows/5.27/127069
+    title: Kaspersky VPN for Windows 5.27, selecting a virtual server
+  double-vpn-windows:
+    url: https://support.kaspersky.com/ksec-for-windows/5.25/255391
+    title: Kaspersky VPN for Windows 5.25, enabling Double VPN
+  double-vpn-mac:
+    url: https://support.kaspersky.com/ksec-for-mac/267831
+    title: Kaspersky VPN for Mac, enabling Double VPN
   virtual-server:
     url: https://support.kaspersky.com/ksec-for-windows/5.27/127067
     title: Kaspersky VPN for Windows, about the virtual server
