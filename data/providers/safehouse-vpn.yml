@@ -1,0 +1,326 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Safehouse VPN
+icon: safehouse-vpn.png
+checked: 2026-12-30
+
+criteria:
+  identity:
+    website:
+      value: https://tacsafehouse.com
+      note: Its site calls it TAC Safehouse VPN.
+      sources: [home]
+    legal_entity:
+      value: TAC SAFEHOUSE LIMITED
+      note: Registered in India in October 2026, with company number U62099PB2026PLC070000.
+      sources: [terms, incorporation]
+    owner:
+      value: TAC InfoSec Limited
+      note: A security company listed on India's National Stock Exchange, also known as TAC Security. It owns all of it.
+      sources: [incorporation]
+    founded:
+      value: 2019
+      note: Launched in India as BodyGuard in October 2019, and renamed Safehouse in September 2023.
+      sources: [launch-2019, renamed]
+    team:
+      value: partial
+      note: Its own site names nobody, but its parent company names its founder and chief executive.
+      sources: [home, tac-announcement]
+    sister_brands: []
+    acquisitions:
+      value:
+        - date: 2026-09-30
+          acquirer: TAC InfoSec Limited
+          source: completion
+      note: >-
+        TAC bought the assets of Safehouse Technologies Limited, of Israel, for 3 million rupees, but not the company itself.
+      sources: [completion, tac-announcement]
+    funding:
+      value: [subscriptions, ads]
+      sources: [terms, play]
+
+  jurisdiction:
+    hq:
+      value: IN
+      note: >-
+        India tells VPN providers to keep customers' names, contact details and assigned IP addresses for at least five
+        years after they cancel. The policy only says connection records may be kept where the law requires it.
+      sources: [incorporation, cert-in, privacy]
+    entities:
+      value: [IN]
+      sources: [incorporation]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      note: Links checked by its Link Protection feature go to its servers or a service provider. The policy says it keeps no history of them.
+      sources: [privacy, faq]
+    dns:
+      value: none
+      evidence: claimed
+      note: The policy says it doesn't record your browsing or online activity, without mentioning DNS separately.
+      sources: [privacy]
+    timestamps:
+      value: null
+      note: The policy says limited connection records may be kept, without saying what's in them or for how long.
+      sources: [privacy]
+    bandwidth:
+      value: null
+      note: The policy says it uses connection statistics, without saying what they include.
+      sources: [privacy]
+    source_ip:
+      value: null
+      note: The policy says limited connection records may be kept, without mentioning your IP address.
+      sources: [privacy]
+    proven: []
+    policy:
+      value: https://tacsafehouse.com/privacy-policy
+      note: Google Play links a different one, a general shop policy on its older website that doesn't cover the VPN.
+      sources: [play, shop-privacy]
+    shared:
+      value: partners
+      note: Google AdMob and Meta for ads, and Mixpanel and Firebase for analytics. The policy says it doesn't sell browsing history.
+      sources: [privacy]
+
+  transparency:
+    audits:
+      value:
+        - date: 2025-05-16
+          auditor: MASA lab, not named
+          scope: apps
+          source: masa-2025
+        - date: 2024-03-26
+          auditor: MASA lab, not named
+          scope: apps
+          source: masa-2024
+      evidence: verified
+      note: >-
+        Google Play MASA checks of the Android app under its previous owner, not of the servers or logging. The newer
+        one covered version 10.0.3, and the app was rebuilt in November 2026.
+      sources: [masa-2025, masa-2024, play]
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
+
+  account:
+    email:
+      value: optional
+      note: The app lets you carry on without an account. Buying on the website needs one, for the activation key.
+      sources: [android, payment]
+    personal_data:
+      value: []
+      note: You can sign in with a phone number instead of an email address.
+      sources: [deletion]
+    payment:
+      value: [card, app_store]
+      note: Website payments go through Razorpay, an Indian processor.
+      sources: [payment, refund]
+    retention:
+      value: no_limit
+      note: Kept for as long as "reasonably necessary", and some records may stay after you close the account.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      note: By email.
+      sources: [deletion]
+
+  security:
+    protocols:
+      value: [wireguard]
+      sources: [why, android]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: none
+      note: The Android app has no kill switch of its own.
+      sources: [android]
+    bypass:
+      value: some
+      note: >-
+        The Android app says it has "automatically excluded a few apps" from the VPN, without naming them. The list
+        comes from its servers, and the app has no setting that puts them back.
+      sources: [android]
+    dns:
+      value: null
+      note: Its servers tell the app which DNS servers to use, and it doesn't say whose they are.
+      sources: [android]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+
+  features:
+    connections:
+      value: 4
+      note: Mobile devices only.
+      sources: [home, payment]
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: On Android, where you can pick apps to leave out of the VPN.
+      sources: [android]
+    blocking:
+      value: [malware]
+      note: Its store listings say it blocks unwanted ads too, but its site only mentions known malicious domains.
+      sources: [home, play, app-store]
+    data_cap:
+      value: unlimited
+      sources: [faq]
+    streaming:
+      value: [netflix]
+      note: Its site says access to individual services can vary.
+      sources: [play, home]
+
+  clients:
+    platforms:
+      value: [android, ios]
+      sources: [faq, play, app-store]
+    open_source: none
+    telemetry:
+      value: forced
+      note: The Android app has Mixpanel, Firebase Analytics and Crashlytics, and no setting to turn them off.
+      sources: [android]
+    trackers:
+      value: 5
+      evidence: tested
+      note: >-
+        Facebook Login, Facebook Share, Google AdMob, Crashlytics and Firebase Analytics, found by checking version
+        11.0.2 against Exodus Privacy's tracker list. It also has Mixpanel, which the list misses here.
+      sources: [android, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-21
+          source: app-store
+        - platform: android
+          date: 2026-11-19
+          source: play
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 9.99, currency: USD }
+      note: On the US App Store. Its website charges ₹199, in rupees only. There are also 24-hour and weekly plans at $0.99 and $3.99.
+      sources: [app-store, payment]
+    best:
+      value: { amount: 5, currency: USD }
+      note: $59.99 a year on the US App Store. Its website charges ₹1,499 a year, in rupees only, which works out much cheaper.
+      sources: [app-store, payment]
+    best_term:
+      value: 12
+      sources: [app-store]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+      sources: [terms]
+    free_tier:
+      value: true
+      note: In return for watching ads, with limits that it says can change.
+      sources: [home, app-store]
+    refund_days:
+      value: 0
+      note: >-
+        Activated plans are "non-refundable", with exceptions case by case. The app's older website, still online,
+        advertises a 7-day money-back guarantee.
+      sources: [refund, why]
+    cancel:
+      value: self
+      note: Through Google Play or the App Store, if you subscribed there.
+      sources: [refund]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its Google Play listing promises "military-grade protection" and says you can "browse the web anonymously". Its
+        terms say the service can't make your activity "completely secure, anonymous or free from risk".
+      sources: [play, terms]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      note: Also WhatsApp.
+      sources: [home, why]
+
+refs:
+  home:
+    url: https://tacsafehouse.com/
+    title: TAC Safehouse VPN homepage
+  faq:
+    url: https://tacsafehouse.com/faq
+    title: TAC Safehouse VPN FAQs
+  payment:
+    url: https://tacsafehouse.com/payment
+    title: TAC Safehouse VPN checkout
+  privacy:
+    url: https://tacsafehouse.com/privacy-policy
+    title: TAC Safehouse VPN Privacy Policy (last updated 1 December 2026)
+  terms:
+    url: https://tacsafehouse.com/terms-of-use
+    title: TAC Safehouse VPN Terms of Use (last updated 1 December 2026)
+  refund:
+    url: https://tacsafehouse.com/refund-policy
+    title: TAC Safehouse VPN Cancellation & Refund Policy (last updated 1 December 2026)
+  deletion:
+    url: https://tacsafehouse.com/account-deletion
+    title: Delete your TAC Safehouse VPN account
+  why:
+    url: https://safehousevpn.com/en-us/pages/why-safehouse
+    title: Why Safehouse, on the older Safehouse VPN website
+  shop-privacy:
+    url: https://safehousevpn.com/policies/privacy-policy
+    title: Privacy policy of the older Safehouse VPN website (last updated 22 December 2026)
+  masa-2025:
+    url: https://appdefensealliance.dev/reports/com.safehouse.bodyguard_1747421518618000.pdf
+    title: MASA report for Safehouse VPN & Security 10.0.3 (16 May 2025)
+  masa-2024:
+    url: https://safehousevpn.com/en-us/blogs/news/safehouse-achieves-mobile-application-security-assessment-masa-certification
+    title: Safehouse Achieves Mobile Application Security Assessment (MASA) Certification (March 2024)
+  renamed:
+    url: https://safehousevpn.com/en-us/blogs/news/bodyguard-is-now-just-safehouse
+    title: Bodyguard is now just Safehouse (September 2023)
+  launch-2019:
+    url: https://www.siliconindia.com/news/technology/safehouse-technologies-launched-bodyguard-a-onebutton-app-for-mobile-security--nid-210788-cid-2.html
+    title: SafeHouse Technologies Launched BodyGuard, a One-Button App for Mobile Security (siliconindia, October 2019)
+  tac-announcement:
+    url: https://tacsecurity.com/tac-infosec-to-acquire-israel-based-safehouse-technologies-strategic-entry-into-b2c-cybersecurity/
+    title: TAC InfoSec to Acquire Israel-Based Safehouse Technologies (July 2026)
+  completion:
+    url: https://tacsecurity.com/wp-content/uploads/2026/10/Reg-30-Completion-of-Acquisition.pdf
+    title: TAC InfoSec stock exchange filing, completion of the Safehouse asset purchase (30 September 2026)
+  incorporation:
+    url: https://tacsecurity.com/wp-content/uploads/2026/10/Reg-30-Incorporation-of-wholly-owned-subsidiary.pdf
+    title: TAC InfoSec stock exchange filing with TAC Safehouse Limited's certificate of incorporation (8 October 2026)
+  cert-in:
+    url: https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf
+    title: CERT-In directions under section 70B of the Information Technology Act, direction (v) (April 2022)
+  play:
+    url: https://play.google.com/store/apps/details?id=com.safehouse.bodyguard
+    title: VPN-Fast & Secure by Safehouse on Google Play
+  app-store:
+    url: https://apps.apple.com/us/app/safehouse-vpn-fast-secure/id1206852049
+    title: Safehouse VPN - Fast & Secure on the App Store (US)
+  android:
+    url: https://play.google.com/store/apps/details?id=com.safehouse.bodyguard&hl=en
+    title: Safehouse VPN for Android 11.0.2
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
