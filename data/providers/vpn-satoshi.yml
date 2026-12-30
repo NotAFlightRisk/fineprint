@@ -136,6 +136,12 @@ criteria:
       value: null
       note: Its Chrome page says it has an "emergency shutdown function" that cuts the connection. The pages for its apps don't.
       sources: [chrome-page, android]
+    bypass:
+      value: some
+      note: >-
+        The Android app leaves itself and over 700 other apps out of the VPN, mostly Russian banks, shops and public
+        services, so they and its ad networks see your real IP address.
+      sources: [apk]
     dns:
       value: null
       note: >-
@@ -351,8 +357,8 @@ refs:
     url: https://play.google.com/store/apps/details?id=com.satoshi.vpns.box&hl=en_US
     title: VPNS Bot on Google Play
   apk:
-    url: https://storage.yandexcloud.net/android-no-google/VSatoshi_3.4.244.apk
-    title: VPN Satoshi for Android 3.4.244 (APK from vpnsatoshi.com), with Xray-core, Firebase, AppMetrica, Yandex ads and an in-app privacy policy
+    url: https://storage.yandexcloud.net/android-no-google/VSatoshi_3.5_023.apk
+    title: VPN Satoshi for Android 3.5.023 (APK from vpnsatoshi.com), with Xray-core, Firebase, AppMetrica, Yandex ads and an in-app privacy policy
   windows:
     url: https://vpnsatoshi.com/windows/
     title: VPN Satoshi for Windows
