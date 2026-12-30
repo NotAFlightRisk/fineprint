@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Hide ALL IP
 icon: hide-all-ip.png
-checked: 2026-12-19
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -118,6 +118,10 @@ criteria:
     kill_switch:
       value: none
       sources: [help]
+    bypass:
+      value: some
+      note: Email programs always use your real connection, and Windows services do unless you change a setting.
+      sources: [faq]
     dns:
       value: null
       note: Lookups are made at its servers, but it doesn't say whose resolvers answer them.
