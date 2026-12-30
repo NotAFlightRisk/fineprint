@@ -112,6 +112,12 @@ criteria:
       value: null
       note: Nothing says its apps have one.
       sources: [play]
+    bypass:
+      value: some
+      note: >-
+        The Android app always leaves 18 torrent apps out of the VPN, so anyone sharing the same files sees your real
+        IP address. It leaves out 33 Russian apps too, including banks and social networks.
+      sources: [release-0-7-1]
     dns:
       value: null
       note: The apps let you set the DNS server, but nothing says what they use by default.
