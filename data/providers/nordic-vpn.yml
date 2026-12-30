@@ -1,14 +1,16 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Nordic VPN
 icon: nordic-vpn.svg
-checked: 2026-12-26
+checked: 2026-12-30
 
 criteria:
   identity:
     website:
-      value: https://nordic-vpn.com
-      note: Russian by default, with English under /en/. It isn't connected to NordVPN, as its About page says.
-      sources: [home, about]
+      value: https://nordic-vpn.dev
+      note: >-
+        It moved here from nordic-vpn.com in December 2026, and accounts are now on nordic-lk.com. It isn't connected to
+        NordVPN, as its About page says.
+      sources: [contacts, about]
     legal_entity:
       value: NOVAPAY LLC
       note: >-
@@ -21,10 +23,8 @@ criteria:
       sources: [contacts, issue-reply]
     founded:
       value: 2026
-      note: >-
-        It says it has run its own VPN servers since 2019, but its first domain, nordic-devs.com, was registered in
-        March 2026.
-      sources: [about, rdap]
+      note: It says it's been building its VPN servers since 2019.
+      sources: [about]
     team:
       value: anonymous
       note: Its blog has a head of IT called "Alex Nordic", but nothing on its site or in its terms says who runs or owns it.
@@ -78,7 +78,7 @@ criteria:
         the last 24 in RemnaWave, to spot shared subscriptions.
       sources: [security, remnawave-schema, remnawave-history]
     proven: []
-    policy: https://lk.nordic-vpn.com/privacy?lang=en
+    policy: https://nordic-lk.com/privacy?lang=en
     shared:
       value: partners
       note: The account cabinet reports sign-in, trial and payment steps to Yandex Metrica and Google Analytics, unless Do Not Track is on.
@@ -275,52 +275,52 @@ criteria:
 
 refs:
   blog-author:
-    url: https://nordic-vpn.com/blog/authors/alex-nordic/
+    url: https://nordic-vpn.dev/blog/authors/alex-nordic/
     title: Alex Nordic, author page on the Nordic VPN blog (Russian)
   home:
-    url: https://nordic-vpn.com/en/
+    url: https://nordic-vpn.dev/en/
     title: Nordic VPN homepage (English)
   about:
-    url: https://nordic-vpn.com/en/about/
+    url: https://nordic-vpn.dev/en/about/
     title: About Nordic
   contacts:
-    url: https://nordic-vpn.com/en/contacts/
+    url: https://nordic-vpn.dev/en/contacts/
     title: Contacts and company details
   security:
-    url: https://nordic-vpn.com/en/security/
+    url: https://nordic-vpn.dev/en/security/
     title: Security
   security-txt:
-    url: https://nordic-vpn.com/.well-known/security.txt
+    url: https://nordic-vpn.dev/.well-known/security.txt
     title: Nordic VPN security.txt
   privacy:
-    url: https://lk.nordic-vpn.com/privacy?lang=en
+    url: https://nordic-lk.com/privacy?lang=en
     title: Privacy Policy (27 November 2026, the Russian text prevails)
   offer:
-    url: https://lk.nordic-vpn.com/offer?lang=en
+    url: https://nordic-lk.com/offer?lang=en
     title: Public Offer (17 December 2026, the Russian text prevails)
   recurring:
-    url: https://lk.nordic-vpn.com/recurrent-payments?lang=en
+    url: https://nordic-lk.com/recurrent-payments?lang=en
     title: Recurring Payments (27 November 2026)
   subscription:
-    url: https://nordic-vpn.com/en/subscription/
+    url: https://nordic-vpn.dev/en/subscription/
     title: Plans and trial period
   subscription-ru:
-    url: https://nordic-vpn.com/subscription/
+    url: https://nordic-vpn.dev/subscription/
     title: Тарифы и пробный период (Russian prices)
   servers:
-    url: https://nordic-vpn.com/en/servers/
+    url: https://nordic-vpn.dev/en/servers/
     title: Servers
   apps:
-    url: https://nordic-vpn.com/en/apps/
+    url: https://nordic-vpn.dev/en/apps/
     title: Apps
   help-account:
-    url: https://nordic-vpn.com/en/help/account/
+    url: https://nordic-vpn.dev/en/help/account/
     title: How to sign in to the cabinet without Telegram
   help-whitelists:
-    url: https://nordic-vpn.com/en/help/white-lists/
+    url: https://nordic-vpn.dev/en/help/white-lists/
     title: How to connect when allowlists are on
   rating:
-    url: https://nordic-vpn.com/en/rating/
+    url: https://nordic-vpn.dev/en/rating/
     title: Nordic VPN's VPN ranking 2026
   xray-log:
     url: https://xtls.github.io/en/config/log.html
@@ -335,14 +335,11 @@ refs:
     url: https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/russia-tin.pdf
     title: OECD, Russian tax ID structure (foreign companies start 9909)
   site-privacy:
-    url: https://nordic-vpn.com/blog/en-privacy/
-    title: Privacy on this website (19 December 2026)
+    url: https://nordic-vpn.dev/blog/en-privacy/
+    title: Privacy on this website (30 December 2026)
   payment-help:
-    url: https://nordic-vpn.com/en/help/payment/
+    url: https://nordic-vpn.dev/en/help/payment/
     title: After payment and renewal
-  rdap:
-    url: https://rdap.verisign.com/com/v1/domain/nordic-devs.com
-    title: nordic-devs.com registration record (RDAP)
   issue-reply:
     url: https://github.com/NotAFlightRisk/fineprint/issues/890#issuecomment-7658294301
     title: Nordic VPN's answers on fineprint issue 890 (12 December 2026)
