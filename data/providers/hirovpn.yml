@@ -112,6 +112,10 @@ criteria:
     kill_switch:
       value: app
       sources: [home, pricing]
+    bypass:
+      value: some
+      note: The Android app leaves itself out of the VPN, so the ad networks inside it see your real IP address.
+      sources: [apk]
     dns:
       value: null
       note: The app lets you pick its own DNS server or Google, Cloudflare or Cisco ones, and doesn't say which is the default.
@@ -306,7 +310,7 @@ refs:
     title: HiroVPN data safety on Google Play
   apk:
     url: https://hiro.s3.regru.cloud/HiroApp_latest.apk
-    title: HiroVPN Android app 1.24.0 (APK from hirovpn.com)
+    title: HiroVPN Android app 1.24.1 (APK from hirovpn.com)
   tg-personal:
     url: https://t.me/hirovpnblog/284
     title: Personal VPN with your own IP address (Telegram, November 2026)
