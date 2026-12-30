@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Xiashi VPN
 icon: xiashi-vpn.png
-checked: 2026-12-26
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -93,6 +93,7 @@ criteria:
       sources: [shop, app-store]
     deletion:
       value: self
+      note: On its website, but not while a plan you bought there is still running.
       sources: [account]
 
   security:
@@ -140,6 +141,12 @@ criteria:
       note: You can't pick apps.
       sources: [apk]
     blocking: []
+    data_cap:
+      value: unlimited
+      note: >-
+        Fair use applies, and the terms let it slow down or close accounts that put too much load on it, without
+        giving a figure.
+      sources: [terms]
 
   clients:
     platforms:
