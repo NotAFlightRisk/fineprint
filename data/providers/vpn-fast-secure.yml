@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN · Fast & Secure
 icon: vpn-fast-secure.png
-checked: 2026-12-19
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -84,7 +84,9 @@ criteria:
       sources: [privacy]
     shared:
       value: partners
-      note: The policy uses your advertising ID to target ads, and the App Store label declares data used to track you.
+      note: >-
+        The policy uses your advertising ID and location to target ads, and the App Store label declares data
+        used to track you.
       sources: [privacy, app-store]
 
   transparency:
@@ -120,6 +122,10 @@ criteria:
       value: [app_store]
       note: Only sold through in-app purchases on the App Store.
       sources: [app-store]
+    retention:
+      value: no_limit
+      note: Kept for no longer than it says it needs it, with no set time.
+      sources: [privacy]
     deletion:
       value: on_request
       sources: [privacy]
@@ -179,7 +185,7 @@ criteria:
   clients:
     platforms:
       value: [ios]
-      note: iPhone and iPad, and the same app runs on Apple silicon Macs and Vision Pro.
+      note: Listed as iPhone only, though the same app runs on Apple silicon Macs and Vision Pro.
       sources: [app-store]
     open_source:
       value: none
@@ -238,7 +244,7 @@ criteria:
       value: true
       note: >-
         The listing promises a "Zero-log policy" and "anonymous and untraceable" browsing with no VPN policy behind
-        it, and credits KeepSolid's technology in text copied from VPN Unlimited's own listing.
+        it, and credits KeepSolid's technology without saying whether it has any link to KeepSolid.
       sources: [app-store, privacy, vpn-unlimited]
     affiliates:
       value: null
