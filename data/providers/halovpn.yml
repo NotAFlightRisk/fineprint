@@ -129,9 +129,18 @@ criteria:
         Only claimed for the free iPhone app. On Android, its help centre points to the system's always-on VPN setting,
         saying that isn't a HaloVPN kill switch.
       sources: [app-store-free, guide-background]
+    bypass:
+      value: some
+      note: >-
+        In 17 countries including the US and UK, the Android apps leave themselves out of the VPN by default, so the ad
+        networks inside them see your real IP address.
+      sources: [apk, apk-free]
     dns:
-      value: null
-      note: It doesn't say whose DNS servers answer your lookups.
+      value: third_party
+      note: >-
+        By default, Xray connections in the Android apps use Alibaba's public DNS, 223.5.5.5. Its site doesn't mention
+        whose it uses.
+      sources: [apk, apk-free, alidns]
 
   infra:
     ram_only:
@@ -363,6 +372,12 @@ refs:
   apk:
     url: https://apkpure.net/halovpn-pro-fast-vpn-proxy/com.thehot.halovpnpro
     title: HaloVPN Pro for Android 17.8.6, whose APK bundles Xray, Hysteria2, strongSwan, Firebase and several ad SDKs
+  apk-free:
+    url: https://apkpure.net/halovpn-fast-secure-vpn-proxy/com.thehot.haloswan
+    title: HaloVPN for Android 20.2.7, the free app
+  alidns:
+    url: https://www.alidns.com/
+    title: Alibaba Public DNS, 223.5.5.5 (Chinese)
   hula-play:
     url: https://play.google.com/store/apps/details?id=com.thehot.hulopro
     title: 'HulaVPN Pro: Fast VPN Proxy on Google Play'
