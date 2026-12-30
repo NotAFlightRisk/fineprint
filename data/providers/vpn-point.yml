@@ -1,0 +1,280 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: VPN Point
+icon: vpn-point.png
+checked: 2026-12-30
+
+criteria:
+  identity:
+    website:
+      value: https://www.vpn-point.com
+      sources: [home]
+    legal_entity:
+      value: Digital Hero LLC
+      sources: [privacy, terms, app-store]
+    owner:
+      value: null
+      grade: na
+      note: Ukraine's company register listed two people with half each in June 2023.
+      sources: [register]
+    founded:
+      value: 2019
+      note: The app came out in September 2019.
+      sources: [lookup]
+    team:
+      value: partial
+      note: Its sites name nobody, but Ukraine's company register names the director and both owners.
+      sources: [maker, register]
+    sister_brands:
+      value: [Teleport VPN, VPN Sense, ShadowGate VPN]
+      note: Digital Hero also makes Teleport WEB, a browser with a proxy built in.
+      sources: [maker]
+    funding:
+      value: [subscriptions, ads]
+      sources: [privacy, app-store]
+
+  jurisdiction:
+    hq:
+      value: UA
+      note: >-
+        It doesn't say where it's based. Its sister app VPN Sense gives the maker's name as Digital Hero TOV, the
+        Ukrainian for LLC, and a software company of that name has been registered in Kyiv since August 2019. Its terms
+        pick New York courts.
+      sources: [vpn-sense, register, register-kyiv, terms]
+    entities:
+      value: [UA]
+      sources: [register, register-kyiv]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      note: Its homepage says it never records your browsing. The privacy policy doesn't say what its servers keep.
+      sources: [home, privacy]
+    dns:
+      value: null
+      note: The policy doesn't mention DNS.
+      sources: [privacy]
+    timestamps:
+      value: none
+      evidence: claimed
+      note: Its homepage promises "No timestamps". The privacy policy doesn't mention connection times.
+      sources: [home, privacy]
+    bandwidth:
+      value: null
+      note: The policy doesn't mention how much data you use.
+      sources: [privacy]
+    source_ip:
+      value: null
+      note: >-
+        Its homepage says it isn't stored. The policy only says that about the app's own IP check, which sends your
+        address to Cloudflare, ipify and ipinfo.io.
+      sources: [home, privacy]
+    proven: []
+    policy: https://www.vpn-point.com/privacy-policy
+    shared:
+      value: partners
+      note: >-
+        Google AdMob shows ads in the free version, and may collect your IP address and advertising identifier. They're
+        only personalised if you allow tracking.
+      sources: [privacy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty:
+      value: false
+      sources: [terms]
+    incidents: []
+    disclosure:
+      value: true
+      note: Its terms ask researchers to use the contact form, and promise no legal action over good-faith work.
+      sources: [terms]
+
+  account:
+    email:
+      value: none
+      note: There's no sign-up.
+      sources: [home, app-store]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [refund]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it needs it, with no set time.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      note: Through its contact form.
+      sources: [privacy, contact]
+
+  security:
+    protocols:
+      value: [ikev2, other]
+      note: Other is VLESS.
+      sources: [home, app-store]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      note: It reconnects by itself, but nothing says it blocks traffic while the VPN is down.
+      sources: [app-store]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers the app uses.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+
+  features:
+    connections:
+      value: null
+      note: It doesn't give a number, though the terms let it set a limit.
+      sources: [terms]
+    multihop: false
+    obfuscation:
+      value: [v2ray]
+      note: V2Ray here is VLESS.
+      sources: [home, app-store]
+    port_forwarding: false
+    split_tunnel: false
+    blocking:
+      value: [ads]
+      note: Only in the browser built into the app.
+      sources: [maker]
+    data_cap:
+      value: unlimited
+      note: The terms let it limit bandwidth and session length for fair use.
+      sources: [app-store, terms]
+    auto_connect:
+      value: true
+      sources: [app-store]
+
+  clients:
+    platforms:
+      value: [ios]
+      note: Also on iPad and Vision Pro.
+      sources: [home]
+    open_source: none
+    telemetry:
+      value: null
+      note: The policy says analytics tools record what you do in the app, without naming them or mentioning a setting to turn them off.
+      sources: [privacy]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [home, terms]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-09-30
+          source: app-store
+    store_label:
+      value: tracking
+      note: It only declares usage data, though the policy says Google may also collect your IP address and advertising identifier.
+      sources: [app-store, privacy]
+
+  pricing:
+    monthly:
+      value: { amount: 9.99, currency: USD }
+      note: The cheaper of two monthly plans on the US App Store. The other is $10.99, and there's a weekly plan at $5.99.
+      sources: [app-store]
+    best:
+      value: { amount: 5, currency: USD }
+      note: $59.99 a year on the US App Store.
+      sources: [app-store]
+    best_term:
+      value: 12
+      sources: [app-store]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+      sources: [terms]
+    free_tier:
+      value: true
+      note: With ads and fewer locations.
+      sources: [privacy, refund, app-store]
+    free_data:
+      value: unlimited
+      sources: [home]
+    trial_days:
+      value: 3
+      note: On every plan, for new subscribers.
+      sources: [app-store]
+    refund_days:
+      value: 14
+      note: >-
+        For accidental purchases, and Apple decides, as it's only sold through the App Store. Digital Hero hasn't
+        declared itself a trader there, which Apple says means EU consumer rights don't cover your contract with it.
+      sources: [refund, app-store-ie]
+    refund_terms:
+      value: [usage_limit, once_only]
+      sources: [refund]
+    cancel:
+      value: self
+      note: Through your App Store subscription settings.
+      sources: [refund, terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its homepage says "We don't track. Period." and "Your information is never sold or shared with third parties."
+        The policy says Google may collect your IP address and advertising identifier to show ads.
+      sources: [home, privacy]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      note: Also a contact form.
+      sources: [app-store, contact]
+
+refs:
+  home:
+    url: https://www.vpn-point.com/
+    title: VPN Point homepage
+  privacy:
+    url: https://www.vpn-point.com/privacy-policy
+    title: VPN Point Privacy Policy (last updated 29 September 2026)
+  terms:
+    url: https://www.vpn-point.com/terms-and-conditions
+    title: VPN Point Terms of Usage (last updated 29 September 2026)
+  refund:
+    url: https://www.vpn-point.com/refund-policy
+    title: VPN Point Refund Policy (last updated February 2026)
+  app-store:
+    url: https://apps.apple.com/us/app/vpn-point-fast-secure-proxy/id1476514140
+    title: VPN Point on the App Store (US)
+  app-store-ie:
+    url: https://apps.apple.com/ie/app/vpn-point-fast-secure-proxy/id1476514140
+    title: VPN Point on the Irish App Store (trader status)
+  lookup:
+    url: https://itunes.apple.com/lookup?id=1476514140
+    title: VPN Point in Apple's store data (first release date)
+  vpn-sense:
+    url: https://apps.apple.com/us/app/vpn-sense-secure-browsing/id1488316565
+    title: VPN Sense on the App Store (copyright Digital Hero TOV)
+  maker:
+    url: https://www.digitalhero.tech/
+    title: Digital Hero homepage
+  contact:
+    url: https://www.digitalhero.tech/contact
+    title: Digital Hero contact page
+  register:
+    url: https://vkursi.pro/card/tovdidzhytal-khiro-43151427
+    title: ТОВ "ДІДЖИТАЛ ХІРО" (43151427), Ukrainian company register data via VKURSI (June 2023)
+  register-kyiv:
+    url: https://www.ua-region.com.ua/43151427
+    title: ДІДЖИТАЛ ХІРО, ТОВ (43151427) in the UA-Region company directory
