@@ -1,6 +1,13 @@
 {
-  "commit": "cbd7ff79eb090ca4098aacb89459b2f17e815613",
+  "commit": "3cac557b758be1f0398d075238b7ed4ae410a778",
   "entries": [
+    {"date":"2026-12-30","commit":"3cac557","pr":1902,"id":"amnis","name":"Amnis","checked":true,"changes":[{"key":"identity.legal_entity"},{"key":"logging.source_ip"}]},
+    {"date":"2026-12-30","commit":"b65687f","pr":1899,"id":"potatovpn","name":"PotatoVPN","changes":[{"key":"logging.shared","grade":"bad"}]},
+    {"date":"2026-12-30","commit":"e84b5f9","pr":1906,"id":"connecta-vpn","name":"Connecta VPN","checked":true,"changes":[{"key":"security.bypass","grade":"bad"},{"key":"features.connections","grade":"ok"}]},
+    {"date":"2026-12-30","commit":"1fa8408","pr":1905,"id":"vpn-local","name":"VPN Local","checked":true,"changes":[{"key":"logging.traffic","grade":"good"},{"key":"account.email","grade":"ok"},{"key":"infra.servers"},{"key":"infra.countries"},{"key":"features.split_tunnel"}]},
+    {"date":"2026-12-30","commit":"121e06a","pr":1904,"id":"begzar-vpn","name":"Begzar VPN","checked":true,"changes":[{"key":"identity.team","grade":"bad"},{"key":"account.retention","from":"Not checked","to":"No time limit","grade":"bad"},{"key":"security.dns","grade":"bad"},{"key":"pricing.free_tier"}]},
+    {"date":"2026-12-30","commit":"45f6565","pr":1903,"id":"secure-signal-vpn","name":"Secure VPN (Secure Signal)","checked":true,"changes":[{"key":"identity.founded","from":"Unknown","to":"2018"},{"key":"logging.timestamps","grade":"ok"},{"key":"logging.bandwidth"},{"key":"clients.telemetry"},{"key":"clients.releases","grade":"good"},{"key":"pricing.monthly"},{"key":"pricing.best"},{"key":"pricing.best_term"},{"key":"pricing.renewal_increase"}]},
+    {"date":"2026-12-30","commit":"c95ad80","pr":1901,"id":"xiashi-vpn","name":"Xiashi VPN","checked":true,"changes":[{"key":"account.deletion","grade":"good"},{"key":"features.data_cap","from":"Not checked","to":"Unlimited","grade":"good"}]},
     {"date":"2026-12-30","commit":"f06dc1f","pr":1896,"id":"anonine","name":"Anonine","changes":[{"key":"infra.countries","from":"29","to":"28"},{"key":"infra.server_countries","removed":["Singapore"]}]},
     {"date":"2026-12-30","commit":"9b1e8a6","pr":1900,"id":"yoyovpn","name":"YoyoVPN","changes":[{"key":"security.dns","from":"Unknown","to":"Someone else's","grade":"bad"}]},
     {"date":"2026-12-30","commit":"04d4a49","pr":1897,"id":"vpntunnel","name":"VPNTunnel","changes":[{"key":"infra.servers"},{"key":"infra.countries","from":"29","to":"28"},{"key":"infra.server_countries","removed":["Singapore"]}]},
