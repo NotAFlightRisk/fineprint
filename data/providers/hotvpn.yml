@@ -114,6 +114,12 @@ criteria:
       value: none
       note: The Android app has no kill switch of its own.
       sources: [apk]
+    bypass:
+      value: some
+      note: >-
+        Depending on your time zone, the Android app leaves itself out of the VPN, so AdMob inside it sees your real
+        IP address. Its servers decide which time zones.
+      sources: [apk]
     dns:
       value: third_party
       note: The Android app keeps v2rayNG's default of Cloudflare's 1.1.1.1 for lookups through the tunnel.
@@ -238,7 +244,7 @@ refs:
     title: HotCodes apps on Google Play
   apk:
     url: https://apkpure.net/hotvpn-fast-safe-vpn/com.hotcodes.hotvpn
-    title: HotVPN for Android 10.5.0, whose APK is built on v2rayNG and Xray, with AdMob and Google Analytics for Firebase
+    title: HotVPN for Android 10.5.2, whose APK is built on v2rayNG and Xray, with AdMob and Google Analytics for Firebase
   exodus-signatures:
     url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
     title: Exodus Privacy tracker signatures (archived 2026-10-17)
