@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Stolitomson VPN
 icon: stolitomson-vpn.png
-checked: 2026-12-19
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -97,13 +97,13 @@ criteria:
     email:
       value: null
       note: >-
-        It doesn't say whether the apps need an account. The Play data safety form lists a name and email
-        address, for developer communications.
-      sources: [play-data-safety]
+        The terms say you may be asked for an email address if you open an account, but not whether the apps
+        need one.
+      sources: [terms, play-data-safety]
     personal_data:
       value: null
-      note: It doesn't say what, if anything, signing up asks for.
-      sources: [play-data-safety]
+      note: The terms only mention an email address and password, but the Play data safety form lists a name too.
+      sources: [terms, play-data-safety]
     payment:
       value: [app_store]
       note: Premium is an in-app subscription.
@@ -148,8 +148,9 @@ criteria:
 
   features:
     connections:
-      value: null
-      note: It doesn't say how many devices a subscription covers.
+      value: unlimited
+      note: The terms let it limit accounts with an excessive number of devices.
+      sources: [terms]
     multihop: false
     obfuscation:
       value: null
