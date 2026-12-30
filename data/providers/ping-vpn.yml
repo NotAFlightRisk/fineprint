@@ -113,6 +113,12 @@ criteria:
       value: null
     kill_switch:
       value: null
+    bypass:
+      value: some
+      note: >-
+        On Xray and TrustTunnel, the Android app leaves itself out of the VPN, so the ad networks inside it see your
+        real IP address.
+      sources: [apkpure]
     dns:
       value: null
 
