@@ -1,0 +1,384 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: VPN by Google
+icon: vpn-by-google.png
+checked: 2026-12-30
+
+criteria:
+  identity:
+    website:
+      value: https://support.google.com/pixelphone/answer/2819573?hl=en
+      sources: [help]
+    legal_entity:
+      value: Google LLC
+      note: In the EU it's Google Ireland Limited.
+      sources: [terms]
+    owner:
+      value: Alphabet Inc.
+      note: A public company listed in the US, with no parent above it.
+      sources: [board]
+    founded:
+      value: 2020
+      note: >-
+        It started as part of Google One in October 2020. The version built into Pixels came with the Pixel 8 in October
+        2023, and the Google One version shut down in June 2024.
+      sources: [client-code, built-in]
+    team:
+      value: public
+      note: Alphabet names its board, though nobody in charge of the VPN itself.
+      sources: [board]
+    sister_brands: []
+    acquisitions: []
+    funding:
+      value: [parent]
+      note: >-
+        It comes with the phone. Google makes most of its money from ads, but says it never uses your VPN
+        connection to track you.
+      sources: [help, privacy]
+
+  jurisdiction:
+    hq:
+      value: US
+      sources: [terms]
+    entities:
+      value: [US, IE]
+      note: The companies named in its terms. Google has many others around the world.
+      sources: [terms]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [whitepaper, help]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [whitepaper]
+    timestamps:
+      value: none
+      evidence: claimed
+      sources: [whitepaper]
+    bandwidth:
+      value: none
+      evidence: claimed
+      note: >-
+        Google only counts totals across everybody. If you get it through Google Fi, it also keeps things like
+        connection speeds for 14 days, without your IP address.
+      sources: [whitepaper, fi-privacy]
+    source_ip:
+      value: none
+      evidence: claimed
+      note: >-
+        The server that checks your Google account is separate from the VPN servers, so they aren't told who you
+        are.
+      sources: [whitepaper, fi-privacy]
+    proven:
+      value: [audit]
+      note: >-
+        NCC Group saw no logging that went against Google's claims in 2021, but that was the older Google One
+        version. It also said that Google could find ways to link traffic to people if it ever wanted to.
+      sources: [ncc-2021]
+    policy: https://www.gstatic.com/vpn/google_vpn_white_paper.pdf
+    shared:
+      value: partners
+      note: >-
+        Google says it never sells or tracks what you do over the VPN. Its main privacy policy still lets ad partners
+        collect data from your browser or device.
+      sources: [help, privacy]
+
+  transparency:
+    audits:
+      value:
+        - date: 2022-10-21
+          auditor: NCC Group
+          scope: apps
+          source: ncc-2022
+        - date: 2021-04-04
+          auditor: NCC Group
+          scope: full
+          source: ncc-2021
+      note: Both were of the Google One version. None have been published for the one built into Pixels.
+      sources: [ncc-2022, ncc-2021]
+    report:
+      value: regular
+      note: Twice a year for all of Google, with no separate figures for the VPN.
+      sources: [requests]
+    canary: none
+    bug_bounty:
+      value: true
+      note: Google pays for bugs in its own Android apps, up to $450,000 for an exceptional report.
+      sources: [bounty]
+    incidents:
+      value:
+        - date: 2026-09-21
+          summary: >-
+            Ireland's privacy regulator fined Google €403 million over location data it collected between 2018 and 2020,
+            for not being clear with people and keeping it longer than it needed to.
+          handled: poorly
+          source: dpc-2026
+        - date: 2025-09-03
+          summary: >-
+            A US jury found that Google had broken people's privacy by collecting data from their apps after
+            they'd turned tracking off, and told it to pay over $425 million. The judge turned down its
+            attempts to undo that, and it appealed in September 2026.
+          handled: poorly
+          source: rodriguez-2026
+        - date: 2025-08-05
+          summary: >-
+            Google said that hackers had got into one of its Salesforce databases in June, and taken the
+            names and contact details of small and medium businesses. It had emailed everyone affected by 8
+            August.
+          handled: well
+          source: salesforce-2025
+        - date: 2025-05-09
+          summary: >-
+            Google agreed to pay Texas $1.375 billion, to settle claims that it had tracked people's location, private
+            browsing, and face and voice data without permission.
+          handled: poorly
+          source: texas-2025
+        - date: 2023-11-20
+          summary: >-
+            On Windows, the older Google One version switched all your network connections to Google's DNS
+            servers, and left them like that after you disconnected. In January 2024 Google said that it did
+            this on purpose, and might add a way to stop it.
+          handled: poorly
+          source: windows-dns
+      note: Only the 2023 one was in the VPN itself, in the older Google One version.
+      sources: [rodriguez-appeal, windows-dns]
+    disclosure:
+      value: true
+      sources: [security-txt, bounty]
+
+  account:
+    email:
+      value: required
+      note: It needs a Google account.
+      sources: [help, create-account]
+    personal_data:
+      value: [name, dob]
+      note: That's for the Google account, which also asks for your gender.
+      sources: [create-account, privacy]
+    payment:
+      value: []
+      note: It's free with the phone.
+      sources: [help]
+    retention:
+      value: on_close
+      note: >-
+        It takes about two months, or up to six for backups. Google keeps payment records and a few other things
+        for longer.
+      sources: [retention]
+    deletion:
+      value: self
+      sources: [delete-account]
+    two_factor:
+      value: true
+      sources: [two-step]
+
+  security:
+    protocols:
+      value: null
+      note: Google doesn't say. The code for the older Google One version could use IKEv2, or an IPsec setup of its own.
+      sources: [ike-code, client-code, ncc-2021]
+    post_quantum:
+      value: null
+      sources: [whitepaper]
+    kill_switch:
+      value: none
+      note: It has no setting for one, and a volunteer on Google's own help forum says the same.
+      sources: [help, forum]
+    bypass:
+      value: some
+      note: >-
+        Push notifications, Wi-Fi calling, your hotspot and work profile apps go round it, and so can any app
+        that uses Wi-Fi or mobile data directly. On Google Fi, some of Google's own services and built-in apps
+        do too. Google doesn't mention a setting to stop them.
+      sources: [help, fi-privacy]
+    dns:
+      value: first_party
+      note: >-
+        The older Google One version used Google Public DNS. Google doesn't name what this one uses, but you
+        can't change it.
+      sources: [ncc-2021, fi-privacy]
+
+  infra:
+    ram_only:
+      value: null
+      sources: [whitepaper]
+    hosting:
+      value: owned
+      note: It runs on Google's own network.
+      sources: [ncc-2021, fi-privacy]
+    virtual_locations:
+      value: null
+      grade: na
+      note: There are no locations to pick. You get an IP address from roughly where you are.
+      sources: [help, whitepaper]
+
+  features:
+    connections:
+      value: null
+      sources: [help]
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: It also offers to leave out your mobile carrier's apps, so they keep using your own IP address.
+      sources: [help]
+    blocking: []
+    auto_connect:
+      value: true
+      note: On every network, unless you've paused it on that one.
+      sources: [help]
+    custom_dns:
+      value: false
+      sources: [fi-privacy]
+
+  clients:
+    platforms:
+      value: [android, ios]
+      note: >-
+        Built into the Pixel 7 and later, and the Pixel Tablet, in 32 countries. Google Fi customers can also use it on
+        other Android phones and iPhones.
+      sources: [help, fi, fi-ios]
+    open_source:
+      value: none
+      note: Google published the VPN code from the Google One version, but stopped when that shut down in June 2024.
+      sources: [client-code]
+    telemetry:
+      value: opt_out
+      evidence: claimed
+      note: >-
+        You can turn it off under Usage & diagnostics in Android's settings. Google calls it anonymous, but its page on
+        that setting says the data is tied to an ID for your phone, and can be linked to your Google account.
+      sources: [help, usage-data, whitepaper]
+    fdroid: false
+
+  pricing:
+    monthly:
+      value: { amount: 0, currency: USD }
+      sources: [help]
+    best:
+      value: { amount: 0, currency: USD }
+      sources: [help]
+    best_term:
+      value: null
+      grade: na
+      note: It's free.
+      sources: [help]
+    renewal_increase:
+      value: 0
+      note: Nothing renews.
+      sources: [help]
+    free_tier:
+      value: true
+      note: You need a Pixel 7 or later, a Pixel Tablet, or a Google Fi phone plan.
+      sources: [help, fi]
+    refund_days:
+      value: null
+      grade: na
+      note: It's free.
+      sources: [help]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its help page says it "keeps you safe from websites and app cookies that can track your location or the websites
+        you visit". A VPN doesn't stop cookies, and Google Fi's page on the same VPN says so.
+      sources: [help, fi-privacy]
+    affiliates: false
+    review_sites: false
+    activism:
+      value: true
+      note: In 2013 Google publicly asked the US government to let it say how many national security requests it gets.
+      sources: [fisa]
+
+refs:
+  help:
+    url: https://support.google.com/pixelphone/answer/2819573?hl=en
+    title: Connect to VPN by Google on your Pixel device
+  whitepaper:
+    url: https://www.gstatic.com/vpn/google_vpn_white_paper.pdf
+    title: Google's white paper on its VPN, with what it logs
+  fi:
+    url: https://support.google.com/fi/answer/9040000?hl=en
+    title: Google Fi help on VPN by Google
+  fi-ios:
+    url: https://support.google.com/fi/answer/9040000?hl=en&co=GENIE.Platform%3DiOS
+    title: Google Fi help on VPN by Google, for iPhones
+  fi-privacy:
+    url: https://support.google.com/fi/answer/10388412?hl=en
+    title: Google Fi on how the VPN protects your online activity
+  built-in:
+    url: https://9to5google.com/2024/06/13/pixel-vpn-google-update/
+    title: 9to5Google on the built-in version reaching older Pixels (June 2024)
+  usage-data:
+    url: https://support.google.com/pixelphone/answer/14116441?hl=en
+    title: Share Pixel usage & diagnostics information with Google
+  client-code:
+    url: https://github.com/google/vpn-libraries
+    title: The VPN client code Google published until June 2024
+  ike-code:
+    url: https://github.com/google/vpn-libraries/blob/main/android/src/main/java/com/google/android/libraries/privacy/ppn/neon/IkePpnImpl.java
+    title: The IKEv2 part of that code
+  ncc-2022:
+    url: https://fox-it.com/media/2hrfc1hr/_ncc_group_vpn_by_google_one_report_2022-12-14_v11.pdf
+    title: NCC Group's second report on VPN by Google One (December 2022)
+  ncc-2021:
+    url: https://fox-it.com/media/1frenovo/_ncc-group-public-report-vpn-by-google-one-v10.pdf
+    title: NCC Group's first report on VPN by Google One (April 2021)
+  forum:
+    url: https://support.google.com/googleone/thread/339367691/what-happened-to-the-google-one-vpn?hl=en
+    title: Google One Community on what the Pixel VPN leaves out (April 2025)
+  terms:
+    url: https://policies.google.com/terms?hl=en-US&gl=US
+    title: Google Terms of Service
+  privacy:
+    url: https://policies.google.com/privacy?hl=en-US&gl=US
+    title: Google Privacy Policy (10 December 2026)
+  retention:
+    url: https://policies.google.com/technologies/retention?hl=en-US
+    title: How Google retains data it collects
+  create-account:
+    url: https://support.google.com/accounts/answer/27441?hl=en
+    title: Create a Google Account
+  delete-account:
+    url: https://support.google.com/accounts/answer/32046?hl=en
+    title: Delete your Google Account
+  two-step:
+    url: https://support.google.com/accounts/answer/185839?hl=en
+    title: Turn on 2-Step Verification
+  board:
+    url: https://abc.xyz/investor/board-and-governance/
+    title: Alphabet's board of directors
+  requests:
+    url: https://transparencyreport.google.com/user-data/overview?hl=en
+    title: Google Transparency Report, requests for user information
+  bounty:
+    url: https://bughunters.google.com/about/rules/android-friends/google-mobile-vulnerability-reward-program-rules
+    title: Google's bug bounty for its mobile apps
+  security-txt:
+    url: https://www.google.com/.well-known/security.txt
+    title: Google's security.txt
+  dpc-2026:
+    url: https://www.dataprotection.ie/en/news-media/latest-news/data-protection-commission-fines-google-eu403-million-following-inquiry-googles-processing-location
+    title: Ireland's Data Protection Commission on Google's €403 million fine (September 2026)
+  windows-dns:
+    url: https://github.com/google/vpn-libraries/issues/36
+    title: Bug report on the Google One VPN changing Windows DNS settings, with Google's reply
+  rodriguez-appeal:
+    url: https://www.mediapost.com/publications/article/418199/google-appeals-425m-privacy-verdict.html
+    title: MediaPost on Google appealing the verdict (September 2026)
+  rodriguez-2026:
+    url: https://courthousenews.com/judge-denies-disgorgement-decertification-efforts-in-google-privacy-suit/
+    title: Courthouse News on the verdict against Google (January 2026)
+  salesforce-2025:
+    url: https://cloud.google.com/blog/topics/threat-intelligence/voice-phishing-data-extortion
+    title: Google on the Salesforce breach, with its August 2025 updates
+  texas-2025:
+    url: https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-historic-1375-billion-settlement-google-related-texans-data
+    title: Texas Attorney General on the settlement with Google (May 2025)
+  fisa:
+    url: https://blog.google/innovation-and-ai/technology/safety-security/asking-us-government-to-allow-google-to/
+    title: Google asks to publish more national security request data (June 2013)
