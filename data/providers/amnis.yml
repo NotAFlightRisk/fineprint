@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Amnis
 icon: amnis.png
-checked: 2026-12-26
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -15,7 +15,7 @@ criteria:
         Amnis names no seller anywhere. The GitHub account that says it owns Amnis also publishes Sverka's official
         tools, and Sverka's operator is Kuzmin Valeriy Viktorovich, a Russian sole trader (ИП), but nothing names
         him as Amnis's seller.
-      sources: [terms, owner-pr, sverka-mcp, sverka-about]
+      sources: [terms, owner-pr, sverka-mcp, sverka-terms]
     owner:
       value: null
       note: No company or parent is named behind it.
@@ -66,8 +66,8 @@ criteria:
     source_ip:
       value: null
       note: >-
-        The policy mentions IP addresses only in its web server logs, kept for about 52 days, and for ads in its
-        Android app. It says nothing about the VPN servers.
+        The policy mentions IP addresses only for its web server logs, kept for about 52 days, for Google Fonts on its
+        site and for ads in its Android app. It says nothing about the VPN servers.
       sources: [privacy]
     proven: []
     policy: https://amnis.speedtestrun.surf/privacy/
@@ -275,6 +275,6 @@ refs:
   sverka-mcp:
     url: https://github.com/cool3401/sverka-mcp
     title: sverka-mcp, Sverka's official MCP server, on the same GitHub account
-  sverka-about:
-    url: https://sverka.store/about
-    title: О сервисе, Сверка (names its operator, sole trader Kuzmin Valeriy Viktorovich)
+  sverka-terms:
+    url: https://sverka.store/terms
+    title: Пользовательское соглашение и оферта, Сверка (names its operator, sole trader Kuzmin Valeriy Viktorovich)
