@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: SkyBlueVPN
 icon: skybluevpn.png
-checked: 2026-12-21
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -11,9 +11,9 @@ criteria:
     legal_entity:
       value: Circo, Inc.
       note: >-
-        The terms only name SkyBlueVPN. Circo, Inc. is the App Store seller, was the Google Play developer,
-        and puts its name on the pricing page.
-      sources: [terms, pricing, app-store, play-2022]
+        The website's terms only name SkyBlueVPN, but the iOS app's policy says Circo, Inc. makes and runs it,
+        and it's the App Store seller too.
+      sources: [ios-privacy, terms, pricing, app-store, play-2022]
     owner:
       value: null
       note: Who owns Circo, Inc. isn't public.
@@ -29,15 +29,16 @@ criteria:
     sister_brands:
       value: []
       note: >-
-        Circo, Inc.'s other apps are a QR scanner, a PDF scanner and a password manager. SkyVPN, despite the
-        similar name, is sold by different companies.
+        Circo, Inc.'s other apps are a QR scanner, a PDF scanner, a password manager and a voice typing
+        keyboard. SkyVPN, despite the similar name, is sold by different companies.
       sources: [app-store-dev]
     acquisitions:
       value: []
       sources: [app-store-2019, app-store]
     funding:
-      value: [subscriptions, ads]
-      sources: [pricing, faq]
+      value: [subscriptions]
+      note: The free version had ads until December 2026.
+      sources: [pricing, app-store, ios-privacy]
 
   jurisdiction:
     hq:
@@ -53,15 +54,18 @@ criteria:
     traffic:
       value: none
       evidence: claimed
-      sources: [terms, privacy]
+      sources: [ios-privacy, terms, privacy]
     dns:
       value: none
       evidence: claimed
-      sources: [terms]
+      sources: [ios-privacy, terms]
     timestamps:
-      value: null
-      note: The terms log "access attempts" to its servers for security and troubleshooting, without saying what that covers or for how long.
-      sources: [terms]
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        The iOS app saves when you last connected, and to which server, against your user ID until you ask for
+        it to be deleted.
+      sources: [ios-privacy, terms]
     bandwidth:
       value: null
       note: Neither the policy nor the terms say whether data use is recorded, though the terms can cut off anyone using far more than average.
@@ -69,18 +73,17 @@ criteria:
     source_ip:
       value: null
       note: >-
-        The policy collects your device's IP address as "non-personal information", and the terms log access
-        attempts to its servers, without saying how long either is kept.
-      sources: [privacy, terms]
+        The iOS app's policy only keeps the country of your IP address, but the website's older policy collects
+        the address itself and doesn't say for how long.
+      sources: [ios-privacy, privacy, terms]
     proven: []
     policy:
-      value: https://skybluevpn.co/privacy-policy
-      note: The App Store listing still links an older policy on WordPress, which has been deleted.
-      sources: [app-store]
+      value: https://skybluevpn-privacy.circo.workers.dev/
+      note: This one only covers the iOS app, and the website still has its own older one.
+      sources: [app-store, privacy]
     shared:
-      value: partners
-      note: The policy says no user data is shared, but the iOS app's privacy label lists purchases, identifiers and usage data used to track you.
-      sources: [privacy, app-store]
+      value: service_providers
+      sources: [ios-privacy, privacy]
 
   transparency:
     audits: []
@@ -103,6 +106,13 @@ criteria:
       value: [card, app_store]
       note: Card through Stripe on the website, or Apple's in-app purchase.
       sources: [checkout, app-store]
+    retention:
+      value: no_limit
+      note: Your app record and email address stay until you ask for them to be deleted.
+      sources: [ios-privacy]
+    deletion:
+      value: on_request
+      sources: [ios-privacy]
 
   security:
     protocols:
@@ -125,8 +135,10 @@ criteria:
       value: null
       note: It doesn't say how its servers are run.
     hosting:
-      value: null
-      note: It doesn't say whether it owns or rents its servers.
+      value: rented
+      evidence: claimed
+      note: From AWS, DigitalOcean, Vultr and OneProvider.
+      sources: [ios-privacy]
     virtual_locations:
       value: null
       note: It doesn't say whether any locations are virtual.
@@ -176,9 +188,9 @@ criteria:
     telemetry:
       value: null
       note: >-
-        The Android app carries Firebase Analytics, Crashlytics, Singular and 1Flow, and the policy collects
-        your device ID and a list of your installed apps. Nothing says whether you can opt out.
-      sources: [apk, privacy, app-store]
+        The iOS app records how often you open it and connect, and sends crash reports to Firebase, without
+        saying whether you can opt out.
+      sources: [ios-privacy, app-store]
     trackers:
       value: null
       grade: na
@@ -188,10 +200,10 @@ criteria:
     releases:
       value:
         - platform: ios
-          date: 2026-12-18
+          date: 2026-12-27
           source: app-store
     store_label:
-      value: tracking
+      value: linked
       sources: [app-store]
 
   pricing:
@@ -211,8 +223,8 @@ criteria:
       sources: [pricing, checkout]
     free_tier:
       value: true
-      note: Ad-supported, on servers in the US, UK and Japan.
-      sources: [faq]
+      note: On servers in the US, UK and Japan.
+      sources: [faq, app-store]
     refund_days:
       value: 0
       note: The terms and FAQ say it doesn't give refunds, though the homepage promises a 60-day satisfaction guarantee.
@@ -249,6 +261,9 @@ refs:
   privacy:
     url: https://skybluevpn.co/privacy-policy
     title: SkyBlueVPN Privacy Policy
+  ios-privacy:
+    url: https://skybluevpn-privacy.circo.workers.dev/
+    title: SkyBlueVPN iOS app privacy policy (23 December 2026)
   terms:
     url: https://skybluevpn.co/terms-of-services
     title: SkyBlueVPN Terms of Services
