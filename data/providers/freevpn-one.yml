@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: FreeVPN.One
 icon: freevpn-one.png
-checked: 2026-12-19
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -120,8 +120,11 @@ criteria:
     kill_switch: none
     bypass:
       value: some
-      note: Google's ad servers, Criteo, PubMatic and other ad and tracking networks see your real IP address on every site (version 3.2.2, February 2026).
-      sources: [crx]
+      note: >-
+        Google's ad servers, Criteo, PubMatic and other ad and tracking networks see your real IP address on every site
+        (version 3.2.2, February 2026). WebRTC, which video calls use, goes outside it too unless you turn on WebRTC
+        Privacy.
+      sources: [crx, connect]
     dns:
       value: null
       note: Chrome leaves lookups to the proxy server, and whose resolver that uses isn't said.
