@@ -188,7 +188,7 @@ criteria:
     telemetry:
       value: null
       note: >-
-        The Android app carries Firebase Analytics, OneSignal and Google AdMob, and the policy names Firebase and
+        The Android app carries Firebase, OneSignal and Google AdMob, and the policy names Firebase and
         OneSignal, without saying whether you can turn them off. Its Play data safety form says no data is collected.
       sources: [play, policy, play-data-safety]
     trackers:
@@ -215,14 +215,14 @@ criteria:
       note: Sold as a Black Friday price, against a struck-through $8.99.
       sources: [pricing]
     best:
-      value: { amount: 1.19, currency: USD }
+      value: { amount: 2, currency: USD }
       note: >-
-        $50 for three years plus six free months. The pricing page the site links to stops at a year, $29.99 with three
-        free months.
-      sources: [pricing-new, checkout, pricing]
+        $29.99 for a year plus three free months. Another pricing page, which the site doesn't link to, has three years
+        plus six months for $50.
+      sources: [pricing, checkout, pricing-new]
     best_term:
-      value: 42
-      sources: [pricing-new, checkout]
+      value: 15
+      sources: [pricing, checkout]
     renewal_increase:
       value: null
       note: >-
@@ -245,7 +245,7 @@ criteria:
       sources: [terms]
     trial_days:
       value: 3
-      note: Its longer pricing page says there's no free trial, only seven days for $0.99.
+      note: The pricing page it doesn't link to says there's no free trial, only seven days for $0.99.
       sources: [pricing, download, terms, pricing-new]
     cancel:
       value: self
