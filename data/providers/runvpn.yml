@@ -122,6 +122,12 @@ criteria:
       value: app
       note: On Windows it's a setting you turn on, and the Chrome extension has one built in. It doesn't mention one for Android.
       sources: [windows, chrome, android]
+    bypass:
+      value: default
+      note: >-
+        In Russia, the Android app leaves banks, public services and marketplaces out of the VPN by default, so they
+        see your real IP address. You can change that in its settings.
+      sources: [apk]
     dns:
       value: null
       note: It says DNS goes through the tunnel, without saying whose servers answer it.
@@ -192,7 +198,7 @@ criteria:
       value: 3
       evidence: tested
       note: >-
-        Crashlytics, Firebase Analytics and Tenjin, found by checking version 3.0.6 against Exodus Privacy's
+        Crashlytics, Firebase Analytics and Tenjin, found by checking version 3.0.15 against Exodus Privacy's
         tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
@@ -318,7 +324,7 @@ refs:
     title: Run VPN at runvpn.app, an unrelated app (archived July 2023)
   apk:
     url: https://apkpure.net/runvpn-%E2%80%93-secure-private-vpn/com.runvpn.app
-    title: RunVPN for Android 3.0.1, a Flutter app on Xray-core with Firebase Analytics and Tenjin
+    title: RunVPN for Android 3.0.15, a Flutter app on Xray-core with Firebase Analytics and Tenjin
   trust:
     url: https://runvpn.app/trust/
     title: RunVPN trust and security
