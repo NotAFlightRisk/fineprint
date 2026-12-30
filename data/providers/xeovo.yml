@@ -192,6 +192,9 @@ criteria:
     dedicated_ip:
       value: false
       sources: [faq]
+    data_cap:
+      value: unlimited
+      sources: [features]
     streaming:
       value: []
       note: It says Netflix and other big services block its IPs.
@@ -202,6 +205,9 @@ criteria:
         Using its stealth protocols. In Russia and Iran its status page rates every protocol as partly or mostly
         blocked.
       sources: [faq, status]
+    custom_dns:
+      value: true
+      sources: [features]
 
   clients:
     platforms:
