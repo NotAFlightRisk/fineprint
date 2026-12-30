@@ -1,0 +1,242 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: HUD VPN
+icon: hud-vpn.png
+checked: 2026-12-30
+
+criteria:
+  identity:
+    website:
+      value: https://hud-vpn.wartraf.com
+      sources: [home]
+    legal_entity:
+      value: Wartraf sp. z o.o.
+      note: Registered in Gdańsk in October 2024.
+      sources: [privacy, krs, app-store]
+    owner:
+      value: null
+      grade: na
+      note: One person owns all of the company, and took it over from another in May 2025, going by Poland's register.
+      sources: [krs]
+    founded:
+      value: 2024
+      note: The app came out in July 2024.
+      sources: [app-store]
+    team:
+      value: partial
+      note: Its site names nobody, but Poland's register names the company's only director.
+      sources: [contact, krs]
+    sister_brands:
+      value: []
+      note: None of the company's other apps are VPNs.
+      sources: [developer]
+    acquisitions:
+      value: null
+      note: >-
+        The app came out before Wartraf was registered, and its App Store description still links to a policy on the
+        site of CO CO HI TECH LLC, an app developer in Tbilisi. Whether Wartraf bought it isn't public.
+      sources: [app-store, krs, cocohitech]
+    funding:
+      value: [subscriptions, ads]
+      sources: [terms, privacy]
+
+  jurisdiction:
+    hq:
+      value: PL
+      sources: [privacy, krs]
+    entities:
+      value: [PL]
+      sources: [krs]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    dns:
+      value: none
+      evidence: claimed
+      note: The policy says it doesn't log browsing history or traffic, without mentioning DNS separately.
+      sources: [privacy]
+    timestamps:
+      value: null
+      note: >-
+        The policy doesn't mention connection times, but says it may tell Apple your total time in the app if you ask
+        for a refund.
+      sources: [privacy]
+    bandwidth:
+      value: null
+      note: The policy doesn't mention how much data you use.
+      sources: [privacy]
+    source_ip:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    proven: []
+    policy: https://hud-vpn.wartraf.com/privacy.html
+    shared:
+      value: partners
+      note: >-
+        Google AdMob shows ads in the free version, and the policy lets ad networks collect data to personalise them.
+      sources: [privacy, terms]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [contact]
+
+  account:
+    email:
+      value: none
+      note: There's no account.
+      sources: [app-store]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [app-store, privacy]
+
+  security:
+    protocols:
+      value: [ikev2]
+      evidence: claimed
+      sources: [app-store]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      note: Neither its site nor its App Store listing mentions one.
+      sources: [home, app-store]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers the app uses.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    countries:
+      value: null
+      note: It says it has 10+ server locations, without saying how many countries.
+      sources: [home]
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices a subscription covers.
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel: false
+    blocking: []
+    data_cap:
+      value: unlimited
+      sources: [home, terms]
+
+  clients:
+    platforms:
+      value: [ios]
+      sources: [app-store, home]
+    open_source: none
+    telemetry:
+      value: null
+      note: >-
+        The App Store label lists crash reports, usage data and device IDs for analytics, and nothing says whether you
+        can turn that off.
+      sources: [app-store, privacy]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [home]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-21
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 23.99, currency: USD }
+      note: On the US App Store. There are also weekly plans at $7.99 and $12.99.
+      sources: [app-store]
+    best:
+      value: { amount: 6.67, currency: USD }
+      note: $79.99 a year on the US App Store.
+      sources: [app-store]
+    best_term:
+      value: 12
+      sources: [app-store]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+    free_tier:
+      value: true
+      note: With ads, fewer servers and slower speeds.
+      sources: [terms]
+    refund_days:
+      value: null
+      note: Its terms don't mention refunds.
+      sources: [terms]
+    trial_days:
+      value: 3
+      note: It turns into a paid plan unless you cancel at least 24 hours before it ends.
+      sources: [app-store]
+    cancel:
+      value: self
+      note: Through the App Store, which bills for it.
+      sources: [app-store]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        It sells "military-grade encryption", and its App Store screenshots promise "No logs, no tracking" while the
+        privacy label there says identifiers may be used to track you across other companies' apps and websites.
+      sources: [home, app-store]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [contact]
+
+refs:
+  home:
+    url: https://hud-vpn.wartraf.com/
+    title: HUD VPN homepage
+  privacy:
+    url: https://hud-vpn.wartraf.com/privacy.html
+    title: HUD VPN Privacy Policy (effective 18 January 2026)
+  terms:
+    url: https://hud-vpn.wartraf.com/terms.html
+    title: HUD VPN Terms of Service
+  contact:
+    url: https://hud-vpn.wartraf.com/contact.html
+    title: HUD VPN contact page
+  app-store:
+    url: https://apps.apple.com/us/app/hud-vpn/id6504286963
+    title: HUD VPN on the App Store (US)
+  developer:
+    url: https://apps.apple.com/us/developer/wartraf-sp-z-o-o/id1824471259
+    title: Apps by Wartraf sp. z o.o. on the App Store
+  krs:
+    url: https://api-krs.ms.gov.pl/api/krs/OdpisPelny/0001131310?rejestr=P&format=json
+    title: Wartraf sp. z o.o., KRS 0001131310, full Polish National Court Register extract (names masked)
+  cocohitech:
+    url: https://cocohitechllc.com/
+    title: CO CO HI TECH LLC homepage
