@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: FastVPN
 icon: fastvpn.svg
-checked: 2026-12-14
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -121,6 +121,16 @@ criteria:
         Cards and PayPal through Namecheap's checkout, or in-app purchase on iOS and Android. Crypto has to
         go into Namecheap account funds first.
       sources: [home, payment-methods, app-store, play]
+    retention:
+      value: no_limit
+      note: >-
+        Namecheap keeps a closed account's details for disputes, legal duties and enforcing its terms, with no
+        set time.
+      sources: [namecheap-privacy, close-account]
+    deletion:
+      value: on_request
+      note: By emailing Namecheap support, though the iOS app has a delete account option too.
+      sources: [close-account, ios-setup]
 
   security:
     protocols:
@@ -132,8 +142,10 @@ criteria:
       sources: [protocols, protocols-windows]
     kill_switch:
       value: app
-      note: A toggle in the Windows, macOS and iOS apps (WireGuard only on macOS and iOS). On Android it points you to the system's Always-on VPN setting.
-      sources: [kill-switch, macos-setup]
+      note: >-
+        A toggle in the Windows, macOS and iOS apps (WireGuard only on iOS, WireGuard or OpenVPN on macOS). On
+        Android it points you to the system's Always-on VPN setting.
+      sources: [kill-switch, macos-setup, ios-setup]
     dns:
       value: null
       note: It promises DNS leak protection but doesn't say whose DNS servers answer inside the tunnel.
@@ -176,8 +188,8 @@ criteria:
       sources: [blog-2024, app-store]
     obfuscation:
       value: [proprietary]
-      note: Scramble, an OpenVPN obfuscation option in the Windows app, and in the iOS app since December 2026.
-      sources: [protocols-windows, china, app-store]
+      note: Scramble, an OpenVPN obfuscation option in the Windows, macOS, iOS and Android apps.
+      sources: [protocols-windows, macos-setup, ios-setup, protocols-android]
     port_forwarding:
       value: false
       note: IPVanish, which runs on the same network, doesn't support it either.
@@ -188,7 +200,9 @@ criteria:
       sources: [split-tunnel, blog-2024]
     blocking:
       value: [ads, trackers, malware]
-      note: Its Ad Blocker is in the Windows, macOS and iOS apps, and needs WireGuard on Apple devices.
+      note: >-
+        Its Ad Blocker is in the Windows, macOS and iOS apps, and needs WireGuard on iOS, or WireGuard or
+        OpenVPN on macOS.
       sources: [macos-setup, ios-setup, compare]
     data_cap:
       value: unlimited
@@ -227,7 +241,7 @@ criteria:
           date: 2026-12-09
           source: app-store
         - platform: android
-          date: 2026-12-04
+          date: 2026-12-16
           source: play
         - platform: macos
           date: 2026-11-17
@@ -334,6 +348,12 @@ refs:
   privacy:
     url: https://www.namecheap.com/legal/apps/vpn-privacy-policy/
     title: FastVPN privacy policy
+  namecheap-privacy:
+    url: https://www.namecheap.com/legal/general/privacy-policy/
+    title: Namecheap privacy policy
+  close-account:
+    url: https://www.namecheap.com/support/knowledgebase/article.aspx/303/44/how-do-i-cancel-or-close-my-namecheap-account/
+    title: How do I cancel or close my Namecheap account?
   tos:
     url: https://www.namecheap.com/legal/apps/vpn-tos/
     title: FastVPN terms of service
@@ -364,15 +384,15 @@ refs:
   protocols-windows:
     url: https://www.namecheap.com/support/knowledgebase/article.aspx/10404/2266/how-to-switch-protocols-for-fastvpn-on-windows/
     title: How to switch protocols for FastVPN on Windows?
+  protocols-android:
+    url: https://www.namecheap.com/support/knowledgebase/article.aspx/10442/2267/how-to-switch-protocols-for-fastvpn-on-android/
+    title: How to switch protocols for FastVPN on Android
   kill-switch:
     url: https://www.namecheap.com/support/knowledgebase/article.aspx/10405/2274/what-is-a-kill-switch/
     title: What is a Kill Switch?
   macos-setup:
     url: https://www.namecheap.com/support/knowledgebase/article.aspx/10443/2268/how-to-set-up-fastvpn-on-macos/
     title: How to set up FastVPN on macOS
-  china:
-    url: https://www.namecheap.com/support/knowledgebase/article.aspx/10428/2274/how-to-bypass-internet-restrictions-in-china-and-other-countries-that-block-vpn/
-    title: How to bypass internet restrictions in China and other countries that block VPN
   split-tunnel:
     url: https://www.namecheap.com/support/knowledgebase/article.aspx/10659/2266/what-is-split-tunneling-in-fastvpn-for-windows/
     title: What is Split Tunneling in FastVPN for Windows?
