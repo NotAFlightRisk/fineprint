@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: CureVPN
 icon: curevpn.png
-checked: 2026-12-29
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -30,7 +30,10 @@ criteria:
         Its team page lists "Jane Cooper" as CEO, a stock placeholder name VPN Crafter's team page also uses. Only
         the marketing head, Syed Sazzadul Bari, a VPN Crafter co-founder, looks like a real person.
       sources: [team, crafter-team]
-    sister_brands: []
+    sister_brands:
+      value: [RedGuard VPN]
+      note: Also published by Maha93 Inc. and built by VPN Crafter.
+      sources: [play-redguard, redguard-case]
     acquisitions: []
     funding:
       value: [subscriptions, ads]
@@ -109,8 +112,8 @@ criteria:
       value: [wireguard, other]
       note: >-
         The Android app connects over OpenConnect (Cisco AnyConnect's protocol) and nothing else. The Windows
-        installer bundles WireGuard and Xray.
-      sources: [play, download]
+        installer bundles WireGuard and Xray, and the iOS listing says it uses WireGuard.
+      sources: [play, download, app-store]
     post_quantum:
       value: none
       note: Nothing is published about its key exchange.
@@ -162,25 +165,30 @@ criteria:
       value: [ads]
       note: The Android app has an ad blocker setting.
       sources: [play]
+    torrenting:
+      value: some
+      evidence: claimed
+      note: It advertises P2P-optimised servers, without saying which they are.
+      sources: [play, torrenting]
     data_cap:
       value: unlimited
       sources: [pricing]
     streaming:
-      value: [netflix, hulu, disney_plus, prime_video]
-      sources: [play]
+      value: [netflix, iplayer, hulu, disney_plus, prime_video]
+      sources: [play, iplayer]
 
   clients:
     platforms:
-      value: [windows, android]
+      value: [windows, android, ios]
       note: >-
-        iOS and macOS apps are listed as coming soon. The features page also lists Linux and browser extensions,
-        which don't exist.
-      sources: [download, features]
+        The iOS app came out in December 2026, though the site still lists it as coming soon, along with macOS. The
+        features page also lists Linux and browser extensions, which don't exist.
+      sources: [app-store, download, features]
     open_source: none
     telemetry:
       value: null
       note: >-
-        The Android app carries Firebase Analytics, OneSignal and Google AdMob, and the policy names Firebase and
+        The Android app carries Firebase, OneSignal and Google AdMob, and the policy names Firebase and
         OneSignal, without saying whether you can turn them off. Its Play data safety form says no data is collected.
       sources: [play, policy, play-data-safety]
     trackers:
@@ -191,9 +199,15 @@ criteria:
     fdroid: false
     releases:
       value:
+        - platform: ios
+          date: 2026-12-21
+          source: app-store
         - platform: android
           date: 2026-08-09
           source: play
+    store_label:
+      value: not_collected
+      sources: [app-store]
 
   pricing:
     monthly:
@@ -202,16 +216,18 @@ criteria:
       sources: [pricing]
     best:
       value: { amount: 2, currency: USD }
-      note: $29.99 for a year plus three free months.
-      sources: [pricing, checkout]
+      note: >-
+        $29.99 for a year plus three free months. Another pricing page, which the site doesn't link to, has three years
+        plus six months for $50.
+      sources: [pricing, checkout, pricing-new]
     best_term:
       value: 15
       sources: [pricing, checkout]
     renewal_increase:
       value: null
       note: >-
-        Plans don't renew automatically, and it doesn't say what buying again costs once the launch offer ends. The
-        terms say new prices "may apply upon renewal".
+        Plans don't renew automatically, and it doesn't say what buying again costs once the Black Friday offer
+        ends. The terms say new prices "may apply upon renewal".
       sources: [terms, pricing]
     free_tier:
       value: true
@@ -229,7 +245,8 @@ criteria:
       sources: [terms]
     trial_days:
       value: 3
-      sources: [pricing, download, terms]
+      note: The pricing page it doesn't link to says there's no free trial, only seven days for $0.99.
+      sources: [pricing, download, terms, pricing-new]
     cancel:
       value: self
       note: Plans don't renew automatically.
@@ -261,6 +278,9 @@ refs:
   pricing:
     url: https://curevpn.com/pricing/
     title: CureVPN pricing
+  pricing-new:
+    url: https://curevpn.com/pricing-new/
+    title: CureVPN pricing, with the two and three year plans
   checkout:
     url: https://account.curevpn.com/checkout?plan=77
     title: CureVPN checkout, 12 months plan
@@ -270,6 +290,12 @@ refs:
   features:
     url: https://curevpn.com/features/
     title: CureVPN features
+  torrenting:
+    url: https://curevpn.com/how-to-avoid-dmca-notices-while-torrenting/
+    title: CureVPN on torrenting
+  iplayer:
+    url: https://curevpn.com/how-to-unblock-disney-hulu-and-bbc-iplayer-using-a-vpn/
+    title: How to unblock Disney+, Hulu and BBC iPlayer with CureVPN
   about:
     url: https://curevpn.com/about-us/
     title: About CureVPN
@@ -291,12 +317,21 @@ refs:
   play-data-safety:
     url: https://play.google.com/store/apps/datasafety?id=com.curevpn.new&hl=en
     title: 'Cure VPN: Private & Secure VPN data safety on Google Play'
+  play-redguard:
+    url: https://play.google.com/store/apps/details?id=com.redguardvpn&hl=en
+    title: 'RedGuard VPN: Private, Secure on Google Play'
+  app-store:
+    url: https://apps.apple.com/us/app/cure-vpn-one-tap-connect/id6744849339
+    title: 'Cure VPN: One-Tap Connect on the App Store (US)'
   play-other:
     url: https://play.google.com/store/apps/details?id=com.starnest.vpnandroid&hl=en
     title: VPN - Fast Secure & Privacy on Google Play
   case-study:
     url: https://vpncrafter.com/case/cure-vpn-case-study/
     title: 'Cure VPN Case Study: 70K Users in 6 Months, Built by VPN Crafter'
+  redguard-case:
+    url: https://vpncrafter.com/case/redguard-vpn-case-study/
+    title: 'RedGuard VPN Case Study, Built by VPN Crafter'
   crafter-about:
     url: https://vpncrafter.com/about-us/
     title: About VPN Crafter
