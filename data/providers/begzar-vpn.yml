@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Begzar VPN
 icon: begzar-vpn.png
-checked: 2026-12-21
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -23,7 +23,7 @@ criteria:
     team:
       value: anonymous
       note: Its developer signs posts with a pseudonym, PsrkGermez.
-      sources: [review-post]
+      sources: [review-post, issue-48]
     sister_brands:
       value: []
     acquisitions:
@@ -108,6 +108,10 @@ criteria:
       value: [app_store, bank, other_crypto]
       note: TRX on the site, Google Play in the Android app, and Iranian bank card transfers through its Telegram bot.
       sources: [premium, payments-post]
+    retention:
+      value: no_limit
+      note: Deleting your account removes your profile, but it may keep payment records, with no set time.
+      sources: [policy]
     deletion:
       value: self
       sources: [policy, release-8]
@@ -128,8 +132,8 @@ criteria:
       sources: [tos, commit-821, play]
     dns:
       value: third_party
-      note: The app's DNS setting offers Cloudflare, Google, Quad9 and OpenDNS, or one you type in.
-      sources: [release-8]
+      note: It uses Google's unless you change it, and also offers Cloudflare, Level 3 and OpenDNS, or one you type in.
+      sources: [dns-default, dns-options]
 
   infra:
     ram_only:
@@ -234,7 +238,7 @@ criteria:
     free_tier:
       value: true
       note: Slower shared servers, with ads you have to watch to the end or it disconnects you.
-      sources: [home, release-8]
+      sources: [home, release-8, tos]
     refund_days:
       value: null
       note: There's no set refund window, as direct purchases are reviewed case by case, though buyers in the EEA and UK get the legal 14 days to withdraw.
@@ -305,6 +309,12 @@ refs:
   chain-rules:
     url: https://github.com/Begzar/BegzarApp/blob/main/lib/modules/scratchpad/domain/chain_rules.dart
     title: Begzar's Scratchpad chain rules, with at most four hops a chain
+  dns-default:
+    url: https://github.com/Begzar/BegzarApp/blob/main/lib/modules/settings/domain/entities/dns_server.dart
+    title: Begzar's source, with Google's 8.8.8.8 as the default DNS server
+  dns-options:
+    url: https://github.com/Begzar/BegzarApp/blob/main/lib/modules/settings/presentation/widgets/dns_server_dialog.dart
+    title: Begzar's source, with the DNS servers its settings suggest
   issue-48:
     url: https://github.com/Begzar/BegzarApp/issues/48
     title: Begzar's answer on closed source, the session key and what its server records (November 2026)
