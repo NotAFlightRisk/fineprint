@@ -1,6 +1,7 @@
 {
-  "commit": "18a970e182eb69f49c8388fbdd33056f23a0b5aa",
+  "commit": "9a9c0c218c80b2bca46e2140edb5b2fde6e65459",
   "entries": [
+    {"date":"2026-12-30","commit":"9a9c0c2","pr":1916,"id":"vp-net","name":"VP.NET","checked":true,"changes":[{"key":"logging.source_ip","grade":"good"},{"key":"logging.shared","grade":"bad"},{"key":"infra.servers","from":"99","to":"102"},{"key":"clients.telemetry","from":"Unknown","to":"Opt-in (claimed)","grade":"ok"}]},
     {"date":"2026-12-30","commit":"18a970e","pr":1915,"id":"connecta-vpn","name":"Connecta VPN","changes":[{"key":"security.bypass","grade":"bad"},{"key":"clients.platforms"},{"key":"clients.open_source","grade":"ok"}]},
     {"date":"2026-12-30","commit":"5887339","pr":1914,"id":"vpn-by-google","name":"VPN by Google","changes":[{"key":"identity.team","grade":"good"}]},
     {"date":"2026-12-30","commit":"23bbe85","pr":1913,"id":"vpn-generator","name":"VPN Generator","checked":true,"changes":[{"key":"identity.funding","from":"Not checked","to":"Subscriptions"},{"key":"logging.source_ip","grade":"bad"},{"key":"transparency.audits","grade":"ok"},{"key":"account.personal_data","grade":"good"},{"key":"account.retention","from":"Not checked","to":"Deleted when you close the account","grade":"good"},{"key":"clients.platforms"},{"key":"clients.manual_config","removed":["WireGuard"],"grade":"ok"}]},
