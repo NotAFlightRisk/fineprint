@@ -1,6 +1,7 @@
 {
-  "commit": "c7274b87449d58a5d050a840c37e3089056a589a",
+  "commit": "0456f45c169a21b168b565c21c3a22dc316cee05",
   "entries": [
+    {"date":"2026-12-30","commit":"0456f45","pr":1940,"id":"vpn-proxy-master","name":"VPN Proxy Master","changes":[{"key":"security.bypass","from":"Nothing known","to":"Some traffic","grade":"bad"}]},
     {"date":"2026-12-30","commit":"c7274b8","pr":1939,"id":"mena-vpn","name":"MenaVPN","changes":[{"key":"security.bypass","from":"Nothing known","to":"Some traffic","grade":"bad"}]},
     {"date":"2026-12-30","commit":"35dfee0","pr":1938,"id":"vpn-satoshi","name":"VPN Satoshi","changes":[{"key":"logging.traffic"},{"key":"logging.dns"},{"key":"logging.timestamps"},{"key":"logging.bandwidth","grade":"ok"},{"key":"logging.source_ip"},{"key":"account.payment","grade":"bad"},{"key":"security.protocols","grade":"bad"},{"key":"security.bypass","from":"Nothing known","to":"Some traffic","grade":"bad"},{"key":"security.dns"},{"key":"features.obfuscation","grade":"good"},{"key":"features.split_tunnel"},{"key":"features.custom_dns"},{"key":"clients.telemetry"}]},
     {"date":"2026-12-30","commit":"2db3cf8","pr":1937,"id":"super-vpn","name":"Super VPN","changes":[{"key":"account.email","grade":"ok"},{"key":"account.payment","grade":"bad"},{"key":"security.protocols","grade":"good"},{"key":"security.kill_switch"},{"key":"security.bypass","from":"Nothing known","to":"Some traffic","grade":"bad"},{"key":"features.multihop","grade":"ok"},{"key":"features.obfuscation","grade":"good"},{"key":"features.split_tunnel"},{"key":"features.blocking"},{"key":"clients.telemetry"},{"key":"pricing.refund_days","grade":"good"},{"key":"ethics.misleading_claims","grade":"bad"}]},
