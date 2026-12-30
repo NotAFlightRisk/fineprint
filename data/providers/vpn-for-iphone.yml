@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN for iPhone
 icon: vpn-for-iphone.png
-checked: 2026-12-19
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -38,8 +38,8 @@ criteria:
       value: BD
       sources: [home]
     entities:
-      value: null
-      note: Brain Craft gives two Dhaka addresses but no registration number.
+      value: [BD]
+      note: Brain Craft says it was incorporated in Bangladesh in 2016, but gives no registration number.
       sources: [home]
 
   logging:
@@ -170,8 +170,9 @@ criteria:
     telemetry:
       value: null
       note: >-
-        The policy names Firebase, Crashlytics, the Facebook SDK, AppsFlyer and Qonversion, plus AdMob for ads, and the
-        App Store label declares identifiers used to track you. Nothing says whether any of it can be turned off.
+        The policy names Firebase, Crashlytics, the Facebook SDK, AppsFlyer and Qonversion, plus AdMob for ads,
+        and says some of these services record the apps installed on your device. The App Store label declares
+        identifiers used to track you. Nothing says whether any of it can be turned off.
       sources: [policy, app-store]
     trackers:
       value: null
