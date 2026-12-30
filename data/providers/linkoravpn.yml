@@ -1,0 +1,325 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: LinkoraVPN
+icon: linkoravpn.png
+checked: 2026-12-30
+
+criteria:
+  identity:
+    website:
+      value: https://linkoravpn.xyz
+      note: >-
+        It's an unfinished template, with download buttons that go nowhere and notes like "Replace placeholders with
+        your real app links" still showing.
+      sources: [home]
+    legal_entity:
+      value: FREE VPN CO., LIMITED
+      note: Registered in Hong Kong in January 2025 (77541700). Neither its site nor its privacy policy names a company.
+      sources: [app-record, hk-free-vpn]
+    owner:
+      value: null
+      note: It doesn't say who owns the company.
+    founded:
+      value: 2026
+      note: The app came out in April 2026.
+      sources: [app-record]
+    team:
+      value: anonymous
+      sources: [home]
+    sister_brands:
+      value:
+        - Super TipTop VPN
+        - Hit VPN
+        - Wind VPN Whale
+        - Ping VPN (EdgeFlow)
+        - f3 VPN
+        - NBFast VPN
+        - VPN Super (Free VPN Pro)
+        - Jumper VPN
+        - Super VPN Fly
+        - Buck Super VPN
+        - VPN Cat Ultra
+        - VPN Cat Pro
+      note: >-
+        The first three are its own company's. The rest are sold by nine other companies, but their sites use the same
+        policy or terms as its company's do, word for word, and all but one of them are registered with it at just two
+        offices on one Hong Kong street.
+      sources:
+        - developer
+        - terms
+        - wind-policy
+        - ping-policy
+        - f3-terms
+        - nbfast-terms
+        - super-terms
+        - jumper-terms
+        - fly-policy
+        - buck-policy
+        - cat-ultra-policy
+        - cat-pro-policy
+        - hk-free-vpn
+        - hk-vpn-free
+        - hk-my-free-vpn
+        - hk-core
+        - hk-edgeflow
+        - hk-skyline
+        - hk-yunfan
+    funding:
+      value: [subscriptions, ads]
+      sources: [terms]
+
+  jurisdiction:
+    hq:
+      value: HK
+      sources: [hk-free-vpn]
+    entities:
+      value: [HK]
+      sources: [hk-free-vpn]
+
+  logging:
+    traffic:
+      value: null
+      note: >-
+        Its App Store listing promises a "No-Logs Policy", but the actual policy never mentions a VPN, or says what its
+        servers keep.
+      sources: [app-record, privacy]
+    dns:
+      value: null
+      note: The policy doesn't mention DNS requests.
+      sources: [privacy]
+    timestamps:
+      value: null
+      note: >-
+        The policy doesn't mention connection times. The app shows a history of when you connected, without saying where
+        that's kept.
+      sources: [privacy, app-record]
+    bandwidth:
+      value: null
+      note: The policy doesn't mention how much data you use.
+      sources: [privacy]
+    source_ip:
+      value: null
+      note: The policy doesn't mention your IP address.
+      sources: [privacy]
+    proven: []
+    policy: https://linkoravpn.xyz/p.html
+    shared:
+      value: partners
+      note: >-
+        The policy lets analytics and advertising services process device identifiers, without naming any of them. Its
+        App Store label says identifiers are used to track you across other companies' apps.
+      sources: [privacy, app-store]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+
+  account:
+    email:
+      value: none
+      note: The policy says basic use doesn't need an account.
+      sources: [privacy]
+    personal_data: []
+    payment:
+      value: [app_store]
+      note: The policy also talks about purchases made "through other channels", without naming any.
+      sources: [app-store, privacy]
+    retention:
+      value: no_limit
+      note: Purchase and support records are kept "for as long as needed".
+      sources: [privacy]
+
+  security:
+    protocols:
+      value: null
+      note: It doesn't name the protocol it uses.
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      note: Its unfinished template of a website lists one, but the App Store listing doesn't.
+      sources: [home, app-record]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers the app uses.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices a subscription covers.
+    multihop: false
+    obfuscation:
+      value: null
+      note: It doesn't name its protocol, or say whether it disguises VPN traffic.
+    port_forwarding: false
+    split_tunnel:
+      value: null
+      note: Its unfinished template of a website lists it, but the App Store listing doesn't.
+      sources: [home, app-record]
+    blocking: []
+    auto_connect:
+      value: true
+      evidence: claimed
+      sources: [app-record]
+
+  clients:
+    platforms:
+      value: [ios]
+      note: >-
+        iPhone only, where it's called ВПН - Супер VPN Proxy, or VPN - безопасный ВПН in Russia. Its site lists Windows,
+        macOS, Android, Linux and routers too, but none of the download buttons work.
+      sources: [app-store, app-record-ru, home]
+    open_source: none
+    telemetry:
+      value: null
+      note: The policy covers usage data and crash reports, without saying whether you can turn them off.
+      sources: [privacy]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-18
+          source: app-record
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 8.99, currency: USD }
+      note: On the US App Store. There's also a weekly plan at $2.99.
+      sources: [app-store]
+    best:
+      value: { amount: 5, currency: USD }
+      note: $59.99 a year on the US App Store.
+      sources: [app-store]
+    best_term: 12
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+    free_tier:
+      value: true
+      note: With ads.
+      sources: [app-store, terms]
+    refund_days:
+      value: null
+      note: >-
+        One page on its site offers 14 days through Apple, but the newer purchase terms give no time limit and leave it to
+        the law and whoever billed you.
+      sources: [terms, privacy]
+    cancel:
+      value: self
+      note: In your Apple account settings.
+      sources: [terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its App Store listing promises "Military-grade encryption" and says it doesn't store "your online activities or
+        personal information". Its policy covers usage data and device identifiers, and its App Store label says it tracks you.
+      sources: [app-store, privacy]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: []
+      note: Its site gives an email address, but the domain has no mail server set up to receive it.
+      sources: [home, mail-record]
+
+refs:
+  home:
+    url: https://linkoravpn.xyz/
+    title: LinkoraVPN homepage
+  privacy:
+    url: https://linkoravpn.xyz/p.html
+    title: LinkoraVPN Privacy Policy and Purchase Terms (last updated 30 October 2026)
+  terms:
+    url: https://linkoravpn.xyz/m.html
+    title: VPN Membership Services, on LinkoraVPN's site
+  app-store:
+    url: https://apps.apple.com/us/app/%D0%B2%D0%BF%D0%BD-%D1%81%D1%83%D0%BF%D0%B5%D1%80-vpn-proxy/id6757454480
+    title: ВПН - Супер VPN Proxy, LinkoraVPN's app, on the App Store (US)
+  app-record:
+    url: https://itunes.apple.com/lookup?id=6757454480&country=us
+    title: App Store record for ВПН - Супер VPN Proxy, with its full description (first released 17 April 2026)
+  app-record-ru:
+    url: https://itunes.apple.com/lookup?id=6757454480&country=ru
+    title: App Store record for VPN - безопасный ВПН, its name in Russia
+  developer:
+    url: https://apps.apple.com/us/developer/free-vpn-co-limited/id1804020219
+    title: Apps by FREE VPN CO., LIMITED on the App Store
+  mail-record:
+    url: https://dns.google/resolve?name=linkoravpn.xyz&type=MX
+    title: Mail server (MX) lookup for linkoravpn.xyz, with none set
+  hk-free-vpn:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=FREE+VPN
+    title: Hong Kong Companies Registry, FREE VPN CO., LIMITED, Free VPN One Co., Limited and Free VPN Pro Co., Limited
+  hk-vpn-free:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=VPN+FREE
+    title: Hong Kong Companies Registry, VPN Free Co., Limited (VPN Cat Ultra)
+  hk-my-free-vpn:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=MY+FREE+VPN
+    title: Hong Kong Companies Registry, My Free VPN Co., Limited (Buck Super VPN)
+  hk-core:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=CORE+NETWORK+TECHNOLOGIES
+    title: Hong Kong Companies Registry, Core Network Technologies Limited (NBFast VPN)
+  hk-edgeflow:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=EDGEFLOW+TECHNOLOGY
+    title: Hong Kong Companies Registry, EdgeFlow Technology Limited (Ping VPN)
+  hk-skyline:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=SKYLINE+QUANTUM
+    title: Hong Kong Companies Registry, Skyline Quantum Data Systems Limited (f3 VPN)
+  hk-yunfan:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=YUNFAN+TECHNOLOGY+CO
+    title: Hong Kong Companies Registry, YUNFAN TECHNOLOGY CO., LIMITED (Super VPN Fly)
+  wind-policy:
+    url: https://guardmesh.xyz/p.html
+    title: Privacy policy for Wind VPN Whale, also from FREE VPN CO., LIMITED
+  ping-policy:
+    url: https://nbvpnfast.xyz/p.html
+    title: Privacy policy for Ping VPN (EdgeFlow Technology Limited)
+  f3-terms:
+    url: https://f3f3f3.xyz/m.html
+    title: Terms for f3 VPN (Skyline Quantum Data Systems Limited)
+  nbfast-terms:
+    url: https://nbfastvpn.xyz/m.html
+    title: Terms for NBFast VPN (CORE NETWORK TECHNOLOGIES LIMITED)
+  super-terms:
+    url: https://morozly.xyz/m.html
+    title: Terms for VPN Super (Free VPN Pro Co., Limited)
+  jumper-terms:
+    url: https://novasecurevpn.xyz/m.html
+    title: Terms for Jumper VPN (Free VPN One Co., Limited)
+  fly-policy:
+    url: https://vpnifyultra.xyz/p.html
+    title: Privacy policy for Super VPN Fly (YUNFAN TECHNOLOGY CO., LIMITED)
+  buck-policy:
+    url: https://jialeconvertv.xyz/p.html
+    title: Privacy policy for Buck Super VPN (MY FREE VPN CO., LIMITED)
+  cat-ultra-policy:
+    url: https://realcatvpn.xyz/p.html
+    title: Privacy policy for VPN Cat Ultra (VPN FREE CO., LIMITED)
+  cat-pro-policy:
+    url: https://catprovpn.xyz/p.html
+    title: Privacy policy for VPN Cat Pro (SIMPLE INNOV PTE. LTD., Singapore)
