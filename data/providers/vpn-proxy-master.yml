@@ -142,6 +142,12 @@ criteria:
       value: app
       evidence: claimed
       sources: [features, help-kill-switch]
+    bypass:
+      value: some
+      note: >-
+        When it connects over Xray, the Android app leaves itself out of the VPN, so the ad networks inside it see
+        your real IP address (version 2.7.9.3).
+      sources: [play]
     dns:
       value: null
       note: It advertises DNS leak protection without saying whose DNS servers the apps use.
