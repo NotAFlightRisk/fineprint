@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: SlickVPN
 icon: slickvpn.png
-checked: 2026-12-19
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -101,6 +101,10 @@ criteria:
       value: [card, paypal, bitcoin]
       note: Bitcoin goes through BitPay. Its FAQ still offers cash, cheque or money order by invoice, but checkout doesn't.
       sources: [checkout, faq]
+    retention:
+      value: no_limit
+      note: Kept for the life of your account, then for as long as tax, accounting and the law need it, with no set time.
+      sources: [privacy]
     deletion:
       value: on_request
       sources: [privacy]
@@ -230,8 +234,9 @@ criteria:
       value: true
       note: >-
         It calls HYDRA "The Most Secure VPN In The World" and says it makes tracking you "impossible". Its
-        About page claims servers in over 45 countries, while its locations page lists 4.
-      sources: [hydra, about, locations]
+        About page claims servers in over 45 countries, and its features page over 85 cities, while its locations page
+        lists 11 cities in 4 countries.
+      sources: [hydra, about, features, locations]
     affiliates:
       value: null
       note: It ran an affiliate scheme, and checkout still loads its tracker, but the affiliate pages have errored since 2021.
@@ -286,6 +291,9 @@ refs:
   protocols:
     url: https://www.slickvpn.com/protocols/
     title: Protocols
+  features:
+    url: https://www.slickvpn.com/features/
+    title: Features
   hydra:
     url: https://www.slickvpn.com/hydra/
     title: HYDRA multi-hop
