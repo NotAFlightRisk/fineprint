@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: VPN Local
 icon: vpn-local.svg
-checked: 2026-12-21
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -58,7 +58,10 @@ criteria:
     traffic:
       value: none
       evidence: claimed
-      sources: [app-policy]
+      note: >-
+        That's from the Android apps' policy. The iOS app has its own from 2021, which doesn't mention the VPN
+        servers.
+      sources: [app-policy, ios-policy]
     dns:
       value: none
       evidence: claimed
@@ -100,7 +103,7 @@ criteria:
   account:
     email:
       value: optional
-      note: The apps need no account. Buying a key on the site takes an email address or a Telegram handle.
+      note: The apps need no account. Buying a key on the site takes an email address.
       sources: [payment]
     personal_data: []
     payment:
@@ -134,12 +137,14 @@ criteria:
     virtual_locations: null
     servers:
       value: null
-      note: The home page claims 500+ servers, while the download page lists 119 to 183 "VPNs worldwide" depending on the app.
+      note: >-
+        The home page claims 500+ servers, while the download page lists 109 to 173 "VPNs worldwide" depending
+        on the app.
       sources: [home, apk-page]
     countries:
       value: null
-      note: The site says 64 countries in one place and over 65 in another.
-      sources: [home]
+      note: The site says 64 countries in one place, over 65 in another and over 72 for the iOS app.
+      sources: [home, ios-page]
 
   features:
     connections:
@@ -154,7 +159,7 @@ criteria:
     split_tunnel:
       value: true
       note: The Android app can bypass the VPN for apps you pick.
-      sources: [apk-page]
+      sources: [home, apk-page]
     blocking: []
     data_cap:
       value: unlimited
@@ -274,6 +279,9 @@ refs:
   app-policy:
     url: https://tap2free.net/privacy/united-states/Privacy-Policy-of-USA-VPN-by-tap2free.html
     title: Privacy policy of USA VPN (AltApps), November 2026
+  ios-policy:
+    url: https://tap2free.net/privacy-and-terms-ios/Privacy-Policy-of-Flex-VPN-ios.html
+    title: Privacy policy of Flex VPN for iOS (AltApps), February 2021
   japan-policy:
     url: https://securenet.help/privacy-policy/japan/Privacy-Policy-of-VPN-Japan.html
     title: Privacy policy of VPN Japan (SecureNet Limited), November 2026
@@ -304,6 +312,9 @@ refs:
   contacts:
     url: https://vpnlocal.app/contacts
     title: Contact VPN local
+  ios-page:
+    url: https://vpnlocal.app/ios
+    title: Flex VPN for iOS, with its country list
   android-tv:
     url: https://vpnlocal.app/android-tv
     title: VPN Local for Android TV
