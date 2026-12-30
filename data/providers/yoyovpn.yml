@@ -117,8 +117,9 @@ criteria:
       note: The Android app has no kill switch of its own.
       sources: [android]
     dns:
-      value: null
-      note: It doesn't say whose DNS servers it uses.
+      value: third_party
+      note: The Android app sends DNS lookups to OpenDNS or Google.
+      sources: [android]
 
   infra:
     ram_only:
