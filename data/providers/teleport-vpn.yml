@@ -1,0 +1,280 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Teleport VPN
+icon: teleport-vpn.png
+checked: 2026-12-30
+
+criteria:
+  identity:
+    website:
+      value: https://teleportvpn.app
+      sources: [home]
+    legal_entity:
+      value: Digital Hero LLC
+      note: The seller on the App Store. Teleport VPN's own policy and terms name no company.
+      sources: [app-store, maker-page, terms]
+    owner:
+      value: null
+      grade: na
+      note: Ukraine's company register listed two people with half each in June 2023.
+      sources: [register]
+    founded:
+      value: 2022
+      note: The app came out in April 2022. Digital Hero has been making apps since 2019.
+      sources: [lookup, maker]
+    team:
+      value: partial
+      note: Its sites name nobody, but Ukraine's company register names the director and both owners.
+      sources: [maker, register]
+    sister_brands:
+      value: [VPN Point, VPN Sense, ShadowGate VPN]
+      note: Digital Hero also makes Teleport WEB, a browser with a proxy built in.
+      sources: [maker]
+    funding:
+      value: [subscriptions, ads]
+      sources: [maker-page, app-store]
+
+  jurisdiction:
+    hq:
+      value: UA
+      note: >-
+        It doesn't say where it's based. Its sister app VPN Sense gives the maker's name as Digital Hero TOV, the Ukrainian for LLC, and a software
+        company of that name has been registered in Kyiv since August 2019. Digital Hero's general terms pick New York
+        courts.
+      sources: [vpn-sense, register, register-kyiv, maker-terms]
+    entities:
+      value: [UA]
+      sources: [register, register-kyiv]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    timestamps:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    bandwidth:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    source_ip:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    proven: []
+    policy: https://teleportvpn.app/privacy-policy
+    shared:
+      value: partners
+      note: >-
+        The policy names Google's Firebase for analytics. It doesn't mention the free version's ads, which the App Store
+        label says may use your usage data.
+      sources: [privacy, app-store]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty:
+      value: false
+      sources: [maker-terms]
+    incidents: []
+    disclosure:
+      value: true
+      note: Digital Hero's general terms ask researchers to use its contact form, and promise no legal action over good-faith work.
+      sources: [maker-terms]
+
+  account:
+    email:
+      value: none
+      note: There's no sign-up, though the policy and terms allow for accounts with an email address and password.
+      sources: [home, privacy, terms]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [refund]
+    retention:
+      value: no_limit
+      note: Kept for as long as it says it needs it, with no set time.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      note: Through its contact form.
+      sources: [privacy, support]
+
+  security:
+    protocols:
+      value: [ikev2, other]
+      note: Other is VLESS with REALITY and Hysteria2.
+      sources: [maker-page, app-store]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      note: It reconnects by itself, but nothing says it blocks traffic while the VPN is down.
+      sources: [maker-page]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers the app uses.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices a subscription covers.
+    multihop: false
+    obfuscation:
+      value: [v2ray, quic]
+      note: V2Ray here is VLESS with REALITY, and Hysteria2 runs over QUIC.
+      sources: [maker-page]
+    port_forwarding: false
+    split_tunnel: false
+    blocking: []
+    data_cap:
+      value: unlimited
+      note: Digital Hero's general terms let it slow down or suspend heavy users.
+      sources: [home, maker-terms]
+    streaming:
+      value: [netflix, iplayer, hulu]
+      note: On Apple TV.
+      sources: [home]
+    auto_connect:
+      value: true
+      sources: [maker-page]
+
+  clients:
+    platforms:
+      value: [ios]
+      note: Also on iPad, Apple TV and Vision Pro.
+      sources: [home, terms]
+    open_source: none
+    telemetry:
+      value: null
+      note: The policy names Firebase for analytics and crash reports, without mentioning a way to turn them off.
+      sources: [privacy]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [terms]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-04
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+    tv:
+      value: [apple_tv]
+      sources: [home]
+
+  pricing:
+    monthly:
+      value: { amount: 9.99, currency: USD }
+      note: On the US App Store. There's also a weekly plan at $6.99.
+      sources: [app-store]
+    best:
+      value: { amount: 4.17, currency: USD }
+      note: $49.99 a year on the US App Store.
+      sources: [app-store]
+    best_term:
+      value: 12
+      sources: [app-store]
+    renewal_increase:
+      value: 0
+      sources: [terms]
+    free_tier:
+      value: true
+      note: You watch a video ad to connect, each session is on a 30-minute timer, and not every location is included.
+      sources: [app-store]
+    free_data:
+      value: unlimited
+      sources: [app-store]
+    refund_days:
+      value: 14
+      note: >-
+        For accidental purchases, and Apple decides, as it's only sold through the App Store. Digital Hero hasn't declared itself a trader there, which
+        Apple says means EU consumer rights don't cover your contract with it.
+      sources: [refund, app-store-ie]
+    refund_terms:
+      value: [usage_limit, once_only]
+      sources: [refund]
+    cancel:
+      value: self
+      note: Through your App Store subscription settings.
+      sources: [refund, terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its homepage promises a "Free & Unlimited VPN" and says "We don't track. Period." Free sessions are on a
+        30-minute timer, and its App Store label says it may use your usage data to track you.
+      sources: [home, app-store]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      note: Also a contact form.
+      sources: [app-store, support]
+
+refs:
+  home:
+    url: https://teleportvpn.app/
+    title: Teleport VPN homepage
+  privacy:
+    url: https://teleportvpn.app/privacy-policy
+    title: Teleport VPN Privacy Policy (last updated February 2026)
+  terms:
+    url: https://teleportvpn.app/terms-and-conditions
+    title: Teleport VPN Terms & Conditions (last updated February 2026)
+  refund:
+    url: https://teleportvpn.app/refund-policy
+    title: Teleport VPN Refund Policy (last updated February 2026)
+  app-store:
+    url: https://apps.apple.com/us/app/teleport-vpn-super-unlimited/id1568048467
+    title: Teleport VPN on the App Store (US)
+  app-store-ie:
+    url: https://apps.apple.com/ie/app/teleport-vpn-super-unlimited/id1568048467
+    title: Teleport VPN on the Irish App Store (trader status)
+  lookup:
+    url: https://itunes.apple.com/lookup?id=1568048467
+    title: Teleport VPN in Apple's store data (first release date)
+  vpn-sense:
+    url: https://apps.apple.com/us/app/vpn-sense-secure-browsing/id1488316565
+    title: VPN Sense on the App Store (copyright Digital Hero TOV)
+  maker:
+    url: https://www.digitalhero.tech/
+    title: Digital Hero homepage
+  maker-page:
+    url: https://www.digitalhero.tech/apps/teleport-vpn
+    title: Teleport VPN on Digital Hero's site
+  maker-terms:
+    url: https://www.digitalhero.tech/terms-of-usage
+    title: Digital Hero Applications Terms of Usage (last updated 29 September 2026)
+  support:
+    url: https://www.digitalhero.tech/application-support
+    title: Digital Hero application support
+  register:
+    url: https://vkursi.pro/card/tovdidzhytal-khiro-43151427
+    title: ТОВ "ДІДЖИТАЛ ХІРО" (43151427), Ukrainian company register data via VKURSI (June 2023)
+  register-kyiv:
+    url: https://www.ua-region.com.ua/43151427
+    title: ДІДЖИТАЛ ХІРО, ТОВ (43151427) in the UA-Region company directory
