@@ -102,8 +102,8 @@ criteria:
       note: Bitcoin goes through BitPay. Its FAQ still offers cash, cheque or money order by invoice, but checkout doesn't.
       sources: [checkout, faq]
     retention:
-      value: no_limit
-      note: Kept for the life of your account, then for as long as tax, accounting and the law need it, with no set time.
+      value: on_close
+      note: Some records are kept for longer where tax, accounting or the law needs them.
       sources: [privacy]
     deletion:
       value: on_request
