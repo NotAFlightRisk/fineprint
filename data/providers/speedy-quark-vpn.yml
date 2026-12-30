@@ -125,6 +125,10 @@ criteria:
       evidence: claimed
       note: On Android and Mac. Its site says the Windows app matches mobile, but we found no sign of one in it.
       sources: [devices, download, windows-app]
+    bypass:
+      value: some
+      note: The Android app leaves itself out of the VPN, so the ad networks inside it see your real IP address.
+      sources: [apk]
     dns: null
 
   infra:
