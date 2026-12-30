@@ -1,0 +1,355 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: App VPN
+icon: app-vpn.png
+checked: 2026-12-30
+
+criteria:
+  identity:
+    website:
+      value: https://vpnproxy.me
+      note: Listed in the app stores as App VPN - Super Fast Unlimited.
+      sources: [home]
+    legal_entity:
+      value: Kartavya Finman LLP
+      note: >-
+        An accounting, tax and loan advice firm in Ahmedabad, whose own site doesn't mention the app. App VPN's terms
+        and policy don't name it, but both app stores do.
+      sources: [play, app-store, company, company-contact, register]
+    owner:
+      value: null
+      note: India's company register lists the firm's two partners, but nothing says who is behind the app.
+      sources: [register, company]
+    founded:
+      value: 2020
+      note: The iOS app came out in November 2020. In 2022 it was called VPN + super unlimited proxy.
+      sources: [app-store-lookup, home-2022]
+    team:
+      value: partial
+      note: Its site names nobody, but India's company register lists the firm's two partners.
+      sources: [about, register]
+    sister_brands:
+      value: []
+      note: >-
+        It shares a help desk account and most of its privacy policy with VPN Fast, which is sold by a different
+        Ahmedabad firm.
+      sources: [support, vpnfast-support, privacy, vpnfast-privacy]
+    funding:
+      value: [subscriptions, ads]
+      sources: [android]
+
+  jurisdiction:
+    hq:
+      value: IN
+      note: The policy says it operates from India, Singapore and the US.
+      sources: [register, play, privacy]
+    entities:
+      value: [IN]
+      note: It doesn't name any company in Singapore or the US.
+      sources: [register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy, vw-logging]
+    dns:
+      value: none
+      evidence: claimed
+      note: >-
+        The policy says it doesn't log your online activity, without mentioning DNS separately. VPNWholesaler, whose
+        network the Android app uses for Premium+, says it doesn't log lookups made through the VPN.
+      sources: [privacy, vw-logging]
+    timestamps:
+      value: null
+      evidence: claimed
+      note: >-
+        The policy says it stores no connection logs, though in September 2026 it still said it might collect them.
+        VPNWholesaler, whose network the Android app uses for Premium+, says it logs when you connect and disconnect for
+        up to 12 months.
+      sources: [privacy, privacy-2026-09, vw-logging]
+    bandwidth:
+      value: null
+      evidence: claimed
+      note: >-
+        It doesn't say. VPNWholesaler, whose network the Android app uses for Premium+, says it logs data use for each
+        session for up to 12 months.
+      sources: [vw-logging]
+    source_ip:
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        The policy collects your IP address as you use the service, and keeps that data as long as it needs it for
+        analytics or legal claims.
+      sources: [privacy]
+    proven: []
+    policy: https://vpnproxy.me/privacy-policy.html
+    shared:
+      value: partners
+      note: Its Google Play data safety form says your device ID is shared for advertising.
+      sources: [play-data-safety, privacy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [contact]
+
+  account:
+    email:
+      value: none
+      note: The terms and policy mention accounts, but the app has no sign-up.
+      sources: [android, terms]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [terms]
+    retention:
+      value: no_limit
+      note: The policy reserves the right to keep your information indefinitely for legal claims, audits and fraud prevention.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      note: Through a support ticket. Its Google Play data safety form says your data can't be deleted.
+      sources: [privacy, play-data-safety]
+
+  security:
+    protocols:
+      value: [wireguard, openvpn, ikev2, other]
+      note: >-
+        Also Shadowsocks, Xray and NaiveProxy. Only Premium+ lets you choose, everyone else gets OpenVPN, and the
+        Android app leaves out IKEv2.
+      sources: [iphone, apk]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+      sources: [iphone]
+    kill_switch:
+      value: none
+      note: The Android app has none, and its site doesn't mention one.
+      sources: [apk, iphone, android]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers the app uses.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: null
+      note: The Android app uses VPNWholesaler's network for Premium+. Nobody says who owns those servers, or the ones everyone else gets.
+      sources: [apk, us-servers]
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+      sources: [servers]
+    servers:
+      value: 250
+      note: Given as over 250.
+      sources: [servers]
+    countries:
+      value: 41
+      sources: [servers]
+    server_countries:
+      value: [AR, BR, CA, CL, CO, US, AT, BG, CY, FI, FR, GE, DE, GR, IE, IT, LV, LU, MD, NL, NO, PL, RO, RS, ES, SE, CH, UA, GB, AU, HK, JP, MY, NZ, SG, KR, TW, IL, NG, ZA, AE]
+      sources: [servers]
+
+  features:
+    connections:
+      value: 5
+      note: On Premium+. It doesn't say how many the other plans cover.
+      sources: [home]
+    multihop: false
+    obfuscation:
+      value: [shadowsocks, v2ray]
+      note: Shadowsocks, Xray and NaiveProxy, for Premium+ users.
+      sources: [iphone]
+    port_forwarding: false
+    split_tunnel:
+      value: false
+      sources: [apk]
+    blocking:
+      value: null
+      note: >-
+        The Android app lists "Ad Blocker & Malware Protection" under Premium+, but has no setting for it, and the site
+        doesn't mention it.
+      sources: [apk, home]
+    data_cap:
+      value: unlimited
+      sources: [app-store]
+    censorship:
+      value: [RU]
+      note: The Android app says its recommended servers are set up for places with internet restrictions, "including Russia".
+      sources: [apk]
+
+  clients:
+    platforms:
+      value: [ios, macos, android]
+      note: The Mac app is the iOS app from the App Store.
+      sources: [download, mac]
+    open_source: none
+    telemetry:
+      value: forced
+      note: >-
+        Google's Firebase gets an event each time you connect on Android, usually with the location you picked, plus
+        crash reports. There's no setting to turn them off.
+      sources: [apk]
+    trackers:
+      value: 3
+      evidence: tested
+      note: >-
+        Google AdMob, Crashlytics and Firebase Analytics, found by checking version 1.2.1 against Exodus Privacy's
+        tracker list.
+      sources: [apk, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-24
+          source: app-store
+        - platform: macos
+          date: 2026-12-24
+          source: app-store
+        - platform: android
+          date: 2026-10-21
+          source: play
+    store_label:
+      value: tracking
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      sources: [android-tv]
+
+  pricing:
+    monthly:
+      value: { amount: 9.99, currency: USD }
+      note: For Premium, which the App Store calls Basic. Premium+, with a choice of protocol and five devices, is $12.99.
+      sources: [app-store, home]
+    best:
+      value: { amount: 3.00, currency: USD }
+      note: $35.99 a year for Premium. A year of Premium+ is $69.99, or $5.83 a month. The App Store also lists a lifetime plan at $41.99.
+      sources: [app-store]
+    best_term: 12
+    renewal_increase:
+      value: 0
+      sources: [app-store]
+    free_tier:
+      value: true
+      note: With ads and fewer locations.
+      sources: [android]
+    refund_days:
+      value: 0
+      note: The terms make subscriptions non-refundable, apart from a 14-day window for EU and UK residents.
+      sources: [terms]
+    trial_days:
+      value: 3
+      sources: [android]
+    cancel:
+      value: self
+      note: In your App Store or Google Play settings.
+      sources: [terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its site says it collects "a minimum of aggregated, anonymous app usage data", but its policy covers your IP address,
+        MAC address, advertising ID and location. Its Google Play listing also promises "True Anonymity" and
+        "Military-grade data encryption".
+      sources: [home, privacy, play]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email, tickets]
+      sources: [play, contact]
+
+refs:
+  home:
+    url: https://vpnproxy.me/
+    title: App VPN homepage
+  home-2022:
+    url: https://web.archive.org/web/20220925093029/https://vpnproxy.me/
+    title: VPN + super unlimited proxy homepage (archived 2022-09-25)
+  about:
+    url: https://vpnproxy.me/about.html
+    title: About App VPN
+  privacy:
+    url: https://vpnproxy.me/privacy-policy.html
+    title: App VPN Privacy Policy
+  privacy-2026-09:
+    url: https://web.archive.org/web/20260907014405/https://vpnproxy.me/privacy-policy.html
+    title: App VPN Privacy Policy (archived 2026-09-07)
+  terms:
+    url: https://vpnproxy.me/terms-of-use.html
+    title: App VPN Terms of Use
+  contact:
+    url: https://vpnproxy.me/contact.html
+    title: App VPN contact page
+  download:
+    url: https://vpnproxy.me/download.html
+    title: Download App VPN
+  iphone:
+    url: https://vpnproxy.me/vpn-for-iphone.html
+    title: App VPN for iPhone
+  mac:
+    url: https://vpnproxy.me/vpn-for-mac.html
+    title: App VPN for Mac
+  android:
+    url: https://vpnproxy.me/vpn-for-android.html
+    title: App VPN for Android
+  android-tv:
+    url: https://vpnproxy.me/vpn-for-android-tv.html
+    title: App VPN for Android TV
+  servers:
+    url: https://vpnproxy.me/vpn-servers.html
+    title: App VPN server locations
+  us-servers:
+    url: https://vpnproxy.me/vpn-servers/united-states-vpn.html
+    title: App VPN for the United States, which says its locations come from "our provider's list"
+  support:
+    url: https://support.vpnproxy.me/support/tickets/new
+    title: Submit a ticket, App VPN Help & Support
+  vpnfast-support:
+    url: https://support.vpnproxymaster.app/support/tickets/new
+    title: Submit a ticket, VPNFast Help & FAQs, on the same Freshdesk account
+  vpnfast-privacy:
+    url: https://vpnproxymaster.app/privacy-policy/
+    title: VPNFast Privacy Policy
+  company:
+    url: https://kfinman.in/about.html
+    title: About Kartavya Finman LLP
+  company-contact:
+    url: https://kfinman.in/contact.html
+    title: Kartavya Finman LLP contact page, with the same office as the Google Play listing
+  register:
+    url: https://qorpiq.com/company/kartavya-finman-llp/AAH-2669
+    title: Kartavya Finman LLP (LLPIN AAH-2669), India company register data via Qorpiq
+  app-store:
+    url: https://apps.apple.com/us/app/app-vpn-super-fast-unlimited/id1539261586
+    title: App VPN - Super Fast Unlimited on the App Store (US)
+  app-store-lookup:
+    url: https://itunes.apple.com/lookup?id=1539261586&country=us
+    title: Apple's App Store record for App VPN, with its release date
+  play:
+    url: https://play.google.com/store/apps/details?id=com.appvpn.super.unlimited.proxy.secure.x.fast.unblock.free.android
+    title: App VPN - Super Fast Unlimited on Google Play
+  play-data-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.appvpn.super.unlimited.proxy.secure.x.fast.unblock.free.android
+    title: App VPN data safety on Google Play
+  apk:
+    url: https://apkpure.net/app-vpn-super-fast-unlimited/com.appvpn.super.unlimited.proxy.secure.x.fast.unblock.free.android
+    title: App VPN for Android 1.2.1, whose APK holds VPNWholesaler's SDK
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
+  vw-logging:
+    url: https://docs.vpnwholesaler.com/docs/Legal/Logging%20Policy
+    title: VPNWholesaler logging policy
