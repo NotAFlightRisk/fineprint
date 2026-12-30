@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Connecta VPN
 icon: connecta-vpn.svg
-checked: 2026-12-29
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -120,8 +120,10 @@ criteria:
       sources: [router-readme, about]
     bypass:
       value: some
-      note: Russian sites and services open outside the VPN and see your real IP address, and you can't turn that off in the phone and computer apps.
-      sources: [routing]
+      note: >-
+        Russian sites and services open outside the VPN and see your real IP address, and you can't turn that off in the
+        phone and computer apps. On routers, Steam and other game services skip it too.
+      sources: [routing, router]
     dns:
       value: third_party
       note: >-
@@ -152,7 +154,9 @@ criteria:
   features:
     connections:
       value: 3
-      note: On both plans. You can pay for up to seven more, from 35 roubles a month each.
+      note: >-
+        On both plans. You can pay for up to seven more, at 35 roubles a month each on Standard or 50 on
+        Premium, and less on longer plans.
       sources: [pricing, terms]
     multihop:
       value: null
