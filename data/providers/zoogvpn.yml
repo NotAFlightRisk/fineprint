@@ -72,8 +72,8 @@ criteria:
       value: partners
       note: >-
         Its policy says it shares nothing, but the free Android app runs Google AdMob and CAS.AI ads and carries
-        AppsFlyer.
-      sources: [privacy-policy, terms, exodus]
+        AppsFlyer. A 2026 study caught it sending your advertising ID to trackers.
+      sources: [privacy-policy, terms, exodus, ndss-2026]
 
   transparency:
     audits:
@@ -419,3 +419,6 @@ refs:
   app-settings:
     url: https://zoogvpn.com/help/app/settings/
     title: ZoogVPN app settings
+  ndss-2026:
+    url: https://www.ndss-symposium.org/wp-content/uploads/2026-s1573-paper.pdf
+    title: 'Wang et al., MVPNalyzer: Auditing the Security & Privacy of Mobile VPNs (NDSS 2026), Table VI'
