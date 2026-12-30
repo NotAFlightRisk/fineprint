@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: BTGuard
 icon: btguard.png
-checked: 2026-12-26
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -59,13 +59,15 @@ criteria:
       note: The privacy policy doesn't cover connection times, but the network page claims no connection logs.
       sources: [network, policy]
     bandwidth:
-      value: null
-      note: The privacy policy doesn't say whether data use per account is recorded.
-      sources: [policy]
+      value: none
+      evidence: claimed
+      sources: [policy, home]
     source_ip:
       value: null
-      note: The privacy policy doesn't say whether the IP you connect from is recorded.
-      sources: [policy]
+      note: >-
+        The privacy policy doesn't mention it, but the support page says an account seen in several places at
+        once could be closed.
+      sources: [policy, support]
     proven:
       value: []
       sources: [policy]
@@ -102,9 +104,9 @@ criteria:
       value: []
       sources: [join, policy]
     payment:
-      value: [card, paypal, bitcoin, other_crypto]
+      value: [card, paypal, bitcoin, other_crypto, app_store]
       note: Visa, Google Pay, PayPal, Bitcoin, Ether and USDT are listed; the checkout itself only shows once an account exists.
-      sources: [home, network]
+      sources: [home, network, appstore]
     retention:
       value: on_close
       note: Apart from anything it needs for legal and accounting reasons.
@@ -221,6 +223,10 @@ criteria:
     tv:
       value: [android_tv]
       sources: [androidtv-app, included]
+    verifiable:
+      value: [signed]
+      note: Only the Linux packages, which are signed with its GPG key.
+      sources: [linux-app]
 
   pricing:
     monthly:
@@ -257,8 +263,10 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: It calls its no-logs policy "proven over 18 years" with no audit or court case behind it.
-      sources: [network]
+      note: >-
+        It calls its no-logs policy "proven over 18 years" and its privacy "audited", with no audit or court
+        case published.
+      sources: [network, affiliates]
     affiliates:
       value: true
       sources: [affiliates]
