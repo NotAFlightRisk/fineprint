@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: Rapid VPN
 icon: rapid-vpn.png
-checked: 2026-12-26
+checked: 2026-12-30
 
 criteria:
   identity:
@@ -16,12 +16,13 @@ criteria:
       value: null
       note: >-
         DuoPeak doesn't say who owns it. Its Android app has code under the names Excelliance and Excean, which two
-        Shanghai companies also use for their apps, but shared code doesn't show who owns what.
-      sources: [duopeak-company, android, excelliance, excean]
+        Shanghai companies also use for their apps, and the privacy policy for DuoPeak's Parallel App is on the website
+        of a third, Shanghai Excean. None of that shows who owns what.
+      sources: [duopeak-company, android, excelliance, excean, parallel-app, excean-policy, excean-site]
     founded:
-      value: 2022
-      note: The Android app came out in January 2023, and its privacy policy is dated the month before.
-      sources: [privacy, play]
+      value: 2023
+      note: The Android app came out in January 2023.
+      sources: [play]
     team:
       value: partial
       note: DuoPeak's site says it was started by four colleagues without naming them, but its state filings name Jialing Chen as chief executive.
@@ -223,9 +224,12 @@ criteria:
       note: Slower, with ads and fewer servers.
       sources: [play, help-vip, help-ads]
     refund_days:
-      value: null
-      note: Its terms don't mention refunds, but it takes requests through a form and decides case by case.
-      sources: [terms, play]
+      value: 0
+      evidence: claimed
+      note: >-
+        The iOS terms say every purchase is non-refundable. The Android ones don't mention refunds, but it takes
+        requests through a form.
+      sources: [terms-ios, terms, play]
     trial_days:
       value: 3
       note: In the Android app, through Google Play.
@@ -267,6 +271,9 @@ refs:
   terms:
     url: https://rapidvpn.app/terms/
     title: Rapid VPN Terms of Service
+  terms-ios:
+    url: https://rapidvpn.app/ios_terms/
+    title: Rapid VPN Terms of Service for iOS (last revised 22 March 2023)
   help-safe:
     url: https://rapid-vpn.zendesk.com/hc/en-us/articles/5224848573210-Is-Rapid-VPN-safe
     title: Is Rapid VPN safe?
@@ -306,6 +313,15 @@ refs:
   excean:
     url: https://sj.qq.com/appdetail/com.excean.dualaid
     title: 微双开分身 (com.excean.dualaid) by 上海熠强网络科技有限公司, on Tencent's app store (Chinese)
+  parallel-app:
+    url: https://play.google.com/store/apps/details?id=com.excean.parallelspace
+    title: Parallel App by DuoPeak Inc. on Google Play
+  excean-policy:
+    url: https://www.excean.com/privacy_za/
+    title: Parallel App privacy policy, naming DuoPeak Inc. as its developer
+  excean-site:
+    url: https://www.excean.com/
+    title: Shanghai Excean (上海卓安信息科技有限公司) homepage (Chinese)
   ndss-2026:
     url: https://www.ndss-symposium.org/wp-content/uploads/2026-s1573-paper.pdf
     title: 'Wang et al., MVPNalyzer: Auditing the Security & Privacy of Mobile VPNs (NDSS 2026), Table VI'
