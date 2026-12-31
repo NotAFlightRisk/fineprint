@@ -1,0 +1,360 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Blokada
+icon: blokada.svg
+checked: 2026-12-31
+
+criteria:
+  identity:
+    website:
+      value: https://blokada.org
+      note: The VPN is a paid upgrade called Blokada Plus.
+      sources: [home, plus]
+    legal_entity:
+      value: Blocka AB
+      sources: [terms, register]
+    owner:
+      value: null
+      grade: na
+      note: Blocka AB says it's independent, and funded and controlled by its founders.
+      sources: [cloud-policy]
+    founded:
+      value: 2019
+      note: The VPN arrived as a beta in June 2019. The free ad blocker is older.
+      sources: [changelog]
+    team:
+      value: public
+      note: Its credits page names both of the company's directors, as developers.
+      sources: [credits, register-board]
+    sister_brands: []
+    funding:
+      value: [subscriptions, donations]
+      sources: [home]
+
+  jurisdiction:
+    hq:
+      value: SE
+      sources: [register, faq]
+    entities:
+      value: [SE]
+      sources: [register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [logs-faq, plus]
+    dns:
+      value: none
+      evidence: claimed
+      note: >-
+        If you turn on its activity history, it keeps every domain your devices look up, with the time. The policy says
+        you choose for how long, but the app only offers 24 hours.
+      sources: [cloud-policy, retention-source]
+    timestamps:
+      value: none
+      evidence: claimed
+      note: Its FAQ says the servers log nothing about you. The policy doesn't mention connection times.
+      sources: [logs-faq, privacy]
+    bandwidth:
+      value: none
+      evidence: claimed
+      sources: [plus-faq]
+    source_ip:
+      value: none
+      evidence: claimed
+      note: The exception is sending a problem report from the app, which records it.
+      sources: [logs-faq, privacy]
+    proven: []
+    policy: https://community.blokada.org/t/privacy-policy/6
+    shared:
+      value: service_providers
+      note: The policy names Stripe, but not Adapty, which runs Blokada 6's subscriptions and gets your account ID.
+      sources: [privacy, adapty-source]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [source]
+
+  account:
+    email:
+      value: none
+      note: An account is just a random ID. Paying by card on its website does need an email address.
+      sources: [checkout]
+    personal_data: []
+    payment:
+      value: [card, paypal, app_store]
+      note: The terms also list Stellar, a cryptocurrency, but the checkout only has cards and PayPal.
+      sources: [checkout, terms, app-store]
+    retention:
+      value: set_period
+      note: Swedish law makes it keep some payment records for seven years after the financial year ends.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      note: By email.
+      sources: [privacy]
+
+  security:
+    protocols:
+      value: [wireguard]
+      sources: [plus]
+    post_quantum:
+      value: null
+      note: >-
+        Blokada 6 gained post-quantum keys in December 2026, which it uses by itself if the server supports them (and on
+        iPhones, only from iOS 26). It doesn't say which servers do.
+      sources: [psk-pr, psk-source]
+    kill_switch:
+      value: none
+      note: >-
+        It has none of its own. Its guide for Android has you turn on the system's Always-on VPN and "block connections
+        without VPN" settings.
+      sources: [always-on]
+    bypass:
+      value: default
+      note: >-
+        On Android, Blokada 6 leaves Android Auto, Google Home, Google Messages, GoPro, Stadia and Sonos's apps outside
+        the VPN until you take them off its bypass list. If you empty that list, its code puts them all back.
+      sources: [bypass-source]
+    dns:
+      value: first_party
+      note: >-
+        Its own, which also does the ad blocking. In 2022, its staff said that Plus never uses Google's DNS, but that Cloud, its plan with only ad blocking, does.
+      sources: [tunnel-source, dns-network, dns-forum]
+    ipv6:
+      value: tunnelled
+      sources: [tunnel-source]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: rented
+      note: The server addresses in its source code, from 2023, belong to hosting firms, mostly M247, plus Obenet and Datacamp.
+      sources: [gateways-source, ip-m247, ip-obenet, ip-datacamp]
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+
+  features:
+    connections:
+      value: 5
+      sources: [plus]
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: By app, on Android only.
+      sources: [bypass-source]
+    blocking:
+      value: [ads, trackers, malware]
+      sources: [app-store]
+    data_cap:
+      value: unlimited
+      sources: [plus]
+
+  clients:
+    platforms:
+      value: [ios, android]
+      note: >-
+        In Blokada 6, and in Blokada 5 on Android. Blokada Family has no VPN. Anything else uses the standard WireGuard
+        app.
+      sources: [plus, play, app-store]
+    open_source:
+      value: all
+      sources: [source, source-five]
+    telemetry:
+      value: forced
+      note: >-
+        Blokada 6 reports setup steps and each time you open it, without an account or device ID, and has no setting to
+        turn that off.
+      sources: [privacy, telemetry-source]
+    fdroid:
+      value: false
+      note: Blokada 5 was on there in 2020, but isn't any more.
+      sources: [fdroid, fdroid-2020]
+    manual_config:
+      value: [wireguard]
+      sources: [plus, terms]
+    releases:
+      value:
+        - platform: android
+          date: 2026-12-25
+          source: play
+        - platform: ios
+          date: 2026-12-23
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    verifiable:
+      value: [signed]
+      note: Only Blokada 5, which comes with a SHA-256 checksum.
+      sources: [five-release]
+
+  pricing:
+    monthly:
+      value: { amount: 6.49, currency: USD }
+      note: On the US App Store. Its terms give €5 a month on its own website.
+      sources: [app-store, terms]
+    best:
+      value: { amount: 5.17, currency: USD }
+      note: $61.99 a year on the US App Store. Its website only shows its longer plans' prices once you've made an account.
+      sources: [app-store, checkout]
+    best_term:
+      value: 12
+      sources: [app-store]
+    renewal_increase:
+      value: 0
+      note: The terms only cover the monthly plan, which renews at the same price.
+      sources: [terms]
+    free_tier:
+      value: false
+      note: Blokada 5 is free, but only as an ad blocker that runs on your phone. The VPN needs a subscription.
+      sources: [five, faq]
+    refund_days:
+      value: 7
+      sources: [faq]
+    refund_terms:
+      value: [app_store_excluded]
+      note: Apple decides those.
+      sources: [terms]
+    trial_days:
+      value: 7
+      sources: [faq]
+    cancel:
+      value: self
+      sources: [terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its VPN page promises "the highest level of protection available", and its FAQ says "no-one will be able to see
+        what you're doing", even on public WiFi.
+      sources: [plus, plus-faq]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email, live_chat, forum]
+      note: The chat's in the app.
+      sources: [terms, faq, play]
+
+refs:
+  dns-forum:
+    url: https://community.blokada.org/t/24067
+    title: Blokada forum, staff on which DNS servers Cloud and Plus use (2022)
+  retention-source:
+    url: https://github.com/blokadaorg/blokada/blob/main/common/lib/src/features/settings/ui/retention_section.dart
+    title: Blokada source code, activity history setting
+  home:
+    url: https://blokada.org/
+    title: Blokada homepage
+  plus:
+    url: https://blokada.org/blokada-plus/
+    title: Blokada Plus, the VPN with ad blocking (updated 12 October 2026)
+  five:
+    url: https://blokada.org/blokada-5/
+    title: Blokada 5, the free ad blocker for Android (updated 12 October 2026)
+  faq:
+    url: https://blokada.org/faq/
+    title: Blokada FAQ (updated 12 October 2026)
+  privacy:
+    url: https://community.blokada.org/t/privacy-policy/6
+    title: Blokada Privacy Policy (updated 10 November 2026)
+  cloud-policy:
+    url: https://community.blokada.org/t/blokada-cloud-privacy-policy/16982
+    title: Blokada Cloud Privacy Policy (25 September 2021)
+  terms:
+    url: https://community.blokada.org/t/terms-of-service/4
+    title: Blokada Plus Terms of Service (updated 20 October 2020)
+  logs-faq:
+    url: https://community.blokada.org/t/do-you-keep-logs/42
+    title: Do you keep logs? (Blokada FAQ)
+  plus-faq:
+    url: https://community.blokada.org/t/what-is-blokada-plus-vpn/37
+    title: What is Blokada Plus (VPN)? (Blokada FAQ)
+  always-on:
+    url: https://community.blokada.org/t/why-should-i-enable-the-always-on-vpn-feature/2187
+    title: Why should I enable the "Always on VPN" feature? (Blokada guide)
+  credits:
+    url: https://community.blokada.org/t/blokada-credits/150
+    title: Blokada credits
+  changelog:
+    url: https://community.blokada.org/t/blokada-changelog-archive-discontinued-editions/28943
+    title: Blokada changelog archive (Blokada 4)
+  fdroid-2020:
+    url: https://community.blokada.org/t/blokada-5-available-now-on-f-droid/8277
+    title: Blokada 5 available now on F-Droid (December 2020)
+  fdroid:
+    url: https://search.f-droid.org/?q=blokada&lang=en
+    title: F-Droid search for Blokada
+  checkout:
+    url: https://app.blokada.org/activate?tier=plus
+    title: Get Blokada Plus, on Blokada's dashboard
+  register:
+    url: https://www.allabolag.se/foretag/blocka-ab/k%C3%A4rna/datacenters/2KHBPRDI5YDLG
+    title: Blocka AB (559198-8265) on Allabolag
+  register-board:
+    url: https://www.allabolag.se/befattningshavare/blocka-ab/k%C3%A4rna/datacenters/2KHBPRDI5YDLG
+    title: Blocka AB's board on Allabolag
+  app-store:
+    url: https://apps.apple.com/us/app/ad-blocker-vpn-dns-blokada/id1508341781
+    title: Ad Blocker VPN & DNS – Blokada on the App Store (US)
+  play:
+    url: https://play.google.com/store/apps/details?id=org.blokada.sex
+    title: Ad Blocker VPN & DNS – Blokada on Google Play
+  source:
+    url: https://github.com/blokadaorg/blokada
+    title: Blokada 6 and Family source code
+  source-five:
+    url: https://github.com/blokadaorg/five-android
+    title: Blokada 5 for Android source code
+  five-release:
+    url: https://github.com/blokadaorg/five-android/releases/tag/26.1.0
+    title: Blokada 5 for Android 26.1.0
+  bypass-source:
+    url: https://github.com/blokadaorg/blokada/blob/main/common/lib/src/features/plus/domain/bypass/actor.dart
+    title: Blokada 6's default bypass list for Android (source)
+  tunnel-source:
+    url: https://github.com/blokadaorg/blokada/blob/main/android/app/src/engine/kotlin/engine/WgTunnel.kt
+    title: Blokada 6's WireGuard tunnel for Android (source)
+  telemetry-source:
+    url: https://github.com/blokadaorg/blokada/blob/main/common/lib/src/features/funnel/domain/funnel.dart
+    title: Blokada 6's usage signals (source)
+  adapty-source:
+    url: https://github.com/blokadaorg/blokada/blob/main/common/lib/src/features/payment/domain/adapty.dart
+    title: Blokada 6's Adapty setup (source)
+  gateways-source:
+    url: https://github.com/blokadaorg/blokada/blob/main/common/test/features/plus/domain/gateway/fixtures.dart
+    title: Blokada's server list from June 2023, in its app tests (source)
+  psk-pr:
+    url: https://github.com/blokadaorg/blokada/pull/1540
+    title: Add WireGuard preshared key to Blokada 6 Plus (18 December 2026)
+  psk-source:
+    url: https://github.com/blokadaorg/blokada/blob/main/common/lib/src/features/plus/domain/psk/psk.dart
+    title: Blokada 6's post-quantum preshared key (source)
+  dns-network:
+    url: https://rdap.db.ripe.net/ip/2001:678:e34::/48
+    title: RIPE record for 2001:678:e34::/48, Blocka AB's DNS range
+  ip-m247:
+    url: https://bgp.he.net/ip/146.70.74.94
+    title: 146.70.74.94 (Blokada's Madrid server) on bgp.he.net, announced by M247
+  ip-obenet:
+    url: https://bgp.he.net/ip/46.227.65.29
+    title: 46.227.65.29 (Blokada's Stockholm server) on bgp.he.net, announced by Obenet
+  ip-datacamp:
+    url: https://bgp.he.net/ip/84.17.63.169
+    title: 84.17.63.169 (Blokada's Denver server) on bgp.he.net, announced by Datacamp
