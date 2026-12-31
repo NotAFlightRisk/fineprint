@@ -1,0 +1,313 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Meile dVPN
+icon: meile-dvpn.svg
+checked: 2026-12-31
+
+criteria:
+  identity:
+    website:
+      value: https://www.dvpn.app
+      sources: [home]
+    legal_entity:
+      value: MathNodes L.L.C.
+      note: >-
+        It doesn't say where that's registered, and its terms of service are a template with the company name left blank.
+        The Mac app is signed by another company, Pool Stats LLC.
+      sources: [privacy, terms, mac-build]
+    owner:
+      value: null
+      note: Who owns MathNodes isn't public.
+      sources: [team]
+    founded:
+      value: 2022
+      sources: [first-repo]
+    team:
+      value: anonymous
+      note: Its team page lists a founder and four others, all by nickname.
+      sources: [team]
+    sister_brands:
+      value: []
+      note: It also runs the VPN inside the Decentr browser, which it lists as a partner.
+      sources: [team]
+    acquisitions: []
+    funding:
+      value: [subscriptions, donations, grants]
+      sources: [home, readme]
+
+  jurisdiction:
+    hq:
+      value: US
+      note: >-
+        It doesn't say. "L.L.C." is mostly an American kind of company, and the Mac app is signed by a US one, Pool Stats
+        LLC.
+      sources: [privacy, mac-app]
+    entities:
+      value: null
+      note: It doesn't say where MathNodes is registered.
+      sources: [privacy]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      note: The servers are run by independent operators, who could log what passes through theirs.
+      sources: [home, faq-code]
+    dns:
+      value: null
+      note: It doesn't say. On WireGuard, lookups go to Cloudflare unless you pick another resolver.
+      sources: [privacy, config-code]
+    timestamps:
+      value: 'yes'
+      note: >-
+        Each session goes on Sentinel's public blockchain with its times, the server and your wallet address. On the
+        monthly plans, decoy sessions hide which server was yours, but not when. The app also tells MathNodes each time you
+        connect.
+      sources: [session-record, ring-sessions, privacy]
+    bandwidth:
+      value: 'yes'
+      note: The data each session used goes on the same public blockchain, under your wallet address.
+      sources: [session-record]
+    source_ip:
+      value: temporary
+      evidence: claimed
+      note: >-
+        MathNodes gets your IP address each time you connect, and says it deletes it once it's looked up roughly where you
+        are. Whoever runs the server sees it too.
+      sources: [privacy, ping-code]
+    proven: []
+    shared:
+      value: service_providers
+      note: >-
+        The policy says nothing is ever sent to third parties, but the app looks up your IP address with ip-api.com when it
+        starts and each time you connect.
+      sources: [privacy, ping-code]
+    policy: https://mathnodes.com/index.php/privacy-policy/
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure: false
+
+  account:
+    email:
+      value: none
+      note: You get a crypto wallet in place of an account.
+      sources: [home]
+    personal_data: []
+    payment:
+      value: [monero, bitcoin, other_crypto]
+      note: Crypto only. Paying in anything but Sentinel's own coin costs 10% more.
+      sources: [home, constants-code]
+    deletion:
+      value: on_request
+      note: Email it the ID from the app's config file, and allow up to a month.
+      sources: [privacy]
+
+  security:
+    protocols:
+      value: [wireguard, other]
+      note: >-
+        Other is AmneziaWG, V2Ray, Xray and Hysteria2, depending on the server. The site also lists OpenVPN, but the app's
+        code has no way to connect with it.
+      sources: [home, wallet-code]
+    post_quantum: none
+    kill_switch:
+      value: none
+      note: There isn't one in the app's settings or its code.
+      sources: [source]
+    dns:
+      value: third_party
+      note: Cloudflare's by default on WireGuard, or pick from a list that includes Quad9 and DNSCrypt.
+      sources: [config-code, constants-code]
+
+  infra:
+    ram_only:
+      value: null
+      note: Each server belongs to whoever runs it, so there's no way to know how they're set up.
+      sources: [home]
+    hosting:
+      value: null
+      note: >-
+        Anyone can run a server on the Sentinel network and get paid for it, from a data centre, a university or at home.
+        MathNodes runs a few of its own.
+      sources: [home, own-nodes]
+    virtual_locations:
+      value: null
+      note: It doesn't say whether a server's listed country is checked.
+    countries:
+      value: 70
+      note: >-
+        Across the whole network, where you pay each server directly. The monthly plans cover 20+ countries on Basic and
+        30+ on Premium.
+      sources: [home]
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say.
+      sources: [home]
+    multihop:
+      value: false
+      note: The site says it's coming soon.
+      sources: [home]
+    obfuscation:
+      value: [amneziawg, v2ray, quic]
+      note: Quic here is Hysteria2. It depends on the server, as each one runs a single protocol.
+      sources: [home, wallet-code]
+    port_forwarding: false
+    split_tunnel: false
+    blocking: []
+    data_cap:
+      value: unlimited
+      note: On the monthly plans. Paying a server directly is by the gigabyte or the hour.
+      sources: [home]
+
+  clients:
+    platforms:
+      value: [windows, macos, linux_gui]
+      note: The Mac app is for Apple silicon only.
+      sources: [home]
+    open_source:
+      value: all
+      note: >-
+        GPL-3.0. The current code is on a separate branch for each system, as the main one stopped in September 2025, and
+        a file of payment keys is left out.
+      sources: [source, readme]
+    telemetry:
+      value: forced
+      note: >-
+        The app sends MathNodes a unique ID and which system you're on each time you connect, with no setting to stop it.
+      sources: [ping-code, privacy]
+    fdroid:
+      value: false
+      grade: na
+      note: There's no Android app.
+    manual_config:
+      value: [wireguard]
+      note: It can show the current connection as a QR code for the WireGuard app, which is how you'd use it on a phone.
+      sources: [share-code]
+    releases:
+      value:
+        - platform: windows
+          date: 2026-12-09
+          source: releases
+        - platform: macos
+          date: 2026-12-09
+          source: releases
+        - platform: linux_gui
+          date: 2026-12-09
+          source: releases
+    verifiable:
+      value: [signed]
+      note: PGP-signed checksums. The Windows installer's own certificate is self-signed, so Windows can't vouch for it.
+      sources: [releases, windows-app]
+
+  pricing:
+    monthly:
+      value: { amount: 3.14, currency: USD }
+      note: Basic, paid in Sentinel's own coin. Premium is $6, and other coins cost 10% more.
+      sources: [home]
+    best:
+      value: { amount: 3.14, currency: USD }
+      note: You can pay for up to a year at once, but the price per month stays the same.
+      sources: [home, plan-code]
+    best_term:
+      value: 1
+      sources: [home]
+    renewal_increase: 0
+    free_tier: false
+    refund_days:
+      value: 0
+      note: The policy says "Under no circumstances will refunds be issued on our end".
+      sources: [privacy]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        It says "central logging is architecturally impossible", but the app reports to MathNodes each time you connect,
+        and your sessions go on a public blockchain.
+      sources: [home, privacy, session-record]
+    affiliates: false
+    review_sites: false
+    activism:
+      value: true
+      note: It gives 3.14% of crypto subscriptions to the legal defence of a Tornado Cash developer.
+      sources: [donations]
+
+  other:
+    support:
+      value: [email]
+      note: There are Telegram and Discord groups too.
+      sources: [home]
+
+refs:
+  home:
+    url: https://www.dvpn.app/
+    title: Meile dVPN homepage
+  privacy:
+    url: https://mathnodes.com/index.php/privacy-policy/
+    title: MathNodes privacy policy
+  terms:
+    url: https://mathnodes.com/wp-content/uploads/2022/08/terms-of-service.pdf
+    title: MathNodes terms of service (PDF)
+  team:
+    url: https://mathnodes.com/index.php/mathnodes-team/
+    title: MathNodes team
+  own-nodes:
+    url: https://mathnodes.com/index.php/mathematician-dvpn-nodes/
+    title: MathNodes' own servers
+  donations:
+    url: https://mathnodes.com/index.php/free-roman-storm/
+    title: MathNodes on its Roman Storm donations
+  ring-sessions:
+    url: https://mathnodes.com/index.php/2026/02/12/meile-dvpn-v2-5-0-elevating-privacy-with-ring-sessions-zephyr-payments-and-more/
+    title: Meile dVPN v2.5.0, with ring sessions (February 2026)
+  session-record:
+    url: https://github.com/sentinel-official/sentinelhub/blob/development/proto/sentinel/session/v3/session.proto
+    title: What Sentinel's blockchain records for each session (source)
+  source:
+    url: https://github.com/MathNodes/meile-gui/tree/2.0v12
+    title: Meile's source code (Linux branch)
+  readme:
+    url: https://github.com/MathNodes/meile-gui/blob/2.0v12/README.md
+    title: Meile readme
+  first-repo:
+    url: https://github.com/MathNodes/meile
+    title: The first Meile app (2022)
+  releases:
+    url: https://github.com/MathNodes/meile-gui/releases/tag/v2.9.2
+    title: Meile v2.9.2
+  ping-code:
+    url: https://github.com/MathNodes/meile-gui/blob/v2.9.2/src/ui/screens.py
+    title: Meile's connect code, which pings MathNodes (source)
+  config-code:
+    url: https://github.com/MathNodes/meile-gui/blob/v2.9.2/src/conf/meile_config.py
+    title: Meile's default settings (source)
+  constants-code:
+    url: https://github.com/MathNodes/meile-gui/blob/v2.9.2/src/typedef/konstants.py
+    title: Meile's servers, resolvers and coins (source)
+  wallet-code:
+    url: https://github.com/MathNodes/meile-gui/blob/v2.9.2/src/cli/wallet.py
+    title: Meile's session and tunnel code (source)
+  plan-code:
+    url: https://github.com/MathNodes/meile-gui/blob/v2.9.2/src/ui/widgets.py
+    title: Meile's plan prices (source)
+  share-code:
+    url: https://github.com/MathNodes/meile-gui/blob/v2.9.2/src/helpers/share.py
+    title: Meile's connection sharing (source)
+  faq-code:
+    url: https://github.com/MathNodes/meile-gui/blob/v2.9.2/src/kv/meile.kv
+    title: Meile's in-app help (source)
+  mac-build:
+    url: https://github.com/MathNodes/meile-gui/blob/v2.9.2/build.sh
+    title: Meile's Mac build script (source)
+  mac-app:
+    url: https://github.com/MathNodes/meile-gui/releases/download/v2.9.2/Meile-v2.9.2_arm64.dmg
+    title: Meile v2.9.2 for Mac (installer)
+  windows-app:
+    url: https://github.com/MathNodes/meile-gui/releases/download/v2.9.2/Meile_v2.9.2-installer.exe
+    title: Meile v2.9.2 for Windows (installer)
