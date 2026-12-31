@@ -44,11 +44,10 @@ criteria:
 
   logging:
     traffic:
-      value: none
-      evidence: claimed
+      value: null
       note: >-
-        The policy says it doesn't collect the websites you visit. Its Google Play form says the Android app collects
-        your web browsing history and shares it with other companies, for "App functionality".
+        The policy says it doesn't collect the websites you visit, but its Google Play form says the Android app
+        collects your web browsing history and shares it with other companies, for "App functionality".
       sources: [privacy, play-data-safety]
     dns:
       value: none
@@ -56,11 +55,10 @@ criteria:
       note: The terms say so. The privacy policy doesn't mention DNS.
       sources: [terms, privacy]
     timestamps:
-      value: 'yes'
-      evidence: claimed
+      value: null
       note: >-
-        The policy collects "session start/stop times", with no set limit on how long it keeps them. Its no-logs page
-        says it never stores connection times.
+        The policy says it can collect "session start/stop times", without saying whether those are VPN connections. Its
+        no-logs page says it doesn't store connection times.
       sources: [privacy, no-logs]
     bandwidth:
       value: null
@@ -277,10 +275,8 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: >-
-        It ranks itself first among iPhone VPNs, on a no-logs audit nobody can check. Its no-logs page says it doesn't
-        store connection times, and its policy says it collects them.
-      sources: [iphone-compared, no-logs, privacy]
+      note: It ranks itself first among iPhone VPNs, and says it's had a no-logs audit, which nobody can check.
+      sources: [iphone-compared]
     affiliates: false
     review_sites:
       value: false

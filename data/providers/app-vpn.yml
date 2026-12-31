@@ -75,11 +75,10 @@ criteria:
         session for up to 12 months.
       sources: [vw-logging]
     source_ip:
-      value: 'yes'
-      evidence: claimed
+      value: null
       note: >-
-        The policy collects your IP address as you use the service, and keeps that data as long as it needs it for
-        analytics or legal claims.
+        The policy says it may collect your IP address as you use the service, but also that it doesn't store VPN
+        connection logs.
       sources: [privacy]
     proven: []
     policy: https://vpnproxy.me/privacy-policy.html
