@@ -1,0 +1,360 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: zenVPN
+icon: zenvpn.svg
+checked: 2026-12-31
+
+criteria:
+  identity:
+    website:
+      value: https://zenvpn.net
+      sources: [home]
+    legal_entity:
+      value: ZenV Solutions, Corp.
+      note: >-
+        A Delaware corporation with an address in Roswell, Georgia. RubyVector Ltd in Cyprus still ran it in
+        September 2023, and Liberconnect Inc. in Dominica did before that.
+      sources: [terms, trademark, terms-2023, terms-2014]
+    owner:
+      value: null
+      note: It doesn't say who owns the company.
+      sources: [contact]
+    founded:
+      value: 2013
+      sources: [home-2013, trademark]
+    team:
+      value: anonymous
+      note: Its site names nobody. Its WordPress plugin is published under one person's name, without saying what they do there.
+      sources: [contact, wp-plugin]
+    sister_brands: []
+    funding:
+      value: [subscriptions]
+      sources: [free]
+
+  jurisdiction:
+    hq:
+      value: US
+      sources: [trademark]
+    entities:
+      value: [US]
+      sources: [trademark]
+
+  logging:
+    traffic:
+      value: null
+      note: >-
+        The terms say it doesn't log what customers do, but the policy lists browsing history and domain names among the
+        data it may collect.
+      sources: [terms, privacy]
+    dns:
+      value: null
+      note: Its homepage says it doesn't track DNS queries, but the policy lists domain names among the data it may collect.
+      sources: [home, privacy]
+    timestamps:
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        The terms say it can hand over your VPN connection history for a court order or search warrant, without saying
+        how long that's kept.
+      sources: [terms, privacy]
+    bandwidth:
+      value: aggregate
+      evidence: claimed
+      note: It counts how much data you've used against your allowance.
+      sources: [us-location]
+    source_ip:
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        The policy covers the IP addresses of devices that use the service, with no time limit. In 2023 it said it kept
+        the one you connected from for six months.
+      sources: [privacy, privacy-2023]
+    proven: []
+    policy: https://zenvpn.net/privacy-policy/
+    shared:
+      value: partners
+      note: The policy allows for Google Analytics and advertising cookies. It says it doesn't sell your data.
+      sources: [privacy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: true
+      note: Its contact page asks for vulnerability reports.
+      sources: [contact]
+
+  account:
+    email:
+      value: optional
+      note: The one-off passes don't need an account. Subscriptions do.
+      sources: [us-location, signup]
+    personal_data:
+      value: [name]
+      note: Only for an account, which the one-off passes don't need.
+      sources: [signup, privacy]
+    payment:
+      value: [card]
+      sources: [terms]
+    retention:
+      value: no_limit
+      note: The policy says some data is kept for longer "when necessary", without giving any time limits.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      note: The policy only sets out a right to ask for people in the EEA, the UK and some US states.
+      sources: [privacy]
+
+  security:
+    protocols:
+      value: [wireguard, other]
+      note: The other is VLESS, the only one its pricing page lists for one-off passes. The Chrome extension is an HTTPS proxy.
+      sources: [pricing, cws]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      note: It lists a "kill switch in your app", without saying whether its own app has one.
+      sources: [pricing]
+    bypass:
+      value: some
+      note: >-
+        The Chrome extension always opens a few of Google's addresses and its own outside the VPN, with no setting to
+        stop it, so those see your real IP address.
+      sources: [cws]
+    dns:
+      value: null
+      note: >-
+        It says your lookups stay inside the tunnel, but not whose DNS servers answer them. With split tunnelling, they
+        use your own.
+      sources: [us-location, business-features]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+      sources: [locations]
+    countries:
+      value: 43
+      note: Its locations page also lists Costa Rica, Greece, Guatemala and New Zealand, which you can't pick when buying.
+      sources: [passes, locations]
+    server_countries:
+      value:
+        [
+          AR, AU, AT, BE, BR, CA, CL, CY, DK, EC, FI, FR, DE, HK, IN, ID, IE, IL, IT, JP, LT, MY, MX, NL, NG, NO, PE, PL,
+          PT, RO, RU, RS, SG, ZA, KR, ES, SE, CH, TW, TR, AE, GB, US
+        ]
+      note: It sells passes for the US, though its homepage says all its servers there are dedicated ones.
+      sources: [passes, home]
+
+  features:
+    connections:
+      value: unlimited
+      note: They all share one data allowance.
+      sources: [home]
+    multihop:
+      value: true
+      note: It says its VLESS connections have it built in, and that you can chain two dedicated servers.
+      sources: [us-location]
+    obfuscation:
+      value: [v2ray]
+      sources: [dedicated]
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: By website rather than by app, in its own apps.
+      sources: [split-tunnelling, cws]
+    blocking: []
+    dedicated_ip:
+      value: true
+      note: On a server of your own, for $19 a month.
+      sources: [pricing]
+    data_cap:
+      value: 10
+      note: >-
+        Its pricing page says each plan includes 10 GB, and you buy access again once it's gone. The homepage gives a 500
+        GB pass as an example.
+      sources: [pricing, home]
+    streaming:
+      value: [netflix]
+      sources: [us-location]
+    censorship:
+      value: [CN, RU, TR, AE]
+      sources: [home, dedicated]
+
+  clients:
+    platforms:
+      value: [windows, macos, linux_gui, browser]
+      note: >-
+        On a phone you use someone else's WireGuard or VLESS app, although its page for businesses mentions a mobile
+        one. The App Store's ZenVPN is from a different company, Surf Safe Network Ltd.
+      sources: [group-vpn, help-windows, help-macos, help-linux, cws, us-location, lookalike]
+    open_source:
+      value: none
+      note: It advertises "Open-source apps", but only its WordPress, Apache and Django plugins are published.
+      sources: [locations, github]
+    telemetry:
+      value: null
+      note: It says its Chrome extension collects nothing itself, but not what its other apps send.
+      sources: [privacy-extension]
+    trackers:
+      value: null
+      grade: na
+      note: It no longer has an Android app on Google Play.
+      sources: [play-2019]
+    fdroid: false
+    manual_config:
+      value: [wireguard]
+      note: VLESS too, for apps like v2RayTun.
+      sources: [us-location]
+    releases:
+      value:
+        - platform: browser
+          date: 2026-02-17
+          source: cws
+
+  pricing:
+    monthly:
+      value: { amount: 4, currency: USD }
+      note: Or a one-off pass, at $3 for 7 days or $5 for 30. Its setup guides still say $5 a month.
+      sources: [locations, help-windows]
+    best:
+      value: { amount: 3.33, currency: USD }
+      note: $20 for six months on its pricing page, but $18 on the page you buy from.
+      sources: [pricing, passes]
+    best_term:
+      value: 6
+      sources: [locations]
+    renewal_increase:
+      value: 0
+      sources: [locations]
+    free_tier:
+      value: true
+      note: >-
+        It only covers one website, and the rest of your traffic goes outside the VPN. Its homepage says there's no
+        permanent free tier.
+      sources: [pricing, free, home]
+    refund_days:
+      value: 30
+      note: >-
+        Its pricing page promises this on all plans, but the terms say a refund "may be approved" if you show evidence
+        that your case merits it.
+      sources: [pricing, terms]
+    cancel:
+      value: self
+      sources: [terms]
+    free_data:
+      value: null
+      note: It calls the free plan unlimited, but also says each plan includes 10 GB.
+      sources: [free, pricing]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        It promises "No logs. Ever" and says you can stay "completely anonymous", but its terms say it can hand over your
+        VPN connection history.
+      sources: [locations, home, terms]
+    affiliates:
+      value: true
+      note: By arrangement, through its contact page.
+      sources: [contact]
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email, live_chat]
+      sources: [terms]
+
+refs:
+  group-vpn:
+    url: https://zenvpn.net/for-business/group-vpn/
+    title: zenVPN group VPN
+  business-features:
+    url: https://zenvpn.net/for-business/features/
+    title: zenVPN features for businesses
+  home:
+    url: https://zenvpn.net/
+    title: zenVPN homepage
+  privacy:
+    url: https://zenvpn.net/privacy-policy/
+    title: zenVPN Privacy Policy (last modified 23 September 2025)
+  privacy-extension:
+    url: https://zenvpn.net/privacy-policy-chrome-ext/
+    title: zenVPN Chrome extension privacy policy (last modified 23 September 2025)
+  terms:
+    url: https://zenvpn.net/terms/
+    title: zenVPN Terms of Service (last modified 23 September 2025)
+  pricing:
+    url: https://zenvpn.net/price/
+    title: zenVPN pricing
+  free:
+    url: https://zenvpn.net/free-vpn/
+    title: zenVPN's free plan
+  passes:
+    url: https://zenvpn.net/get-vpn-pass/
+    title: Buying a zenVPN pass
+  locations:
+    url: https://zenvpn.net/vpn-locations/
+    title: zenVPN locations
+  us-location:
+    url: https://zenvpn.net/vpn-locations/us/
+    title: zenVPN's US location
+  dedicated:
+    url: https://zenvpn.net/for-business/dedicated-servers/
+    title: zenVPN dedicated servers
+  split-tunnelling:
+    url: https://zenvpn.net/for-business/split-tunnelling/
+    title: zenVPN split tunnelling
+  help-windows:
+    url: https://zenvpn.net/help/windows-setup/
+    title: How to set up zenVPN on Windows
+  help-macos:
+    url: https://zenvpn.net/help/macos-setup/
+    title: How to set up zenVPN on macOS
+  help-linux:
+    url: https://zenvpn.net/help/linux-setup/
+    title: How to set up zenVPN on Linux
+  contact:
+    url: https://zenvpn.net/contact/
+    title: zenVPN contact page
+  signup:
+    url: https://app.zenvpn.net/signup/
+    title: zenVPN sign-up page
+  cws:
+    url: https://chromewebstore.google.com/detail/zenvpn-%E2%80%94-vpn-proxy-for-pr/kkcpjnahedlnieoheonniffmkhfbhadh
+    title: zenVPN on the Chrome Web Store
+  wp-plugin:
+    url: https://wordpress.org/plugins/zenvpn/
+    title: zenVPN's WordPress plugin
+  github:
+    url: https://github.com/zenvpnnet
+    title: zenVPN on GitHub
+  trademark:
+    url: https://tsdr.uspto.gov/statusview/sn98954396
+    title: US trademark register, ZENVPN (serial 98954396)
+  lookalike:
+    url: https://apps.apple.com/us/app/zenvpn-free-super-fast-vpn/id6593663767
+    title: ZenVPN - Free Super Fast VPN by Surf Safe Network Ltd on the App Store
+  home-2013:
+    url: https://web.archive.org/web/20130607114715/http://zenvpn.net:80/
+    title: ZenVPN homepage (archived 2013-06-07)
+  terms-2014:
+    url: https://web.archive.org/web/20140326120159/https://zenvpn.net/en/terms/
+    title: ZenVPN Terms of Service (archived 2014-03-26, effective 10 January 2014)
+  terms-2023:
+    url: https://web.archive.org/web/20230926125754/https://zenvpn.net/en/terms/
+    title: ZenVPN Terms of Service (archived 2023-09-26, effective 16 February 2018)
+  privacy-2023:
+    url: https://web.archive.org/web/20230926114540/https://zenvpn.net/en/privacy/
+    title: ZenVPN Privacy Policy (archived 2023-09-26, last modified 1 February 2018)
+  play-2019:
+    url: https://web.archive.org/web/20190822082612/https://play.google.com/store/apps/details?id=net.zenvpn.client
+    title: ZenVPN on Google Play (archived 2019-08-22)
