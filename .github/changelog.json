@@ -1,6 +1,9 @@
 {
-  "commit": "5a1201e9c70b043d74c6a912feda984744867854",
+  "commit": "a0afb6599a6336425a12ddb76a36045f64b11f75",
   "entries": [
+    {"date":"2026-12-31","commit":"a0afb65","pr":1983,"id":"hola-vpn","name":"Hola VPN","changes":[{"key":"logging.timestamps","grade":"bad"},{"key":"logging.source_ip","grade":"bad"}]},
+    {"date":"2026-12-31","commit":"a0afb65","pr":1983,"id":"tiptop-vpn","name":"TipTop VPN","changes":[{"key":"logging.traffic","from":"Logged (claimed)","to":"Unknown"},{"key":"logging.timestamps","from":"Logged (claimed)","to":"Unknown"},{"key":"logging.bandwidth","from":"Logged (claimed)","to":"Unknown"},{"key":"logging.source_ip","from":"Logged (claimed)","to":"Unknown"}]},
+    {"date":"2026-12-31","commit":"a0afb65","pr":1983,"id":"vpn-fast","name":"VPN Fast","changes":[{"key":"logging.traffic"},{"key":"logging.dns"},{"key":"logging.timestamps","from":"Logged (claimed)","to":"Unknown"},{"key":"logging.source_ip","from":"Logged (claimed)","to":"Unknown"}]},
     {"date":"2026-12-31","commit":"5a1201e","pr":1982,"id":"amnis","name":"Amnis","changes":[{"key":"identity.legal_entity"},{"key":"jurisdiction.hq","from":"Russia","to":"Unknown"}]},
     {"date":"2026-12-31","commit":"5a1201e","pr":1982,"id":"app-vpn","name":"App VPN","changes":[{"key":"logging.source_ip","from":"Logged (claimed)","to":"Unknown"}]},
     {"date":"2026-12-31","commit":"5a1201e","pr":1982,"id":"breakout","name":"Breakout","changes":[{"key":"jurisdiction.hq","from":"Hong Kong SAR China (claimed)","to":"Unknown"}]},
