@@ -1,0 +1,394 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Integrity VPN
+icon: integrity-vpn.png
+checked: 2026-12-31
+
+criteria:
+  identity:
+    website:
+      value: https://integrity.st
+      sources: [home]
+    legal_entity:
+      value: 5 juli-stiftelsen
+      note: >-
+        A Swedish non-profit foundation (802477-8055). You buy the VPN from an internet provider like Bahnhof, so your
+        contract is with them.
+      sources: [policy, contact, about]
+    owner:
+      value: null
+      grade: na
+      note: It's a foundation, so nobody owns it. Its own company, Trampkvarnen AB, publishes the phone apps.
+      sources: [foundation, trampkvarnen, app-store]
+    founded:
+      value: 2013
+      sources: [intro, lex-2014]
+    team:
+      value: public
+      note: >-
+        Two of its five trustees, Jon Karlung and Andreas Norman, sold their stake in Bahnhof, which sells the VPN, to
+        Telenor in November 2026.
+      sources: [foundation, telenor]
+    sister_brands:
+      value: []
+      sources: [foundation]
+    funding:
+      value: [subscriptions, donations]
+      sources: [isp, foundation-home]
+
+  jurisdiction:
+    hq:
+      value: SE
+      note: It says Sweden's data retention law covers internet providers but not VPNs.
+      sources: [foundation, tech]
+    entities:
+      value: [SE]
+      sources: [foundation, register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [policy]
+    dns:
+      value: none
+      evidence: claimed
+      note: It says it logs nothing at all, without mentioning DNS separately.
+      sources: [tech]
+    timestamps:
+      value: none
+      evidence: claimed
+      note: The app connects with a token whose creation time is kept vague, so it can't be matched to your account.
+      sources: [tech]
+    bandwidth:
+      value: none
+      evidence: claimed
+      sources: [tech, retention]
+    source_ip:
+      value: temporary
+      evidence: claimed
+      note: >-
+        The server you're on keeps it until you disconnect, or until you've been idle for a few minutes. Its data page
+        counts this in what it backs up, without saying how long the backups are kept.
+      sources: [policy, tech, retention]
+    proven: []
+    policy: https://integrity.st/privacy-policy/
+    shared:
+      value: service_providers
+      note: The foundation says it shares nothing unless the law makes it.
+      sources: [policy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents:
+      value:
+        - date: 2024-01-16
+          summary: >-
+            Someone broke into one of its development tools and may have been able to reach a private WireGuard key. It
+            found out on 27 January, and by the 29th had retired the key and told users to get new config files. It says
+            nothing shows the key was taken, and that no user data leaked.
+          handled: well
+          source: breach-2024
+      sources: [breach-2024, breach-qa]
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [contact]
+
+  account:
+    email:
+      value: null
+      note: The VPN only needs an account ID from your internet provider. Bahnhof doesn't say if it needs your email address.
+      sources: [policy, bahnhof-help]
+    personal_data:
+      value: [name, address, phone, dob]
+      note: >-
+        Bahnhof asks for these, with your date of birth as part of your Swedish identity number. The foundation only gets
+        an account ID.
+      sources: [bahnhof-help, bahnhof-privacy, tech]
+    payment:
+      value: [bank]
+      note: At Bahnhof, by invoice, direct debit or Swish.
+      sources: [bahnhof-help]
+    retention:
+      value: set_period
+      note: Bahnhof keeps your customer details for 36 months after you leave.
+      sources: [bahnhof-privacy]
+
+  security:
+    protocols:
+      value: [wireguard]
+      note: Some existing customers can still use OpenVPN, but new ones can't.
+      sources: [support, openvpn]
+    post_quantum: none
+    kill_switch:
+      value: app
+      evidence: claimed
+      note: On Windows, in the standard WireGuard app it recommends. It says nothing about one in its own apps.
+      sources: [support]
+    dns:
+      value: first_party
+      evidence: claimed
+      note: Leak tests show Bahnhof's name, as its IP addresses come from there.
+      sources: [support, retention]
+    ipv6:
+      value: tunnelled
+      evidence: claimed
+      sources: [ipv6-2020]
+
+  infra:
+    ram_only:
+      value: none
+      note: Its servers run from encrypted disks.
+      sources: [retention]
+    hosting:
+      value: mixed
+      evidence: claimed
+      note: It owns its Swedish servers, which sit in Bahnhof's data centres, and rents the ones abroad.
+      sources: [forum-hosting, forum-telenor]
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    countries:
+      value: 7
+      sources: [bahnhof]
+    server_countries:
+      value: [SE, US, GB, FI, DK, NO, DE]
+      sources: [bahnhof]
+
+  features:
+    connections:
+      value: 5
+      note: At Bahnhof. Junet's plan covers 10.
+      sources: [bahnhof, junet]
+    multihop: false
+    obfuscation: []
+    port_forwarding:
+      value: false
+      sources: [port-fail, forum-ip]
+    split_tunnel: false
+    blocking: []
+    torrenting:
+      value: all
+      evidence: claimed
+      note: It asks you not to use its American servers for anything that breaks US law.
+      sources: [bahnhof, port-fail, usa]
+    dedicated_ip:
+      value: false
+      sources: [forum-ip]
+    custom_dns:
+      value: true
+      note: By setting them on your own device or router.
+      sources: [support]
+
+  clients:
+    platforms:
+      value: [windows, ios, android]
+      note: The Windows app needs Windows 11. On macOS and Linux you use the standard WireGuard app.
+      sources: [apps, policy]
+    open_source:
+      value: none
+      note: The standard WireGuard app, which also works with it, is open source.
+      sources: [support, wireguard]
+    telemetry:
+      value: none
+      evidence: claimed
+      sources: [policy, app-store, play-safety]
+    fdroid: false
+    manual_config:
+      value: [wireguard]
+      sources: [wg]
+    releases:
+      value:
+        - platform: windows
+          date: 2026-04-07
+          source: apps
+        - platform: ios
+          date: 2025-09-30
+          source: app-store
+        - platform: android
+          date: 2025-09-11
+          source: play
+    store_label:
+      value: not_collected
+      sources: [app-store]
+    verifiable:
+      value: [signed]
+      note: The Windows app only, with a PGP signature.
+      sources: [apps]
+
+  pricing:
+    monthly:
+      value: { amount: 29, currency: SEK }
+      note: From Bahnhof, which sells it to anyone with a Swedish identity number, whoever their broadband is with. Junet and Obenet charge 39 kr.
+      sources: [bahnhof, bahnhof-help, junet, obenet]
+    best:
+      value: { amount: 29, currency: SEK }
+      note: Bahnhof only sells it by the month.
+      sources: [bahnhof]
+    best_term:
+      value: 1
+      sources: [bahnhof-order]
+    renewal_increase:
+      value: 0
+      note: Not counting the three free months Bahnhof gives new customers.
+      sources: [bahnhof-order]
+    free_tier:
+      value: false
+      note: A free version called LEX Integrity closed in July 2025.
+      sources: [lex-closed]
+    refund_days:
+      value: 14
+      note: The legal right to cancel, and Bahnhof can charge you for the days you've used.
+      sources: [bahnhof-terms]
+    trial_days:
+      value: 90
+      note: Three months, for new customers at Bahnhof.
+      sources: [bahnhof, bahnhof-order]
+    cancel:
+      value: support
+      note: At Bahnhof, with a month's notice.
+      sources: [bahnhof-help, bahnhof-terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        It says it's "literally impossible for us to log or store any data". The same page says its servers see your IP
+        address and account ID while you're connected, and it keeps a hashed password for each account.
+      sources: [about, intro]
+    affiliates: false
+    review_sites: false
+    activism:
+      value: true
+      note: >-
+        The foundation gives free VPN accounts to activists, campaigns on surveillance laws, and complained to the EU
+        about Sweden's data retention in 2014.
+      sources: [foundation-home, complaint]
+
+  other:
+    support:
+      value: [email, forum]
+      note: Most support comes from the internet provider you bought it from.
+      sources: [support]
+
+refs:
+  home:
+    url: https://integrity.st/english/
+    title: Integrity VPN homepage (English)
+  intro:
+    url: https://integrity.st/integrity-vpn/
+    title: Vem känner till dina internetvanor? (Swedish)
+  about:
+    url: https://integrity.st/about/
+    title: About Integrity VPN
+  contact:
+    url: https://integrity.st/contact/
+    title: Integrity VPN contact page (Swedish)
+  policy:
+    url: https://integrity.st/privacy-policy/
+    title: Privacy Policy for the Integrity VPN App (updated 17 March 2026)
+  tech:
+    url: https://integrity.st/teknik/
+    title: Så fungerar Integrity VPN (Swedish)
+  retention:
+    url: https://integrity.st/datalagring/
+    title: Datalagring och säkerhet (Swedish)
+  support:
+    url: https://integrity.st/support/
+    title: Integrity VPN support and FAQ (Swedish)
+  openvpn:
+    url: https://integrity.st/openvpn/
+    title: Integrity VPN's OpenVPN page (Swedish)
+  apps:
+    url: https://integrity.st/appar/
+    title: Integrity VPN apps for Windows, Android and iOS (Swedish)
+  wg:
+    url: https://wg.5july.net/
+    title: Integrity VPN's WireGuard config files (Swedish)
+  isp:
+    url: https://integrity.st/isp/
+    title: Bli ISP-återförsäljare av Integrity VPN (Swedish)
+  port-fail:
+    url: https://integrity.st/2015/11/27/sakerhetslacka-beror-ej-integrity/
+    title: Säkerhetsläcka berör ej Integrity (November 2015, Swedish)
+  usa:
+    url: https://integrity.st/2020/09/17/nyhet-integrity-vpn-i-usa/
+    title: Integrity VPN i USA (September 2020, Swedish)
+  lex-closed:
+    url: https://integrity.st/2025/08/01/gratistjansten-lex-ar-nu-avslutad/
+    title: Gratistjänsten LEX är nu avslutad (August 2025, Swedish)
+  breach-2024:
+    url: https://forum.integrity.st/viewtopic.php?t=581
+    title: Integrity VPN on the break-in and new WireGuard files (January 2024, Swedish)
+  breach-qa:
+    url: https://web.archive.org/web/20240204161805/https://integrity.st/2024/01/29/fragor-och-svar-om-nya-wireguard-filer-29-januari-2024/
+    title: Integrity VPN's questions and answers on the break-in (archived 2024-02-04, Swedish)
+  ipv6-2020:
+    url: https://web.archive.org/web/20240912013026/https://integrity.st/2020/03/30/utvecklingsrapport/
+    title: Integrity VPN, Utvecklingsrapport (March 2020, archived 2024-09-12, Swedish)
+  forum-hosting:
+    url: https://forum.integrity.st/viewtopic.php?t=1014
+    title: Kommer ni byta leverantör? Integrity VPN forum (September 2026, Swedish)
+  forum-telenor:
+    url: https://forum.integrity.st/viewtopic.php?t=929
+    title: Staff on Telenor's purchase of Bahnhof, Integrity VPN forum (July 2026, Swedish)
+  forum-ip:
+    url: https://forum.integrity.st/viewtopic.php?t=909
+    title: Ang tidigare fråga "Köpa dedikerad IP på Integrity?", Integrity VPN forum (Swedish)
+  foundation:
+    url: https://5july.org/about/
+    title: About the 5th of July Foundation
+  foundation-home:
+    url: https://5july.org/
+    title: 5th of July Foundation homepage
+  lex-2014:
+    url: https://5july.org/2014/11/16/lex-integrity/
+    title: 5th of July Foundation, LEX Integrity (November 2014)
+  complaint:
+    url: https://5july.org/2014/11/12/complaint-against-sweden-receipt-from-eu/
+    title: 'Complaint against Sweden: Receipt from EU (November 2014)'
+  trampkvarnen:
+    url: https://trampkvarnen.se/
+    title: Trampkvarnen AB
+  register:
+    url: https://www.allabolag.se/foretag/trampkvarnen-ab/farsta/informationskonsulter-kommunikationskonsulter/2KJ1UN6I5YFD4
+    title: Trampkvarnen AB (559488-7266), Swedish company register data via Allabolag
+  bahnhof:
+    url: https://bahnhof.se/privat/integrity-vpn/
+    title: Integrity VPN at Bahnhof (Swedish)
+  bahnhof-order:
+    url: https://bahnhof.se/integrity
+    title: Integrity VPN order page at Bahnhof (Swedish)
+  bahnhof-help:
+    url: https://bahnhof.se/privat/kundservice/
+    title: Bahnhof customer service FAQ (Swedish)
+  bahnhof-privacy:
+    url: https://bahnhof.se/privat/kundservice/integritetspolicy/
+    title: Bahnhof privacy policy (Swedish)
+  bahnhof-terms:
+    url: https://www.bahnhof.se/filestorage/userfiles/Villkor/bahnhof-villkor-allmanna-privat-sv.pdf
+    title: Bahnhof terms for private customers (PDF, Swedish)
+  telenor:
+    url: https://www.datacenterdynamics.com/en/news/telenor-finalizes-deal-to-take-majority-stake-in-swedish-broadband-provider-bahnhof/
+    title: Telenor finalizes deal to take majority stake in Swedish broadband provider Bahnhof (DCD, November 2026)
+  junet:
+    url: https://www.junet.se/privat/sakerhet/integrity-vpn/
+    title: Integrity VPN at Junet (Swedish)
+  obenet:
+    url: https://www.obe.net/nyheter/2026/07/21/integrity-vpn-fler-stadsnat
+    title: Integrity VPN finns nu som tillval, Obenet (July 2026, Swedish)
+  wireguard:
+    url: https://www.wireguard.com/repositories/
+    title: WireGuard source code repositories
+  app-store:
+    url: https://apps.apple.com/us/app/integrity-vpn/id6740811915
+    title: Integrity VPN on the App Store (US)
+  play:
+    url: https://play.google.com/store/apps/details?id=st.integrity.vpn
+    title: Integrity VPN on Google Play
+  play-safety:
+    url: https://play.google.com/store/apps/datasafety?id=st.integrity.vpn
+    title: Integrity VPN's data safety form on Google Play

@@ -20,7 +20,8 @@ export const rates: Record<string, number> = {
   CHF: 1.12,
   RUB: 0.0125,
   JPY: 0.0067,
-  CNY: 0.14
+  CNY: 0.14,
+  SEK: 0.094
 };
 
 export const currencies = Object.keys(rates);
