@@ -1,0 +1,363 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: VPNBaron
+icon: vpnbaron.png
+checked: 2026-12-31
+
+criteria:
+  identity:
+    website:
+      value: https://vpnbaron.com
+      sources: [home]
+    legal_entity:
+      value: VOIDXD SRL
+      note: The privacy policy names it. The terms name no company, only the Romanian courts.
+      sources: [privacy, terms, app-store-ie]
+    owner:
+      value: null
+      note: It doesn't say who owns the company.
+      sources: [voidxd]
+    founded:
+      value: 2014
+      sources: [home, terms]
+    team:
+      value: anonymous
+      note: Neither its site nor its company's names anyone.
+      sources: [home, voidxd]
+    sister_brands:
+      value: [FastCamino]
+      note: An older VPN app of its own, which it still offers as a backup on Windows.
+      sources: [fastcamino, cant-connect]
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
+
+  jurisdiction:
+    hq:
+      value: RO
+      sources: [app-store-ie, terms]
+    entities:
+      value: [RO]
+      sources: [app-store-ie]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    timestamps:
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        The policy keeps when each WireGuard device you add last connected, for as long as you have an account.
+        Otherwise it only mentions the number of active sessions.
+      sources: [privacy]
+    bandwidth:
+      value: aggregate
+      evidence: claimed
+      note: How much data your account uses, to spot abuse.
+      sources: [privacy]
+    source_ip:
+      value: none
+      evidence: claimed
+      note: >-
+        The policy only rules out keeping your IP address "tied to your browsing activity". It records your IP address
+        and the time whenever you sign in to its apps or website, for as long as that's "useful".
+      sources: [privacy]
+    proven: []
+    policy: https://vpnbaron.com/privacy
+    shared:
+      value: partners
+      note: >-
+        Its website uses Google Analytics, Microsoft Advertising and a Reddit pixel unless you opt out. The policy says
+        they never see what you do on the VPN, and that your data isn't sold.
+      sources: [privacy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
+
+  account:
+    email:
+      value: required
+      note: Or sign in with Google or Apple.
+      sources: [signup]
+    personal_data:
+      value: []
+      sources: [signup]
+    payment:
+      value: [card, paypal, app_store]
+      note: The policy says PayPal and crypto are only for some older subscriptions, but the site still lists PayPal.
+      sources: [stealth, privacy]
+    retention:
+      value: on_close
+      note: Payment records stay for up to 10 years under Romanian tax law, and support messages and sign-in records for as long as they're "useful".
+      sources: [privacy]
+    deletion:
+      value: self
+      sources: [privacy]
+    two_factor:
+      value: true
+      note: Accounts with it on can't sign in to the Linux command line app.
+      sources: [cli]
+
+  security:
+    protocols:
+      value: [wireguard, openvpn, ikev2, other]
+      note: >-
+        Only the Mac app has WireGuard so far. OpenVPN is in the Windows, Android and Linux apps, IKEv2 in all but the
+        Linux one, and all of them have VLESS with REALITY and Hysteria2.
+      sources: [protocols, mac, windows, ios, android, linux]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+      sources: [protocols]
+    kill_switch:
+      value: app
+      evidence: claimed
+      note: In the Windows, Mac and Linux apps, but not the Linux command line one. Turning it on in the Mac app switches you from WireGuard to IKEv2.
+      sources: [windows, mac, linux, cli]
+    dns:
+      value: first_party
+      evidence: claimed
+      note: Its guide to the stealth protocols on Linux uses Cloudflare's instead.
+      sources: [mikrotik, linux-stealth]
+    ipv6:
+      value: null
+      note: >-
+        Its router guides say the WireGuard tunnel only carries IPv4, so IPv6 can go around it unless you turn it off.
+        It doesn't say what its apps do.
+      sources: [mikrotik, openwrt]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: rented
+      note: Its servers are on addresses belonging to hosting firms such as OVH and HostHatch.
+      sources: [cli, he-london, ripe-oslo]
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+      sources: [stealth]
+    countries:
+      value: 13
+      sources: [stealth]
+    server_countries:
+      value: [AU, CA, DE, FR, GB, HK, JP, KR, NL, NO, PL, SG, US]
+      sources: [stealth]
+
+  features:
+    connections:
+      value: 5
+      note: On the yearly plan. The monthly plan covers 3 and the six-month plan 4.
+      sources: [pricing]
+    multihop: false
+    obfuscation:
+      value: [v2ray, quic]
+      note: V2Ray here is VLESS with REALITY, and Hysteria2 runs over QUIC. Trojan also works in other people's apps.
+      sources: [stealth]
+    port_forwarding: false
+    split_tunnel: false
+    blocking: []
+    torrenting:
+      value: some
+      note: The Linux app has a P2P filter for its server list.
+      sources: [linux]
+    data_cap:
+      value: unlimited
+      sources: [pricing]
+    streaming:
+      value: [netflix]
+      sources: [china]
+    censorship:
+      value: [CN]
+      sources: [china]
+
+  clients:
+    platforms:
+      value: [windows, macos, linux_gui, linux_cli, ios, android]
+      note: Its pages for Hiddify, Shadowrocket, sing-box and the like are about using its servers in other people's apps.
+      sources: [windows, mac, linux, cli, ios, android, hiddify]
+    open_source: none
+    telemetry:
+      value: null
+      note: The policy doesn't mention usage or crash data from the apps.
+      sources: [privacy]
+    fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [home]
+    releases:
+      value:
+        - platform: ios
+          date: 2026-09-30
+          source: app-store
+        - platform: android
+          date: 2026-09-26
+          source: play
+    store_label:
+      value: linked
+      note: Your name and email address.
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv]
+      note: The Android TV app uses IKEv2 or OpenVPN and the Apple TV one IKEv2, without the stealth protocols.
+      sources: [android-tv, apple-tv]
+    verifiable:
+      value: [signed]
+      note: SHA-256 checksums, for the Linux app only.
+      sources: [linux-install]
+
+  pricing:
+    monthly:
+      value: { amount: 12.99, currency: EUR }
+      note: $11.99 on the US App Store.
+      sources: [pricing, app-store]
+    best:
+      value: { amount: 5, currency: EUR }
+      note: €59.99 a year, or $49.99 on the US App Store.
+      sources: [pricing, app-store]
+    best_term:
+      value: 12
+      sources: [pricing]
+    renewal_increase:
+      value: 0
+      evidence: claimed
+      sources: [china]
+    free_tier: false
+    refund_days:
+      value: 7
+      sources: [terms]
+    refund_terms:
+      value: [usage_limit, once_only]
+      note: >-
+        The homepage says "no questions asked", but the terms want a reason, under 10 GB used and no more than 50
+        connections. Bitcoin payments can't be refunded.
+      sources: [terms, home]
+    trial_days:
+      value: null
+      note: Its mobile apps offer a free trial, but it doesn't say how long it lasts.
+      sources: [play]
+    cancel:
+      value: self
+      sources: [stealth]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its Hong Kong page says "We keep no logs either", and that your internet provider can't even see "that it is a
+        VPN". The policy keeps your data use and when each WireGuard device last connected.
+      sources: [hong-kong, privacy]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [tickets, email]
+      sources: [cant-connect]
+
+refs:
+  home:
+    url: https://vpnbaron.com/
+    title: VPNBaron homepage
+  privacy:
+    url: https://vpnbaron.com/privacy
+    title: VPNBaron Privacy Policy (last updated 19 October 2026)
+  terms:
+    url: https://vpnbaron.com/terms
+    title: VPNBaron Terms of Service (VPN terms dated December 2014) and Refund Policy
+  pricing:
+    url: https://vpnbaron.com/pricing
+    title: VPNBaron pricing
+  signup:
+    url: https://vpnbaron.com/register
+    title: VPNBaron sign-up page
+  stealth:
+    url: https://vpnbaron.com/stealth-vpn
+    title: VPNBaron stealth VPN
+  china:
+    url: https://vpnbaron.com/china-vpn
+    title: VPNBaron, VPN for China
+  hong-kong:
+    url: https://vpnbaron.com/hong-kong-vpn
+    title: VPNBaron, VPN for Hong Kong
+  hiddify:
+    url: https://vpnbaron.com/hiddify-vpn
+    title: VPNBaron, servers for Hiddify
+  protocols:
+    url: https://vpnbaron.com/learn/which-vpn-protocol/
+    title: VPNBaron, which VPN protocol should you use? (updated 17 October 2026)
+  windows:
+    url: https://vpnbaron.com/docs/recommended-apps/windows/
+    title: VPNBaron docs, Windows app
+  mac:
+    url: https://vpnbaron.com/docs/recommended-apps/macos/
+    title: VPNBaron docs, macOS app
+  linux:
+    url: https://vpnbaron.com/docs/recommended-apps/linux/
+    title: VPNBaron docs, Linux app
+  linux-install:
+    url: https://vpnbaron.com/download/linux/install.sh
+    title: VPNBaron's Linux install script
+  ios:
+    url: https://vpnbaron.com/docs/recommended-apps/ios/
+    title: VPNBaron docs, iPhone and iPad app
+  android:
+    url: https://vpnbaron.com/docs/recommended-apps/android/
+    title: VPNBaron docs, Android app
+  android-tv:
+    url: https://vpnbaron.com/docs/recommended-apps/android-tv/
+    title: VPNBaron docs, Android TV app
+  apple-tv:
+    url: https://vpnbaron.com/apple-tv-vpn
+    title: VPNBaron for Apple TV
+  cli:
+    url: https://vpnbaron.com/docs/cli/
+    title: VPNBaron docs, command line app
+  cant-connect:
+    url: https://vpnbaron.com/docs/troubleshooting/cant-connect/
+    title: VPNBaron docs, can't connect?
+  mikrotik:
+    url: https://vpnbaron.com/docs/manual-setup/router/mikrotik-wireguard/
+    title: VPNBaron docs, WireGuard on MikroTik routers
+  linux-stealth:
+    url: https://vpnbaron.com/learn/hysteria2-vless-reality-linux/
+    title: VPNBaron, Hysteria2 and VLESS REALITY on Linux
+  openwrt:
+    url: https://vpnbaron.com/docs/manual-setup/router/openwrt-wireguard/
+    title: VPNBaron docs, WireGuard on OpenWrt routers
+  voidxd:
+    url: https://voidxd.ro/
+    title: VoidXD homepage
+  app-store:
+    url: https://apps.apple.com/us/app/vpnbaron/id6751596624
+    title: VPNBaron on the App Store (US)
+  app-store-ie:
+    url: https://apps.apple.com/ie/app/vpnbaron/id6751596624
+    title: VPNBaron on the App Store (Ireland), with the trader's details
+  fastcamino:
+    url: https://play.google.com/store/apps/details?id=com.fastcamino.android.one
+    title: FastCamino on Google Play
+  play:
+    url: https://play.google.com/store/apps/details?id=com.vpnbaron.app
+    title: VPNBaron on Google Play
+  he-london:
+    url: https://bgp.he.net/ip/51.195.252.254
+    title: 51.195.252.254 (VPNBaron's London server) on Hurricane Electric's BGP Toolkit
+  ripe-oslo:
+    url: https://rdap.db.ripe.net/ip/185.175.56.147
+    title: RIPE's record for 185.175.56.147 (VPNBaron's Oslo server, no1.fastcamino.com)
