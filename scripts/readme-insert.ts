@@ -20,8 +20,10 @@ const providerOf = new Map(providers.map((provider) => [provider.id, provider]))
 const escape = (text: string) =>
   text.replace(/[&<>"|[\]\\*_`]/g, (char) => `&#${char.charCodeAt(0)};`).replaceAll('\n', '&#10;');
 
-const flag = (country: string) =>
-  String.fromCodePoint(...[...country].map((letter) => 0x1f1a5 + letter.charCodeAt(0)));
+const flag = (country: string | null) =>
+  country
+    ? String.fromCodePoint(...[...country].map((letter) => 0x1f1a5 + letter.charCodeAt(0)))
+    : '?';
 
 const marks: Record<string, string[]> = {
   good: ['🟢', 'yes'],
