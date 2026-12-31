@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { unify } from '#lib/data/build.ts';
 import { loadCriteria, readProvider } from '#lib/data/load.ts';
-import { applyFilters, type Filters } from '#lib/filters.ts';
+import { applyFilters, matchesName, type Filters } from '#lib/filters.ts';
 import { byId, summarise } from '#lib/summary.ts';
 
 const categories = loadCriteria();
@@ -16,6 +16,23 @@ const summary = (name: string, flags: string[] = [], complete = 100) => ({
 const none: Filters = { q: '', must: [], sort: 'flags', incomplete: false };
 const names = (list: ReturnType<typeof summary>[], filters: Partial<Filters> = {}) =>
   applyFilters(list, { ...none, ...filters }).map(({ name }) => name);
+
+describe('finding by name', () => {
+  it.each([
+    ['protonvpn', 'Proton VPN'],
+    ['Express VPN', 'ExpressVPN'],
+    ['Surfshark VPN', 'Surfshark'],
+    ['surfshark v', 'Surfshark'],
+    ['protonvp', 'Proton VPN'],
+    ['hideme', 'hide.me VPN'],
+    ['xvpn', 'X-VPN']
+  ])('takes %s for %s', (typed, name) => expect(matchesName(name, typed)).toBe(true));
+
+  it("doesn't take X-VPN for everything with an x in it", () => {
+    expect(matchesName('Xeovo', 'x-vpn')).toBe(false);
+    expect(matchesName('Hoxx VPN', 'xvpn')).toBe(false);
+  });
+});
 
 describe('homepage filters', () => {
   it('puts fewest red flags first, then fewest serious ones', () => {

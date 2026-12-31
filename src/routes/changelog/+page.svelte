@@ -2,6 +2,7 @@
   import type { Snapshot } from '@sveltejs/kit';
   import Changes from '#lib/components/Changes.svelte';
   import Seo from '#lib/components/Seo.svelte';
+  import { matchesName } from '#lib/filters.ts';
 
   let { data } = $props();
   const { entries, labels, topics } = $derived(data);
@@ -13,16 +14,15 @@
   let page = $state(1);
   let section: HTMLElement;
 
-  const matching = $derived.by(() => {
-    const name = q.trim().toLowerCase();
-    return entries.flatMap((entry) => {
-      if (!entry.name.toLowerCase().includes(name)) return [];
+  const matching = $derived(
+    entries.flatMap((entry) => {
+      if (!matchesName(entry.name, q)) return [];
       if (!topic) return [entry];
       if (topic === 'added') return entry.added ? [entry] : [];
       const changes = entry.changes?.filter(({ key }) => key.startsWith(`${topic}.`));
       return changes?.length ? [{ ...entry, changes }] : [];
-    });
-  });
+    })
+  );
 
   const pages = $derived(Math.ceil(matching.length / perPage));
   const start = $derived((page - 1) * perPage);
