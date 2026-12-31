@@ -60,9 +60,12 @@ criteria:
       evidence: claimed
       sources: [policy, transparency]
     timestamps:
-      value: none
+      value: aggregate
       evidence: claimed
-      sources: [policy, transparency]
+      note: >-
+        The policy says it keeps no connection times, but its notice about the December 2026 breach says that it held
+        the date some accounts were last active.
+      sources: [policy, security-notice]
     bandwidth:
       value: aggregate
       evidence: claimed
@@ -107,8 +110,17 @@ criteria:
       sources: [transparency]
     bug_bounty: false
     incidents:
-      value: []
-      sources: [transparency]
+      value:
+        - date: 2026-12-15
+          summary: >-
+            Someone broke into a staff computer and used the logins saved on it to copy about 822,900 email addresses from
+            the user database. For some accounts they also got password hashes, login tokens or, from an old shop, names
+            and addresses. The keys that sign its Android app and Linux packages were exposed too. Lantern found out on 18
+            December and cut them off that day, told regulators, emailed most of the people affected and published a full
+            notice on 31 December.
+          handled: well
+          source: security-notice
+      sources: [security-notice]
 
   account:
     email:
@@ -125,9 +137,11 @@ criteria:
       note: Stripe also takes UnionPay and some regional methods, and Pro can be activated with a licence code.
       sources: [faq]
     retention:
-      value: set_period
-      note: Account data goes when you close it, but transaction records stay as long as tax law requires.
-      sources: [policy]
+      value: null
+      note: >-
+        The policy says account data is only kept while your account is active, but the December 2026 breach included
+        accounts that had been deleted, and 164,900 from a shop that had already closed.
+      sources: [policy, security-notice]
     deletion:
       value: self
       note: Any Pro time left is lost and can't be refunded.
@@ -306,6 +320,15 @@ criteria:
       sources: [mission, features]
 
   other:
+    concerns:
+      value:
+        - title: Android app still signed with an exposed key
+          summary: >-
+            The key that signs the Android app was exposed in the December 2026 breach and hasn't been replaced yet, so a
+            fake app could pass as an update. Lantern says to only get it from Google Play or, failing that, its GitHub
+            page.
+          severity: minor
+          source: security-notice
     support:
       value: [tickets, email]
       sources: [faq, support-portal]
@@ -356,6 +379,9 @@ refs:
   transparency:
     url: https://lantern.io/transparency
     title: Lantern Transparency Report
+  security-notice:
+    url: https://lantern.io/blog/security-notice-december-2026
+    title: 'Lantern, Security notice: December 2026'
   audits:
     url: https://lantern.io/security-audits
     title: Lantern security audits
