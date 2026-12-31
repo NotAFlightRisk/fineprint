@@ -53,28 +53,30 @@ criteria:
     traffic:
       value: null
       note: >-
-        The site promises a strict no-logs policy, but the privacy policy collects "logs & metadata" from the VPN
-        without saying what's in them.
+        The site promises a strict no-logs policy, but the privacy policy says it may collect "logs & metadata" from
+        the VPN, without saying what's in them.
       sources: [home, privacy]
     dns:
       value: null
       note: >-
-        The site says it doesn't store what you look up, but the policy collects "logs & metadata" without saying
-        what's in them.
+        The site says it doesn't store what you look up, but the policy says it may collect "logs & metadata",
+        without saying what's in them.
       sources: [private-dns, privacy]
     timestamps:
-      value: 'yes'
-      evidence: claimed
-      note: The policy collects your VPN connection history and how long each connection lasts.
-      sources: [privacy]
+      value: null
+      note: >-
+        Its no-logs page says it doesn't store when you connect, but the policy says it may collect your connection
+        history and how long you were connected.
+      sources: [privacy, no-logs]
     bandwidth:
       value: null
       note: The policy doesn't say whether data use is recorded.
     source_ip:
-      value: 'yes'
-      evidence: claimed
-      note: The policy collects your IP address and keeps that data as long as it needs it for analytics or legal claims.
-      sources: [privacy]
+      value: null
+      note: >-
+        Its no-logs page says it stores no connection logs, but the policy says it may collect your IP address as you
+        use the service.
+      sources: [privacy, no-logs]
     proven: []
     policy: https://vpnproxymaster.app/privacy-policy/
     shared:
@@ -304,6 +306,9 @@ refs:
   help-cancel:
     url: https://support.vpnproxymaster.app/support/solutions/articles/81000421422
     title: VPNFast help, cancelling a subscription on Windows
+  no-logs:
+    url: https://vpnproxymaster.app/no-logs-vpn/
+    title: VPNFast No-Logs VPN
   private-dns:
     url: https://vpnproxymaster.app/private-dns-vpn/
     title: VPNFast Private DNS

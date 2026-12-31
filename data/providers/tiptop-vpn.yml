@@ -43,31 +43,33 @@ criteria:
 
   logging:
     traffic:
-      value: 'yes'
-      evidence: claimed
+      value: null
       note: >-
-        The privacy policy says it may collect your internet activity for statistics and analytics, and keeps data as
-        long as it needs it. The homepage and FAQ promise a zero-log policy.
+        The homepage and FAQ promise a zero-log policy, but the privacy policy says it may collect your internet
+        activity for statistics and analytics, and keeps data as long as it needs it.
       sources: [policy, home, support]
     dns:
       value: null
       note: The policy doesn't mention DNS, but it may collect your internet activity.
       sources: [policy]
     timestamps:
-      value: 'yes'
-      evidence: claimed
-      note: The privacy policy says it may collect connection timestamps for statistics and analytics, with no time limit.
-      sources: [policy]
+      value: null
+      note: >-
+        The homepage says its VPN servers keep no access logs, but the privacy policy says it may collect connection
+        timestamps, and keeps data as long as it needs it.
+      sources: [policy, home]
     bandwidth:
-      value: 'yes'
-      evidence: claimed
-      note: The privacy policy says it may collect your bandwidth use, with no time limit.
-      sources: [policy]
+      value: null
+      note: >-
+        The homepage and FAQ promise a zero-log policy, but the privacy policy says it may collect your bandwidth use,
+        and keeps data as long as it needs it.
+      sources: [policy, home, support]
     source_ip:
-      value: 'yes'
-      evidence: claimed
-      note: The privacy policy says it may collect your IP address, with no time limit.
-      sources: [policy]
+      value: null
+      note: >-
+        The homepage says its VPN servers keep no access logs, but the privacy policy says it may collect your IP
+        address, and keeps data as long as it needs it.
+      sources: [policy, home]
     proven: []
     policy: https://tiptop-vpn.com/terms/#privacy-policy
     shared:
