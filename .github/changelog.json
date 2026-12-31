@@ -1,6 +1,16 @@
 {
-  "commit": "01baa580a0b91031997423c8812d84eb248998f4",
+  "commit": "5a1201e9c70b043d74c6a912feda984744867854",
   "entries": [
+    {"date":"2026-12-31","commit":"5a1201e","pr":1982,"id":"amnis","name":"Amnis","changes":[{"key":"identity.legal_entity"},{"key":"jurisdiction.hq","from":"Russia","to":"Unknown"}]},
+    {"date":"2026-12-31","commit":"5a1201e","pr":1982,"id":"app-vpn","name":"App VPN","changes":[{"key":"logging.source_ip","from":"Logged (claimed)","to":"Unknown"}]},
+    {"date":"2026-12-31","commit":"5a1201e","pr":1982,"id":"breakout","name":"Breakout","changes":[{"key":"jurisdiction.hq","from":"Hong Kong SAR China (claimed)","to":"Unknown"}]},
+    {"date":"2026-12-31","commit":"5a1201e","pr":1982,"id":"freevpn-one","name":"FreeVPN.One","changes":[{"key":"jurisdiction.hq","from":"United Kingdom","to":"Unknown"},{"key":"jurisdiction.entities","removed":["United Kingdom"]}]},
+    {"date":"2026-12-31","commit":"5a1201e","pr":1982,"id":"frigate","name":"friGate (f3 vpn)","changes":[{"key":"logging.source_ip","from":"Logged (claimed)","to":"Unknown"},{"key":"ethics.misleading_claims","grade":"bad"}]},
+    {"date":"2026-12-31","commit":"5a1201e","pr":1982,"id":"ip-unblock","name":"IP Unblock","changes":[{"key":"jurisdiction.hq","from":"United Kingdom","to":"Unknown"},{"key":"jurisdiction.entities","removed":["United Kingdom"]},{"key":"logging.source_ip","from":"Logged (claimed)","to":"Unknown"}]},
+    {"date":"2026-12-31","commit":"5a1201e","pr":1982,"id":"splitvpn","name":"SplitVPN","changes":[{"key":"identity.legal_entity"}]},
+    {"date":"2026-12-31","commit":"5a1201e","pr":1982,"id":"vpn-point","name":"VPN Point","changes":[{"key":"logging.source_ip","from":"Unknown","to":"Not logged (claimed)","grade":"good"}]},
+    {"date":"2026-12-31","commit":"5a1201e","pr":1982,"id":"vpn-wave","name":"VPN Wave","changes":[{"key":"logging.traffic","from":"Not logged (claimed)","to":"Unknown"},{"key":"logging.timestamps","from":"Logged (claimed)","to":"Unknown"},{"key":"ethics.misleading_claims","grade":"bad"}]},
+    {"date":"2026-12-31","commit":"5a1201e","pr":1982,"id":"xsec","name":"XSec","changes":[{"key":"jurisdiction.hq","from":"Russia (claimed)","to":"Unknown"}]},
     {"date":"2026-12-31","commit":"01baa58","pr":1981,"id":"12vpx","name":"12VPX","changes":[{"key":"identity.founded"},{"key":"ethics.review_sites","grade":"bad"}]},
     {"date":"2026-12-31","commit":"01baa58","pr":1981,"id":"gotrusted","name":"GoTrusted","changes":[{"key":"identity.legal_entity","from":"Human 2, Inc. (verified)","to":"Human 2, Inc."},{"key":"identity.team","from":"Some people named","to":"Anonymous","grade":"bad"},{"key":"jurisdiction.hq","from":"United States (verified)","to":"United States"},{"key":"logging.timestamps"},{"key":"logging.bandwidth"},{"key":"account.personal_data","grade":"good"},{"key":"clients.platforms","removed":["iOS","Android"]},{"key":"clients.trackers","from":"Not checked","to":"Doesn't apply"},{"key":"clients.manual_config","removed":["OpenVPN"],"grade":"good"}]},
     {"date":"2026-12-31","commit":"01baa58","pr":1981,"id":"meile-dvpn","name":"Meile dVPN","changes":[{"key":"clients.trackers","from":"Not checked","to":"Doesn't apply"}]},
