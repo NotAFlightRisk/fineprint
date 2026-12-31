@@ -26,14 +26,27 @@ export const sortBy: Record<Sort, (a: Summary, b: Summary) => number> = {
 export const passes = (summary: Summary, must: string[]) =>
   must.every((id) => summary.checks.some((check) => check.id === id && check.grade === 'good'));
 
+const flat = (text: string) => text.toLowerCase().replace(/[^a-z\d]/g, '');
+// leaves off "vpn" too, even when it's only half typed
+const bare = (text: string) => flat(text.replace(/vpn|vp?$/gi, ''));
+
+/** So "ProtonVPN" finds Proton VPN, and "Surfshark VPN" finds Surfshark */
+export function matchesName(name: string, typed: string) {
+  const short = bare(typed);
+  return (
+    name.toLowerCase().includes(typed.trim().toLowerCase()) ||
+    flat(name) === flat(typed) ||
+    (short.length > 2 && bare(name).includes(short))
+  );
+}
+
 export function applyFilters(summaries: Summary[], { q, must, sort, incomplete }: Filters) {
-  const words = q.trim().toLowerCase();
   return summaries
     .filter(
       (summary) =>
-        summary.name.toLowerCase().includes(words) &&
+        matchesName(summary.name, q) &&
         passes(summary, must) &&
-        (incomplete || words !== '' || summary.complete >= minComplete)
+        (incomplete || q.trim() !== '' || summary.complete >= minComplete)
     )
     .toSorted((a, b) => sortBy[sort](a, b) || sortBy.name(a, b));
 }
