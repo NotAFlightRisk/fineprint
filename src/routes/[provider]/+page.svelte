@@ -66,7 +66,7 @@
     legalName: provider.criteria['identity.legal_entity']?.value ?? undefined,
     url: website,
     foundingDate: provider.criteria['identity.founded']?.value?.toString(),
-    address: { '@type': 'PostalAddress', addressCountry: hq }
+    address: hq ? { '@type': 'PostalAddress', addressCountry: hq } : undefined
   });
 </script>
 

@@ -129,7 +129,7 @@ function providerImage(summary: Summary, checked: string) {
         headline(summary.name, size),
         div(
           { alignItems: 'center', fontSize: 30, color: colour.muted },
-          img(countryFlag(summary.hq), 36, 27, { marginRight: 14 }),
+          ...(summary.hq ? [img(countryFlag(summary.hq), 36, 27, { marginRight: 14 })] : []),
           summary.where.join(' · ')
         )
       )

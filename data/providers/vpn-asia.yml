@@ -52,28 +52,27 @@ criteria:
     traffic:
       value: none
       evidence: claimed
-      sources: [privacy, vpnresellers-privacy]
+      sources: [privacy]
     dns:
-      value: none
-      evidence: claimed
-      note: VPN.asia's own policy doesn't mention DNS. This is from VPNresellers, which runs the servers.
-      sources: [vpnresellers-privacy]
+      value: null
+      note: VPN.asia doesn't say. VPNresellers, whose network it uses, says it doesn't log lookups.
+      sources: [privacy, vpnresellers-privacy]
     timestamps:
       value: none
       evidence: claimed
       note: >-
         Its affiliate page promises "no connection logs", but its privacy policy only rules out logging "any traffic or
-        use" of the VPN. VPNresellers, which runs the servers, says it doesn't keep connection times.
-      sources: [affiliate, privacy, vpnresellers-privacy]
+        use" of the VPN.
+      sources: [affiliate, privacy]
     bandwidth:
-      value: none
-      evidence: claimed
-      note: VPN.asia's own policy doesn't mention it. This is from VPNresellers, which runs the servers.
-      sources: [vpnresellers-privacy]
+      value: null
+      note: VPN.asia doesn't say. VPNresellers, whose network it uses, says it doesn't log how much each user uses.
+      sources: [privacy, vpnresellers-privacy]
     source_ip:
-      value: none
-      evidence: claimed
-      note: VPN.asia's own policy only covers visits to its website. This is from VPNresellers, which runs the servers.
+      value: null
+      note: >-
+        VPN.asia's policy only covers visits to its website. VPNresellers, whose network it uses, says it doesn't log your
+        IP address.
       sources: [privacy, vpnresellers-privacy]
     proven: []
     shared:
@@ -130,9 +129,8 @@ criteria:
 
   infra:
     ram_only:
-      value: all
-      evidence: claimed
-      note: This is from VPNresellers, which runs the servers. VPN.asia doesn't mention it.
+      value: null
+      note: VPN.asia doesn't say. VPNresellers, whose network it uses, says that its servers run from RAM.
       sources: [vpnresellers-privacy]
     hosting:
       value: null
