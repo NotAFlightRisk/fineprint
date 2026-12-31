@@ -112,9 +112,11 @@ export const redFlagsOf = (provider: Provider, criteria: Map<string, Criterion>)
     .toSorted((a, b) => Number(b.serious) - Number(a.serious));
 
 export const located = (provider: Provider, criteria: Map<string, Criterion>) =>
-  ['jurisdiction.hq', 'jurisdiction.eyes']
-    .filter((id) => provider.criteria[id])
-    .map((id) => formatValue(criteria.get(id)!, provider.criteria[id].value));
+  provider.criteria['jurisdiction.hq']?.value === null
+    ? ['Country unknown']
+    : ['jurisdiction.hq', 'jurisdiction.eyes']
+        .filter((id) => provider.criteria[id])
+        .map((id) => formatValue(criteria.get(id)!, provider.criteria[id].value));
 
 export const redFlags = (count: number) => `${count || 'No'} red flag${count === 1 ? '' : 's'}`;
 
@@ -139,7 +141,7 @@ export function summarise(provider: Provider, criteria: Map<string, Criterion>) 
     name: provider.name,
     icon: provider.icon,
     website: provider.criteria['identity.website'].value as string,
-    hq: provider.criteria['jurisdiction.hq'].value as string,
+    hq: provider.criteria['jurisdiction.hq'].value as string | null,
     where: located(provider, criteria),
     checks: checklist(provider, criteria),
     flags: flags.map(({ label, value }) => `${label}: ${value}`),

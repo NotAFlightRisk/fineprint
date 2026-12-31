@@ -1,8 +1,10 @@
 <script lang="ts">
-  let { code }: { code: string } = $props();
+  let { code }: { code: string | null } = $props();
 </script>
 
-<img class="flag" src="/flags/{code.toLowerCase()}.svg" alt="" width="16" height="12" />
+{#if code}
+  <img class="flag" src="/flags/{code.toLowerCase()}.svg" alt="" width="16" height="12" />
+{/if}
 
 <style>
   .flag {

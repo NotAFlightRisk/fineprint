@@ -44,6 +44,15 @@ describe('provider summary', () => {
     );
   });
 
+  it('owns up when nobody says where a provider is based', () => {
+    const homeless = {
+      ...provider.criteria,
+      'jurisdiction.hq': { ...provider.criteria['jurisdiction.hq'], value: null }
+    };
+    const summary = summarise({ ...provider, criteria: homeless }, criteria);
+    expect([summary.hq, summary.where]).toEqual([null, ['Country unknown']]);
+  });
+
   it('counts red flags in words', () => {
     expect([0, 1, 2].map(redFlags)).toEqual(['No red flags', '1 red flag', '2 red flags']);
     const said = (...flags: string[]) => verdict(summarise({ ...provider, flags }, criteria));
