@@ -1,0 +1,339 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: nVPN
+icon: nvpn.png
+checked: 2026-12-31
+
+criteria:
+  identity:
+    website:
+      value: https://nvpn.net
+      sources: [home]
+    legal_entity:
+      value: null
+      note: >-
+        Its site and terms name no company. The certificate it gives out for Android was made in 2013 by "MaXXim Ltd."
+        in Sarajevo, and nothing shows whether that's a registered company.
+      sources: [terms, android-cert]
+    owner:
+      value: null
+      note: It doesn't say who owns it.
+      sources: [terms]
+    founded:
+      value: 2010
+      note: Its domain was registered in June 2010.
+      sources: [rdap]
+    team:
+      value: anonymous
+      note: Its help pages are nearly all signed "Max Biggavelli", which its certificate has as "MaXXim Biggavelskie".
+      sources: [ports, android-cert]
+    sister_brands: []
+    acquisitions: []
+    funding:
+      value: [subscriptions]
+      sources: [order]
+
+  jurisdiction:
+    hq:
+      value: BA
+      evidence: claimed
+      note: >-
+        Its site doesn't say where it's based. Bosnia and Herzegovina comes from the certificate it gives out for
+        Android, which has a second address in the Seychelles.
+      sources: [android-cert]
+    entities:
+      value: null
+      note: It names no registered company.
+      sources: [terms]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    dns:
+      value: null
+      note: The policy says it doesn't log the websites you visit or "any other activities", but doesn't mention DNS lookups.
+      sources: [privacy]
+    timestamps:
+      value: none
+      evidence: claimed
+      note: The policy says it doesn't log how long your sessions last.
+      sources: [privacy]
+    bandwidth:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    source_ip:
+      value: none
+      evidence: claimed
+      note: The policy says this goes for connecting, ordering and signing in to your account.
+      sources: [privacy]
+    proven: []
+    policy: https://nvpn.net/tos.php#privacy_policy
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents:
+      value: []
+      note: It said in 2019 that it had lost over 30 servers through the years, all because of customers running malware.
+      sources: [ports]
+    disclosure: false
+
+  account:
+    email:
+      value: optional
+      note: The policy says that it doesn't have to be a working one if you pay with Bitcoin.
+      sources: [privacy]
+    personal_data: []
+    payment:
+      value: [paypal, bitcoin]
+      note: >-
+        Skrill works too. The order page still names cards, Monero, gift cards and others, but the form only offers these
+        three.
+      sources: [order, order-form]
+
+  security:
+    protocols:
+      value: [wireguard, openvpn, ikev2, other]
+      note: >-
+        Also L2TP/IPsec, plus Squid and SOCKS5 proxies. The certificate in its IKEv2 guide ran out in September 2024.
+      sources: [home, ikev2-guide, ikev2-cert]
+    post_quantum:
+      value: none
+      note: >-
+        Its guide says OpenVPN's tls-crypt gives "poor-man's" post-quantum security. That hides the key exchange, but it
+        isn't a quantum-proof one.
+      sources: [dpi]
+    kill_switch:
+      value: app
+      evidence: claimed
+      note: Only in its Android app. On a computer, its guides point you to other companies' tools and firewalls.
+      sources: [android-guide, watchdog]
+    dns:
+      value: first_party
+      evidence: claimed
+      note: On its own servers since 2019, but the setup script it gives people using a Linux server switches them to Google's DNS.
+      sources: [home, linux-guide, linux-script]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: rented
+      evidence: claimed
+      note: It warns that a server provider can suspend a server or take an address back at any time.
+      sources: [ip-types, ports]
+    virtual_locations:
+      value: none
+      evidence: claimed
+      note: It says the server is really in the country you order, even when a website shows a different one.
+      sources: [locations]
+    countries:
+      value: 8
+      note: Its homepage says both that it has 56 servers and that you can switch between 56 countries. The shop only sells these eight.
+      sources: [order-countries, home]
+    server_countries:
+      value: [BY, CA, CH, DE, FR, RU, SE, UA]
+      note: The Russian one is in Kaliningrad.
+      sources: [order-countries]
+
+  features:
+    connections:
+      value: 5
+      grade: ok
+      note: >-
+        One device per protocol, and two of the five are proxies rather than a VPN. Two devices on OpenVPN keep knocking
+        each other off.
+      sources: [connections]
+    multihop: false
+    obfuscation:
+      value: [stunnel]
+      note: Its guide also covers obfsproxy and OpenVPN's own tls-crypt.
+      sources: [dpi]
+    port_forwarding:
+      value: true
+      note: Some locations let you pick a port, for more money. The rest give you random ones that change every 12 hours.
+      sources: [ports]
+    split_tunnel:
+      value: true
+      evidence: claimed
+      note: Only in its Android app, which can leave out the apps you choose.
+      sources: [android-app]
+    blocking: []
+    dedicated_ip:
+      value: true
+      note: $8 a month instead of $6.
+      sources: [order]
+    data_cap:
+      value: unlimited
+      note: The terms let it cut off anyone whose use it calls unreasonable, without giving a figure.
+      sources: [order, terms]
+    censorship:
+      value: [CN, IR, QA, TR]
+      sources: [home]
+
+  clients:
+    platforms:
+      value: [android]
+      note: >-
+        The Android app is a test build from May 2018 that you download from its own site. Everything else goes through
+        the standard OpenVPN and WireGuard apps, or what's built into your device.
+      sources: [android-guide, android-app]
+    open_source: none
+    telemetry:
+      value: null
+      note: Its terms don't mention what the Android app sends.
+      sources: [terms]
+    trackers:
+      value: 0
+      evidence: tested
+      note: None in the 2018 app on its site, checked against Exodus Privacy's tracker list.
+      sources: [android-app, exodus-signatures]
+    fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [wireguard-guide, android-guide]
+    releases:
+      value:
+        - platform: android
+          date: 2018-05-11
+          source: android-app
+
+  pricing:
+    monthly:
+      value: { amount: 6, currency: USD }
+      note: On a shared IP address.
+      sources: [order]
+    best:
+      value: { amount: 3.33, currency: USD }
+      note: $40 a year.
+      sources: [order]
+    best_term:
+      value: 12
+      sources: [order]
+    renewal_increase:
+      value: null
+      note: It doesn't say what it costs to renew.
+      sources: [ending]
+    free_tier: false
+    refund_days:
+      value: 3
+      note: >-
+        Only if its service is down or you can't get connected, and even then it's up to them. The homepage just says "3
+        Day Money Back Guarantee".
+      sources: [refunds, home]
+    cancel:
+      value: self
+      note: There's nothing to cancel, as it doesn't charge you again by itself.
+      sources: [ending]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        It promises to be "100% Safe" and "100% stealth and Anonymous", and says that you can switch between 56 countries.
+        The shop sells eight.
+      sources: [home, order-countries]
+    affiliates: false
+    review_sites: false
+    activism:
+      value: true
+      note: It gave $2,650 towards OpenVPN's security audit in 2016.
+      sources: [ostif]
+
+  other:
+    concerns:
+      value:
+        - title: Its Android app is an unfinished test build
+          summary: >-
+            The Android app on its site is from 2018 and was left in debug mode, so anyone who can plug into your unlocked
+            phone could read what the app has saved.
+          severity: minor
+          source: android-app
+    support:
+      value: [tickets]
+      sources: [contact]
+
+refs:
+  home:
+    url: https://nvpn.net/
+    title: nVPN homepage
+  terms:
+    url: https://nvpn.net/tos.php
+    title: nVPN terms of service
+  privacy:
+    url: https://nvpn.net/tos.php#privacy_policy
+    title: nVPN privacy policy, in its terms
+  refunds:
+    url: https://nvpn.net/tos.php#refunds
+    title: nVPN refund policy, in its terms
+  order:
+    url: https://nvpn.net/order.php
+    title: nVPN prices
+  order-countries:
+    url: https://nvpn.net/order.php?step=1
+    title: nVPN order form, countries
+  order-form:
+    url: https://nvpn.net/order.php?step=2&choice=SWE
+    title: nVPN order form, payment options
+  contact:
+    url: https://support.nvpn.net/Tickets/Submit
+    title: nVPN support tickets
+  rdap:
+    url: https://rdap.verisign.com/net/v1/domain/nvpn.net
+    title: Domain registration record for nvpn.net
+  android-guide:
+    url: https://support.nvpn.net/Knowledgebase/Article/View/331/31/how-to-setup-nvpn-on-android
+    title: How to setup nVPN on Android
+  android-app:
+    url: https://nvpn.net/tools/android/nVPN-2.5.apk
+    title: nVPN's Android app (APK download)
+  android-cert:
+    url: https://nvpn.net/tools/nVPN.p12
+    title: nVPN's certificate for Android (download, the password is nVPN)
+  ikev2-guide:
+    url: https://support.nvpn.net/Knowledgebase/Article/View/408/51/how-to-use-our-ipsec-rsa-ikev2
+    title: How to use our IPSec RSA (IKEv2)
+  ikev2-cert:
+    url: https://nvpn.net/tools/client.p12
+    title: nVPN's certificate for IKEv2 (download, the password is nvpn)
+  wireguard-guide:
+    url: https://support.nvpn.net/Knowledgebase/Article/View/428/51/how-to-use-our-wireguard
+    title: How to use our WireGuard
+  linux-guide:
+    url: https://support.nvpn.net/Knowledgebase/Article/View/151/31/how-to-setup-on-linux-ubuntu
+    title: How to setup on Linux Ubuntu
+  linux-script:
+    url: https://nvpn.net/tools/openvpn_linux_setup.sh
+    title: nVPN's Linux setup script
+  ports:
+    url: https://support.nvpn.net/Knowledgebase/Article/View/427/1/difference-between-dynamic-and-static-ports
+    title: Difference between dynamic and static ports
+  watchdog:
+    url: https://support.nvpn.net/Knowledgebase/Article/View/374/72/how-to-prevent-an-ip-leak-with-watchdog
+    title: How to prevent an IP leak with Watchdog
+  ip-types:
+    url: https://support.nvpn.net/Knowledgebase/Article/View/211/41/whats-the-difference-between-a-shared-and-dedicated-ip
+    title: What's the difference between a shared and dedicated IP
+  locations:
+    url: https://support.nvpn.net/Knowledgebase/Article/View/271/41/i-ordered-country-xxx-but-some-websites-show-a-different-country
+    title: I ordered country XXX, but some websites show a different country
+  connections:
+    url: https://support.nvpn.net/Knowledgebase/Article/View/341/41/are-multiple-connections-allowed
+    title: Are multiple connections allowed
+  dpi:
+    url: https://support.nvpn.net/Knowledgebase/Article/View/416/72/how-to-bypass-dpi-deep-packet-inspection
+    title: How to bypass DPI (deep packet inspection)
+  ending:
+    url: https://support.nvpn.net/Knowledgebase/Article/View/21/11/how-do-i-end-my-subscription
+    title: How do I end my subscription
+  ostif:
+    url: https://ostif.org/ostif-is-beginning-a-fundraiser-for-openvpn-lets-get-it-audited/
+    title: OSTIF's fundraiser for the OpenVPN audit
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
