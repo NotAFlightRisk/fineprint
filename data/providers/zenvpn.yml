@@ -62,12 +62,11 @@ criteria:
       note: It counts how much data you've used against your allowance.
       sources: [us-location]
     source_ip:
-      value: 'yes'
-      evidence: claimed
+      value: null
       note: >-
-        The policy covers the IP addresses of devices that use the service, with no time limit. In 2023 it said it kept
-        the one you connected from for six months.
-      sources: [privacy, privacy-2023]
+        Its site says no logs are stored, but the policy lists IP addresses among the data it may collect, without leaving
+        out the VPN. In 2023 it said it kept the one you connected from for six months.
+      sources: [us-location, privacy, privacy-2023]
     proven: []
     policy: https://zenvpn.net/privacy-policy/
     shared:
