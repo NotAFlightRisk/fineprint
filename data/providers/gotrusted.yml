@@ -10,7 +10,6 @@ criteria:
       sources: [home]
     legal_entity:
       value: Human 2, Inc.
-      evidence: verified
       note: Its terms call it a Florida corporation, and its VPN patent names the company as Human 2, Inc., trading as GoTrusted.
       sources: [terms, patent]
     owner:
@@ -22,9 +21,9 @@ criteria:
       note: It says it's been online since 2005, and its domain was registered that December.
       sources: [support, rdap]
     team:
-      value: partial
-      note: Its site names no one, but its VPN patent names David Lonardo and Dirk Tennie as the people behind it.
-      sources: [patent]
+      value: anonymous
+      note: Its site names no one. Its VPN patent lists two inventors, without saying whether they run it.
+      sources: [home, patent]
     sister_brands: []
     acquisitions: []
     funding:
@@ -34,7 +33,6 @@ criteria:
   jurisdiction:
     hq:
       value: US
-      evidence: verified
       note: It's a Florida company, with an address in Stuart.
       sources: [terms, home]
     entities:
@@ -54,10 +52,13 @@ criteria:
       sources: [privacy]
     timestamps:
       value: null
-      note: Its policy doesn't say whether it keeps connection times.
+      note: >-
+        Its policy says it may gather "data on connection information", including the timing of every packet in a session,
+        without saying whether that's kept per user or for how long.
       sources: [privacy]
     bandwidth:
       value: null
+      note: Its policy says it may record the size of every packet, without saying whether it adds that up per user.
       sources: [privacy]
     source_ip:
       value: null
@@ -84,7 +85,10 @@ criteria:
       value: required
       note: Your email address is your login.
       sources: [terms]
-    personal_data: []
+    personal_data:
+      value: []
+      note: The policy says that it needs your name and billing address too, to take the payment.
+      sources: [sign-up, privacy]
     payment:
       value: [card, paypal]
       note: Companies can pay by invoice or an account code instead.
@@ -144,17 +148,23 @@ criteria:
 
   clients:
     platforms:
-      value: [windows, macos, ios, android]
+      value: [windows, macos]
       note: >-
-        Only Windows and macOS have a GoTrusted app. The iPhone app its download page links to has gone from the App
-        Store, and both phones otherwise connect through standard apps or manual setup.
-      sources: [download]
+        Its site says that it works on phones and Linux too, but the iPhone app its download page links to has gone from
+        the App Store, and Android is set up by hand.
+      sources: [download, home]
     open_source: none
     telemetry:
       value: null
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [download]
     fdroid: false
     manual_config:
-      value: [wireguard, openvpn]
+      value: [wireguard]
+      note: You have to sign in to get them.
       sources: [download, support]
 
   pricing:
@@ -211,6 +221,9 @@ refs:
   privacy:
     url: https://www.gotrusted.com/privacy.php
     title: GoTrusted privacy policy
+  sign-up:
+    url: https://www.gotrusted.com/signup.php
+    title: GoTrusted sign-up page
   support:
     url: https://www.gotrusted.com/support.php
     title: GoTrusted support and FAQ

@@ -271,9 +271,9 @@ criteria:
     review_sites:
       value: true
       note: >-
-        Its site has a "Best VPN for China" page, written as if by someone else, that puts 12VPX first and calls it
-        "clearly our favorite".
-      sources: [best-vpn]
+        Its "Best VPN for China" list, on both its own site and best-vpn-for-china.com, puts 12VPX first and calls it
+        "clearly our favorite", without saying that 12VPX is behind it.
+      sources: [best-vpn, best-vpn-owner]
     activism: false
 
   other:
@@ -352,8 +352,11 @@ refs:
     url: https://12vpx.com/en/the-affiliate-program
     title: 12VPX affiliate programme
   best-vpn:
+    url: https://best-vpn-for-china.com/en/best-vpn-for-china.com
+    title: Best VPN for China, on best-vpn-for-china.com
+  best-vpn-owner:
     url: https://12vpx.com/en/best-vpn-for-china.com
-    title: Best VPN for China, on 12vpx.com
+    title: The same page on 12vpx.com
   faq:
     url: https://12vpx.com/en/faq
     title: 12VPX FAQ
