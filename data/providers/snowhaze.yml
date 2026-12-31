@@ -1,0 +1,362 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: SnowHaze
+icon: snowhaze.png
+checked: 2026-12-31
+
+criteria:
+  identity:
+    website:
+      value: https://snowhaze.com
+      sources: [vpn]
+    legal_entity:
+      value: Illotros GmbH
+      note: Active on the Swiss register as CHE-257.060.354.
+      sources: [terms, register]
+    owner:
+      value: null
+      grade: na
+      note: The Swiss register lists six people as its shareholders, and no parent company.
+      sources: [register]
+    founded:
+      value: 2017
+      note: The company was founded in 2016 and added the VPN in September 2017.
+      sources: [launch, about]
+    team:
+      value: public
+      note: The five people behind it are named, with photos.
+      sources: [about, register]
+    sister_brands: []
+    funding:
+      value: [subscriptions]
+      note: VPN subscriptions pay for the free browser too.
+      sources: [faq]
+
+  jurisdiction:
+    hq:
+      value: CH
+      sources: [terms, register]
+    entities:
+      value: [CH]
+      sources: [register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    dns:
+      value: none
+      evidence: claimed
+      note: The policy says it doesn't monitor or log any activity, without mentioning DNS separately.
+      sources: [privacy]
+    timestamps:
+      value: none
+      evidence: claimed
+      note: It says the server discards everything as soon as you disconnect.
+      sources: [faq]
+    bandwidth:
+      value: none
+      evidence: claimed
+      note: It only looks at each server's total, to know when to add capacity.
+      sources: [privacy, faq]
+    source_ip:
+      value: temporary
+      evidence: claimed
+      note: Kept on the VPN server while you're connected, then deleted.
+      sources: [privacy]
+    proven:
+      value: []
+      note: >-
+        It publishes a script for checking the code that hands out its login tokens, but that doesn't cover what the VPN
+        servers log.
+      sources: [zka-code]
+    policy: https://snowhaze.com/en/privacy-policy.html
+    shared:
+      value: service_providers
+      note: Only the payment processors, which are Apple, Stripe and CoinPayments.
+      sources: [privacy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents:
+      value:
+        - date: 2020-08-04
+          summary: >-
+            A server misconfiguration let some OpenVPN clients send DNS queries to a third party. SnowHaze fixed it and
+            published an advisory.
+          handled: well
+          source: advisories
+        - date: 2019-10-24
+          summary: >-
+            The browser could run JavaScript on sites where you'd blocked it (CVE-2019-18949). It was fixed in version
+            2.6.6, with an advisory.
+          handled: well
+          source: advisories
+      note: It's published advisories for four other bugs in the browser too.
+      sources: [advisories, cve]
+    disclosure:
+      value: true
+      sources: [security-txt, advisories]
+
+  account:
+    email:
+      value: optional
+      note: You can sign up with a secret code instead, which it can't recover if you lose it.
+      sources: [signup, zka]
+    personal_data: []
+    payment:
+      value: [card, app_store, bitcoin, other_crypto, monero, cash]
+      note: Crypto goes through CoinPayments, which needs an email address.
+      sources: [payment, plans]
+    retention:
+      value: no_limit
+      note: The policy only says it keeps personal data "for as long as is necessary".
+      sources: [privacy]
+    deletion:
+      value: self
+      note: In the iOS app or the web dashboard.
+      sources: [app-store, dashboard]
+
+  security:
+    protocols:
+      value: [openvpn, ikev2]
+      note: The iOS app connects over IKEv2, which it calls IPsec. Everything else uses OpenVPN.
+      sources: [features, vpn-tutorials, ios-vpn-code]
+    post_quantum:
+      value: none
+      note: Its OpenVPN servers use ordinary ECDHE keys.
+      sources: [features]
+    kill_switch:
+      value: null
+      note: Nothing says its apps block traffic while the VPN is down.
+      sources: [features, vpn-tutorials]
+    dns:
+      value: null
+      note: It advertises DNS leak protection, without saying whose DNS servers it uses.
+      sources: [features]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: null
+      note: It says it only uses dedicated servers, but not who owns them.
+      sources: [servers]
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    countries:
+      value: 9
+      sources: [features]
+    server_countries:
+      value: [CH, US, CA, DE, FR, GB, AU, SG, PL]
+      sources: [app-store]
+
+  features:
+    connections:
+      value: null
+      note: A subscription works across your devices, but it doesn't say how many can connect at once.
+      sources: [account-tutorials]
+    multihop: false
+    obfuscation:
+      value: null
+      note: One server uses TCP port 443 to get past firewalls, but it doesn't say whether that disguises the traffic.
+      sources: [features, vpn]
+    port_forwarding: false
+    split_tunnel: false
+    blocking:
+      value: []
+      note: The browser blocks ads, trackers and dangerous sites itself, separately from the VPN.
+      sources: [features]
+    data_cap:
+      value: unlimited
+      sources: [faq]
+
+  clients:
+    platforms:
+      value: [ios, windows, macos]
+      note: >-
+        Android and Linux need someone else's OpenVPN app, and the Windows client needs OpenVPN GUI installed alongside
+        it. The Firefox extension doesn't include the VPN.
+      sources: [app-store, download, vpn-tutorials]
+    open_source:
+      value: some
+      note: >-
+        The published code is out of date. It stops at iOS 3.3 from 2022 and desktop client 1.0.1 from 2020, while the
+        current versions are 3.4.2, and 1.1.3 on Windows.
+      sources: [ios-code, desktop-code, download]
+    telemetry:
+      value: none
+      evidence: claimed
+      note: It only gets Apple's own usage and crash stats, from people who share those with developers.
+      sources: [faq, privacy]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [vpn-tutorials]
+    fdroid: false
+    manual_config:
+      value: [openvpn]
+      sources: [vpn-tutorials]
+    releases:
+      value:
+        - platform: ios
+          date: 2025-06-15
+          source: app-store
+    store_label:
+      value: not_collected
+      sources: [app-store-ie]
+    verifiable:
+      value: [signed]
+      note: SHA-256 checksums for the Windows and Mac clients.
+      sources: [download]
+
+  pricing:
+    monthly:
+      value: { amount: 6.99, currency: USD }
+      note: On the US App Store. It's CHF 7 on its website, or $8.05. There's also a weekly plan there at CHF 3.50.
+      sources: [app-store, plans]
+    best:
+      value: { amount: 4, currency: USD }
+      note: $47.99 a year on the US App Store. It's CHF 50 on its website, or $57.53.
+      sources: [app-store, plans]
+    best_term:
+      value: 12
+      sources: [plans]
+    renewal_increase:
+      value: 0
+      sources: [plans, terms]
+    free_tier:
+      value: false
+      note: The browser is free, but the VPN isn't.
+      sources: [features, plans]
+    refund_days:
+      value: 0
+      note: >-
+        The terms call website sales final and leave App Store refunds to Apple, though its FAQ promises "a full refund"
+        if you're still not happy. It hasn't declared itself a trader on the App Store, which Apple says means EU
+        consumer rights don't cover your contract with it.
+      sources: [terms, faq, app-store-ie]
+    trial_days:
+      value: null
+      note: Its App Store listing mentions a free trial, but not how long it is. The app's 2022 code said 7 days.
+      sources: [app-store, ios-strings]
+    cancel:
+      value: self
+      note: Through your Apple subscription settings, if you subscribed there.
+      sources: [account-tutorials, terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        It sells "the first fully anonymous VPN" and says "Nothing is saved, really nothing", but its policy says your
+        IP address is stored while you're connected. Its FAQ accuses other VPNs of lying about being "100% anonymous".
+      sources: [app-store, privacy, faq]
+    affiliates:
+      value: false
+      sources: [faq]
+    review_sites:
+      value: false
+      sources: [ethics-post]
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      note: Also a contact form and Wire.
+      sources: [contact]
+
+refs:
+  vpn:
+    url: https://snowhaze.com/en/vpn.html
+    title: SnowHaze VPN
+  features:
+    url: https://snowhaze.com/en/browser.html
+    title: SnowHaze browser and VPN feature list
+  about:
+    url: https://snowhaze.com/en/about.html
+    title: About SnowHaze
+  privacy:
+    url: https://snowhaze.com/en/privacy-policy.html
+    title: SnowHaze Privacy Policy (last updated 28 July 2020)
+  terms:
+    url: https://snowhaze.com/en/terms-of-service.html
+    title: SnowHaze Terms of Service (last updated 28 July 2020)
+  faq:
+    url: https://snowhaze.com/en/support-FAQ.html
+    title: SnowHaze Frequently Asked Questions
+  zka:
+    url: https://snowhaze.com/en/support-resources.html
+    title: How Zero-Knowledge Auth (ZKA) protects your anonymity
+  zka-code:
+    url: https://github.com/snowhaze/zka-sgx
+    title: SnowHaze Zero-Knowledge Verification on GitHub
+  vpn-tutorials:
+    url: https://snowhaze.com/en/support-tutorials-vpn.html
+    title: SnowHaze VPN tutorials
+  account-tutorials:
+    url: https://snowhaze.com/en/support-tutorials-account.html
+    title: SnowHaze account tutorials
+  contact:
+    url: https://snowhaze.com/en/support-contact.html
+    title: SnowHaze contact page
+  download:
+    url: https://snowhaze.com/en/download.html
+    title: SnowHaze downloads
+  plans:
+    url: https://snowhaze.com/plans.php?lang=en
+    title: SnowHaze VPN plans and prices
+  signup:
+    url: https://dashboard.snowhaze.com/en/2-RegisterPage.html
+    title: SnowHaze sign-up page
+  payment:
+    url: https://dashboard.snowhaze.com/en/3-PaymentPage.html
+    title: SnowHaze payment page
+  dashboard:
+    url: https://dashboard.snowhaze.com/en/5-DashboardPage.html
+    title: SnowHaze dashboard page
+  advisories:
+    url: https://snowhaze.com/ssa.txt
+    title: SnowHaze security advisories
+  security-txt:
+    url: https://snowhaze.com/.well-known/security.txt
+    title: SnowHaze security.txt
+  cve:
+    url: https://www.cve.org/CVERecord?id=CVE-2019-18949
+    title: CVE-2019-18949
+  launch:
+    url: https://blog.snowhaze.com/snowhaze-2-0/
+    title: SnowHaze 2.0 (1 September 2017)
+  servers:
+    url: https://blog.snowhaze.com/why-the-number-of-ips-and-servers-might-be-the-wrong-metric-when-choosing-a-vpn/
+    title: Why the number of IPs and servers might be the wrong metric when choosing a VPN (20 July 2018)
+  ethics-post:
+    url: https://blog.snowhaze.com/about-business-ethics-and-vpns/
+    title: About Business Ethics and VPNs (27 April 2019)
+  app-store:
+    url: https://apps.apple.com/us/app/snowhaze/id1121026941
+    title: SnowHaze on the App Store (US)
+  app-store-ie:
+    url: https://apps.apple.com/ie/app/snowhaze/id1121026941
+    title: SnowHaze on the App Store (Ireland), with the trader status
+  ios-code:
+    url: https://github.com/snowhaze/SnowHaze-iOS
+    title: SnowHaze for iOS on GitHub
+  ios-vpn-code:
+    url: https://github.com/snowhaze/SnowHaze-iOS/blob/master/SnowHaze/VPNManager.swift
+    title: SnowHaze for iOS 3.3, VPNManager.swift
+  ios-strings:
+    url: https://github.com/snowhaze/SnowHaze-iOS/blob/master/SnowHaze/en.lproj/Localizable.strings
+    title: SnowHaze for iOS 3.3, English app text
+  desktop-code:
+    url: https://github.com/snowhaze/desktop-vpn-client
+    title: SnowHaze desktop VPN client on GitHub
+  register:
+    url: https://www.zefix.ch/ZefixREST/api/v1/firm/1255591.json
+    title: Illotros GmbH (CHE-257.060.354), Swiss commercial register
