@@ -1,0 +1,355 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: NetShade
+icon: netshade.png
+checked: 2026-12-31
+
+criteria:
+  identity:
+    website:
+      value: https://www.raynersw.com/netshade
+      sources: [home]
+    legal_entity:
+      value: Rayner Software LLC
+      note: A California company, based in Moraga.
+      sources: [agreement, contact]
+    owner:
+      value: null
+      grade: na
+      note: Its founder, Tyler Rayner, owns it himself.
+      sources: [transparency]
+    founded:
+      value: 2013
+      note: It started in 2003 as a proxy app for the Mac. The VPN came to the iOS app in March 2013.
+      sources: [home, app-store, mactech-2012]
+    team:
+      value: partial
+      note: It only names its founder and owner, Tyler Rayner.
+      sources: [transparency]
+    sister_brands:
+      value: [Hop]
+      note: Hop turns your own Mac into a VPN server.
+      sources: [hop]
+    acquisitions:
+      value: []
+      sources: [faq]
+    funding:
+      value: [subscriptions]
+      sources: [store]
+
+  jurisdiction:
+    hq:
+      value: US
+      sources: [faq]
+    entities:
+      value: [US]
+      sources: [faq]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [transparency]
+    dns:
+      value: none
+      evidence: claimed
+      note: It says it doesn't log the sites you connect to, without mentioning DNS separately.
+      sources: [transparency]
+    timestamps:
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        It keeps when each account last logged in and how many times it has, with no time limit given. Its user agreement
+        also says it tries to identify the user behind a copyright complaint.
+      sources: [policies, agreement]
+    bandwidth:
+      value: aggregate
+      evidence: claimed
+      note: Its servers record data totals, which it says aren't useful for profiling anyone.
+      sources: [transparency]
+    source_ip:
+      value: 'yes'
+      evidence: claimed
+      note: It keeps the last IP address each account connected from, with no time limit given.
+      sources: [policies]
+    proven: []
+    policy: https://www.raynersw.com/netshade/policies
+    shared:
+      value: service_providers
+      note: Chase and PayPal take the payments. It says it only hands data over for a search warrant or legal order.
+      sources: [policies]
+
+  transparency:
+    audits: []
+    report: none
+    canary:
+      value: none
+      note: Its transparency page has an undated line saying it has never had a National Security Letter, not a regularly updated canary.
+      sources: [transparency]
+    bug_bounty: false
+    incidents:
+      value:
+        - date: 2019-09-30
+          summary: >-
+            A bug in its checkout could show customers a page of raw database code with their own payment details in it.
+            It turned the error messages off and says nobody else saw them.
+          handled: well
+          source: sql-incident
+        - date: 2015-07-15
+          summary: >-
+            A third-party captcha on its support page opened pop-ups offering a fake NetShade installer. It deleted the
+            captcha once a user reported it, and says its own servers weren't broken into.
+          handled: well
+          source: captcha-incident
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [contact]
+
+  account:
+    email:
+      value: required
+      note: The Mac app turns down disposable addresses.
+      sources: [mac-app]
+    personal_data:
+      value: [name]
+      note: The Mac app's sign-up form asks for your first and last name.
+      sources: [mac-app]
+    payment:
+      value: [card, paypal, app_store]
+      note: It keeps your card number on its own server if you turn on auto-renew.
+      sources: [policies]
+    retention:
+      value: null
+      note: It doesn't say how long it keeps account and order records.
+      sources: [policies]
+    deletion:
+      value: self
+      note: In the iOS app.
+      sources: [app-store]
+
+  security:
+    protocols:
+      value: [openvpn, ikev2]
+      note: OpenVPN on the Mac and IKEv2 on iOS. Its HTTP and SOCKS proxy modes aren't encrypted.
+      sources: [home, glossary]
+    post_quantum:
+      value: none
+      note: The Mac app's OpenVPN uses OpenSSL 1.1.1, which has none.
+      sources: [mac-app]
+    kill_switch:
+      value: app
+      evidence: claimed
+      note: In the Mac app. It doesn't say the iOS app has one.
+      sources: [home, mac-changelog]
+    dns:
+      value: first_party
+      evidence: claimed
+      sources: [glossary]
+    ipv6:
+      value: blocked
+      evidence: claimed
+      note: The Mac app turns IPv6 off when a server only handles IPv4. Some servers send it through the VPN.
+      sources: [glossary]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say whether its servers run from memory.
+    hosting:
+      value: mixed
+      note: Some are its own machines in data centres, and the rest are leased.
+      sources: [transparency]
+    virtual_locations:
+      value: null
+      note: >-
+        It doesn't say for the VPN. The free tier of its separate DNS service lists 13 countries, all run from one server in France.
+      sources: [home, dns-service]
+    servers:
+      value: 24
+      sources: [home]
+    countries:
+      value: 18
+      sources: [home]
+
+  features:
+    connections:
+      value: unlimited
+      note: The FAQ still says up to five Macs and five iOS devices.
+      sources: [store, faq]
+    multihop: false
+    obfuscation:
+      value: [stunnel]
+      note: In the Mac app. It says NetShade is still blocked in parts of China, Iran, Bahrain, the UAE, Singapore and Oman.
+      sources: [blocking, faq]
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: By website rather than by app, in the Mac app.
+      sources: [mac-app]
+    blocking: []
+    torrenting:
+      value: null
+      note: >-
+        Sharing copyrighted files is banned, and three copyright complaints in a year gets your account closed. It doesn't
+        say anything about other torrents.
+      sources: [agreement]
+    data_cap:
+      value: unlimited
+      sources: [store]
+    custom_dns:
+      value: true
+      note: In the Mac app.
+      sources: [mac-app]
+
+  clients:
+    platforms:
+      value: [macos, ios]
+      note: The current Mac app still bundles OpenVPN 2.5.4 from 2021, and stunnel with OpenSSL 1.0.2q from 2018.
+      sources: [mac-app, app-store]
+    open_source: none
+    telemetry:
+      value: null
+      note: >-
+        The App Store label says the iOS app may collect crash data, and the policy doesn't mention it or say whether you
+        can turn it off.
+      sources: [app-store, policies]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [home]
+    fdroid: false
+    releases:
+      value:
+        - platform: macos
+          date: 2025-09-22
+          source: mac-app
+        - platform: ios
+          date: 2025-09-17
+          source: app-store
+    store_label:
+      value: not_linked
+      sources: [app-store]
+    tv:
+      value: [apple_tv]
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: null
+      note: The shortest plan in its store is 90 days for $19. Accounts can renew by the month, but it doesn't advertise the price.
+      sources: [store, account]
+    best:
+      value: { amount: 3.58, currency: USD }
+      note: $129 for three years with auto-renew on, or $149 without. The cheaper $29 a year plan is only for the unencrypted proxies.
+      sources: [store]
+    best_term:
+      value: 36
+      sources: [store]
+    renewal_increase:
+      value: 0
+      sources: [store]
+    free_tier: false
+    refund_days:
+      value: 30
+      sources: [faq]
+    refund_terms:
+      value: [app_store_excluded]
+      sources: [faq]
+    trial_days:
+      value: 10
+      note: In the iOS app.
+      sources: [app-store]
+    cancel:
+      value: self
+      grade: ok
+      note: >-
+        On its account page, but it says you can only cancel after the first renewal has gone through, so auto-renew bills
+        you at least twice. That's why it's graded ok rather than good.
+      sources: [store]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its FAQ calls its proxy servers "fully anonymous" and says "we do not collect data on our users beyond a basic
+        customer information record", while the policy keeps each account's last IP address and login time.
+      sources: [faq, policies]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    concerns:
+      value:
+        - title: Its servers run an outdated operating system
+          summary: It says its servers run CentOS 7 or 8 and are kept up to date, but those stopped getting updates in 2024 and 2021.
+          severity: minor
+          source: transparency
+      sources: [centos-7, centos-8]
+    support:
+      value: [email]
+      note: There's also a contact form.
+      sources: [contact]
+
+refs:
+  dns-service:
+    url: https://www.raynersw.com/netshade_dns
+    title: NetShade DNS
+  home:
+    url: https://www.raynersw.com/netshade
+    title: NetShade homepage
+  policies:
+    url: https://www.raynersw.com/netshade/policies
+    title: NetShade policies (privacy, returns, logging and data retention)
+  agreement:
+    url: https://www.raynersw.com/netshade/user-agreement
+    title: NetShade Terms of Use
+  transparency:
+    url: https://www.raynersw.com/netshade/transparency
+    title: NetShade Transparency
+  faq:
+    url: https://www.raynersw.com/netshade/faq
+    title: NetShade FAQ
+  glossary:
+    url: https://www.raynersw.com/netshade/glossary
+    title: NetShade glossary
+  blocking:
+    url: https://www.raynersw.com/netshade/the-current-state-of-vpn-blocking
+    title: How VPN Connections get Blocked (23 February 2023)
+  store:
+    url: https://www.raynersw.com/store
+    title: Rayner Software store
+  account:
+    url: https://www.raynersw.com/netshade/account
+    title: NetShade account page
+  contact:
+    url: https://www.raynersw.com/contact
+    title: Rayner Software support
+  hop:
+    url: https://www.raynersw.com/hop
+    title: Hop homepage
+  sql-incident:
+    url: https://www.raynersw.com/sql-display-incident
+    title: 'Incident summary: SQL display (30 September 2019)'
+  captcha-incident:
+    url: https://www.raynersw.com/sweetcaptcha-incident
+    title: 'Incident summary: SweetCaptcha malware (7 June 2019)'
+  mac-app:
+    url: https://www.raynersw.com/netshade/download
+    title: NetShade for Mac 8.5.6 (released 22 September 2025)
+  mac-changelog:
+    url: https://www.raynersw.com/netshade/changelog-mac
+    title: NetShade for Mac changelog
+  app-store:
+    url: https://apps.apple.com/us/app/netshade/id443928838
+    title: NetShade on the App Store (US)
+  mactech-2012:
+    url: https://www.mactech.com/2012/05/09/netshade-5-for-mac-build-on-new-server-architecture/
+    title: MacTech, NetShade 5 for Mac build on new server architecture (9 May 2012)
+  centos-7:
+    url: https://www.redhat.com/en/topics/linux/centos-linux-eol
+    title: Red Hat, What to know about CentOS Linux EOL
+  centos-8:
+    url: https://www.centos.org/centos-linux-eol/
+    title: CentOS Project, CentOS Linux 8 end of life
