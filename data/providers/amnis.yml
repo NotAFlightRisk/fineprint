@@ -12,10 +12,9 @@ criteria:
     legal_entity:
       value: null
       note: >-
-        Amnis names no seller anywhere. The GitHub account that says it owns Amnis also publishes Sverka's official
-        tools, and Sverka's operator is Kuzmin Valeriy Viktorovich, a Russian sole trader (ИП), but nothing names
-        him as Amnis's seller.
-      sources: [terms, owner-pr, sverka-mcp, sverka-terms]
+        Amnis names no seller anywhere. The GitHub account that says it owns Amnis also publishes a tool for Sverka, a
+        Russian company checker, but nothing says that they're the same business.
+      sources: [terms, owner-pr, sverka-mcp]
     owner:
       value: null
       note: No company or parent is named behind it.
@@ -37,8 +36,8 @@ criteria:
 
   jurisdiction:
     hq:
-      value: RU
-      note: Amnis doesn't say where it's based, but its rouble prices, Russian payment methods and fiscal receipts point to Russia.
+      value: null
+      note: It doesn't say where it's based. Its prices are in roubles.
       sources: [terms, privacy]
     entities:
       value: null
@@ -275,6 +274,3 @@ refs:
   sverka-mcp:
     url: https://github.com/cool3401/sverka-mcp
     title: sverka-mcp, Sverka's official MCP server, on the same GitHub account
-  sverka-terms:
-    url: https://sverka.store/terms
-    title: Пользовательское соглашение и оферта, Сверка (names its operator, sole trader Kuzmin Valeriy Viktorovich)

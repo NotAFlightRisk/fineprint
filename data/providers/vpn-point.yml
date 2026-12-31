@@ -64,7 +64,8 @@ criteria:
       note: The policy doesn't mention how much data you use.
       sources: [privacy]
     source_ip:
-      value: null
+      value: none
+      evidence: claimed
       note: >-
         Its homepage says it isn't stored. The policy only says that about the app's own IP check, which sends your
         address to Cloudflare, ipify and ipinfo.io.

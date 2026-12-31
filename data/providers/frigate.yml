@@ -62,9 +62,8 @@ criteria:
       note: The policy doesn't mention how much data you use, though free accounts have a monthly allowance.
       sources: [privacy, app-store]
     source_ip:
-      value: 'yes'
-      evidence: claimed
-      note: The policy collects your IP address automatically when you use the app, and keeps it for its own analysis without saying how long.
+      value: null
+      note: The policy says it may collect your IP address when you use the app, without saying whether its VPN servers keep it.
       sources: [privacy]
     proven: []
     policy: https://f3cdn.org/privacy-policy.html
@@ -209,8 +208,8 @@ criteria:
     misleading_claims:
       value: true
       note: >-
-        Its App Store listing says "We do not store or transfer your data to anyone", but the policy collects your IP
-        address and says it may sell identifiers.
+        Its App Store listing says "We do not store or transfer your data to anyone", but the policy says it may collect
+        your IP address and may sell identifiers.
       sources: [app-store, privacy]
     affiliates: false
     review_sites: false
