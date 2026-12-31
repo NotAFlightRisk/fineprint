@@ -1,0 +1,314 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: VPN.asia
+icon: vpn-asia.png
+checked: 2026-12-31
+
+criteria:
+  identity:
+    website:
+      value: https://www.vpn.asia
+      sources: [home]
+    legal_entity:
+      value: SpiderSilk Limited
+      evidence: verified
+      note: Its terms and privacy policy only say "VPN.asia". The company is named in the site's footer and on its app listings.
+      sources: [hk-register, home, app-store]
+    owner:
+      value: null
+      note: >-
+        Who owns SpiderSilk isn't public. It also collects payments for VPNresellers, the wholesale VPN that VPN.asia runs
+        on.
+      sources: [vpnresellers-privacy, windows-app]
+    founded:
+      value: 2020
+      note: SpiderSilk was registered in March 2020, and the iPhone app came out that July.
+      sources: [hk-register, app-store]
+    team:
+      value: anonymous
+      note: Neither its site nor SpiderSilk's names anyone.
+      sources: [home, spidersilk]
+    sister_brands:
+      value: [eSIMbundle, VPNclient]
+      note: >-
+        eSIMbundle is a travel eSIM that comes with a VPN, and VPNclient is the app for VPNresellers' other brands.
+        VPN.asia's travel page praises eSIMbundle without saying it's from the same company.
+      sources: [esimbundle, vpnclient, travel]
+    acquisitions: []
+    funding:
+      value: [subscriptions]
+      sources: [pricing]
+
+  jurisdiction:
+    hq:
+      value: HK
+      evidence: verified
+      note: Its terms put disputes under British Virgin Islands law.
+      sources: [hk-register, terms]
+    entities:
+      value: [HK]
+      sources: [hk-register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy, vpnresellers-privacy]
+    dns:
+      value: none
+      evidence: claimed
+      note: VPN.asia's own policy doesn't mention DNS. This is from VPNresellers, which runs the servers.
+      sources: [vpnresellers-privacy]
+    timestamps:
+      value: none
+      evidence: claimed
+      note: >-
+        Its affiliate page promises "no connection logs", but its privacy policy only rules out logging "any traffic or
+        use" of the VPN. VPNresellers, which runs the servers, says it doesn't keep connection times.
+      sources: [affiliate, privacy, vpnresellers-privacy]
+    bandwidth:
+      value: none
+      evidence: claimed
+      note: VPN.asia's own policy doesn't mention it. This is from VPNresellers, which runs the servers.
+      sources: [vpnresellers-privacy]
+    source_ip:
+      value: none
+      evidence: claimed
+      note: VPN.asia's own policy only covers visits to its website. This is from VPNresellers, which runs the servers.
+      sources: [privacy, vpnresellers-privacy]
+    proven: []
+    shared:
+      value: partners
+      note: >-
+        Its website loads Google's ad trackers, HubSpot's and an affiliate tracker. The policy only names Google
+        Analytics.
+      sources: [privacy, home]
+    policy: https://www.vpn.asia/privacy-policy
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure: false
+
+  account:
+    email:
+      value: required
+      sources: [order]
+    personal_data:
+      value: []
+      note: The policy says it may ask for your first name, but the order page doesn't.
+      sources: [privacy, order]
+    payment:
+      value: [card, paypal, app_store, bitcoin]
+      note: Crypto goes through CoinPayments.
+      sources: [order, terms, app-store]
+    deletion:
+      value: on_request
+      note: Going by its Google Play data safety form, as the privacy policy doesn't cover it.
+      sources: [play-data]
+
+  security:
+    protocols:
+      value: [wireguard, openvpn, ikev2, other]
+      note: >-
+        The Windows app has WireGuard and OpenVPN, Android uses OpenVPN and the iPhone uses IKEv2. It also lists L2TP/IPsec
+        and PPTP.
+      sources: [windows-app, play, app-store, locations]
+    post_quantum:
+      value: null
+      note: VPNresellers says its own apps are protected, but VPN.asia doesn't say whether its app is.
+      sources: [vpnresellers-pq]
+    kill_switch:
+      value: app
+      note: In the Windows app, and only for OpenVPN connections.
+      sources: [windows-app]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers it uses.
+
+  infra:
+    ram_only:
+      value: all
+      evidence: claimed
+      note: This is from VPNresellers, which runs the servers. VPN.asia doesn't mention it.
+      sources: [vpnresellers-privacy]
+    hosting:
+      value: null
+      note: >-
+        The Windows app checks your login with VPNresellers, a wholesale VPN that's sold under other companies' names, and
+        its servers are on the same network. Neither the policy nor the terms mention it.
+      sources: [windows-app, vpnresellers-terms, privacy, terms]
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    countries:
+      value: 32
+      note: Its affiliate page says 36.
+      sources: [locations, affiliate]
+    server_countries:
+      value:
+        [AE, AU, BE, BG, BR, CA, CZ, DE, ES, FI, FR, GB, GR, HK, ID, IE, IL, IN, IT, JP, NL, PH, PL, RU, SE, SG, SI, TH, TR, UA, US, ZA]
+      sources: [locations]
+
+  features:
+    connections:
+      value: 2
+      note: Going by its terms. The order page says "One account for ALL your devices".
+      sources: [terms, order]
+    multihop: false
+    obfuscation:
+      value: [stunnel]
+      note: The Windows app's Stealth mode wraps OpenVPN in TLS.
+      sources: [windows-app]
+    port_forwarding: false
+    split_tunnel:
+      value: false
+      note: The Windows app has code for it, but the setting is hidden.
+      sources: [windows-app]
+    blocking: []
+    data_cap:
+      value: unlimited
+      note: The terms let it set usage limits, without giving a figure.
+      sources: [home, terms]
+    streaming:
+      value: [netflix, hulu, iplayer]
+      sources: [android-page]
+    custom_dns:
+      value: true
+      note: In the Windows app.
+      sources: [windows-app]
+
+  clients:
+    platforms:
+      value: [windows, macos, ios, android]
+      sources: [apps]
+    open_source: none
+    telemetry:
+      value: null
+      note: >-
+        Its Google Play form says the Android app collects crash logs and diagnostics, without saying whether you can turn
+        that off.
+      sources: [play-data]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-09-22
+          source: app-store
+        - platform: android
+          date: 2026-09-18
+          source: play
+        - platform: windows
+          date: 2026-03-11
+          source: windows-app
+    store_label:
+      value: not_collected
+      sources: [app-store]
+    tv:
+      value: [android_tv]
+      sources: [apps]
+
+  pricing:
+    monthly:
+      value: { amount: 5.99, currency: USD }
+      sources: [pricing]
+    best:
+      value: { amount: 2.49, currency: USD }
+      note: On the two-year plan, billed as $59.76.
+      sources: [pricing]
+    best_term:
+      value: 24
+      sources: [pricing]
+    renewal_increase: 0
+    free_tier: false
+    refund_days:
+      value: 30
+      note: >-
+        Not if you had a free trial first, and payment methods that can't be refunded get an offer of service instead. One
+        line of the terms says "seven (30) days", but the rest of the site says 30.
+      sources: [terms, pricing]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: It says "All of your data is fully invisible with military grade 256-bit encryption".
+      sources: [home]
+    affiliates:
+      value: true
+      note: It pays 40% of everything a customer spends, for as long as they stay.
+      sources: [affiliate]
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      note: The help desk its site links to won't open, as its secure connection is broken.
+      sources: [home, play]
+
+refs:
+  home:
+    url: https://www.vpn.asia/
+    title: VPN.asia homepage
+  privacy:
+    url: https://www.vpn.asia/privacy-policy
+    title: VPN.asia privacy policy
+  terms:
+    url: https://www.vpn.asia/terms-of-service
+    title: VPN.asia terms of service
+  pricing:
+    url: https://www.vpn.asia/vpn-asia-best-vpn-pricing
+    title: VPN.asia pricing
+  locations:
+    url: https://www.vpn.asia/vpn-asia-locations
+    title: VPN.asia locations
+  apps:
+    url: https://www.vpn.asia/vpn-asia-apps
+    title: VPN.asia apps
+  android-page:
+    url: https://www.vpn.asia/best-vpn-for-android-mobile
+    title: VPN.asia for Android
+  travel:
+    url: https://www.vpn.asia/vpn-for-travel
+    title: VPN.asia on using a VPN for travel
+  affiliate:
+    url: https://www.vpn.asia/affiliate
+    title: VPN.asia affiliate programme
+  order:
+    url: https://app.vpn.asia/orders/create
+    title: VPN.asia order page
+  app-store:
+    url: https://apps.apple.com/us/app/vpn-asia-high-speed-vpn/id1517021557
+    title: VPN.asia on the App Store
+  play:
+    url: https://play.google.com/store/apps/details?id=com.vpn.asia.app
+    title: VPN.asia on Google Play
+  play-data:
+    url: https://play.google.com/store/apps/datasafety?id=com.vpn.asia.app
+    title: VPN.asia's Google Play data safety form
+  windows-app:
+    url: https://vpnclient.app/current/vpnasia/vpnasia.exe
+    title: VPN.asia for Windows 3.6.0 (installer)
+  hk-register:
+    url: 'https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Brn&query[0][key2]=equal&query[0][key3]=71664548'
+    title: SpiderSilk Limited in the Hong Kong Companies Registry
+  spidersilk:
+    url: https://spidersilk.hk/
+    title: SpiderSilk Limited
+  esimbundle:
+    url: https://apps.apple.com/us/app/esimbundle-travel-esim/id6808520696
+    title: eSIMbundle on the App Store
+  vpnclient:
+    url: https://apps.apple.com/us/app/vpnclient-secured-vpn/id1506797696
+    title: VPNclient on the App Store
+  vpnresellers-privacy:
+    url: https://www.vpnresellers.com/privacy-policy
+    title: VPNresellers privacy policy
+  vpnresellers-terms:
+    url: https://www.vpnresellers.com/terms-of-service
+    title: VPNresellers terms of service
+  vpnresellers-pq:
+    url: https://www.vpnresellers.com/post-quantum-vpn
+    title: VPNresellers on post-quantum protection
