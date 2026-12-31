@@ -1,0 +1,228 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: GoTrusted
+icon: gotrusted.png
+checked: 2026-12-31
+
+criteria:
+  identity:
+    website:
+      value: https://www.gotrusted.com
+      sources: [home]
+    legal_entity:
+      value: Human 2, Inc.
+      evidence: verified
+      note: Its terms call it a Florida corporation, and its VPN patent names the company as Human 2, Inc., trading as GoTrusted.
+      sources: [terms, patent]
+    owner:
+      value: null
+      note: Its patent lists Human 2, Inc. as the owner. Whether a parent sits above that isn't public.
+      sources: [patent]
+    founded:
+      value: 2005
+      note: It says it's been online since 2005, and its domain was registered that December.
+      sources: [support, rdap]
+    team:
+      value: partial
+      note: Its site names no one, but its VPN patent names David Lonardo and Dirk Tennie as the people behind it.
+      sources: [patent]
+    sister_brands: []
+    acquisitions: []
+    funding:
+      value: [subscriptions]
+      sources: [home]
+
+  jurisdiction:
+    hq:
+      value: US
+      evidence: verified
+      note: It's a Florida company, with an address in Stuart.
+      sources: [terms, home]
+    entities:
+      value: [US]
+      sources: [terms]
+
+  logging:
+    traffic:
+      value: null
+      note: >-
+        Its policy says it may record the timing and size of every packet you send during a session, while a help page
+        says it doesn't monitor individual traffic.
+      sources: [privacy, support]
+    dns:
+      value: null
+      note: Its policy doesn't mention DNS lookups.
+      sources: [privacy]
+    timestamps:
+      value: null
+      note: Its policy doesn't say whether it keeps connection times.
+      sources: [privacy]
+    bandwidth:
+      value: null
+      sources: [privacy]
+    source_ip:
+      value: null
+      note: Its policy doesn't say whether it logs the address you connect from.
+      sources: [privacy]
+    proven: []
+    shared:
+      value: partners
+      note: Its policy lets it share customer details with co-branded partners and send you third parties' offers.
+      sources: [privacy]
+    policy: https://www.gotrusted.com/privacy.php
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents:
+      value: []
+    disclosure: false
+
+  account:
+    email:
+      value: required
+      note: Your email address is your login.
+      sources: [terms]
+    personal_data: []
+    payment:
+      value: [card, paypal]
+      note: Companies can pay by invoice or an account code instead.
+      sources: [terms, support]
+
+  security:
+    protocols:
+      value: [wireguard, openvpn, ikev2, proprietary, other]
+      note: >-
+        Its desktop app bundles OpenVPN and runs its own patented SSL protocol. Its help and download pages add WireGuard,
+        Cisco VPN, L2TP, IPsec and PPTP.
+      sources: [support, download, patent]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      note: It doesn't mention a kill switch.
+    dns:
+      value: null
+      note: A help page suggests pointing your DNS at a third party's ad-blocking resolver while connected.
+      sources: [support]
+
+  infra:
+    ram_only:
+      value: null
+    hosting:
+      value: null
+    virtual_locations:
+      value: null
+    countries:
+      value: 19
+      note: >-
+        It won't publish its server locations or counts, so these are taken from the regions its Windows app offers. The
+        homepage instead claims 136 locations.
+      sources: [windows-app, home, support]
+    server_countries:
+      value: [AU, CA, CL, DE, ES, FR, GB, HK, IL, IN, IT, JP, KR, MX, NL, SG, TR, US, ZA]
+      sources: [windows-app]
+
+  features:
+    connections:
+      value: 7
+      note: Three computers and four mobile devices.
+      sources: [home]
+    multihop: false
+    obfuscation:
+      value: [proprietary]
+      note: Its patented SSL protocol tunnels the VPN inside HTTPS, and the app has a compatibility mode for strict networks.
+      sources: [patent, support]
+    port_forwarding: false
+    split_tunnel: false
+    blocking: []
+    data_cap:
+      value: unlimited
+      sources: [home]
+
+  clients:
+    platforms:
+      value: [windows, macos, ios, android]
+      note: >-
+        Only Windows and macOS have a GoTrusted app. The iPhone app its download page links to has gone from the App
+        Store, and both phones otherwise connect through standard apps or manual setup.
+      sources: [download]
+    open_source: none
+    telemetry:
+      value: null
+    fdroid: false
+    manual_config:
+      value: [wireguard, openvpn]
+      sources: [download, support]
+
+  pricing:
+    monthly:
+      value: { amount: 5.99, currency: USD }
+      sources: [home]
+    best:
+      value: { amount: 3.99, currency: USD }
+      note: On a two-year plan, billed as $95.76.
+      sources: [home]
+    best_term:
+      value: 24
+      sources: [home]
+    free_tier: false
+    trial_days:
+      value: 7
+      note: You hand over a card for it, and it rolls into a paid plan unless you cancel first.
+      sources: [home, terms]
+    refund_days:
+      value: 0
+      note: The terms say all fees are nonrefundable. You can cancel whenever you like, but you won't get money back.
+      sources: [terms]
+    cancel:
+      value: support
+      note: Through the support form, by picking "Cancel Service".
+      sources: [support]
+
+  ethics:
+    misleading_claims: false
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    concerns:
+      value:
+        - title: Its Windows app doesn't run on current Windows 11
+          summary: >-
+            The Windows app you download only works on Windows 11 23H2 and older. On a newer build its download page tells
+            you to roll Windows back or use WireGuard instead.
+          severity: minor
+          source: download
+    support:
+      value: [email]
+      sources: [support]
+
+refs:
+  home:
+    url: https://www.gotrusted.com/
+    title: GoTrusted homepage
+  terms:
+    url: https://www.gotrusted.com/terms.php
+    title: GoTrusted terms of service
+  privacy:
+    url: https://www.gotrusted.com/privacy.php
+    title: GoTrusted privacy policy
+  support:
+    url: https://www.gotrusted.com/support.php
+    title: GoTrusted support and FAQ
+  download:
+    url: https://www.gotrusted.com/download.php
+    title: GoTrusted download page
+  patent:
+    url: https://patents.google.com/patent/US8015406B2/en
+    title: "GoTrusted's VPN patent (US 8,015,406)"
+  rdap:
+    url: https://rdap.verisign.com/com/v1/domain/gotrusted.com
+    title: Domain registration record for gotrusted.com
+  windows-app:
+    url: https://www.gotrusted.com/GoTrustedInstaller_v2407.exe
+    title: GoTrusted Secure Tunnel (Windows installer)
