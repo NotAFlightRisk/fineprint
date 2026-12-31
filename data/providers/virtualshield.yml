@@ -1,0 +1,369 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: VirtualShield
+icon: virtualshield.png
+checked: 2026-12-31
+
+criteria:
+  identity:
+    website:
+      value: https://virtualshield.com
+      sources: [vpn-page]
+    legal_entity:
+      value: VirtualShield LLC
+      note: A Delaware company, number 6397094 going by the certificate its Windows app is signed with.
+      sources: [terms, affiliate-terms, windows-app]
+    owner:
+      value: null
+      note: It doesn't say who owns the company.
+      sources: [terms]
+    founded:
+      value: null
+      note: It doesn't say when it launched. Its blog has posts from January 2018.
+      sources: [blog-2018]
+    team:
+      value: anonymous
+      note: Its help centre mentions a founder without naming them.
+      sources: [getting-started]
+    sister_brands: []
+    funding:
+      value: [subscriptions]
+      sources: [terms]
+
+  jurisdiction:
+    hq:
+      value: US
+      note: Its legal address is in Delaware, and its Google Play listing gives one in Los Angeles.
+      sources: [privacy, play]
+    entities:
+      value: [US]
+      sources: [affiliate-terms]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy, no-logs]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [no-logs]
+    timestamps:
+      value: none
+      evidence: claimed
+      sources: [no-logs, privacy]
+    bandwidth:
+      value: none
+      evidence: claimed
+      note: Only covered by the policy's blanket statement that it doesn't keep any logs for its VPN.
+      sources: [privacy]
+    source_ip:
+      value: none
+      evidence: claimed
+      sources: [privacy, no-logs]
+    proven: []
+    policy: https://virtualshield.com/legal/privacy
+    shared:
+      value: partners
+      note: >-
+        Its website loads ad trackers from Google, Facebook, X and Microsoft, plus Microsoft Clarity, which can record
+        your visit. The policy only names Google Analytics.
+      sources: [privacy, home]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [privacy]
+
+  account:
+    email:
+      value: required
+      note: You have to confirm it to finish signing up.
+      sources: [getting-started]
+    personal_data:
+      value: []
+      note: Paying needs your full name, address and phone number.
+      sources: [terms]
+    payment:
+      value: [card, paypal, app_store]
+      note: Also Google Pay and Apple Pay.
+      sources: [getting-started, app-store]
+    retention:
+      value: null
+      note: It says your details stay on its records "for a period of time" after you cancel, without saying how long.
+      sources: [deletion]
+    deletion:
+      value: on_request
+      sources: [deletion, play-data]
+    two_factor:
+      value: null
+      note: Its site tells you to turn it on to get unlimited devices, but its help centre says it's still coming soon.
+      sources: [unlimited, devices, two-factor]
+
+  security:
+    protocols:
+      value: [wireguard]
+      note: Its site doesn't name the protocol, but the Mac app runs WireGuard.
+      sources: [mac-app, encryption]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: app
+      evidence: claimed
+      note: Optional on Windows and Mac, and always on in the iOS app. On Android it uses the system's own setting.
+      sources: [kill-switch]
+    dns:
+      value: null
+      note: >-
+        Its site says it runs its own encrypted DNS on every server, but the built-in default in its Mac app is
+        Cloudflare's 1.1.1.1.
+      sources: [no-logs, mac-app]
+    ipv6:
+      value: blocked
+      evidence: claimed
+      sources: [ipv6]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: null
+      note: It says its data centres meet SOC 2 and ISO 27001, without saying who runs them.
+      sources: [network]
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    countries:
+      value: 21
+      note: Its network page names 21, while a help article claims "5,500+ servers across 37+ countries".
+      sources: [network, cost]
+    server_countries:
+      value: [AU, BR, CA, CH, CL, DE, ES, FR, GB, IL, IN, JP, KR, MX, NL, PL, RS, SE, SG, US, ZA]
+      sources: [network]
+
+  features:
+    connections:
+      value: 5
+      note: It advertises unlimited devices, but only with two-factor login on, which its help centre says is still coming soon.
+      sources: [devices, unlimited, two-factor]
+    multihop:
+      value: false
+      note: Its site lists a double VPN as coming soon.
+      sources: [vpn-plus]
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel:
+      value: null
+      note: >-
+        Its site says you can pick which apps use the VPN, but its help page uses the name split tunnelling for a setting
+        that only lets you reach your local network.
+      sources: [vpn-page, local-network]
+    blocking:
+      value: [ads, trackers, malware]
+      note: On the Plus and Ultimate plans, or as an add-on to Basic.
+      sources: [blocking, pricing]
+    torrenting:
+      value: all
+      note: Its homepage pitches it for torrents, though a help article says it doesn't encourage them because of copyright.
+      sources: [home, p2p]
+    data_cap:
+      value: unlimited
+      sources: [vpn-page]
+    streaming:
+      value: [netflix, hulu, prime_video, disney_plus]
+      note: Through its US servers.
+      sources: [streaming]
+    auto_connect:
+      value: true
+      note: Off by default.
+      sources: [auto-connect]
+
+  clients:
+    platforms:
+      value: [windows, macos, ios, android]
+      note: >-
+        Its site still advertises a Linux app, but its help centre says that's "officially obsolete" and no longer in
+        development.
+      sources: [platforms, linux, legacy]
+    open_source: none
+    telemetry:
+      value: null
+      note: >-
+        The Mac app includes Sentry's crash reporting. Its Google Play form lists crash logs as optional, without
+        saying whether they're on by default.
+      sources: [mac-app, play-data]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-08-11
+          source: app-store
+        - platform: android
+          date: 2026-07-29
+          source: play
+    store_label:
+      value: linked
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 12.95, currency: GBP }
+      note: For Basic, the VPN on its own. Prices change with your location, and it's $12.99 on the US App Store.
+      sources: [pricing, app-store]
+    best:
+      value: { amount: 5.91, currency: GBP }
+      note: £141.95 for two years of Basic. The cheapest on the US App Store is $107.99 a year.
+      sources: [pricing, app-store]
+    best_term:
+      value: 24
+      sources: [pricing]
+    renewal_increase:
+      value: null
+      note: >-
+        Its pricing page promises "No price hike at renewal", but also says each price is "for the first term", and
+        one-time coupon discounts don't carry over.
+      sources: [pricing, terms, coupons]
+    free_tier: false
+    refund_days:
+      value: 60
+      note: The terms leave out special offers and one-off charges. Its homepage still says 30 days in one place.
+      sources: [terms, home]
+    trial_days:
+      value: 7
+      note: You give a payment method up front, and it turns into a paid plan unless you cancel.
+      sources: [getting-started, cost]
+    cancel:
+      value: self
+      sources: [terms, pricing]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: It says you connect "completely anonymously", with "military-grade encryption".
+      sources: [vpn-page]
+    affiliates:
+      value: true
+      note: Its default recurring rate is 50% of the first payment and 35% of renewals.
+      sources: [affiliate-terms]
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [live_chat, email, tickets]
+      note: Also priority phone support, as part of some plans or as an add-on.
+      sources: [support, phone]
+
+refs:
+  home:
+    url: https://virtualshield.com/
+    title: VirtualShield homepage
+  privacy:
+    url: https://virtualshield.com/legal/privacy
+    title: VirtualShield Privacy Policy (last updated 29 July 2026)
+  terms:
+    url: https://virtualshield.com/legal/terms
+    title: VirtualShield Terms of Service (last updated 5 August 2022)
+  affiliate-terms:
+    url: https://virtualshield.com/legal/affiliates
+    title: VirtualShield Affiliate Terms & Conditions (last updated 1 August 2022)
+  pricing:
+    url: https://virtualshield.com/pricing
+    title: VirtualShield pricing
+  vpn-page:
+    url: https://virtualshield.com/features/vpn
+    title: VirtualShield VPN features
+  vpn-plus:
+    url: https://virtualshield.com/features/vpn/plus
+    title: VirtualShield VPN Plus
+  no-logs:
+    url: https://virtualshield.com/features/vpn/no-logs
+    title: VirtualShield no-logs policy page
+  encryption:
+    url: https://virtualshield.com/features/vpn/encryption
+    title: VirtualShield encryption page
+  unlimited:
+    url: https://virtualshield.com/features/vpn/unlimited
+    title: VirtualShield unlimited devices page
+  network:
+    url: https://virtualshield.com/network
+    title: VirtualShield network, with its server countries
+  linux:
+    url: https://virtualshield.com/apps/linux
+    title: VirtualShield for Linux
+  mac-app:
+    url: https://virtualshield.com/apps/mac
+    title: VirtualShield for Mac 2.4.2
+  windows-app:
+    url: https://virtualshield.com/apps/windows
+    title: VirtualShield for Windows 5.1.12.659
+  blog-2018:
+    url: https://virtualshield.com/blog/the-chinese-government-bans-vpn-on-all-apple-devices-in-china
+    title: The Chinese Government Bans VPN on All Apple Devices in China (14 January 2018)
+  support:
+    url: https://virtualshield.com/features/vpn/support
+    title: VirtualShield support page
+  getting-started:
+    url: https://support.virtualshield.com/support/solutions/articles/67000683157-getting-started-guide
+    title: Getting Started with VirtualShield (help centre)
+  cost:
+    url: https://support.virtualshield.com/support/solutions/articles/67000683060-how-much-does-it-cost-
+    title: How much does VirtualShield Cost? (help centre)
+  devices:
+    url: https://support.virtualshield.com/support/solutions/articles/67000683061-how-many-devices-can-i-use-
+    title: How many devices come included with my plan? (help centre)
+  coupons:
+    url: https://support.virtualshield.com/support/solutions/articles/67000682961-how-do-i-apply-a-coupon-code-
+    title: How do I apply a Coupon Code? (help centre)
+  two-factor:
+    url: https://support.virtualshield.com/support/solutions/articles/67000684389-enabling-2-step-authentication-2fa-
+    title: Enabling 2-Step Authentication (help centre)
+  deletion:
+    url: https://support.virtualshield.com/support/solutions/articles/67000711757-deleting-your-virtualshield-account
+    title: Deleting your VirtualShield Account (help centre)
+  p2p:
+    url: https://support.virtualshield.com/support/solutions/articles/67000728641-can-i-use-bittorrent-p2p-software-safely-
+    title: Can I use BitTorrent/P2P software safely? (help centre)
+  phone:
+    url: https://support.virtualshield.com/support/solutions/articles/67000739845-how-does-priority-phone-support-work-
+    title: How does Priority Phone Support work? (help centre)
+  platforms:
+    url: https://support.virtualshield.com/support/solutions/articles/67000683161-supported-platforms
+    title: Which Platforms and Devices are Supported by VirtualShield? (help centre)
+  legacy:
+    url: https://support.virtualshield.com/support/solutions/articles/67000683171-legacy-applications-obsolete-
+    title: Legacy Applications (Obsolete) (help centre)
+  kill-switch:
+    url: https://support.virtualshield.com/support/solutions/articles/67000683406-using-the-internet-kill-switch
+    title: How to use the Internet Kill-Switch (help centre)
+  ipv6:
+    url: https://support.virtualshield.com/support/solutions/articles/67000683408-how-does-ipv6-protection-work-
+    title: Learn how IPv6 Leak Protection works (help centre)
+  local-network:
+    url: https://support.virtualshield.com/support/solutions/articles/67000697143-allow-local-network-access
+    title: How to Allow Local Network Access (help centre)
+  blocking:
+    url: https://support.virtualshield.com/support/solutions/articles/67000689430-how-to-block-ads-malware
+    title: How to Block Ads and Malware (help centre)
+  streaming:
+    url: https://support.virtualshield.com/support/solutions/articles/67000683370-how-does-unrestricted-streaming-work-
+    title: How does Unrestricted Streaming work? (help centre)
+  auto-connect:
+    url: https://support.virtualshield.com/support/solutions/articles/67000698762-how-to-connect-automatically
+    title: How to Connect Automatically (help centre)
+  app-store:
+    url: https://apps.apple.com/us/app/virtualshield-vpn/id1579077161
+    title: VirtualShield VPN on the App Store (US)
+  play:
+    url: https://play.google.com/store/apps/details?id=com.virtualshield.android
+    title: VirtualShield VPN on Google Play
+  play-data:
+    url: https://play.google.com/store/apps/datasafety?id=com.virtualshield.android
+    title: VirtualShield VPN's Google Play data safety form
