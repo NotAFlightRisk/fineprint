@@ -1,0 +1,252 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: LineVPN
+icon: linevpn.png
+checked: 2027-01-01
+
+criteria:
+  identity:
+    website:
+      value: https://linevpn.net
+      note: The App Store listing links to it, though its footer calls it a "LineVPN website concept".
+      sources: [home, app-store]
+    legal_entity:
+      value: Sailfish Pte. Ltd.
+      note: Registered in Singapore in August 2019. It's named in the terms, while the privacy policy doesn't name a company.
+      sources: [terms, register, privacy]
+    owner:
+      value: null
+      note: It doesn't say who owns the company.
+      sources: [terms, sailfish]
+    founded:
+      value: 2024
+      note: The app came out in December 2024.
+      sources: [app-store-lookup]
+    team:
+      value: anonymous
+      note: Nobody is named on its site or its company's, in its policies or on its App Store page.
+      sources: [home, terms, privacy, sailfish]
+    sister_brands:
+      value: [MetroVPN]
+      note: Sailfish also makes a speed test and a PDF app.
+      sources: [developer]
+    funding:
+      value: [subscriptions, ads]
+      sources: [terms, privacy]
+
+  jurisdiction:
+    hq:
+      value: SG
+      sources: [terms, register]
+    entities:
+      value: [SG]
+      sources: [register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    timestamps:
+      value: null
+      note: >-
+        The policy rules out "VPN activity logs" but allows for "connection status", without mentioning connection
+        times. Its 2024 policy, which is still online, did rule them out.
+      sources: [privacy, privacy-2024]
+    bandwidth:
+      value: aggregate
+      evidence: claimed
+      sources: [privacy]
+    source_ip:
+      value: null
+      note: >-
+        The policy doesn't say whether LineVPN keeps your IP address, only that Google AdMob may collect it. Its 2024
+        policy, which is still online, said it wasn't logged.
+      sources: [privacy, privacy-2024]
+    proven: []
+    policy: https://linevpn.net/privacy-policy.html
+    shared:
+      value: partners
+      note: >-
+        Google AdMob shows ads in the free version, and may get your IP address and rough location. Firebase and Kochava
+        get analytics data, and Kochava also tracks which campaigns bring people in.
+      sources: [privacy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [home]
+
+  account:
+    email:
+      value: none
+      note: There's no account.
+      sources: [terms, home]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [terms, privacy]
+    retention:
+      value: no_limit
+      note: The policy gives no time limit.
+      sources: [privacy]
+    deletion:
+      value: on_request
+      note: If you ask, unless the law says to keep it.
+      sources: [privacy]
+
+  security:
+    protocols:
+      value: null
+      note: It doesn't name the protocol it uses. The terms only say AES-256.
+      sources: [terms]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      note: It doesn't mention one.
+      sources: [home, app-store]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers the app uses.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: >-
+        It says the locations it shows are "the physical location of our servers", in reply to a user whose Bangladesh
+        server showed up in Hong Kong.
+      sources: [app-store]
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices a subscription covers.
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel: false
+    blocking:
+      value: null
+      note: The app shows a tick next to "Block Tracking", without saying what it blocks.
+      sources: [app-store]
+
+  clients:
+    platforms:
+      value: [ios]
+      note: iPhone and iPad only. Line VPN on Google Play is a different developer's.
+      sources: [terms, app-store, play-line-vpn]
+    open_source: none
+    telemetry:
+      value: null
+      note: >-
+        The app uses Firebase and Kochava for analytics. The policy says they respect your answer to Apple's tracking
+        prompt "where supported", without saying whether refusing turns them off.
+      sources: [privacy]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [terms]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-10-09
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 7.99, currency: USD }
+      note: On the US App Store. There's also a weekly plan at $2.99.
+      sources: [app-store]
+    best:
+      value: { amount: 1.83, currency: USD }
+      note: $21.99 a year on the US App Store, which also lists a yearly plan at $49.99 without saying how they differ.
+      sources: [app-store]
+    best_term:
+      value: 12
+      sources: [app-store]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+      sources: [terms]
+    free_tier:
+      value: true
+      note: With ads and fewer locations. The terms say its bandwidth and connection time may be limited too.
+      sources: [terms, privacy, home]
+    refund_days:
+      value: null
+      note: Its terms leave refunds to Apple.
+      sources: [terms]
+    cancel:
+      value: self
+      note: Through the App Store, which bills for it.
+      sources: [terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its App Store listing promises free servers "with unlimited usage", but the terms say free users "may experience
+        limited bandwidth and connection time".
+      sources: [app-store, terms]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email, live_chat]
+      sources: [support]
+
+refs:
+  home:
+    url: https://linevpn.net/
+    title: LineVPN homepage
+  privacy:
+    url: https://linevpn.net/privacy-policy.html
+    title: LineVPN Privacy Policy (July 2026)
+  privacy-2024:
+    url: https://line.metrovpn.io/privacy-policy.html
+    title: LineVPN's earlier Privacy Policy, on a MetroVPN domain (29 October 2024)
+  terms:
+    url: https://linevpn.net/terms-of-service.html
+    title: LineVPN Terms of Service (February 2025)
+  support:
+    url: https://linevpn.net/support.html
+    title: LineVPN Support Center
+  app-store:
+    url: https://apps.apple.com/us/app/linevpn-fast-unlimited-vpn/id6737687213
+    title: LineVPN on the App Store (US)
+  app-store-lookup:
+    url: https://itunes.apple.com/lookup?id=6737687213
+    title: App Store lookup for LineVPN, with its release date
+  developer:
+    url: https://apps.apple.com/us/developer/sailfish-pte-ltd/id1593348415
+    title: Apps by Sailfish Pte. Ltd. on the App Store
+  sailfish:
+    url: https://sailfishlab.com/
+    title: Sailfish Lab, the company's own site
+  register:
+    url: https://data.gov.sg/api/action/datastore_search?resource_id=d_3f960c10fed6145404ca7b821f263b87&q=201928089D
+    title: Sailfish Pte. Ltd. (UEN 201928089D), ACRA corporate entities dataset
+  play-line-vpn:
+    url: https://play.google.com/store/apps/details?id=line.vrapp.com
+    title: Line VPN on Google Play (VRMN Tech)
