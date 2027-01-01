@@ -1,0 +1,284 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Secure VPN & Fast Proxy Master (Appenvision)
+icon: appenvision-vpn.png
+checked: 2027-01-01
+
+criteria:
+  identity:
+    website:
+      value: https://appenvisions.com
+      note: Its developer's site, which covers 31 apps. The VPN has its own page there.
+      sources: [apps, app-page]
+    legal_entity:
+      value: Appenvision Ltd
+      note: Registered in January 2020 as DILA MARKET LTD, and called MUSHTRIP LTD from April 2020 to June 2023.
+      sources: [terms, register]
+    owner:
+      value: null
+      note: >-
+        Companies House lists its only director as the one person with significant influence or control, since August
+        2025. Its earlier controllers each held at least 75%.
+      sources: [register-psc, register-officers]
+    founded:
+      value: 2019
+      note: The year the app came out.
+      sources: [lookup]
+    team:
+      value: partial
+      note: Its site names nobody, but Companies House names its only director.
+      sources: [about, register-officers]
+    sister_brands:
+      value: []
+      note: This is the only VPN among Appenvision's apps.
+      sources: [apps, developer]
+    acquisitions:
+      value: null
+      note: >-
+        The app came out before the company was registered. Its app ID has MushTrip in it, and another of Appenvision's
+        apps still credits MushTrip s.r.o., a Prague company now in liquidation. Since September 2023 that company has
+        belonged to the person who controlled Appenvision until that June. Whether it ever sold the VPN isn't public.
+      sources: [lookup, register, speed-test, cz-register, register-psc]
+    funding:
+      value: [subscriptions, ads]
+      sources: [lookup]
+
+  jurisdiction:
+    hq:
+      value: GB
+      note: The company is registered in London, but its only director lives in Latvia.
+      sources: [register, register-officers]
+    entities:
+      value: [GB]
+      note: Its EU representative is an affiliate in Estonia, JMH Developers OÜ, which makes children's games.
+      sources: [register, privacy, jmh]
+
+  logging:
+    traffic:
+      value: null
+      note: >-
+        The policy says traffic is "processed in transit" and not used for an advertising profile, but the app's own
+        page says it has no published no-logs policy.
+      sources: [privacy, app-page]
+    dns:
+      value: null
+      note: The policy doesn't mention DNS requests.
+    timestamps:
+      value: null
+      note: >-
+        The policy lists connection timing, and says connection records, "if generated", go when they're "no longer
+        needed". It doesn't say if they are generated.
+      sources: [privacy]
+    bandwidth:
+      value: null
+      note: The policy lists the amount of data you transfer, without saying whether it's kept.
+      sources: [privacy]
+    source_ip:
+      value: null
+      note: >-
+        The policy lists your public IP address, and says its hosting companies may process IP addresses too, without
+        saying whether they're kept.
+      sources: [privacy]
+    proven: []
+    policy: https://appenvisions.com/privacy.html
+    shared:
+      value: partners
+      note: >-
+        One policy covers every Appenvision app. It names AppsFlyer, Yandex's AppMetrica, Firebase and Unity LevelPlay,
+        without saying which ones are in the VPN. The App Store label says usage data may be used to track you.
+      sources: [privacy, app-store]
+
+  transparency:
+    audits:
+      value: []
+      note: Its own site says the VPN is "not an audited security product".
+      sources: [network-apps]
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [support]
+
+  account:
+    email:
+      value: none
+      note: You pick a location and connect, with no sign-up.
+      sources: [app-page]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [app-page, support]
+    retention:
+      value: set_period
+      note: >-
+        Analytics are normally kept for up to 14 months, ad attribution for up to 24 months and purchase records for
+        around six years.
+      sources: [privacy]
+
+  security:
+    protocols:
+      value: null
+      note: >-
+        Its own page says it doesn't publish the protocol or encryption, and to treat the app as "a location and routing
+        tool rather than a guaranteed security layer". The App Store listing only says that the connection is encrypted.
+      sources: [app-page, lookup]
+    post_quantum:
+      value: null
+      note: It doesn't publish which encryption it uses.
+      sources: [app-page]
+    kill_switch:
+      value: null
+      note: Its own page says nothing is published about a kill switch, and not to assume there is one.
+      sources: [app-page]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers the app uses.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: rented
+      sources: [terms]
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices a subscription covers.
+    multihop: false
+    obfuscation:
+      value: null
+      note: It doesn't say whether it disguises VPN traffic.
+    port_forwarding: false
+    split_tunnel: false
+    blocking: []
+
+  clients:
+    platforms:
+      value: [ios]
+      note: iPhone and iPad.
+      sources: [app-store, about]
+    open_source: none
+    telemetry:
+      value: null
+      note: >-
+        The App Store label lists crash data, advertising data and usage data. The policy asks for consent to analytics
+        only where the law requires it, and doesn't say whether the rest can be turned off.
+      sources: [app-store, privacy]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [about]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-12-24
+          source: app-store
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 49.99, currency: USD }
+      note: >-
+        On the US App Store. The weekly plan is $9.99, which works out cheaper over a month. It also lists a $19.99 plan
+        and another at $49.99, without saying how long they last.
+      sources: [app-store]
+    best:
+      value: { amount: 8.33, currency: USD }
+      note: $99.99 a year on the US App Store.
+      sources: [app-store]
+    best_term:
+      value: 12
+      sources: [lookup]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+    free_tier:
+      value: true
+      note: With ads, fewer servers and a limit on connections.
+      sources: [lookup]
+    refund_days:
+      value: null
+      note: Refunds are left to Apple.
+      sources: [support]
+    trial_days:
+      value: 3
+      note: It turns into the weekly plan unless you cancel.
+      sources: [lookup]
+    cancel:
+      value: self
+      note: In your Apple Account's subscription settings.
+      sources: [support]
+
+  ethics:
+    misleading_claims:
+      value: false
+      sources: [app-store, app-page]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      sources: [support]
+
+refs:
+  apps:
+    url: https://appenvisions.com/apps/
+    title: All Appenvision apps
+  app-page:
+    url: https://appenvisions.com/apps/secure-vpn-fast-proxy-master/
+    title: Appenvision's page for Secure VPN & Fast Proxy Master
+  network-apps:
+    url: https://appenvisions.com/categories/wifi-speed-test-apps/
+    title: Appenvision's network and security apps
+  about:
+    url: https://appenvisions.com/about/
+    title: About Appenvision
+  support:
+    url: https://appenvisions.com/support/
+    title: Appenvision support (subscriptions, refunds and contact)
+  privacy:
+    url: https://appenvisions.com/privacy.html
+    title: Appenvision Privacy Policy (August 2026)
+  terms:
+    url: https://appenvisions.com/eula.html
+    title: Appenvision Terms of Use and EULA (August 2026)
+  app-store:
+    url: https://apps.apple.com/us/app/secure-vpn-fast-proxy-master/id1471490637
+    title: Secure VPN & Fast Proxy Master on the App Store (US)
+  lookup:
+    url: https://itunes.apple.com/lookup?id=1471490637
+    title: App Store lookup for Secure VPN & Fast Proxy Master (seller, app ID, release date and plans)
+  developer:
+    url: https://apps.apple.com/us/developer/appenvision-ltd/id1517746904
+    title: Appenvision Ltd on the App Store
+  speed-test:
+    url: https://apps.apple.com/us/app/wifi-internet-speed-test/id1452824281
+    title: Appenvision's WIFI & Internet Speed Test on the App Store (© MushTrip s.r.o.)
+  register:
+    url: https://find-and-update.company-information.service.gov.uk/company/12392130
+    title: APPENVISION LTD (12392130) at Companies House
+  register-officers:
+    url: https://find-and-update.company-information.service.gov.uk/company/12392130/officers
+    title: APPENVISION LTD's officers at Companies House
+  register-psc:
+    url: https://find-and-update.company-information.service.gov.uk/company/12392130/persons-with-significant-control
+    title: APPENVISION LTD's persons with significant control at Companies House
+  cz-register:
+    url: https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=1006723&typ=UPLNY
+    title: MushTrip s.r.o. v likvidaci (06923992) in the Czech business register
+  jmh:
+    url: https://jmhdevelopers.com/
+    title: JMH Developers homepage
