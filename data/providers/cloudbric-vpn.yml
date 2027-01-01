@@ -182,7 +182,7 @@ criteria:
     trackers:
       value: 3
       evidence: tested
-      note: Facebook Login, Facebook Share and Sentry, found by checking version 3.0.0 from November 2026 (Play has 3.0.1 since 16 December) against Exodus Privacy's tracker list.
+      note: Facebook Login, Facebook Share and Sentry, found by checking version 3.0.0 from November 2026 (Play has 3.0.1 since 16 December 2026) against Exodus Privacy's tracker list.
       sources: [play, exodus-signatures]
     fdroid: false
     releases:
@@ -222,8 +222,7 @@ criteria:
       sources: [vpn-terms]
     trial_days:
       value: 0
-      note: A promotion running to 31 December 2026 gives 90 free days on annual plans bought through its web console.
-      sources: [trial-faq, promo]
+      sources: [trial-faq]
     cancel:
       value: self
       sources: [vpn-terms, cancel-faq]
