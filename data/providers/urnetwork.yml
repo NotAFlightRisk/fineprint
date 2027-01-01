@@ -65,16 +65,16 @@ criteria:
       value: 'yes'
       evidence: claimed
       note: >-
-        Transfer contracts, recording which member device carried your traffic, when and how many bytes, are
-        kept 91 days by default, up to 300 while a payment or dispute still needs them, and longer if a payment is
-        still going through. The days you connected are kept for 400.
+        Transfer contracts record which member device carried your traffic, when and how many bytes. Your device and
+        account come off them about 16 days after they close, though a payment or dispute can hold them for 300 days or
+        more. The days you connected are kept for 400.
       sources: [retention, privacy, db-schema]
     bandwidth:
       value: 'yes'
       evidence: claimed
       note: >-
-        Byte counts per transfer contract are kept 91 days by default, up to 300 while a payment or dispute still needs
-        them, and longer if a payment is still going through.
+        Byte counts per transfer contract are tied to you for about 16 days, though a payment or dispute can hold them
+        for 300 days or more. Each device's monthly total is kept until the end of the next month.
       sources: [privacy, retention, db-schema]
     source_ip:
       value: temporary
@@ -118,8 +118,8 @@ criteria:
       note: The first edition, covering 2026 up to 10 December, counts no requests for user data, and it's due twice a year.
       sources: [transparency, law-enforcement]
     canary:
-      value: none
-      note: Its canary page is still waiting on its first signed statement.
+      value: maintained
+      note: PGP-signed and due every quarter. The first is dated 30 December 2026.
       sources: [canary]
     bug_bounty:
       value: false
