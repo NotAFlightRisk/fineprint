@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
 name: MillenVPN
 icon: millenvpn.png
-checked: 2026-10-25
+checked: 2027-01-01
 
 criteria:
   identity:
@@ -98,9 +98,18 @@ criteria:
       value: [card, paypal, bank]
       note: PayPal and bank transfer only in yen.
       sources: [commerce]
+    retention:
+      value: no_limit
+      note: Neither its own policy nor AzPocket's says how long it keeps your details.
+      sources: [privacy, az-privacy]
+    deletion:
+      value: on_request
+      note: Once every plan on it has ended.
+      sources: [deletion]
     two_factor:
       value: true
-      sources: [two-factor]
+      note: You've had to use it since December 2026.
+      sources: [two-factor, two-factor-required]
 
   security:
     protocols:
@@ -112,12 +121,16 @@ criteria:
       sources: [services, app-store]
     kill_switch:
       value: app
-      note: In the Windows app, and in the iOS app since November 2025.
-      sources: [windows-guide, app-store]
+      note: In all four apps.
+      sources: [windows-guide, macos-notes, app-store, android-guide]
     dns:
       value: null
       note: It promises DNS leak protection on some platforms but doesn't say whose DNS servers answer.
       sources: [pricing]
+    ipv6:
+      value: blocked
+      note: In the Windows app, which has a setting to turn that off. It doesn't say for the others.
+      sources: [windows-guide]
 
   infra:
     ram_only:
@@ -133,15 +146,15 @@ criteria:
       sources: [play, wlvpn, services]
     virtual_locations:
       value: disclosed
-      note: The locations page marks 52 countries as virtual, served from somewhere else.
+      note: The locations page marks every server in 53 countries as virtual, so they sit somewhere else.
       sources: [locations]
     servers:
       value: 2000
       note: Listed as over 2,000 in more than 140 locations. Its app store listings still say over 1,300 in 75 locations.
       sources: [locations, play, app-store]
     countries:
-      value: 109
-      note: 52 of them are virtual, leaving 57 with a server in the country.
+      value: 110
+      note: 53 of them are virtual, leaving 57 with a server in the country.
       sources: [locations]
 
   features:
@@ -151,35 +164,46 @@ criteria:
       sources: [features]
     multihop:
       value: true
-      note: Double hop arrived in the iOS app in August 2026.
-      sources: [app-store]
+      note: Double hop arrived in the Windows, Mac and iOS apps in August 2026.
+      sources: [windows-notes, macos-notes, app-store]
     obfuscation:
-      value: []
-      note: For China it offers OpenConnect, a VPN protocol over TLS, rather than an obfuscation layer.
-      sources: [services]
+      value: [proprietary]
+      note: Scramble, an OpenVPN option in the Android app. For China it offers OpenConnect, a VPN protocol over TLS, instead.
+      sources: [android-guide, services]
     port_forwarding:
       value: null
       note: It doesn't say whether it offers port forwarding.
       sources: [features]
     split_tunnel:
       value: true
-      note: By app or domain in the Windows app, and in the iOS app since August 2026.
-      sources: [windows-guide, app-store]
+      note: By app or domain in the Windows app, and also in the Mac and iOS apps.
+      sources: [windows-guide, macos-notes, app-store]
     blocking:
       value: [ads, trackers, malware]
-      note: Threat Protection in the Windows app, which reached iOS in August 2026.
-      sources: [windows-guide, app-store]
+      sources: [windows-guide, macos-notes, app-store, android-guide]
     torrenting:
       value: all
       sources: [pricing]
     dedicated_ip:
       value: true
-      note: A dedicated fixed IP needs the separate Dedicated Server plan, and the included Native service has shared fixed IPs.
-      sources: [pricing, features]
+      note: >-
+        An add-on for the 1-year and 2-year plans, at ¥396 a month including tax. Its policy says that it can work out
+        whose connection it was from a fixed IP and a time.
+      sources: [pricing, privacy]
     data_cap:
-      value: unlimited
-      note: Under a fair use policy that gives no figure.
-      sources: [pricing, features]
+      value: 3000
+      note: >-
+        Sold as unlimited, but the fair use policy says that it may limit you past about 3 TB a month on each of the app,
+        Native and OpenConnect.
+      sources: [fair-use, pricing]
+    streaming:
+      value: [netflix, disney_plus, prime_video]
+      note: Not Netflix's plans with ads or its live events.
+      sources: [vod-table]
+    auto_connect:
+      value: true
+      note: In the Windows app.
+      sources: [windows-guide]
     censorship:
       value: [CN]
       note: Through the included Native OpenConnect service, which it says is built for connecting from China.
@@ -211,10 +235,10 @@ criteria:
     releases:
       value:
         - platform: windows
-          date: 2024-12-12
+          date: 2026-11-04
           source: windows-notes
         - platform: macos
-          date: 2026-04-15
+          date: 2026-09-16
           source: macos-notes
         - platform: android
           date: 2026-09-08
@@ -268,7 +292,7 @@ criteria:
   ethics:
     misleading_claims:
       value: true
-      note: Its features page says you can use the internet "safely and anonymously" and claims "the world's highest level" of privacy protection.
+      note: Its features page says you can enjoy the internet "safely and anonymously".
       sources: [features]
     affiliates:
       value: true
@@ -295,7 +319,7 @@ refs:
     title: Pricing
   privacy:
     url: https://millenvpn.jp/privacy-policy/
-    title: Privacy policy
+    title: Privacy policy, in force from 25 August 2026
   tos:
     url: https://millenvpn.jp/tos/
     title: Terms of service
@@ -308,6 +332,12 @@ refs:
   services:
     url: https://millenvpn.jp/millenvpn-and-millenvpnnative/
     title: The three services included with MillenVPN
+  fair-use:
+    url: https://millenvpn.jp/fair-use-policy/
+    title: Fair use policy
+  vod-table:
+    url: https://millenvpn.jp/vod-table/
+    title: Countries and streaming services it works with
   locations:
     url: https://millenvpn.jp/locations/
     title: Server locations
@@ -315,8 +345,8 @@ refs:
     url: https://millenvpn.jp/app/
     title: Installing the VPN apps
   windows-guide:
-    url: https://web.archive.org/web/20250326042031/https://support.millenvpn.jp/en/54
-    title: How to use the Windows app (archived March 2025)
+    url: https://support.millenvpn.jp/en/54
+    title: How to use the Windows app
   affiliate:
     url: https://millenvpn.jp/affiliate/
     title: Affiliate programme
@@ -345,23 +375,32 @@ refs:
     url: https://www.sec.gov/Archives/edgar/data/1084048/000108404826000005/zd-20251231.htm
     title: Ziff Davis, annual report on Form 10-K for 2025
   az-privacy:
-    url: https://web.archive.org/web/20260904165621/https://www.azpocket.co.jp/privacy/
-    title: AzPocket privacy policy (archived September 2026)
+    url: https://www.azpocket.co.jp/privacy/
+    title: AzPocket privacy policy, in force from 25 August 2026
   two-factor:
-    url: https://web.archive.org/web/20250926114345/https://support.millenvpn.jp/1832
-    title: Setting up two-step verification for My Page (archived September 2025)
+    url: https://support.millenvpn.jp/1832
+    title: Setting up two-step verification for My Page
   refund:
-    url: https://web.archive.org/web/20260509233128/https://support.millenvpn.jp/30
-    title: About the 30-day money-back guarantee (archived May 2026)
+    url: https://support.millenvpn.jp/30
+    title: About the 30-day money-back guarantee
+  android-guide:
+    url: https://support.millenvpn.jp/en/58
+    title: How to use the Android app
+  deletion:
+    url: https://support.millenvpn.jp/3535
+    title: Permanently deleting your account
+  two-factor-required:
+    url: https://millenvpn.jp/news/2213
+    title: Two-step verification is now required for My Page (4 November 2026)
   cancel-help:
-    url: https://web.archive.org/web/20260717113035/https://support.millenvpn.jp/130
-    title: How to cancel (archived July 2026)
+    url: https://support.millenvpn.jp/130
+    title: How to cancel
   windows-notes:
-    url: https://web.archive.org/web/20260717111500/https://support.millenvpn.jp/102
-    title: Windows app release notes (archived July 2026)
+    url: https://support.millenvpn.jp/102
+    title: Windows app release notes
   macos-notes:
-    url: https://web.archive.org/web/20260509221908/https://support.millenvpn.jp/123
-    title: macOS app release notes (archived May 2026)
+    url: https://support.millenvpn.jp/123
+    title: macOS app release notes
   contact:
     url: https://accounts.millenvpn.jp/submitticket.php
     title: New support enquiry
