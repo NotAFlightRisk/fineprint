@@ -303,8 +303,10 @@ criteria:
       sources: [free-version, bandwidth-limit, free-vs-premium, features]
     refund_days:
       value: 45
-      note: Apple and Microsoft Store purchases go through the store's own refund process.
-      sources: [refund-policy]
+      note: >-
+        Apple and Microsoft Store purchases go through the store's own refund process. In the UK, you also get 14 days
+        to cancel after a qualifying yearly renewal, if you bought it directly on or after 1 January 2027.
+      sources: [refund-policy, tos]
     refund_terms:
       value: [app_store_excluded]
       sources: [refund-policy]
