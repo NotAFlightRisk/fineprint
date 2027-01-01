@@ -1,0 +1,328 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: MASQ
+icon: masq.png
+checked: 2027-01-01
+
+criteria:
+  identity:
+    website:
+      value: https://www.masqbrowser.com
+      sources: [home]
+    legal_entity:
+      value: null
+      note: >-
+        Its policy only says "MASQ", a "community-formed project". Card payments go to MASQ Digital Services, with no
+        address given.
+      sources: [privacy, checkout]
+    owner:
+      value: null
+      note: >-
+        It doesn't say who owns it. MASQ merged its products with Timpi, a search engine, in March 2026 and calls Timpi its
+        "trusted custodian".
+      sources: [merger-post, merger-press]
+    founded:
+      value: null
+      note: >-
+        The project dates from 2019, when it took over another project's code, but it doesn't say when people could first use
+        it.
+      sources: [merger-press, licence]
+    team:
+      value: partial
+      note: Aaron Friedlander, its founder, is named in the merger's press release.
+      sources: [merger-press]
+    sister_brands: []
+    funding:
+      value: [subscriptions, ads, donations]
+      note: The ads are Timpi's, whose search engine is built into the browser.
+      sources: [home, merger-post, giveth]
+
+  jurisdiction:
+    hq:
+      value: null
+      note: It doesn't say where it's based. Its founder and its merger partner, Timpi, are both in New Zealand.
+      sources: [privacy, merger-press]
+    entities:
+      value: [NZ]
+      note: >-
+        MASQ Technologies Limited, registered in April 2026 and owned by Timpi. Nothing says whether it's the one that sells
+        the VPN.
+      sources: [nz-register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      note: >-
+        Other users' computers carry your traffic. The last one in the chain can tell which sites you visit and which wallet
+        is paying, but not your IP address.
+      sources: [privacy, faq, exit-code]
+    dns:
+      value: null
+      note: >-
+        It doesn't say. The last computer in the chain looks each site up, and saves the name of any it can't find in its
+        own log.
+      sources: [lookup-code, node-setup]
+    timestamps:
+      value: null
+      note: >-
+        It doesn't say. Your wallet pays the computers that carry your traffic on a public blockchain, where anyone can see
+        when.
+      sources: [privacy, faq]
+    bandwidth:
+      value: aggregate
+      note: Each computer that carries your traffic keeps a running total of what your wallet owes it.
+      sources: [faq, database-code]
+    source_ip:
+      value: none
+      evidence: claimed
+      note: The first computer you connect through sees it.
+      sources: [privacy]
+    proven: []
+    shared:
+      value: partners
+      note: >-
+        The policy says it never shares your data and only names Plausible for analytics, but its website loads Facebook's
+        tracker, which sets a cookie.
+      sources: [privacy, home]
+    policy:
+      value: https://docs.masqbrowser.com/legal/privacy-policy
+      note: The website still links to an older copy from January 2025.
+      sources: [privacy, privacy-old]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+
+  account:
+    email:
+      value: optional
+      note: Only for a subscription. Without one you pay from a crypto wallet as you go.
+      sources: [privacy, checkout]
+    personal_data: []
+    payment:
+      value: [card, bitcoin, other_crypto]
+      note: As you go is in its own token, MASQ.
+      sources: [payment-page, faq]
+
+  security:
+    protocols:
+      value: [proprietary]
+      sources: [faq]
+    post_quantum: none
+    kill_switch:
+      value: null
+      note: It doesn't say.
+      sources: [docs-browser]
+    dns:
+      value: third_party
+      note: The last computer in the chain looks sites up, using whichever DNS server its owner has set.
+      sources: [readme, node-setup]
+
+  infra:
+    ram_only:
+      value: null
+      note: Each computer belongs to whoever runs it, so there's no way to know how they're set up.
+      sources: [vpn-page]
+    hosting:
+      value: null
+      note: >-
+        Your traffic goes through other users' computers. Carrying theirs is a setting you turn on in the browser, but it's
+        on by default in the command line version.
+      sources: [docs-browser, node-modes]
+    virtual_locations:
+      value: null
+      note: It doesn't say.
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say, other than only allowing one computer per public IP address.
+      sources: [faq]
+    multihop:
+      value: true
+      note: Three hops by default. Picking anything from one to five needs Premium.
+      sources: [vpn-page, docs-faq]
+    obfuscation:
+      value: []
+      note: Disguising its traffic is still only a plan.
+      sources: [encryption]
+    port_forwarding: false
+    split_tunnel: false
+    blocking:
+      value: []
+      note: Its own browser blocks ads and trackers, but the VPN doesn't.
+      sources: [browser-page]
+    data_cap:
+      value: null
+      note: The site says "Unlimited VPN data", but the extension's page says "up to 1TB of data per month".
+      sources: [browser-page, extension]
+
+  clients:
+    platforms:
+      value: [windows, macos, linux_gui, linux_cli, browser]
+      note: >-
+        The desktop app is a web browser with the VPN built in. The Chrome extension needs MASQ's software installed as well,
+        and the FAQ still calls that beta.
+      sources: [downloads, extension, faq]
+    open_source:
+      value: some
+      note: The VPN's core is GPL-3.0, but the code for its browser and extension isn't published.
+      sources: [source, licence]
+    telemetry:
+      value: none
+      evidence: claimed
+      note: Its docs say the browser has no user analytics.
+      sources: [docs-browser]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [downloads]
+    fdroid:
+      value: false
+      grade: na
+      note: There's no Android app.
+    releases:
+      value:
+        - platform: windows
+          date: 2026-05-21
+          source: windows-app
+        - platform: linux_cli
+          date: 2026-03-18
+          source: node-release
+        - platform: browser
+          date: 2025-11-26
+          source: extension
+    verifiable:
+      value: []
+      note: >-
+        It publishes checksums, but they stop at version 0.10.6 and the download is 0.11.0. The Windows installer isn't
+        signed.
+      sources: [checksums, windows-app]
+
+  pricing:
+    monthly:
+      value: { amount: 14, currency: USD }
+      sources: [home]
+    best:
+      value: { amount: 8.17, currency: USD }
+      note: Advertised as $8 a month, but the year costs $98.
+      sources: [home, checkout]
+    best_term:
+      value: 12
+      sources: [checkout]
+    renewal_increase: 0
+    free_tier:
+      value: false
+      note: The apps are free, but you need a subscription or MASQ tokens to use the VPN.
+      sources: [faq]
+    refund_days:
+      value: null
+      note: It doesn't say.
+      sources: [payment-page]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        It calls itself "the most private VPN on Earth" and says logs "genuinely don't exist", but it can't know what the
+        people carrying your traffic keep.
+      sources: [vpn-page]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      note: There are Telegram and Discord groups too.
+      sources: [extension, home]
+
+refs:
+  home:
+    url: https://www.masqbrowser.com/
+    title: MASQ homepage
+  vpn-page:
+    url: https://www.masqbrowser.com/consume
+    title: MASQ VPN
+  browser-page:
+    url: https://www.masqbrowser.com/browser-features
+    title: MASQ Browser features
+  downloads:
+    url: https://www.masqbrowser.com/downloads
+    title: MASQ downloads
+  payment-page:
+    url: https://www.masqbrowser.com/checkout
+    title: MASQ payment methods
+  checkout:
+    url: https://buy.stripe.com/28EcN55DrfS30XU7FG8Vi01
+    title: MASQ's annual plan (card payment page)
+  privacy:
+    url: https://docs.masqbrowser.com/legal/privacy-policy
+    title: MASQ privacy policy (12 May 2026)
+  privacy-old:
+    url: https://masq-network.notion.site/MASQ-Network-Privacy-Practices-a58209dd0089404b80474da924015c03
+    title: MASQ Network privacy practices (28 January 2025)
+  merger-post:
+    url: https://www.masqbrowser.com/blog/masq-joins-forces-with-timpi
+    title: MASQ on its merger with Timpi (April 2026)
+  merger-press:
+    url: https://chainwire.org/2026/03/25/timpi-and-masq-network-merge-product-ecosystems-to-launch-the-first-fully-decentralised-stack-that-is-ethical/
+    title: Timpi and MASQ's merger announcement (press release, March 2026)
+  nz-register:
+    url: https://app.companiesoffice.govt.nz/companies/app/ui/pages/companies/9412919
+    title: New Zealand Companies Register, MASQ Technologies Limited
+  giveth:
+    url: https://www.giveth.io/project/masq-network
+    title: MASQ Network's donations page
+  faq:
+    url: https://docs.masqbrowser.com/masq-network/faqs
+    title: MASQ FAQ
+  docs-browser:
+    url: https://docs.masqbrowser.com/masq-privacy-browser
+    title: MASQ Browser docs
+  docs-faq:
+    url: https://docs.masqbrowser.com/masq-privacy-browser/beta-faqs
+    title: MASQ Browser FAQ
+  encryption:
+    url: https://docs.masqbrowser.com/core-concepts/encryption-methods-explained
+    title: MASQ's encryption methods
+  node-modes:
+    url: https://docs.masqbrowser.com/developers/dev-docs/node-neighborhood-modes-explained
+    title: MASQ Node's modes
+  node-setup:
+    url: https://docs.masqbrowser.com/advanced-use/masq-node-from-cli/configuring-masq-node
+    title: Configuring MASQ Node
+  checksums:
+    url: https://docs.masqbrowser.com/resources/installer-checksums
+    title: MASQ Browser checksums
+  extension:
+    url: https://chromewebstore.google.com/detail/masq-dvpn/dkdkmamkihojemdcdmkjmjnampopgogo
+    title: MASQ dVPN on the Chrome Web Store
+  windows-app:
+    url: https://dc42o9gejgcac.cloudfront.net/MASQ-browser-windows.exe
+    title: MASQ Browser 0.11.0 for Windows (installer)
+  source:
+    url: https://github.com/MASQ-Project
+    title: MASQ's public code
+  licence:
+    url: https://github.com/MASQ-Project/Node/blob/v0.9.1/LICENSE
+    title: MASQ Node's licence
+  node-release:
+    url: https://github.com/MASQ-Project/Node/releases/tag/v0.9.1
+    title: MASQ Node v0.9.1
+  readme:
+    url: https://github.com/MASQ-Project/Node/blob/v0.9.1/README.md
+    title: MASQ Node readme
+  lookup-code:
+    url: https://github.com/MASQ-Project/Node/blob/v0.9.1/node/src/proxy_client/stream_handler_pool.rs
+    title: How MASQ Node looks sites up (source)
+  exit-code:
+    url: https://github.com/MASQ-Project/Node/blob/v0.9.1/node/src/proxy_client/mod.rs
+    title: What the last computer in the chain is sent (source)
+  database-code:
+    url: https://github.com/MASQ-Project/Node/blob/v0.9.1/node/src/database/db_initializer.rs
+    title: What MASQ Node stores (source)
