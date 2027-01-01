@@ -1,0 +1,347 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: FON VPN
+icon: fonvpn.png
+checked: 2027-01-01
+
+criteria:
+  identity:
+    website:
+      value: https://fonvpn.com
+      sources: [home]
+    legal_entity:
+      value: The SilkVPN Limited
+      note: >-
+        Registered in Hong Kong in October 2022. The terms never name it, are dated two years before it existed, and much
+        of them is PureVPN's terms word for word.
+      sources: [operator, hk-register, tos, purevpn-terms]
+    owner:
+      value: null
+      note: It doesn't say who owns the company.
+      sources: [operator]
+    founded:
+      value: 2023
+      note: The Android app came out in October 2023 and the iOS one that December.
+      sources: [play, app-store]
+    team:
+      value: anonymous
+      note: It only calls itself a "multinational team".
+      sources: [operator]
+    sister_brands:
+      value: []
+      sources: [developer]
+    funding:
+      value: [subscriptions]
+      sources: [free-plan]
+
+  jurisdiction:
+    hq:
+      value: HK
+      note: The terms put it under UK law instead, and give a Bristol address for copyright complaints.
+      sources: [operator, hk-register, tos]
+    entities:
+      value: [HK]
+      sources: [hk-register]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [policy]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [policy]
+    timestamps:
+      value: null
+      note: >-
+        The policy says it can't know when anyone was connected, but it times free sessions and the waits between them,
+        and the iOS app gets its connection timer from FON's servers.
+      sources: [policy, free-plan, app-store]
+    bandwidth:
+      value: null
+      note: >-
+        The policy doesn't mention it. A help page says there are no usage logs, but the terms let it cut off people who
+        use far more than average.
+      sources: [policy, no-logs, tos]
+    source_ip:
+      value: none
+      evidence: claimed
+      sources: [policy]
+    proven: []
+    policy: https://fonvpn.com/privacy-policy.php
+    shared:
+      value: partners
+      note: The policy lets other companies help it analyse how the service is used, without naming any.
+      sources: [policy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [contact]
+
+  account:
+    email:
+      value: optional
+      note: The apps work as a guest or with an account number. Buying on the site needs an email.
+      sources: [start, checkout]
+    personal_data:
+      value: []
+      note: Buying on the site takes your name, address and phone number as billing details.
+      sources: [checkout]
+    payment:
+      value: [card, paypal, app_store, other_crypto]
+      note: Crypto goes through Cryptomus. It doesn't say which coins it takes.
+      sources: [payment, checkout]
+    retention:
+      value: on_close
+      sources: [delete]
+    deletion:
+      value: self
+      note: In the app.
+      sources: [delete]
+
+  security:
+    protocols:
+      value: [other]
+      note: Shadowsocks. Its help pages disagree on whether AmneziaWG is in use yet or still on the way.
+      sources: [protocols, no-logs]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+      sources: [protocols]
+    kill_switch:
+      value: null
+      note: >-
+        Its site says the Android app has one, but not whether it's the app's own or Android's. Nothing is said about one
+        in the other apps.
+      sources: [features, settings]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers it uses.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    servers:
+      value: 100
+      note: Its claim is "100+". The App Store listing says "50+".
+      sources: [home, app-store]
+    countries:
+      value: 30
+      note: Its claim is "30+". The same page also says "20+".
+      sources: [home]
+
+  features:
+    connections:
+      value: 5
+      note: Free accounts get one.
+      sources: [devices]
+    multihop: false
+    obfuscation:
+      value: [shadowsocks]
+      sources: [protocols]
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: On Android only.
+      sources: [split-tunnel]
+    blocking:
+      value: []
+      note: An ad blocker is listed as "coming soon".
+      sources: [pricing]
+    torrenting:
+      value: some
+      note: >-
+        A help page says nearly every server allows it, while the terms only allow it in a list of countries, which is
+        PureVPN's list.
+      sources: [p2p, tos, purevpn-terms]
+    data_cap:
+      value: unlimited
+      note: Under a fair use rule, it can suspend you for using far more than the average for a long time.
+      sources: [limits, tos]
+    streaming:
+      value: [netflix, disney_plus, max]
+      sources: [streaming]
+
+  clients:
+    platforms:
+      value: [windows, macos, ios, android]
+      note: >-
+        The Windows, macOS and Android downloads on its site sit on a server whose security certificate ran out in July
+        2026, so browsers warn you off them.
+      sources: [downloads, app-store, play]
+    open_source: none
+    telemetry:
+      value: null
+      note: >-
+        The App Store lists diagnostics it collects, while Google Play says the Android app collects no data. It doesn't
+        mention a way to turn them off.
+      sources: [app-store, play]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-02-24
+          source: app-store
+        - platform: android
+          date: 2026-02-13
+          source: play
+    store_label:
+      value: tracking
+      note: It lists diagnostics as used to track you.
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 7.99, currency: USD }
+      sources: [pricing]
+    best:
+      value: { amount: 4.17, currency: USD }
+      note: $49.99 a year on its site. The US App Store lists different prices.
+      sources: [pricing, app-store]
+    best_term:
+      value: 12
+      sources: [pricing]
+    renewal_increase:
+      value: 0
+      sources: [pricing]
+    free_tier:
+      value: true
+      note: In the mobile apps, for 30 minutes at a time with a wait between sessions.
+      sources: [free-plan]
+    refund_days:
+      value: null
+      note: >-
+        A help page offers refunds "if you're unable to use our services" without a time limit, and the refund policy
+        that the terms link to is missing.
+      sources: [refunds, tos]
+    trial_days:
+      value: 3
+      note: On the App Store's weekly plan, which is $5.99 a week in the US.
+      sources: [app-store]
+    cancel:
+      value: support
+      note: By live chat or email, unless you subscribed through an app store.
+      sources: [tos, app-store]
+    free_data:
+      value: unlimited
+      sources: [limits]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its Google Play listing says it "ensures complete anonymity" and tells you to join "millions of satisfied users",
+        next to a count of just over 50,000 downloads.
+      sources: [play]
+    affiliates:
+      value: false
+      note: It says a scheme is on the way.
+      sources: [affiliates]
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [live_chat, email]
+      note: Also a contact form.
+      sources: [support]
+
+refs:
+  home:
+    url: https://fonvpn.com/
+    title: FON VPN homepage
+  policy:
+    url: https://fonvpn.com/privacy-policy.php
+    title: FON VPN Privacy Policy
+  tos:
+    url: https://fonvpn.com/tos.php
+    title: FON VPN Terms of Service (effective 30 July 2020)
+  pricing:
+    url: https://fonvpn.com/store/vpn-subscription
+    title: FON VPN pricing
+  features:
+    url: https://fonvpn.com/features.php
+    title: FON VPN features
+  downloads:
+    url: https://fonvpn.com/applications.php
+    title: FON VPN downloads
+  contact:
+    url: https://fonvpn.com/contact.php
+    title: FON VPN contact page
+  checkout:
+    url: https://fonvpn.com/cart.php?a=add&pid=1&billingcycle=monthly&skipconfig=true
+    title: FON VPN checkout
+  operator:
+    url: https://fonvpn.com/knowledgebase/26/What-is-FonVPN-and-who-operates-it.html
+    title: What is FonVPN, and who operates it?
+  no-logs:
+    url: https://fonvpn.com/knowledgebase/29/What-security-and-privacy-guarantees-do-you-provide.html
+    title: What security and privacy guarantees do you provide?
+  free-plan:
+    url: https://fonvpn.com/knowledgebase/28/Do-you-offer-a-free-plan-or-trial-version.html
+    title: Do you offer a free plan or trial version?
+  start:
+    url: https://fonvpn.com/knowledgebase/35/How-do-I-start-using-FonVPN.html
+    title: How do I start using FonVPN?
+  payment:
+    url: https://fonvpn.com/knowledgebase/7/What-payment-methods-do-you-accept.html
+    title: What payment methods do you accept?
+  delete:
+    url: https://fonvpn.com/knowledgebase/37/Can-I-delete-my-account-What-happens-to-my-data.html
+    title: Can I delete my account? What happens to my data?
+  protocols:
+    url: https://fonvpn.com/knowledgebase/21/Which-VPN-protocols-do-you-support.html
+    title: Which VPN protocols do you support?
+  settings:
+    url: https://fonvpn.com/knowledgebase/40/Are-there-advanced-settings-available-in-the-app.html
+    title: Are there advanced settings available in the app?
+  devices:
+    url: https://fonvpn.com/knowledgebase/19/How-many-devices-can-I-connect-simultaneously.html
+    title: How many devices can I connect simultaneously?
+  split-tunnel:
+    url: https://fonvpn.com/knowledgebase/20/Do-you-offer-Split-Tunneling.html
+    title: Do you offer Split Tunneling?
+  p2p:
+    url: https://fonvpn.com/knowledgebase/24/Do-you-support-P2P-connections-and-torrent-traffic.html
+    title: Do you support P2P connections and torrent traffic?
+  limits:
+    url: https://fonvpn.com/knowledgebase/33/Are-there-bandwidth-limits-for-free-or-premium-accounts.html
+    title: Are there bandwidth limits for free or premium accounts?
+  streaming:
+    url: https://fonvpn.com/knowledgebase/32/Does-FonVPN-support-streaming-services-like-Netflix-HBO-Disneyplus-etc..html
+    title: Does FonVPN support streaming services like Netflix, HBO, Disney+, etc.?
+  refunds:
+    url: https://fonvpn.com/knowledgebase/12/Do-you-offer-refunds.html
+    title: Do you offer refunds?
+  affiliates:
+    url: https://fonvpn.com/knowledgebase/34/Do-you-have-an-affiliate-program.html
+    title: Do you have an affiliate program?
+  support:
+    url: https://fonvpn.com/knowledgebase/31/How-can-users-receive-support-or-assistance.html
+    title: How can users receive support or assistance?
+  app-store:
+    url: https://apps.apple.com/us/app/vpn-global-protect-fonvpn/id6468386565
+    title: 'VPN Global Protect: FONVPN on the App Store (US)'
+  developer:
+    url: https://apps.apple.com/us/developer/the-silkvpn-ltd/id1709847369
+    title: Apps by The SilkVPN LTD on the App Store
+  play:
+    url: https://play.google.com/store/apps/details?id=com.app.fonvpn
+    title: FON VPN - Unlimited Proxy Lite on Google Play
+  hk-register:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Brn&query[0][key2]=equal&query[0][key3]=74508202
+    title: Hong Kong Companies Registry, SilkVPN Limited -The- (74508202)
+  purevpn-terms:
+    url: https://www.purevpn.com/term.php
+    title: PureVPN Terms of Service
