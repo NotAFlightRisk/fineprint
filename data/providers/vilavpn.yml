@@ -1,0 +1,392 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: VilaVPN
+icon: vilavpn.png
+checked: 2027-01-01
+
+criteria:
+  identity:
+    website:
+      value: https://vilavpn.com
+      note: Its apps are called VilaNet.
+      sources: [official-links]
+    legal_entity:
+      value: Viral Tech, Inc.
+      note: Japan's register has listed it since July 2019 as Viral Tech合同会社, a type of limited liability company.
+      sources: [terms, register, app-store-ie]
+    owner:
+      value: null
+      note: It doesn't say who owns the company.
+      sources: [facts]
+    founded:
+      value: 2019
+      note: It says its records go back to March 2019.
+      sources: [facts]
+    team:
+      value: null
+      note: Its policy and official facts page don't name anyone who runs it.
+      sources: [privacy, facts]
+    sister_brands:
+      value: []
+      sources: [developer]
+    funding:
+      value: [subscriptions]
+      sources: [alternatives]
+
+  jurisdiction:
+    hq:
+      value: JP
+      sources: [register]
+    entities:
+      value: [JP]
+      sources: [register]
+
+  logging:
+    traffic:
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        It keeps the address of each place you connect to, with your account and the time, for up to 30 days. Its Google
+        Play listing also says it collects web browsing history, for fraud prevention and security.
+      sources: [privacy, terms, play-safety]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    timestamps:
+      value: 'yes'
+      evidence: claimed
+      note: The time of each connection, and which server and port it left from, are kept with your account for up to 30 days.
+      sources: [privacy, terms]
+    bandwidth:
+      value: 'yes'
+      evidence: claimed
+      note: Your account page shows each day's use for up to a year, and each server's for up to 90 days.
+      sources: [data-usage]
+    source_ip:
+      value: 'yes'
+      evidence: claimed
+      note: >-
+        It says it stores the IP address you connect from, without saying for how long. The privacy policy doesn't
+        mention it.
+      sources: [data-split, privacy]
+    proven: []
+    policy: https://vilanet.app/en/privacy
+    shared:
+      value: partners
+      note: Outside companies handle its payments, email and "basic analytics". It says connection records aren't sold.
+      sources: [privacy]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+
+  account:
+    email:
+      value: required
+      sources: [terms]
+    personal_data:
+      value: []
+      note: The app only asks for an email address and password.
+      sources: [app-store]
+    payment:
+      value: [card, paypal, app_store, other_crypto]
+      note: Also Alipay, WeChat Pay and UnionPay, and cash at convenience stores in Japan if you're billed in yen.
+      sources: [china, whats-new, app-store]
+    retention:
+      value: set_period
+      note: Up to two years after you last use it.
+      sources: [privacy]
+    deletion:
+      value: self
+      note: In the app's settings, or by email. It keeps payment records and some security records.
+      sources: [delete-account]
+
+  security:
+    protocols:
+      value: [other]
+      note: >-
+        Shadowsocks 2022, Hysteria 2 and AnyTLS, and its apps also support VLESS, VMess and Trojan. It doesn't offer
+        WireGuard or OpenVPN.
+      sources: [china, cli]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: app
+      evidence: claimed
+      note: >-
+        Only on OpenWrt routers, and on iPhone through a setting called Capture all network traffic. You have to turn
+        either of them on.
+      sources: [openwrt, whats-new, lock-screen]
+    bypass:
+      value: default
+      note: >-
+        Sites and apps in mainland China go outside the VPN unless you switch to Global Mode. On routers and the command
+        line, so do any torrents it spots, even in Global Mode, which shows your real IP address to everyone else in the
+        torrent.
+      sources: [routing, openwrt-guide, cli-docs]
+    dns:
+      value: third_party
+      note: The command line version uses Cloudflare's DNS by default, with Alibaba's as the second.
+      sources: [cli-settings]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: rented
+      note: Its terms say its servers come from upstream providers, without naming them.
+      sources: [terms]
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+    countries:
+      value: 9
+      note: Counting Hong Kong and Taiwan.
+      sources: [china]
+    server_countries:
+      value: [AU, CA, DE, GB, HK, JP, SG, TW, US]
+      sources: [china]
+
+  features:
+    connections:
+      value: null
+      note: It allows several devices, without saying how many.
+      sources: [facts]
+    multihop: false
+    obfuscation:
+      value: [shadowsocks, v2ray, quic]
+      note: Also AnyTLS, Trojan and NaiveProxy.
+      sources: [china, cli, app-store]
+    port_forwarding: false
+    split_tunnel:
+      value: true
+      note: By website, and by app on Android. Its own pages disagree on whether Windows can do it by app.
+      sources: [routing, data-usage, whats-new]
+    blocking:
+      value: [ads]
+      note: Off by default. It can block adult sites too.
+      sources: [cli-settings]
+    torrenting:
+      value: banned
+      note: >-
+        It slows you to 1 Mbps when it spots any, and keeps a record of what was being shared for 7 days. On routers and
+        the command line, it sends torrents outside the VPN by default.
+      sources: [terms, openwrt-guide, cli-docs]
+    data_cap:
+      value: 100
+      note: On the cheapest plan. The others get 300 GB and 1,000 GB.
+      sources: [china]
+    censorship:
+      value: [CN]
+      note: It's built for mainland China, though it says no VPN can promise to work there all the time.
+      sources: [compare, china]
+    custom_dns:
+      value: true
+      sources: [cli-settings]
+
+  clients:
+    platforms:
+      value: [windows, macos, linux_gui, linux_cli, ios, android, router]
+      note: The Mac download from its site starts in Proxy Mode, which only covers apps that follow the system's proxy setting.
+      sources: [which-app, macos-guide, data-usage]
+    open_source:
+      value: none
+      note: The apps are built on the open source sing-box, but their own code is private.
+      sources: [cli]
+    telemetry:
+      value: forced
+      note: >-
+        You have to agree to it sending crash logs and VPN errors before you can sign in to the apps. The command line
+        version sends them by default too, but lets you turn them off.
+      sources: [sign-in, android-guide, cli-guide]
+    trackers:
+      value: 1
+      evidence: tested
+      note: Sentry, found by checking version 2.18.9 from its GitHub page against Exodus Privacy's tracker list.
+      sources: [android, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: router
+          date: 2026-12-31
+          source: openwrt-releases
+        - platform: linux_cli
+          date: 2026-12-25
+          source: cli-releases
+        - platform: android
+          date: 2026-12-24
+          source: android
+        - platform: windows
+          date: 2026-12-22
+          source: desktop
+        - platform: macos
+          date: 2026-12-22
+          source: desktop
+        - platform: linux_gui
+          date: 2026-12-22
+          source: desktop
+        - platform: ios
+          date: 2026-12-09
+          source: app-store
+    store_label:
+      value: linked
+      sources: [app-store]
+    tv:
+      value: [android_tv, apple_tv]
+      sources: [which-app]
+    verifiable:
+      value: [signed]
+      note: Downloads from GitHub come with signed checksums.
+      sources: [android, desktop]
+
+  pricing:
+    monthly:
+      value: { amount: 6.28, currency: USD }
+      note: For 100 GB a month. It's $6.99 on the US App Store.
+      sources: [alternatives, app-store]
+    best:
+      value: { amount: 5.22, currency: USD }
+      note: $62.63 a year for 100 GB a month. It also sells two and three-year plans, which it says cost less per month.
+      sources: [alternatives, facts]
+    best_term:
+      value: 12
+      sources: [alternatives]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+      sources: [terms]
+    free_tier:
+      value: false
+      sources: [terms]
+    refund_days:
+      value: 0
+      note: All sales are final. Apple's and Google's own refund rules cover plans bought in their stores.
+      sources: [terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        It says "We have a no-log policy", but keeps the address of each place you connect to, with your account and the
+        time, for up to 30 days.
+      sources: [data-usage, privacy]
+    affiliates:
+      value: true
+      sources: [terms]
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [tickets, email]
+      note: The chat on its website is answered by AI.
+      sources: [support]
+
+refs:
+  official-links:
+    url: https://github.com/vilavpn/vilavpn
+    title: VilaVPN's official links on GitHub
+  facts:
+    url: https://blog.vilavpn.com/vilavpn-facts-en/
+    title: VilaVPN official facts (14 December 2026)
+  privacy:
+    url: https://vilanet.app/en/privacy
+    title: VilaNet Privacy Policy (last updated 9 December 2026)
+  terms:
+    url: https://vilanet.app/en/terms
+    title: VilaNet Terms of Service (last updated 9 December 2026)
+  data-split:
+    url: https://blog.vilavpn.com/identity-connection-split-2026/
+    title: VilaVPN's blog on how it stores account and connection data (updated 31 December 2026, Chinese)
+  data-usage:
+    url: https://blog.vilavpn.com/vpn-data-usage-guide/
+    title: VilaVPN's guide to how it counts your data (22 December 2026)
+  lock-screen:
+    url: https://blog.vilavpn.com/phone-lockscreen-vpn-disconnect-battery/
+    title: VilaVPN's blog on dropped connections and push notifications (1 January 2027, Chinese)
+  compare:
+    url: https://blog.vilavpn.com/china-vpn-compare-2026-en/
+    title: VilaVPN's comparison of VPNs for China (14 December 2026)
+  whats-new:
+    url: https://blog.vilavpn.com/vilavpn-better-lately-en/
+    title: VilaVPN's changes from September to December 2026
+  china:
+    url: https://docs.vilavpn.com/zh-cn/comparisons/vpn-china-availability/
+    title: VilaVPN help centre, using it in mainland China (23 December 2026, Chinese)
+  alternatives:
+    url: https://docs.vilavpn.com/zh-cn/comparisons/expressvpn-surfshark-alternative/
+    title: VilaVPN help centre, prices and comparison with ExpressVPN and Surfshark (23 December 2026, Chinese)
+  routing:
+    url: https://docs.vilavpn.com/en/common-tasks/routing-and-domain-rules/
+    title: VilaVPN help centre, routing and domain rules
+  which-app:
+    url: https://docs.vilavpn.com/en/start-here/choose-the-right-app/
+    title: VilaVPN help centre, which app to use
+  sign-in:
+    url: https://docs.vilavpn.com/en/start-here/install-and-sign-in/
+    title: VilaVPN help centre, installing and signing in
+  android-guide:
+    url: https://docs.vilavpn.com/en/official-apps/android/
+    title: VilaVPN help centre, VilaNet on Android
+  macos-guide:
+    url: https://docs.vilavpn.com/en/official-apps/macos/
+    title: VilaVPN help centre, VilaNet on macOS
+  cli-docs:
+    url: https://docs.vilavpn.com/en/official-apps/cli/
+    title: VilaVPN help centre, VilaNet on the command line
+  openwrt-guide:
+    url: https://docs.vilavpn.com/en/routers/openwrt/
+    title: VilaVPN help centre, VilaNet on OpenWrt
+  delete-account:
+    url: https://docs.vilavpn.com/en/account/delete-account/
+    title: VilaVPN help centre, deleting your account
+  support:
+    url: https://docs.vilavpn.com/en/troubleshooting/contact-support/
+    title: VilaVPN help centre, contacting support
+  cli-guide:
+    url: https://cli.vilavpn.com/
+    title: VilaNet CLI user guide
+  cli:
+    url: https://github.com/vilavpn/vilanet-cli
+    title: VilaNet CLI on GitHub
+  cli-settings:
+    url: https://github.com/vilavpn/vilanet-cli/blob/main/ai/vilanet-cli/SKILL.md
+    title: VilaNet CLI settings and their defaults
+  cli-releases:
+    url: https://github.com/vilavpn/vilanet-cli/releases
+    title: VilaNet CLI releases on GitHub
+  openwrt:
+    url: https://github.com/vilavpn/vilanet-openwrt
+    title: VilaNet for OpenWrt on GitHub
+  openwrt-releases:
+    url: https://github.com/vilavpn/vilanet-openwrt/releases
+    title: VilaNet for OpenWrt releases on GitHub
+  android:
+    url: https://github.com/vilavpn/vilanet/releases/tag/v2.18.9
+    title: VilaNet for Android 2.18.9
+  desktop:
+    url: https://github.com/vilavpn/vilanet/releases/tag/v2.18.8
+    title: VilaNet 2.18.8 for Windows, macOS and Linux
+  app-store:
+    url: https://apps.apple.com/us/app/vilanet/id6446468411
+    title: VilaNet on the App Store (US)
+  register:
+    url: https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=8013303004717
+    title: National Tax Agency corporate number record for Viral Tech合同会社
+  app-store-ie:
+    url: https://apps.apple.com/ie/app/vilanet/id6446468411
+    title: VilaNet on the App Store (Ireland), with the seller's details
+  developer:
+    url: https://apps.apple.com/us/developer/viral-tech-inc/id1607050721
+    title: Apps by VIRAL TECH, INC. on the App Store
+  play-safety:
+    url: https://play.google.com/store/apps/datasafety?id=com.viraltech.vilanet
+    title: VilaNet's data safety details on Google Play
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
