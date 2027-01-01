@@ -114,6 +114,10 @@ criteria:
       value: set_period
       note: Payment records are deleted after six months.
       sources: [about]
+    deletion:
+      value: self
+      note: From the account's settings.
+      sources: [privacy-change-2024]
     payment:
       value: [card, paypal, bank, app_store]
       note: Bank is SEPA Direct Debit and the iOS app bills through Apple. Crypto and cash are no longer offered.
