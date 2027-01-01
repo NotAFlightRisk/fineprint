@@ -104,10 +104,12 @@ criteria:
       sources: [privacy, az-privacy]
     deletion:
       value: on_request
-      sources: [az-privacy, play]
+      note: Once every plan on it has ended.
+      sources: [deletion]
     two_factor:
       value: true
-      sources: [two-factor]
+      note: You've had to use it since December 2026.
+      sources: [two-factor, two-factor-required]
 
   security:
     protocols:
@@ -119,8 +121,8 @@ criteria:
       sources: [services, app-store]
     kill_switch:
       value: app
-      note: In the Windows, Mac and iOS apps.
-      sources: [windows-guide, macos-notes, app-store]
+      note: In all four apps.
+      sources: [windows-guide, macos-notes, app-store, android-guide]
     dns:
       value: null
       note: It promises DNS leak protection on some platforms but doesn't say whose DNS servers answer.
@@ -165,9 +167,9 @@ criteria:
       note: Double hop arrived in the Windows, Mac and iOS apps in August 2026.
       sources: [windows-notes, macos-notes, app-store]
     obfuscation:
-      value: []
-      note: For China it offers OpenConnect, a VPN protocol over TLS, rather than an obfuscation layer.
-      sources: [services]
+      value: [proprietary]
+      note: Scramble, an OpenVPN option in the Android app. For China it offers OpenConnect, a VPN protocol over TLS, instead.
+      sources: [android-guide, services]
     port_forwarding:
       value: null
       note: It doesn't say whether it offers port forwarding.
@@ -178,8 +180,7 @@ criteria:
       sources: [windows-guide, macos-notes, app-store]
     blocking:
       value: [ads, trackers, malware]
-      note: In the Windows app. The Mac and iOS apps got their own threat protection in August 2026.
-      sources: [windows-guide, macos-notes, app-store]
+      sources: [windows-guide, macos-notes, app-store, android-guide]
     torrenting:
       value: all
       sources: [pricing]
@@ -382,6 +383,15 @@ refs:
   refund:
     url: https://support.millenvpn.jp/30
     title: About the 30-day money-back guarantee
+  android-guide:
+    url: https://support.millenvpn.jp/en/58
+    title: How to use the Android app
+  deletion:
+    url: https://support.millenvpn.jp/3535
+    title: Permanently deleting your account
+  two-factor-required:
+    url: https://millenvpn.jp/news/2213
+    title: Two-step verification is now required for My Page (4 November 2026)
   cancel-help:
     url: https://support.millenvpn.jp/130
     title: How to cancel
