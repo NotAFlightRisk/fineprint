@@ -8,7 +8,7 @@
 <!-- badges-start -->
 <img src="https://img.shields.io/badge/VPNs%20compared-300-2da44e?style=flat-square" alt="VPNs compared: 300" />
 <img src="https://img.shields.io/badge/criteria-86-0969da?style=flat-square" alt="criteria: 86" />
-<img src="https://img.shields.io/badge/sources-9%2C141-8250df?style=flat-square" alt="sources: 9,141" />
+<img src="https://img.shields.io/badge/sources-9%2C142-8250df?style=flat-square" alt="sources: 9,142" />
 <img src="https://img.shields.io/badge/affiliate%20links-zero-cf222e?style=flat-square" alt="affiliate links: zero" />
 <img src="https://img.shields.io/badge/updated-2027--01--01-57606a?style=flat-square" alt="updated: 2027-01-01" />
 <!-- badges-end -->
