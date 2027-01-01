@@ -1,0 +1,374 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: FKey VPN
+icon: fkey-vpn.png
+checked: 2027-01-01
+
+criteria:
+  identity:
+    website:
+      value: https://fkeysupervpn.xyz
+      sources: [home]
+    legal_entity:
+      value: DigitalMatrix Information Technologies Limited
+      note: Registered in Hong Kong in December 2025 (79377656). Neither its site nor its privacy policy names a company.
+      sources: [app-record, hk-digitalmatrix, home]
+    owner:
+      value: null
+      note: >-
+        It doesn't say who owns the company. It has no known link to FKey, the game booster from JumpJump VPN's
+        publisher.
+      sources: [home, booster]
+    founded:
+      value: 2026
+      sources: [app-record]
+    team:
+      value: anonymous
+      sources: [home]
+    sister_brands:
+      value:
+        - Severivo
+        - TunnelNova
+        - LinkoraVPN
+        - Super TipTop VPN
+        - Hit VPN
+        - Wind VPN Whale
+        - Ping VPN (EdgeFlow)
+        - f3 VPN
+        - NBFast VPN
+        - VPN Super (Free VPN Pro)
+        - Jumper VPN
+        - Super VPN Fly
+        - Buck Super VPN
+        - VPN Cat Ultra
+        - VPN Cat Pro
+        - VPN Fly 2026
+        - VPN Vpnfly Master
+        - GreenShield VPN
+        - VPN Cat (Yunfan)
+        - Top Fast Connect
+      note: >-
+        The first two are its own company's. The rest are sold by eleven others, and none of them say they're linked. But
+        each of those has a site with the same policy or terms file as its company's sites do, last changed at the same
+        second, and all but one are registered with it at just two offices on one Hong Kong street. More companies there
+        have apps with the same files, such as VPN Bunny.
+      sources:
+        - developer
+        - terms
+        - severivo-policy
+        - tunnelnova-policy
+        - linkora-terms
+        - linkora-developer
+        - wind-terms
+        - ping-terms
+        - f3-terms
+        - nbfast-terms
+        - super-terms
+        - jumper-policy
+        - fly-policy
+        - buck-policy
+        - cat-ultra-policy
+        - cat-pro-policy
+        - vpnfly-2026-policy
+        - vpnfly-master-terms
+        - greenshield-policy
+        - yunfan-cat-terms
+        - top-fast-terms
+        - bunny-terms
+        - hk-digitalmatrix
+        - hk-free-vpn
+        - hk-vpn-free
+        - hk-my-free-vpn
+        - hk-core
+        - hk-edgeflow
+        - hk-skyline
+        - hk-yunfan
+        - hk-novalink
+        - hk-benefit
+    funding:
+      value: [subscriptions, ads]
+      sources: [privacy, terms]
+
+  jurisdiction:
+    hq:
+      value: HK
+      sources: [hk-digitalmatrix]
+    entities:
+      value: [HK]
+      sources: [hk-digitalmatrix]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [privacy]
+    timestamps:
+      value: null
+      note: >-
+        The policy doesn't mention connection times. It keeps "technical logs for troubleshooting" for up to 10 days,
+        without saying what's in them.
+      sources: [privacy]
+    bandwidth:
+      value: null
+      note: The policy doesn't mention how much data you use.
+      sources: [privacy]
+    source_ip:
+      value: temporary
+      evidence: claimed
+      note: The policy says it doesn't store your real IP address after your session ends.
+      sources: [privacy]
+    proven: []
+    policy: https://fkeysupervpn.xyz/p.html
+    shared:
+      value: partners
+      note: >-
+        The policy says it doesn't share your data with advertisers or data brokers, but its App Store label says
+        identifiers are used to track you across other companies' apps and websites.
+      sources: [privacy, app-store]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+
+  account:
+    email:
+      value: none
+      note: Its App Store label lists identifiers as the only data it collects.
+      sources: [app-store, privacy]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [privacy]
+
+  security:
+    protocols:
+      value: [wireguard, other]
+      evidence: claimed
+      note: Its App Store listing names V2Ray, WireGuard and IPsec, without saying which one you get.
+      sources: [app-record]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      note: It doesn't mention one.
+    dns:
+      value: null
+      note: It says it helps protect against DNS leaks, but not whose DNS servers it uses.
+      sources: [home]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices a subscription covers.
+    multihop: false
+    obfuscation:
+      value: [v2ray]
+      evidence: claimed
+      note: Its App Store listing names V2Ray, but also says the app isn't for "bypassing network restrictions".
+      sources: [app-record]
+    port_forwarding: false
+    split_tunnel: false
+    blocking: []
+
+  clients:
+    platforms:
+      value: [ios]
+      note: iPhone only.
+      sources: [app-store]
+    open_source: none
+    telemetry:
+      value: null
+      note: The policy mentions technical logs for troubleshooting, without saying whether you can turn them off.
+      sources: [privacy]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-04-21
+          source: app-record
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 7.99, currency: USD }
+      note: On the US App Store. There's also a weekly plan at $3.99.
+      sources: [app-store]
+    best:
+      value: { amount: 4.17, currency: USD }
+      note: $49.99 a year on the US App Store.
+      sources: [app-store]
+    best_term:
+      value: 12
+      sources: [app-store]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+    free_tier:
+      value: true
+      note: With ads, which Premium removes.
+      sources: [app-store, privacy, terms]
+    refund_days:
+      value: 14
+      note: Apple handles refunds through the App Store.
+      sources: [privacy, terms]
+    cancel:
+      value: self
+      note: In your App Store account settings.
+      sources: [privacy, terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        The policy promises "Bank-Level Encryption", and says it doesn't share your data with "any third-party
+        advertisers", but its App Store label says identifiers are used to track you.
+      sources: [privacy, app-store]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: []
+      note: Its site gives an email address, but the domain has no mail server set up to receive it.
+      sources: [home, mail-record]
+
+refs:
+  home:
+    url: https://fkeysupervpn.xyz/
+    title: FKey SuperVPN homepage
+  privacy:
+    url: https://fkeysupervpn.xyz/p.html
+    title: FKey VPN Privacy Policy & Terms of Service (effective 1 January 2026)
+  terms:
+    url: https://fkeysupervpn.xyz/m.html
+    title: VPN Membership Services, on FKey VPN's site
+  app-store:
+    url: https://apps.apple.com/us/app/fkey-vpn-super-vpn-2026/id6757793060
+    title: 'FKey VPN: Super VPN 2026 on the App Store (US)'
+  app-record:
+    url: https://itunes.apple.com/lookup?id=6757793060&country=us
+    title: 'App Store record for FKey VPN: Super VPN 2026, with its full description'
+  developer:
+    url: https://apps.apple.com/us/developer/digitalmatrix-information-technologies-limited/id1868955260
+    title: Apps by DigitalMatrix Information Technologies Limited on the App Store
+  mail-record:
+    url: https://dns.google/resolve?name=fkeysupervpn.xyz&type=MX
+    title: Mail server (MX) lookup for fkeysupervpn.xyz, with none set
+  booster:
+    url: https://play.google.com/store/apps/details?id=win.fkey.netboost
+    title: 'FKey: Boost Game & Reduce Ping on Google Play (SOON BODYWERKZ AUTO PTE. LTD.)'
+  severivo-policy:
+    url: https://severivo.xyz/p.html
+    title: Privacy policy for Severivo, sold as VPNВПН2027 by DigitalMatrix Information Technologies Limited
+  tunnelnova-policy:
+    url: https://tunnelnova.xyz/p.html
+    title: 'Privacy policy for TunnelNova, sold as ВПН: WiFi Security by DigitalMatrix Information Technologies Limited'
+  linkora-terms:
+    url: https://linkoravpn.xyz/m.html
+    title: Terms for LinkoraVPN (FREE VPN CO., LIMITED)
+  linkora-developer:
+    url: https://apps.apple.com/us/developer/free-vpn-co-limited/id1804020219
+    title: Apps by FREE VPN CO., LIMITED on the App Store
+  wind-terms:
+    url: https://guardmesh.xyz/m.html
+    title: Terms for Wind VPN Whale (FREE VPN CO., LIMITED)
+  ping-terms:
+    url: https://nbvpnfast.xyz/m.html
+    title: Terms for Ping VPN (EdgeFlow Technology Limited)
+  f3-terms:
+    url: https://f3f3f3.xyz/m.html
+    title: Terms for f3 VPN (Skyline Quantum Data Systems Limited)
+  nbfast-terms:
+    url: https://nbfastvpn.xyz/m.html
+    title: Terms for NBFast VPN (CORE NETWORK TECHNOLOGIES LIMITED)
+  super-terms:
+    url: https://morozly.xyz/m.html
+    title: Terms for VPN Super (Free VPN Pro Co., Limited)
+  jumper-policy:
+    url: https://novasecurevpn.xyz/p.html
+    title: Privacy policy for Jumper VPN (Free VPN One Co., Limited)
+  fly-policy:
+    url: https://vpnifyultra.xyz/p.html
+    title: Privacy policy for Super VPN Fly (YUNFAN TECHNOLOGY CO., LIMITED)
+  buck-policy:
+    url: https://jialeconvertv.xyz/p.html
+    title: Privacy policy for Buck Super VPN (MY FREE VPN CO., LIMITED)
+  cat-ultra-policy:
+    url: https://realcatvpn.xyz/p.html
+    title: Privacy policy for VPN Cat Ultra (VPN FREE CO., LIMITED)
+  cat-pro-policy:
+    url: https://catprovpn.xyz/p.html
+    title: Privacy policy for VPN Cat Pro (SIMPLE INNOV PTE. LTD., Singapore)
+  vpnfly-2026-policy:
+    url: https://keyvpntwo.xyz/p.html
+    title: Privacy policy for VPN Fly 2026 (VPN FREE CO., LIMITED)
+  vpnfly-master-terms:
+    url: https://vpnflyfly.xyz/m.html
+    title: Terms for VPN Vpnfly Master 2026 (EdgeFlow Technology Limited)
+  greenshield-policy:
+    url: https://greenshieldvpn7.xyz/p.html
+    title: Privacy policy for GreenShield vpn 2026 (EdgeFlow Technology Limited)
+  yunfan-cat-terms:
+    url: https://nbcatvpn.xyz/m.html
+    title: 'Terms for VPN cat: Fast Unlimited 2026 (YUNFAN TECHNOLOGY CO., LIMITED)'
+  top-fast-terms:
+    url: https://shieldvpn999.xyz/m.html
+    title: Terms for top fast connect (NOVALINK INTEGRATED NETWORKS LIMITED)
+  bunny-terms:
+    url: https://bluebearvpn.xyz/m.html
+    title: Terms for VPN Bunny (Benefit Virtue Technologies Limited)
+  hk-digitalmatrix:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Brn&query[0][key2]=equal&query[0][key3]=79377656
+    title: Hong Kong Companies Registry, DigitalMatrix Information Technologies Limited (79377656)
+  hk-free-vpn:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=FREE+VPN
+    title: Hong Kong Companies Registry, FREE VPN CO., LIMITED, Free VPN One Co., Limited and Free VPN Pro Co., Limited
+  hk-vpn-free:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=VPN+FREE
+    title: Hong Kong Companies Registry, VPN Free Co., Limited (VPN Cat Ultra)
+  hk-my-free-vpn:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=MY+FREE+VPN
+    title: Hong Kong Companies Registry, My Free VPN Co., Limited (Buck Super VPN)
+  hk-core:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=CORE+NETWORK+TECHNOLOGIES
+    title: Hong Kong Companies Registry, Core Network Technologies Limited (NBFast VPN)
+  hk-edgeflow:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=EDGEFLOW+TECHNOLOGY
+    title: Hong Kong Companies Registry, EdgeFlow Technology Limited (Ping VPN)
+  hk-skyline:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=SKYLINE+QUANTUM
+    title: Hong Kong Companies Registry, Skyline Quantum Data Systems Limited (f3 VPN)
+  hk-yunfan:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=YUNFAN+TECHNOLOGY+CO
+    title: Hong Kong Companies Registry, YUNFAN TECHNOLOGY CO., LIMITED (Super VPN Fly)
+  hk-novalink:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=NOVALINK+INTEGRATED
+    title: Hong Kong Companies Registry, NovaLink Integrated Networks Limited (Top Fast Connect)
+  hk-benefit:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=BENEFIT+VIRTUE
+    title: Hong Kong Companies Registry, Benefit Virtue Technologies Limited (VPN Bunny)
