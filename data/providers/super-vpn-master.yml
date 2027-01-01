@@ -1,0 +1,333 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: Super VPN - Secure VPN Master
+icon: super-vpn-master.png
+checked: 2027-01-01
+
+criteria:
+  identity:
+    website:
+      value: https://www.9527.click
+      sources: [home]
+    legal_entity:
+      value: Qingdao Leyou Hudong Network Technology Co., Ltd.
+      note: Its terms translate the name as Qingdao Leyou Interactive Network Technology.
+      sources: [app-store-ie, terms]
+    owner:
+      value: null
+      note: It doesn't say who owns the company.
+      sources: [terms]
+    founded:
+      value: 2019
+      note: The iOS app came out in December 2019.
+      sources: [itunes]
+    team:
+      value: anonymous
+      sources: [home, terms]
+    sister_brands:
+      value: [Storm VPN]
+      note: >-
+        Super VPN's Android app still calls itself Storm VPN in one message, and Storm VPN's GitHub page sends you to
+        Super VPN's site. The researcher who found its database in 2023 said that its support emails were also linked to
+        Luna VPN, Radar VPN, Rocket VPN and Ghost VPN, but he couldn't tell if they share an owner.
+      sources: [apk, storm-vpn, fowler-2023]
+    funding:
+      value: [subscriptions, ads]
+      sources: [faq-cancel, faq-free]
+
+  jurisdiction:
+    hq:
+      value: CN
+      sources: [app-store-ie, support]
+    entities:
+      value: [CN]
+      note: >-
+        The database exposed in 2023 also mentioned a Changsha Leyou Baichuan Network Technology Co., whose part in the
+        app isn't known.
+      sources: [app-store-ie, fowler-2023]
+
+  logging:
+    traffic:
+      value: null
+      note: >-
+        Its support page says that it doesn't log the sites you visit, but the database exposed in 2023 had links to
+        some of them.
+      sources: [support, fowler-2023]
+    dns:
+      value: null
+      note: Nothing it publishes mentions DNS lookups.
+      sources: [privacy]
+    timestamps:
+      value: null
+      note: >-
+        Its support page says that it doesn't log when you use it, but a Super VPN policy from May 2021, which is still
+        on its site with nothing linking to it, collects your access times.
+      sources: [support, policy-2021]
+    bandwidth:
+      value: null
+      note: It doesn't say whether it records how much data you use.
+      sources: [privacy]
+    source_ip:
+      value: null
+      note: >-
+        The policy says that it may collect your IP address, but it was written for a lending service. Its support page
+        says that it doesn't log them, though the database exposed in 2023 had users' original ones in it.
+      sources: [privacy, support, fowler-2023]
+    proven: []
+    policy: https://www.9527.click/privacypolicy.html
+    shared:
+      value: partners
+      note: The policy shares your details with its partners, and the iOS app uses your device ID for other companies' ads.
+      sources: [privacy, app-store]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents:
+      value:
+        - date: 2023-05-24
+          summary: >-
+            A researcher found an open database of 360 million records, with users' email addresses, original IP
+            addresses, locations, the servers they used and links to sites they visited. He said that "all indications
+            point to" Qingdao Leyou Hudong as its owner. It was closed after he emailed the developers of both SuperVPN
+            apps, but neither replied.
+          handled: poorly
+          source: fowler-2023
+      note: >-
+        The date is when his report came out, as it doesn't say when the database was found or closed. The other
+        SuperVPN is listed under a different developer, SuperSoft Tech, and he couldn't tell if the two are connected.
+      sources: [fowler-2023, cyberdaily-2023]
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [support]
+
+  account:
+    email:
+      value: optional
+      note: Only paying users are asked to link one, so that they can sign in on other devices.
+      sources: [faq-account, faq-devices]
+    personal_data:
+      value: []
+      note: The policy also lists your phone, ID and bank card numbers, but it was written for a lending service.
+      sources: [faq-account, privacy]
+    payment:
+      value: [app_store]
+      sources: [faq-cancel]
+    deletion:
+      value: self
+      note: By unlinking your email address in the app.
+      sources: [faq-delete]
+
+  security:
+    protocols:
+      value: [other]
+      note: The Android app uses Trojan. Its help pages suggest switching protocol, without naming any.
+      sources: [apk, faq-connect]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      note: It doesn't mention one.
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers it uses. The Android app falls back on Cloudflare's and Alibaba's.
+      sources: [apk]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: Its App Store listing promises "multiple virtual locations", without saying where the servers really are.
+      sources: [app-store]
+
+  features:
+    connections:
+      value: 6
+      sources: [faq-devices]
+    multihop: false
+    obfuscation:
+      value: null
+      note: >-
+        It doesn't mention any, though Trojan, which the Android app uses, is made to look like ordinary HTTPS. It says
+        that it can't be used in mainland China.
+      sources: [apk, faq]
+    port_forwarding: false
+    split_tunnel:
+      value: false
+      note: The Android app doesn't have it, and nothing mentions it for the others.
+      sources: [apk]
+    blocking: []
+    data_cap:
+      value: unlimited
+      sources: [itunes]
+
+  clients:
+    platforms:
+      value: [ios, macos, windows, android]
+      note: >-
+        The iOS and Mac app is on the App Store. The Windows and Android ones come from its own site, whose Google Play
+        link is dead.
+      sources: [app-store, faq-downloads, home]
+    open_source: none
+    telemetry:
+      value: forced
+      note: The Android app has Firebase Analytics, Crashlytics and Bugly, and no setting to turn them off.
+      sources: [apk]
+    trackers:
+      value: 5
+      evidence: tested
+      note: >-
+        Adjust, Bugly, Google AdMob, Crashlytics and Firebase Analytics, found by checking version 1.0.0, from its own
+        site, against Exodus Privacy's tracker list.
+      sources: [apk, exodus-signatures]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2025-10-15
+          source: app-store
+        - platform: android
+          date: 2025-03-11
+          source: apk
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 11.99, currency: USD }
+      note: On the US App Store, which also lists a week at $6.99.
+      sources: [app-store]
+    best:
+      value: { amount: 5, currency: USD }
+      note: $59.99 a year on the US App Store.
+      sources: [app-store]
+    best_term:
+      value: 12
+      sources: [itunes]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+      sources: [itunes]
+    free_tier:
+      value: true
+      note: You get 30 minutes for each ad you watch.
+      sources: [faq-free]
+    refund_days:
+      value: null
+      note: It sends you to Apple for refunds, without giving a time limit.
+      sources: [faq-refund]
+    cancel:
+      value: self
+      note: In your Apple account's settings.
+      sources: [faq-cancel]
+    free_data:
+      value: unlimited
+      note: It's limited by time instead.
+      sources: [itunes, faq-free]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its App Store listing promises "anonymous browsing with no logs kept", but the database exposed in 2023 had users'
+        original IP addresses and links to sites they visited.
+      sources: [app-store, fowler-2023]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    concerns:
+      value:
+        - title: Privacy policy was written for a lending service
+          summary: >-
+            The policy is about loans and credit checks, and lets it share your details with people in your phone's
+            address book if you don't repay one. It never mentions a VPN, so it doesn't say what the servers keep.
+          severity: minor
+          source: privacy
+        - title: Says it can install certificates
+          summary: >-
+            Its support page says "we have the right to install certificates and future updates at any time without any
+            notice", without saying what the certificates are for.
+          severity: minor
+          source: support
+    support:
+      value: [email]
+      sources: [support, faq-code]
+
+refs:
+  home:
+    url: https://www.9527.click/
+    title: Super VPN homepage
+  privacy:
+    url: https://www.9527.click/privacypolicy.html
+    title: Super VPN's privacy policy, as linked from the App Store
+  policy-2021:
+    url: https://www.9527.click/static/html/android_super/AndriodSuperVPNPrivacyPolicy.html
+    title: Super VPN Privacy Policy (6 May 2021)
+  terms:
+    url: https://www.9527.click/termsofservice.html
+    title: Super VPN Terms of Service (4 January 2021)
+  support:
+    url: https://www.9527.click/supervpnsupport.html
+    title: Super VPN service support page
+  app-store:
+    url: https://apps.apple.com/us/app/super-vpn-secure-vpn-master/id1490819262
+    title: Super VPN - Secure VPN Master on the App Store (US)
+  app-store-ie:
+    url: https://apps.apple.com/ie/app/super-vpn-hotspot-vpn-master/id1490819262
+    title: Super VPN - Hotspot VPN Master on the App Store (Ireland), with the trader's address in Qingdao
+  itunes:
+    url: https://itunes.apple.com/lookup?id=1490819262&country=us
+    title: Super VPN - Secure VPN Master in Apple's app lookup, with its release date, description and plans
+  apk:
+    url: https://www.9527.click/supervpn_android.apk
+    title: Super VPN for Android 1.0.0, downloaded from its own site (11 March 2025)
+  faq:
+    url: https://supervpn.gitbook.io/faq
+    title: Super VPN FAQ (Chinese), not for use in mainland China
+  faq-account:
+    url: https://supervpn.gitbook.io/multi-language/english/faq/account-issue/how-to-create-an-account
+    title: Super VPN FAQ, how to create an account
+  faq-devices:
+    url: https://supervpn.gitbook.io/multi-language/english/faq/account-issue/benefits-of-creating-an-account
+    title: Super VPN FAQ, benefits of creating an account
+  faq-downloads:
+    url: https://supervpn.gitbook.io/multi-language/english/faq/account-issue/benefits-of-creating-an-account/all-platform-client-downloads
+    title: Super VPN FAQ, all platform client downloads
+  faq-delete:
+    url: https://supervpn.gitbook.io/multi-language/english/faq/account-issue/delete-account
+    title: Super VPN FAQ, delete account
+  faq-code:
+    url: https://supervpn.gitbook.io/multi-language/english/faq/account-issue/cant-get-verification-code
+    title: Super VPN FAQ, can't get verification code
+  faq-connect:
+    url: https://supervpn.gitbook.io/multi-language/english/faq/connection-issue/always-fail-to-connect
+    title: Super VPN FAQ, always fail to connect
+  faq-free:
+    url: https://supervpn.gitbook.io/multi-language/english/faq/connection-issue/how-to-increase-the-free-trial-time
+    title: Super VPN FAQ, how to increase the free trial time
+  faq-refund:
+    url: https://supervpn.gitbook.io/multi-language/english/faq/subscribe-issue/refund
+    title: Super VPN FAQ, refund
+  faq-cancel:
+    url: https://supervpn.gitbook.io/multi-language/english/faq/subscribe-issue/cancel-subscription
+    title: Super VPN FAQ, cancel subscription
+  storm-vpn:
+    url: https://github.com/Vpnproxy/Storm-VPN
+    title: Storm VPN on GitHub, linking 9527.click
+  fowler-2023:
+    url: https://www.vpnmentor.com/news/report-super-vpn-breach/
+    title: Jeremiah Fowler, Free VPN Data Breach Exposed 360 Million Records Online (vpnMentor, 24 May 2023)
+  cyberdaily-2023:
+    url: https://www.cyberdaily.au/security/9132-360-million-records-exposed-in-free-vpn-data-breach
+    title: Cyber Daily, 360m records exposed in free VPN data breach (30 May 2023)
+  exodus-signatures:
+    url: https://web.archive.org/web/20261017091629/https://reports.exodus-privacy.eu.org/api/trackers
+    title: Exodus Privacy tracker signatures (archived 2026-10-17)
