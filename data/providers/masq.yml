@@ -32,8 +32,9 @@ criteria:
       sources: [merger-press]
     sister_brands: []
     funding:
-      value: [subscriptions, donations]
-      sources: [home, giveth]
+      value: [subscriptions, ads, donations]
+      note: The ads are Timpi's, whose search engine is built into the browser.
+      sources: [home, merger-post, giveth]
 
   jurisdiction:
     hq:
@@ -75,7 +76,7 @@ criteria:
       value: none
       evidence: claimed
       note: The first computer you connect through sees it.
-      sources: [privacy, faq]
+      sources: [privacy]
     proven: []
     shared:
       value: partners
@@ -109,8 +110,7 @@ criteria:
   security:
     protocols:
       value: [proprietary]
-      note: It only carries web traffic from the browser.
-      sources: [faq, extension]
+      sources: [faq]
     post_quantum: none
     kill_switch:
       value: null
@@ -156,7 +156,7 @@ criteria:
       note: Its own browser blocks ads and trackers, but the VPN doesn't.
       sources: [browser-page]
     data_cap:
-      value: 1000
+      value: null
       note: The site says "Unlimited VPN data", but the extension's page says "up to 1TB of data per month".
       sources: [browser-page, extension]
 
@@ -164,8 +164,9 @@ criteria:
     platforms:
       value: [windows, macos, linux_gui, linux_cli, browser]
       note: >-
-        The desktop app is a web browser with the VPN built in. The Chrome extension needs MASQ's software installed as well.
-      sources: [downloads, extension]
+        The desktop app is a web browser with the VPN built in. The Chrome extension needs MASQ's software installed as well,
+        and the FAQ still calls that beta.
+      sources: [downloads, extension, faq]
     open_source:
       value: some
       note: The VPN's core is GPL-3.0, but the code for its browser and extension isn't published.
