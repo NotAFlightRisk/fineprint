@@ -104,8 +104,11 @@ criteria:
       sources: [privacy]
     canary:
       value: maintained
-      note: Dated by year only and unsigned, so there's no telling when it was last renewed. It already said 2027 on 1 January 2027.
-      sources: [canary]
+      grade: ok
+      note: >-
+        It only has a year on it, and isn't signed. It already had the new year on it by 03:05 UTC on 1 January 2026
+        and 00:55 UTC on 1 January 2027, with every other word the same, so the year may be updating itself.
+      sources: [canary, canary-2025, canary-2026]
     bug_bounty:
       value: false
       note: There's no published programme, and VeePN didn't reply when a researcher reported CVE-2025-12286.
@@ -368,7 +371,13 @@ refs:
     title: No Logs VPN
   canary:
     url: https://veepn.com/warrant-canary/
-    title: Warrant Canary
+    title: Warrant Canary (2027 by 00:55 UTC on 1 January 2027)
+  canary-2025:
+    url: https://web.archive.org/web/20251228184907/https://veepn.com/warrant-canary/
+    title: Warrant Canary (archived 28 December 2025)
+  canary-2026:
+    url: https://web.archive.org/web/20260101030525/https://veepn.com/warrant-canary/
+    title: Warrant Canary (archived 03:05 UTC on 1 January 2026)
   play-dev:
     url: https://play.google.com/store/apps/dev?id=5156818656729332686
     title: VeePN Corp. on Google Play
