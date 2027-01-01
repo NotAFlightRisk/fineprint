@@ -1,0 +1,285 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: ShielderVPN
+icon: shieldervpn.png
+checked: 2027-01-01
+
+criteria:
+  identity:
+    website:
+      value: https://shieldervpn.com
+      sources: [home]
+    legal_entity:
+      value: APPZLAB LIMITED
+      note: >-
+        The site, policy and App Store all still name it, but it was struck off the UK's company register in August 2026
+        (16261962).
+      sources: [privacy, terms, itunes-lookup, companies-house, filings]
+    owner:
+      value: null
+      grade: na
+      note: No parent company. Companies House names one person, its only director, as controlling it.
+      sources: [control, officers]
+    founded:
+      value: 2024
+      note: The app came out in December 2024, two months before the company was registered.
+      sources: [itunes-lookup, companies-house]
+    team:
+      value: partial
+      note: Its site names nobody, but Companies House names the company's only director.
+      sources: [home, officers]
+    sister_brands:
+      value: []
+      note: The same seller's only other app is a storage cleaner, CleanerX.
+      sources: [developer]
+    funding:
+      value: [subscriptions]
+      sources: [terms]
+
+  jurisdiction:
+    hq:
+      value: GB
+      note: The company was registered in Wolverhampton until it was struck off, and the terms are under the law of England and Wales.
+      sources: [companies-house, terms]
+    entities:
+      value: []
+      note: Its UK company was dissolved in August 2026, and no other company is named.
+      sources: [companies-house, privacy]
+
+  logging:
+    traffic:
+      value: none
+      evidence: claimed
+      sources: [policy-logs]
+    dns:
+      value: none
+      evidence: claimed
+      sources: [policy-logs]
+    timestamps:
+      value: null
+      note: The policy may keep when you connect and disconnect for "a limited period", without saying how long.
+      sources: [policy-logs]
+    bandwidth:
+      value: null
+      note: The policy may keep how much data you transfer for "a limited period", without saying how long.
+      sources: [policy-logs]
+    source_ip:
+      value: null
+      note: The policy lists "a shortened or hashed technical identifier" among what it may keep, without mentioning your IP address.
+      sources: [policy-logs]
+    proven: []
+    policy: https://shieldervpn.com/privacy
+    shared:
+      value: partners
+      note: >-
+        The policy only lists service providers, but its App Store label says usage data may be used to track you across
+        other companies' apps and websites.
+      sources: [policy-sharing, app-store]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+      sources: [contact]
+
+  account:
+    email:
+      value: none
+      note: There's no account.
+      sources: [home]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [terms, privacy]
+    retention:
+      value: no_limit
+      note: The policy only says it keeps your data for as long as it needs to.
+      sources: [policy-retention]
+    deletion:
+      value: on_request
+      note: There's no account, but you can email to have your data deleted, depending on where you live.
+      sources: [policy-rights]
+
+  security:
+    protocols:
+      value: null
+      note: The policy mentions a protocol setting, but nothing says which protocols there are.
+      sources: [policy-data]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      note: The policy mentions a kill switch "where available", without saying whether the app has one.
+      sources: [policy-use]
+    dns:
+      value: null
+      note: It doesn't say whose DNS servers the app uses.
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    hosting:
+      value: rented
+      evidence: claimed
+      note: The policy lists cloud infrastructure providers for running the VPN, without naming them.
+      sources: [policy-sharing]
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+
+  features:
+    connections:
+      value: 5
+      evidence: claimed
+      sources: [home]
+    multihop: false
+    obfuscation: []
+    port_forwarding: false
+    split_tunnel: false
+    blocking: []
+
+  clients:
+    platforms:
+      value: [ios]
+      note: iPhone and iPad.
+      sources: [app-store]
+    open_source: none
+    telemetry:
+      value: null
+      note: It collects crash logs and performance data, and only mentions an opt-out "where required by law".
+      sources: [policy-data, home]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [home]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2025-09-16
+          source: itunes-lookup
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 24.99, currency: USD }
+      note: On the US App Store. There's also a weekly plan at $9.99.
+      sources: [app-store]
+    best:
+      value: { amount: 4.17, currency: USD }
+      note: $49.99 a year on the US App Store.
+      sources: [app-store]
+    best_term:
+      value: 12
+      sources: [app-store]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+      sources: [terms]
+    free_tier:
+      value: null
+      note: The app is a free download with subscriptions, and nothing says whether the VPN works without one.
+      sources: [app-store]
+    refund_days:
+      value: null
+      note: >-
+        Refunds are up to Apple. The Irish App Store page warns that EU consumer rights don't apply, as the company hasn't
+        said that it's a trader.
+      sources: [terms, app-store-ie]
+    trial_days:
+      value: 3
+      note: It said so in reply to an App Store review, without saying which plan it's on.
+      sources: [app-store]
+    cancel:
+      value: self
+      note: Through the App Store, which bills for it.
+      sources: [terms]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its App Store listing promises "Anonymous and private browsing", and calls it "America's Trusted VPN" in the US,
+        "Canada's" in Canada and "Australia's" in Australia. The contact form on its site says your message was
+        "successfully received", but the page's code never sends it.
+      sources: [app-store, app-store-ca, app-store-au, contact]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      note: The contact form on its site doesn't send anything.
+      sources: [contact, privacy]
+
+refs:
+  home:
+    url: https://shieldervpn.com/
+    title: ShielderVPN homepage
+  contact:
+    url: https://shieldervpn.com/#contact
+    title: ShielderVPN contact form
+  privacy:
+    url: https://shieldervpn.com/privacy
+    title: ShielderVPN Privacy Policy (last updated 31 August 2025)
+  policy-logs:
+    url: https://shieldervpn.com/privacy#no-logs
+    title: ShielderVPN Privacy Policy, VPN data and no activity logs
+  policy-data:
+    url: https://shieldervpn.com/privacy#data-we-collect
+    title: ShielderVPN Privacy Policy, data it processes
+  policy-use:
+    url: https://shieldervpn.com/privacy#how-we-use
+    title: ShielderVPN Privacy Policy, how it uses data
+  policy-sharing:
+    url: https://shieldervpn.com/privacy#sharing
+    title: ShielderVPN Privacy Policy, sharing and service providers
+  policy-rights:
+    url: https://shieldervpn.com/privacy#your-rights
+    title: ShielderVPN Privacy Policy, your rights
+  policy-retention:
+    url: https://shieldervpn.com/privacy#retention
+    title: ShielderVPN Privacy Policy, retention and security
+  terms:
+    url: https://shieldervpn.com/terms
+    title: ShielderVPN Terms of Use (last updated 31 August 2025)
+  app-store:
+    url: https://apps.apple.com/us/app/vpn-fast-vpn-for-privacy/id6737697613
+    title: VPN – fast VPN for privacy on the App Store (US)
+  app-store-ie:
+    url: https://apps.apple.com/ie/app/vpn-fast-vpn-for-privacy/id6737697613
+    title: VPN – fast VPN for privacy on the App Store (Ireland), with its trader status
+  app-store-ca:
+    url: https://apps.apple.com/ca/app/vpn-fast-vpn-for-privacy/id6737697613
+    title: VPN – fast VPN for privacy on the App Store (Canada)
+  app-store-au:
+    url: https://apps.apple.com/au/app/vpn-fast-vpn-for-privacy/id6737697613
+    title: VPN – fast VPN for privacy on the App Store (Australia)
+  itunes-lookup:
+    url: https://itunes.apple.com/lookup?id=6737697613
+    title: Apple's App Store record for the app (released 9 December 2024, seller APPZLAB LIMITED)
+  developer:
+    url: https://apps.apple.com/us/developer/appzlab/id1836458752
+    title: Apps by AppzLab on the App Store
+  companies-house:
+    url: https://find-and-update.company-information.service.gov.uk/company/16261962
+    title: Companies House, APPZLAB LIMITED (16261962), dissolved 18 August 2026
+  filings:
+    url: https://find-and-update.company-information.service.gov.uk/company/16261962/filing-history
+    title: Companies House, APPZLAB LIMITED filing history, with its compulsory strike-off
+  officers:
+    url: https://find-and-update.company-information.service.gov.uk/company/16261962/officers
+    title: Companies House, APPZLAB LIMITED officers
+  control:
+    url: https://find-and-update.company-information.service.gov.uk/company/16261962/persons-with-significant-control
+    title: Companies House, APPZLAB LIMITED persons with significant control
