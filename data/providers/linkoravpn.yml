@@ -39,23 +39,41 @@ criteria:
         - Buck Super VPN
         - VPN Cat Ultra
         - VPN Cat Pro
+        - FKey VPN
+        - Severivo
+        - TunnelNova
+        - VPN Fly 2026
+        - VPN Vpnfly Master
+        - GreenShield VPN
+        - VPN Cat (Yunfan)
+        - Top Fast Connect
       note: >-
-        The first three are its own company's. The rest are sold by nine other companies, and none of them say they're
+        The first three are its own company's. The rest are sold by eleven other companies, and none of them say they're
         linked. But each one's site has the same policy or terms file as its company's sites do, last changed at the
-        same second, and all but one are registered with it at just two offices on one Hong Kong street.
+        same second, and all but one are registered with it at just two offices on one Hong Kong street. More companies
+        there have apps with the same files, such as VPN Bunny.
       sources:
         - developer
         - terms
         - wind-policy
-        - ping-policy
+        - ping-terms
         - f3-terms
         - nbfast-terms
         - super-terms
-        - jumper-terms
+        - jumper-policy
         - fly-policy
         - buck-policy
         - cat-ultra-policy
         - cat-pro-policy
+        - fkey-terms
+        - severivo-terms
+        - tunnelnova-terms
+        - vpnfly-2026-policy
+        - vpnfly-master-terms
+        - greenshield-policy
+        - yunfan-cat-terms
+        - top-fast-terms
+        - bunny-terms
         - hk-free-vpn
         - hk-vpn-free
         - hk-my-free-vpn
@@ -63,6 +81,9 @@ criteria:
         - hk-edgeflow
         - hk-skyline
         - hk-yunfan
+        - hk-digitalmatrix
+        - hk-novalink
+        - hk-benefit
     funding:
       value: [subscriptions, ads]
       sources: [terms]
@@ -272,6 +293,33 @@ refs:
   mail-record:
     url: https://dns.google/resolve?name=linkoravpn.xyz&type=MX
     title: Mail server (MX) lookup for linkoravpn.xyz, with none set
+  fkey-terms:
+    url: https://fkeysupervpn.xyz/m.html
+    title: Terms for FKey VPN (DigitalMatrix Information Technologies Limited)
+  severivo-terms:
+    url: https://severivo.xyz/m.html
+    title: Terms for Severivo, sold as VPNВПН2027 (DigitalMatrix Information Technologies Limited)
+  tunnelnova-terms:
+    url: https://tunnelnova.xyz/m.html
+    title: 'Terms for TunnelNova, sold as ВПН: WiFi Security (DigitalMatrix Information Technologies Limited)'
+  vpnfly-2026-policy:
+    url: https://keyvpntwo.xyz/p.html
+    title: Privacy policy for VPN Fly 2026 (VPN FREE CO., LIMITED)
+  vpnfly-master-terms:
+    url: https://vpnflyfly.xyz/m.html
+    title: Terms for VPN Vpnfly Master 2026 (EdgeFlow Technology Limited)
+  greenshield-policy:
+    url: https://greenshieldvpn7.xyz/p.html
+    title: Privacy policy for GreenShield vpn 2026 (EdgeFlow Technology Limited)
+  yunfan-cat-terms:
+    url: https://nbcatvpn.xyz/m.html
+    title: 'Terms for VPN cat: Fast Unlimited 2026 (YUNFAN TECHNOLOGY CO., LIMITED)'
+  top-fast-terms:
+    url: https://shieldvpn999.xyz/m.html
+    title: Terms for top fast connect (NOVALINK INTEGRATED NETWORKS LIMITED)
+  bunny-terms:
+    url: https://bluebearvpn.xyz/m.html
+    title: Terms for VPN Bunny (Benefit Virtue Technologies Limited)
   hk-free-vpn:
     url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=FREE+VPN
     title: Hong Kong Companies Registry, FREE VPN CO., LIMITED, Free VPN One Co., Limited and Free VPN Pro Co., Limited
@@ -296,9 +344,9 @@ refs:
   wind-policy:
     url: https://guardmesh.xyz/p.html
     title: Privacy policy for Wind VPN Whale, also from FREE VPN CO., LIMITED
-  ping-policy:
-    url: https://nbvpnfast.xyz/p.html
-    title: Privacy policy for Ping VPN (EdgeFlow Technology Limited)
+  ping-terms:
+    url: https://nbvpnfast.xyz/m.html
+    title: Terms for Ping VPN (EdgeFlow Technology Limited)
   f3-terms:
     url: https://f3f3f3.xyz/m.html
     title: Terms for f3 VPN (Skyline Quantum Data Systems Limited)
@@ -308,9 +356,9 @@ refs:
   super-terms:
     url: https://morozly.xyz/m.html
     title: Terms for VPN Super (Free VPN Pro Co., Limited)
-  jumper-terms:
-    url: https://novasecurevpn.xyz/m.html
-    title: Terms for Jumper VPN (Free VPN One Co., Limited)
+  jumper-policy:
+    url: https://novasecurevpn.xyz/p.html
+    title: Privacy policy for Jumper VPN (Free VPN One Co., Limited)
   fly-policy:
     url: https://vpnifyultra.xyz/p.html
     title: Privacy policy for Super VPN Fly (YUNFAN TECHNOLOGY CO., LIMITED)
@@ -323,3 +371,12 @@ refs:
   cat-pro-policy:
     url: https://catprovpn.xyz/p.html
     title: Privacy policy for VPN Cat Pro (SIMPLE INNOV PTE. LTD., Singapore)
+  hk-digitalmatrix:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Brn&query[0][key2]=equal&query[0][key3]=79377656
+    title: Hong Kong Companies Registry, DigitalMatrix Information Technologies Limited (79377656)
+  hk-novalink:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=NOVALINK+INTEGRATED
+    title: Hong Kong Companies Registry, NovaLink Integrated Networks Limited (Top Fast Connect)
+  hk-benefit:
+    url: https://data.cr.gov.hk/cr/api/api/v1/api_builder/json/local/search?query[0][key1]=Comp_name&query[0][key2]=begins_with&query[0][key3]=BENEFIT+VIRTUE
+    title: Hong Kong Companies Registry, Benefit Virtue Technologies Limited (VPN Bunny)
