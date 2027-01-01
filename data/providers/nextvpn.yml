@@ -1,0 +1,274 @@
+# yaml-language-server: $schema=https://fineprint.peng.ly/schema/provider.json
+name: NextVPN
+icon: nextvpn.png
+checked: 2027-01-01
+
+criteria:
+  identity:
+    website:
+      value: https://apps.apple.com/us/app/nextvpn-fast-secure-proxy/id1610773520
+      note: >-
+        It has no site of its own. The developer website link on this App Store listing opens a list of ad networks. The
+        Android apps called NextVPN, from Smart Golden City and Nextcode, are different companies' apps.
+      sources: [app-store, play-smart-golden-city, play-nextcode]
+    legal_entity:
+      value: Surf Safe Network Ltd
+      note: >-
+        The App Store still names it as the seller, but the UK company of that name was struck off in June 2024
+        (14100565). The policy doesn't name a company.
+      sources: [itunes-lookup, companies-house, filings, privacy]
+    owner:
+      value: null
+      note: >-
+        It doesn't say. The UK company of that name was controlled by one person, its only director, until it was struck
+        off.
+      sources: [control, officers]
+    founded:
+      value: 2022
+      note: The app came out in March 2022, two months before the UK company was registered.
+      sources: [itunes-lookup, companies-house]
+    team:
+      value: partial
+      note: Its listing and policy name nobody, but Companies House names the only director of the UK company of that name.
+      sources: [officers]
+    sister_brands:
+      value: [V2Lite VPN, ZenVPN]
+      note: >-
+        iPhone apps from the same seller. This ZenVPN isn't the one at zenvpn.net. V2Lite's App Store screenshots, from
+        August 2023, show server lists named after GitHub accounts that collect free public proxies. It's on Android too,
+        under Forsyth Enterprises Limited, a UK company that was dissolved in August 2026.
+      sources: [developer, app-store-v2lite, mahdibland, ermaozi, play-v2lite, companies-house-forsyth]
+    funding:
+      value: [ads, subscriptions]
+      sources: [app-store]
+
+  jurisdiction:
+    hq:
+      value: null
+      note: >-
+        It doesn't say where it's based now. The UK company of that name was registered in London until it was struck
+        off, and its director is listed as living in China.
+      sources: [companies-house, officers]
+    entities:
+      value: []
+      note: The UK company of that name was dissolved in June 2024, and no other company is named.
+      sources: [companies-house]
+
+  logging:
+    traffic:
+      value: null
+      note: >-
+        Its App Store listing says "No-Logs" without saying what that covers, and the privacy policy is a generated
+        template that never mentions VPN traffic.
+      sources: [itunes-lookup, privacy]
+    dns:
+      value: null
+      note: The policy doesn't mention DNS.
+      sources: [privacy]
+    timestamps:
+      value: null
+      note: The policy only says that error logs can include when you used the app, not what the servers keep.
+      sources: [privacy]
+    bandwidth:
+      value: null
+      note: The policy doesn't mention how much data you use.
+      sources: [privacy]
+    source_ip:
+      value: null
+      note: The policy only says that error logs can include your IP address, not what the servers keep.
+      sources: [privacy]
+    proven: []
+    policy: https://pages.flycricket.io/next-vpn/privacy.html
+    shared:
+      value: partners
+      note: >-
+        The policy only mentions service providers, but its App Store label says your device ID is used for third-party
+        ads and to track you across other companies' apps and websites.
+      sources: [privacy, app-store]
+
+  transparency:
+    audits: []
+    report: none
+    canary: none
+    bug_bounty: false
+    incidents: []
+    disclosure:
+      value: false
+      note: There's no security.txt or disclosure policy.
+
+  account:
+    email:
+      value: none
+      note: There's no sign-up.
+      sources: [app-store-ie]
+    personal_data: []
+    payment:
+      value: [app_store]
+      sources: [app-store-ie]
+
+  security:
+    protocols:
+      value: [other]
+      note: V2Ray and Xray.
+      sources: [itunes-lookup]
+    post_quantum:
+      value: none
+      note: Nothing is published about its key exchange.
+    kill_switch:
+      value: null
+      note: It doesn't say whether the app has one.
+    dns:
+      value: third_party
+      evidence: claimed
+      note: Its App Store screenshots show it set to Cloudflare's 1.1.1.1, with a menu to change it.
+      sources: [itunes-lookup]
+
+  infra:
+    ram_only:
+      value: null
+      note: It doesn't say how its servers are run.
+    virtual_locations:
+      value: null
+      note: It doesn't say whether any locations are virtual.
+
+  features:
+    connections:
+      value: null
+      note: It doesn't say how many devices a subscription covers.
+    multihop: false
+    obfuscation:
+      value: [v2ray]
+      sources: [itunes-lookup]
+    port_forwarding: false
+    split_tunnel:
+      value: false
+      note: Its screenshots show a Rule mode and a Global one, without saying what Rule leaves out.
+      sources: [itunes-lookup]
+    blocking: []
+    data_cap:
+      value: unlimited
+      evidence: claimed
+      sources: [itunes-lookup]
+
+  clients:
+    platforms:
+      value: [ios]
+      note: iPhone only.
+      sources: [app-store]
+    open_source: none
+    telemetry:
+      value: null
+      note: >-
+        A November 2026 scan found Google's Firebase and Yandex's AppMetrica analytics in the app. It doesn't say
+        whether you can turn them off.
+      sources: [appgoblin]
+    trackers:
+      value: null
+      grade: na
+      note: There's no Android app.
+      sources: [developer]
+    fdroid: false
+    releases:
+      value:
+        - platform: ios
+          date: 2026-11-23
+          source: itunes-lookup
+    store_label:
+      value: tracking
+      sources: [app-store]
+
+  pricing:
+    monthly:
+      value: { amount: 6.99, currency: USD }
+      note: >-
+        The cheaper of two monthly plans on the US App Store. The other is $12.99, and there are weekly plans at $4.49 and
+        $6.99.
+      sources: [app-store]
+    best: { amount: 6.99, currency: USD }
+    best_term:
+      value: 1
+      note: There's nothing longer than a month.
+      sources: [app-store-ie]
+    renewal_increase:
+      value: null
+      note: It doesn't say what its plans renew at.
+    free_tier:
+      value: true
+      note: With ads, and some servers kept for paying users.
+      sources: [app-store, itunes-lookup]
+    refund_days:
+      value: null
+      note: >-
+        It doesn't mention refunds. The Irish App Store page warns that EU consumer rights don't apply, as the seller hasn't
+        said that it's a trader.
+      sources: [app-store-ie]
+
+  ethics:
+    misleading_claims:
+      value: true
+      note: >-
+        Its App Store listing promises a "military-grade encrypted connection" and says "Your digital footprint belongs to
+        you alone", while its privacy label on the same page says it tracks you.
+      sources: [app-store]
+    affiliates: false
+    review_sites: false
+    activism: false
+
+  other:
+    support:
+      value: [email]
+      note: A Gmail address.
+      sources: [privacy]
+
+refs:
+  app-store:
+    url: https://apps.apple.com/us/app/nextvpn-fast-secure-proxy/id1610773520
+    title: 'NextVPN: Fast & Secure Proxy on the App Store (US)'
+  app-store-ie:
+    url: https://apps.apple.com/ie/app/nextvpn-fast-secure-proxy/id1610773520
+    title: 'NextVPN: Fast & Secure Proxy on the App Store (Ireland), with its trader status'
+  itunes-lookup:
+    url: https://itunes.apple.com/lookup?id=1610773520
+    title: Apple's App Store record for NextVPN, with its listing, screenshots, seller and dates
+  developer:
+    url: https://apps.apple.com/us/developer/surf-safe-network-ltd/id1655491433
+    title: Apps by Surf Safe Network Ltd on the App Store
+  app-store-v2lite:
+    url: https://apps.apple.com/us/app/v2lite-vpn-super-fast-secure/id6444585377
+    title: 'V2Lite VPN: Super Fast, Secure on the App Store (US)'
+  privacy:
+    url: https://pages.flycricket.io/next-vpn/privacy.html
+    title: Next VPN Privacy Policy (effective 10 February 2022)
+  companies-house:
+    url: https://find-and-update.company-information.service.gov.uk/company/14100565
+    title: Companies House, SURF SAFE NETWORK LTD (14100565), dissolved 25 June 2024
+  filings:
+    url: https://find-and-update.company-information.service.gov.uk/company/14100565/filing-history
+    title: Companies House, SURF SAFE NETWORK LTD filing history, with its compulsory strike-off
+  officers:
+    url: https://find-and-update.company-information.service.gov.uk/company/14100565/officers
+    title: Companies House, SURF SAFE NETWORK LTD officers
+  control:
+    url: https://find-and-update.company-information.service.gov.uk/company/14100565/persons-with-significant-control
+    title: Companies House, SURF SAFE NETWORK LTD persons with significant control
+  appgoblin:
+    url: https://appgoblin.info/apps/1610773520
+    title: AppGoblin, SDKs found in NextVPN for iPhone (scanned 28 November 2026)
+  mahdibland:
+    url: https://github.com/mahdibland/V2RayAggregator
+    title: V2RayAggregator by mahdibland on GitHub
+  ermaozi:
+    url: https://github.com/ermaozi/get_subscribe
+    title: get_subscribe by ermaozi on GitHub (Chinese)
+  play-v2lite:
+    url: https://play.google.com/store/apps/details?id=app.next.mint
+    title: V2Lite - Super Fast VPN Proxy on Google Play (FORSYTH ENTERPRISES LIMITED)
+  companies-house-forsyth:
+    url: https://find-and-update.company-information.service.gov.uk/company/16442763
+    title: Companies House, FORSYTH ENTERPRISES LIMITED (16442763), dissolved 25 August 2026
+  play-smart-golden-city:
+    url: https://play.google.com/store/apps/details?id=app.nextvpn.free
+    title: NextVPN on Google Play (developer Smart Golden City)
+  play-nextcode:
+    url: https://play.google.com/store/apps/details?id=com.nextvpn
+    title: NextVPN on Google Play (developer NEXTCODE S.R.L.)
