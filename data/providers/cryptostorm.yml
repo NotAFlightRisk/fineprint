@@ -72,8 +72,8 @@ criteria:
     proven:
       value: []
       note: >-
-        No audit, court case or seizure has tested it. The warrant canary says no searches or seizures
-        have ever happened.
+        No audit, court case or seizure has tested it. Its warrant canary from October 2026 said that no
+        searches or seizures had ever happened.
       sources: [canary]
     policy: https://cryptostorm.is/privacy
 
@@ -87,8 +87,10 @@ criteria:
       note: The terms say it gets hundreds of DMCA letters a week, but it publishes no figures.
       sources: [tos]
     canary:
-      value: maintained
-      note: PGP-signed and updated quarterly, last dated 1 October 2026.
+      value: null
+      note: >-
+        It was PGP-signed and updated quarterly, but the one from 1 January 2027 has a valid signature and no text in
+        it. Its homepage and blog don't say why.
       sources: [canary]
     bug_bounty:
       value: false
@@ -329,7 +331,7 @@ refs:
     title: Frequently Asked Questions
   canary:
     url: https://cryptostorm.is/canary.txt
-    title: Warrant canary (1 October 2026)
+    title: Warrant canary (blank on 1 January 2027)
   refund:
     url: https://cryptostorm.is/refund
     title: Refund policy
